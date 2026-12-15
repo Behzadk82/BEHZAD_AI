@@ -1,0 +1,367 @@
+{
+  "report_type": "BEHZAD_AI_FULL_19_STAGE_NON_DESTRUCTIVE_AUDIT",
+  "generated_at_utc": "2026-12-14T13:17:48.750688+00:00",
+  "project_root": "/storage/emulated/0/Download/BEHZAD_AI",
+  "python_version": "3.13.13 (main, Apr 10 2026, 13:09:22) [Clang 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f0",
+  "test_file_count": 63,
+  "test_files": [
+    "test_code100_stage02_batch3.py",
+    "test_code101_stage02_iran_batch1.py",
+    "test_code102_stage02_iran_batch2.py",
+    "test_code103_stage02_iran_batch3.py",
+    "test_code104_stage02_iran_batch4.py",
+    "test_code105_stage02_iran_batch5.py",
+    "test_code105_stage02_iran_batch5_code105.py",
+    "test_code47_codal_extraction.py",
+    "test_code97_stage02_first_five.py",
+    "test_code98_stage02_batch1.py",
+    "test_code99_stage02_batch2.py",
+    "test_completion_stage06_10.py",
+    "test_completion_stage11_15.py",
+    "test_completion_stage16_19.py",
+    "test_core.py",
+    "test_data.py",
+    "test_finance_bundle.py",
+    "test_indicators.py",
+    "test_indicators_advanced.py",
+    "test_instrument_identity.py",
+    "test_market_calculation.py",
+    "test_market_data_contracts.py",
+    "test_market_intelligence.py",
+    "test_ml_pipeline.py",
+    "test_mother_execution.py",
+    "test_package04_fundamentals.py",
+    "test_package05_valuation_integration.py",
+    "test_phase05_completion.py",
+    "test_phase11_15.py",
+    "test_phase16_19.py",
+    "test_quant_ai_sentiment.py",
+    "test_stage01_02_runtime.py",
+    "test_stage01_binary_extraction.py",
+    "test_stage01_codal_attachments.py",
+    "test_stage01_codal_concept_mapping.py",
+    "test_stage01_codal_identity_linkage.py",
+    "test_stage01_market_watch_normalization.py",
+    "test_stage01_market_watch_persistence.py",
+    "test_stage01_source_units.py",
+    "test_stage03_provenance.py",
+    "test_stage03_registry.py",
+    "test_stage06_macro.py",
+    "test_stage07_quantitative.py",
+    "test_stage08_ai_ecosystem.py",
+    "test_stage08_project_integration.py",
+    "test_stage08_source_readiness.py",
+    "test_stage08_unified.py",
+    "test_stage09_market_sentiment.py",
+    "test_stage09_nlp.py",
+    "test_stage09_operational_completion.py",
+    "test_stage09_quality.py",
+    "test_stage09_source_admin.py",
+    "test_stage10_microstructure.py",
+    "test_stage11_industry.py",
+    "test_stage12_event_driven.py",
+    "test_stage13_risk_operational.py",
+    "test_stage14_portfolio.py",
+    "test_stage15_derivatives.py",
+    "test_stage16_behavioral.py",
+    "test_stage17_backtesting.py",
+    "test_stage18_competency.py",
+    "test_stage19_reporting.py",
+    "test_technical_analysis.py"
+  ],
+  "stage_results": {
+    "1": {
+      "test_files": [
+        "test_data.py",
+        "test_instrument_identity.py",
+        "test_market_data_contracts.py",
+        "test_stage01_02_runtime.py",
+        "test_stage01_binary_extraction.py",
+        "test_stage01_codal_attachments.py",
+        "test_stage01_codal_concept_mapping.py",
+        "test_stage01_codal_identity_linkage.py",
+        "test_stage01_market_watch_normalization.py",
+        "test_stage01_market_watch_persistence.py",
+        "test_stage01_source_units.py"
+      ],
+      "test_discovery": "FOUND",
+      "suite_result": "PASS"
+    },
+    "2": {
+      "test_files": [
+        "test_code100_stage02_batch3.py",
+        "test_code101_stage02_iran_batch1.py",
+        "test_code102_stage02_iran_batch2.py",
+        "test_code103_stage02_iran_batch3.py",
+        "test_code104_stage02_iran_batch4.py",
+        "test_code105_stage02_iran_batch5.py",
+        "test_code105_stage02_iran_batch5_code105.py",
+        "test_code97_stage02_first_five.py",
+        "test_code98_stage02_batch1.py",
+        "test_code99_stage02_batch2.py",
+        "test_indicators.py",
+        "test_indicators_advanced.py",
+        "test_mother_execution.py"
+      ],
+      "test_discovery": "FOUND",
+      "suite_result": "PASS"
+    },
+    "3": {
+      "test_files": [
+        "test_stage03_provenance.py",
+        "test_stage03_registry.py",
+        "test_technical_analysis.py"
+      ],
+      "test_discovery": "FOUND",
+      "suite_result": "PASS"
+    },
+    "4": {
+      "test_files": [
+        "test_code47_codal_extraction.py",
+        "test_finance_bundle.py",
+        "test_package04_fundamentals.py"
+      ],
+      "test_discovery": "FOUND",
+      "suite_result": "PASS"
+    },
+    "5": {
+      "test_files": [
+        "test_package05_valuation_integration.py",
+        "test_phase05_completion.py"
+      ],
+      "test_discovery": "FOUND",
+      "suite_result": "PASS"
+    },
+    "6": {
+      "test_files": [
+        "test_completion_stage06_10.py",
+        "test_stage06_macro.py"
+      ],
+      "test_discovery": "FOUND",
+      "suite_result": "PASS"
+    },
+    "7": {
+      "test_files": [
+        "test_stage07_quantitative.py"
+      ],
+      "test_discovery": "FOUND",
+      "suite_result": "PASS"
+    },
+    "8": {
+      "test_files": [
+        "test_ml_pipeline.py",
+        "test_stage08_ai_ecosystem.py",
+        "test_stage08_project_integration.py",
+        "test_stage08_source_readiness.py",
+        "test_stage08_unified.py"
+      ],
+      "test_discovery": "FOUND",
+      "suite_result": "PASS"
+    },
+    "9": {
+      "test_files": [
+        "test_quant_ai_sentiment.py",
+        "test_stage09_market_sentiment.py",
+        "test_stage09_nlp.py",
+        "test_stage09_operational_completion.py",
+        "test_stage09_quality.py",
+        "test_stage09_source_admin.py"
+      ],
+      "test_discovery": "FOUND",
+      "suite_result": "PASS"
+    },
+    "10": {
+      "test_files": [
+        "test_completion_stage06_10.py",
+        "test_stage10_microstructure.py"
+      ],
+      "test_discovery": "FOUND",
+      "suite_result": "PASS"
+    },
+    "11": {
+      "test_files": [
+        "test_completion_stage11_15.py",
+        "test_stage11_industry.py"
+      ],
+      "test_discovery": "FOUND",
+      "suite_result": "PASS"
+    },
+    "12": {
+      "test_files": [
+        "test_stage12_event_driven.py"
+      ],
+      "test_discovery": "FOUND",
+      "suite_result": "PASS"
+    },
+    "13": {
+      "test_files": [
+        "test_stage13_risk_operational.py"
+      ],
+      "test_discovery": "FOUND",
+      "suite_result": "PASS"
+    },
+    "14": {
+      "test_files": [
+        "test_completion_stage11_15.py",
+        "test_stage14_portfolio.py"
+      ],
+      "test_discovery": "FOUND",
+      "suite_result": "PASS"
+    },
+    "15": {
+      "test_files": [
+        "test_completion_stage11_15.py",
+        "test_stage15_derivatives.py"
+      ],
+      "test_discovery": "FOUND",
+      "suite_result": "PASS"
+    },
+    "16": {
+      "test_files": [
+        "test_completion_stage16_19.py",
+        "test_stage16_behavioral.py"
+      ],
+      "test_discovery": "FOUND",
+      "suite_result": "PASS"
+    },
+    "17": {
+      "test_files": [
+        "test_completion_stage16_19.py",
+        "test_stage17_backtesting.py"
+      ],
+      "test_discovery": "FOUND",
+      "suite_result": "PASS"
+    },
+    "18": {
+      "test_files": [
+        "test_completion_stage16_19.py",
+        "test_stage18_competency.py"
+      ],
+      "test_discovery": "FOUND",
+      "suite_result": "PASS"
+    },
+    "19": {
+      "test_files": [
+        "test_completion_stage16_19.py",
+        "test_stage19_reporting.py"
+      ],
+      "test_discovery": "FOUND",
+      "suite_result": "PASS"
+    }
+  },
+  "syntax_audit": {
+    "files_checked": 478,
+    "errors": [],
+    "status": "PASS"
+  },
+  "database_audit": {
+    "database_found": true,
+    "path": "database/behzad_ai.sqlite3",
+    "integrity_check": "ok",
+    "foreign_key_violations": 0,
+    "tables": [
+      "analyst_competency_evidence",
+      "analytical_reports",
+      "app_metadata",
+      "audit_log",
+      "backtest_runs",
+      "behavioral_evidence",
+      "canonical_financial_concepts",
+      "codal_extracted_statement_rows",
+      "codal_extracted_statements",
+      "codal_financial_concept_map",
+      "company_documents",
+      "company_identity_registry",
+      "data_contract_audits",
+      "data_quality_issues",
+      "data_sources",
+      "derivative_contracts",
+      "derivative_quotes",
+      "event_reactions",
+      "financial_research_artifacts",
+      "identity_resolution_audit",
+      "indicator_calculation_runs",
+      "indicator_definitions",
+      "indicator_value_outputs",
+      "indicator_values",
+      "industry_analysis_runs",
+      "industry_company_observations",
+      "ingestion_runs",
+      "instrument_company_links",
+      "instrument_identity_aliases",
+      "instrument_identity_registry",
+      "instruments",
+      "macro_observations",
+      "macro_release_calendar",
+      "macro_series",
+      "macro_transmission_analyses",
+      "market_data_batches",
+      "market_data_contract_audit_log",
+      "market_data_contract_records",
+      "market_data_quality_issues",
+      "market_data_records",
+      "market_data_source_registry",
+      "market_data_source_status",
+      "market_events",
+      "market_intelligence_artifacts",
+      "market_observations",
+      "market_sentiment_calibrations",
+      "market_sentiment_entities",
+      "market_sentiment_items",
+      "market_sentiment_llm_execution_runs",
+      "market_sentiment_llm_runs",
+      "market_sentiment_observations",
+      "market_sentiment_quality_assessments",
+      "market_sentiment_source_checks",
+      "market_sentiment_sources",
+      "microstructure_calculation_runs",
+      "microstructure_order_book_snapshots",
+      "microstructure_trade_batches",
+      "mother_indicator_execution_registry",
+      "mother_indicator_references",
+      "mother_indicator_specs",
+      "paper_trading_fills",
+      "portfolio_asset_returns",
+      "portfolio_runs",
+      "quant_ai_sentiment_artifacts",
+      "quantitative_model_runs",
+      "report_schedules",
+      "risk_assessments",
+      "schema_migrations",
+      "source_checkpoints",
+      "technical_analysis_runs",
+      "volatility_surface_points"
+    ],
+    "row_counts": {
+      "instruments": 0,
+      "market_observations": 0,
+      "company_documents": 0,
+      "codal_extracted_statements": 0,
+      "codal_extracted_statement_rows": 0,
+      "indicator_values": 0,
+      "indicator_value_outputs": 0,
+      "technical_analysis_runs": 0,
+      "financial_research_artifacts": 0,
+      "quant_ai_sentiment_artifacts": 0,
+      "market_intelligence_artifacts": 0,
+      "data_quality_issues": 0,
+      "source_checkpoints": 0
+    },
+    "migration_tables": [
+      "schema_migrations"
+    ]
+  },
+  "pytest": {
+    "status": "PASS",
+    "return_code": 0,
+    "output": "........................................................................ [ 13%]\n........................................................................ [ 27%]\n........................................................................ [ 40%]\n..........................................................s............. [ 54%]\n........................................................................ [ 68%]\n........................................................................ [ 81%]\n........................................................................ [ 95%]\n.......................                                                  [100%]\n526 passed, 1 skipped in 185.24s (0:03:05)\n"
+  },
+  "acceptance_policy": {
+    "software_tests_do_not_prove_live_source_or_market_data_acceptance": true,
+    "no_synthetic_market_data_is_created": true,
+    "database_opened_read_only": true,
+    "no_migrations_or_installers_are_executed": true,
+    "stage_completion_requires_independent_source_and_operational_evidence": true
+  },
+  "elapsed_seconds": 206.8
+}
