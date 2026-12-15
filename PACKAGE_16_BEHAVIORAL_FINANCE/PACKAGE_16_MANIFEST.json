@@ -1,0 +1,68 @@
+{
+  "package": 16,
+  "name": "BEHAVIORAL_FINANCE",
+  "roadmap_refs": [
+    157,
+    158,
+    159
+  ],
+  "files": [
+    {
+      "path": "INSTALL_PACKAGE_16.py",
+      "sha256": "13e2244dd38080babbf2b7fc594cbbf4cdabd558f76af0bbb919d2406294345d",
+      "bytes": 2499
+    },
+    {
+      "path": "README_INSTALL_FA.md",
+      "sha256": "57922db021ef7bc61202f73edb5ac20b8f1d1f47799c0f1b3d60c58408caeb40",
+      "bytes": 442
+    },
+    {
+      "path": "__pycache__/INSTALL_PACKAGE_16.cpython-313.pyc",
+      "sha256": "cc261abc1197b94e0d9566b9a471041ccd76f0eddfe60feb12162cab18f81d43",
+      "bytes": 4914
+    },
+    {
+      "path": "payload/PROJECT_CONTROL/STAGE16_STATUS.md",
+      "sha256": "d588f1a9609e2af16d24648f2dfac7a0cfe81df35addd3df1a1401db1a913291",
+      "bytes": 338
+    },
+    {
+      "path": "payload/database/schema/0026_behavioral_evidence.sql",
+      "sha256": "d63631ecd1f71899859a820336a4dc9f68491ba1b87048df228c24b81f2e9ce9",
+      "bytes": 609
+    },
+    {
+      "path": "payload/docs/STAGE16_PROJECT_INTEGRATION.md",
+      "sha256": "34417908fa172980d1f639c52c58b9d4b89d3ed17cd54f458d2d92b78d57e5bd",
+      "bytes": 554
+    },
+    {
+      "path": "payload/docs/STAGE_16.md",
+      "sha256": "deb6b726c485a19a3f1edb94b9cc719faec6bb4036648479a3da01663f8ef5d2",
+      "bytes": 519
+    },
+    {
+      "path": "payload/src/behavioral_finance/engine.py",
+      "sha256": "9453c8331697dbb919a88f0ef9e1ea94061ca6e17f7349d1a51d330b9f0f8f35",
+      "bytes": 1469
+    },
+    {
+      "path": "payload/src/behavioral_finance/master_catalog.py",
+      "sha256": "d8f349fdbde9f67c28a2b47b29fbe0855cab122ecc4c0a56c5db87606fdb43b2",
+      "bytes": 1785
+    },
+    {
+      "path": "payload/src/behavioral_finance/repository.py",
+      "sha256": "844be4830420f8b3d4d6333818a3178304830e91d4cc1252532280a02c7a1476",
+      "bytes": 1113
+    },
+    {
+      "path": "payload/tests/test_stage16_behavioral.py",
+      "sha256": "9919e7056784dd3170db6303fa6a5027b4bb70ba652227068643b2afba6801cc",
+      "bytes": 797
+    }
+  ],
+  "status": "IN_PROGRESS",
+  "real_data_acceptance": "AWAITING_SOURCE"
+}
