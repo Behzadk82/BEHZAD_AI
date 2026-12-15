@@ -1,0 +1,32 @@
+{
+  "package": "PACKAGE_04_FUNDAMENTAL_ANALYSIS",
+  "status": "PASS",
+  "installed_at": "2026-12-12T16:41:59.435092+00:00",
+  "project_root": "/storage/emulated/0/Download/BEHZAD_AI",
+  "database_backup": "/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_package04_20261212T164040Z/behzad_ai.sqlite3",
+  "files_installed": [
+    "PROJECT_CONTROL/PHASE04_ACCEPTANCE.json",
+    "PROJECT_CONTROL/PHASE04_STATUS.md",
+    "PROJECT_CONTROL/SESSION_LOG/PHASE04.md",
+    "docs/PHASE04_FUNDAMENTAL_ANALYSIS_CATALOG.md",
+    "src/fundamentals/__init__.py",
+    "src/fundamentals/analysis.py",
+    "src/fundamentals/catalog.py",
+    "src/fundamentals/mapping.py",
+    "src/fundamentals/periods.py",
+    "src/fundamentals/provenance.py",
+    "src/fundamentals/statement_pipeline.py",
+    "tests/test_package04_fundamentals.py"
+  ],
+  "migrations_applied": [],
+  "migration_count_before": 12,
+  "migration_count_after": 12,
+  "database_integrity": "ok",
+  "tests": {
+    "command": "/data/data/com.termux/files/usr/bin/python -m pytest -q",
+    "returncode": 0,
+    "output": "........................................................................ [ 20%]\n........................................................................ [ 40%]\n........................................................................ [ 60%]\n...............................................s........................ [ 80%]\n....................................................................     [100%]\n355 passed, 1 skipped in 71.39s (0:01:11)\n"
+  },
+  "source_acceptance": "AWAITING_SOURCE",
+  "report": "PROJECT_CONTROL/PACKAGE_04_INSTALL_REPORT.json"
+}
