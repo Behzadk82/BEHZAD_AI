@@ -1,0 +1,20 @@
+{
+  "package": "PACKAGE_01_DATA_INFRASTRUCTURE",
+  "installed_at": "2026-12-12T13:10:02.796383+00:00",
+  "status": "LOCAL_INSTALL_AND_TESTS_PASS_LIVE_ACCEPTANCE_PENDING",
+  "project_root": "/storage/emulated/0/Download/BEHZAD_AI",
+  "central_database": "/storage/emulated/0/Download/BEHZAD_AI/database/behzad_ai.sqlite3",
+  "database_backup": "/storage/emulated/0/Download/BEHZAD_AI/database/backups/package01_preinstall_20261212T130904Z/behzad_ai_before_package01.sqlite3",
+  "file_backup_directory": "/storage/emulated/0/Download/BEHZAD_AI/database/backups/package01_preinstall_20261212T130904Z/files",
+  "migrations_applied_now": [],
+  "migration_count": 12,
+  "registered_default_sources": 2,
+  "database_integrity_check": "ok",
+  "foreign_key_violations": 0,
+  "tests": {
+    "command": "/data/data/com.termux/files/usr/bin/python -m pytest -q tests/test_stage01_02_runtime.py tests/test_stage01_binary_extraction.py tests/test_stage01_codal_attachments.py tests/test_stage01_codal_concept_mapping.py tests/test_stage01_codal_identity_linkage.py tests/test_stage01_market_watch_normalization.py tests/test_stage01_market_watch_persistence.py tests/test_stage01_source_units.py",
+    "returncode": 0,
+    "output": ".............s...........................                                [100%]\n40 passed, 1 skipped in 52.60s"
+  },
+  "live_acceptance": "PENDING_TERMUX_NETWORK_RUN"
+}
