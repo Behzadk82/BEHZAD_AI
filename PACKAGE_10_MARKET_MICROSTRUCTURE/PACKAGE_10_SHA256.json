@@ -1,0 +1,54 @@
+{
+  "files": [
+    {
+      "path": "INSTALL_PACKAGE_10.py",
+      "sha256": "6ea9e2e9db020cba5e6e4147fe5d30b78d0e9a5a3599c32d1df01e5692bd8541",
+      "size": 4948
+    },
+    {
+      "path": "PACKAGE_10_MANIFEST.json",
+      "sha256": "6967a70b22ae3b492582ff748203d69c4b390a5b1cf1ea07996c756ea5f5a526",
+      "size": 743
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE10_STATUS.md",
+      "sha256": "f55703668757f20ce6001b4ada8a622b80027bf2421ae1b89d9397441a140eed",
+      "size": 615
+    },
+    {
+      "path": "README.txt",
+      "sha256": "56e40db9b4ea6f99ac3bf7abaab6bad391e8612e4f20c52c10cbf74199403c61",
+      "size": 579
+    },
+    {
+      "path": "database/schema/0019_market_microstructure_observations.sql",
+      "sha256": "d4885bed8d005eae3690ff3579eb9a255f32dba16757a04236de0cad86716f7b",
+      "size": 1835
+    },
+    {
+      "path": "docs/STAGE10_INSTALL.md",
+      "sha256": "c5ac93de8a89e55ce5fca4d630bb23164fe15c51db88bcfebd6b53f0ba5d2035",
+      "size": 826
+    },
+    {
+      "path": "docs/STAGE10_MARKET_MICROSTRUCTURE_CATALOG.md",
+      "sha256": "3b9c427e823481b7889d48e8ec3e9f9ba079dad646ddfaa04b68d9d50816dba8",
+      "size": 3038
+    },
+    {
+      "path": "src/market_intelligence/microstructure.py",
+      "sha256": "fd885cdee0207ad7b78a06e87eb29652c61b45fb9a611b9b14889ea9323c72d4",
+      "size": 14388
+    },
+    {
+      "path": "src/market_intelligence/service.py",
+      "sha256": "4200739982705acb7d12af9ea0b7c3c89bb906185191096aac1b4dc2121edb92",
+      "size": 10880
+    },
+    {
+      "path": "tests/test_stage10_microstructure.py",
+      "sha256": "1587b231f3464ede42e4a4f70dd68244469be505c34c4563dc94a2360eee8a37",
+      "size": 4383
+    }
+  ]
+}
