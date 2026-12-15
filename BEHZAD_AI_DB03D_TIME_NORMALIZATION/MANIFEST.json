@@ -1,0 +1,11 @@
+{
+  "package_id": "BEHZAD_AI_DB03D_TIME_NORMALIZATION",
+  "stage": "DB-03D",
+  "purpose": "Canonicalize market-watch time-of-day without inventing date or observation timestamp",
+  "mode_default": "dry_run",
+  "network_access": false,
+  "schema_changes": false,
+  "raw_payload_mutation": false,
+  "backup_before_apply": true,
+  "files": ["normalize_market_watch_time.py", "README_FA.md", "tests/test_db03d.py"]
+}
