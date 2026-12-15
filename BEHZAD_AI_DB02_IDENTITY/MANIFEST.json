@@ -1,0 +1,19 @@
+{
+  "package": "BEHZAD_AI_DB02_IDENTITY",
+  "version": "1.0.0",
+  "files": [
+    "backfill_identity.py",
+    "README_FA.md",
+    "tests/test_backfill_identity.py"
+  ],
+  "dependencies": [],
+  "python_minimum": "3.10",
+  "safety": {
+    "dry_run_default": true,
+    "backup_before_apply": true,
+    "transactional": true,
+    "no_delete": true,
+    "no_auto_verify": true,
+    "no_company_identity_inference": true
+  }
+}
