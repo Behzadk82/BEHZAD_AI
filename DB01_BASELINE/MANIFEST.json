@@ -1,0 +1,18 @@
+{
+  "package": "BEHZAD_AI_DB01_BASELINE",
+  "version": "1.0.0",
+  "purpose": "Read-only baseline audit of the existing live SQLite database",
+  "python_minimum": "3.10",
+  "dependencies": [],
+  "files": [
+    "audit_db01.py",
+    "README_FA.md",
+    "tests/test_audit_db01.py"
+  ],
+  "safety": {
+    "read_only": true,
+    "schema_changes": false,
+    "data_mutations": false,
+    "network_access": false
+  }
+}
