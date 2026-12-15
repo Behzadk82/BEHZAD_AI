@@ -1,0 +1,60 @@
+{
+  "package": "PACKAGE_07_QUANTITATIVE",
+  "stage": 7,
+  "roadmap_items": [
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73
+  ],
+  "files": [
+    {
+      "path": "PROJECT_CONTROL/PHASE07_STATUS.md",
+      "sha256": "5e81dd347870b61be7051679a36de6fa8efe04149fa660cc3aee53d09cb51140",
+      "size": 521
+    },
+    {
+      "path": "PROJECT_CONTROL/SESSION_LOG/PHASE07.md",
+      "sha256": "dcc4abfe8a6237d8aabe6f011e4d491d2158a52287a0528052d0223ee77eac14",
+      "size": 228
+    },
+    {
+      "path": "database/schema/0014_quantitative_model_runs.sql",
+      "sha256": "2a9196365128e160c8b5dbd18de5260a80f03e4b8dff0c180f9fa9e1034e116e",
+      "size": 551
+    },
+    {
+      "path": "docs/PHASE07_QUANTITATIVE_CATALOG.md",
+      "sha256": "178b8f35eee8f5392148f6fe84ad983d3387e9dbffe8877fb872e88323d68c2e",
+      "size": 1601
+    },
+    {
+      "path": "src/quantitative/__init__.py",
+      "sha256": "d07071e7267a3e7b4fae4a469c1206a4a722418365501a52ad2200a6faeb3110",
+      "size": 114
+    },
+    {
+      "path": "src/quantitative/engine.py",
+      "sha256": "7d39e7d45a423009e2cca5b98c4eab3e4d2f68e4737156a4b675bb26933fc2ee",
+      "size": 15385
+    },
+    {
+      "path": "src/quantitative/repository.py",
+      "sha256": "d1cb84a4123ef42200efee98878a5c891bd9a046616a6cda5c9480db47660c62",
+      "size": 1587
+    },
+    {
+      "path": "tests/test_stage07_quantitative.py",
+      "sha256": "ac44505f94ae0e7a90e0941d52906a2cad78479bfe9b553588ad078514fece94",
+      "size": 2404
+    }
+  ],
+  "source_acceptance": "Awaiting_source"
+}
