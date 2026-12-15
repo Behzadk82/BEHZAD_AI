@@ -1,0 +1,1 @@
+GPU dependencies are intentionally not pinned here. Install the exact PyTorch/TensorFlow/CUDA/cuDNN/TensorRT build selected from the official vendor compatibility matrix for the target driver, OS, Python and GPU. Do not install a guessed CUDA wheel.

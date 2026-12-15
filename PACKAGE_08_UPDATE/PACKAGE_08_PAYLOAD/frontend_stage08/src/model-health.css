@@ -1,0 +1,10 @@
+.behzad-ml-dashboard{font:14px/1.5 system-ui,sans-serif;max-width:1100px;margin:auto;padding:24px;color:#18212f}
+.behzad-ml-dashboard header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.behzad-ml-dashboard h1{font-size:1.6rem}.behzad-ml-dashboard h2{font-size:1.05rem;margin:0}
+.behzad-ml-dashboard .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.behzad-ml-dashboard article{border:1px solid #d8dee8;border-radius:10px;padding:14px;background:#fff}
+.behzad-ml-dashboard .summary article{display:flex;justify-content:space-between;align-items:center}
+.behzad-ml-dashboard .summary strong{font-size:1.5rem}.behzad-ml-dashboard .model-card{margin:12px 0}
+.behzad-ml-dashboard .model-heading{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.behzad-ml-dashboard dl{display:flex;gap:20px;flex-wrap:wrap}.behzad-ml-dashboard dt{color:#667085}.behzad-ml-dashboard dd{margin:0;font-weight:600}
+.behzad-ml-dashboard li[data-severity="critical"]{color:#b42318}.behzad-ml-dashboard li[data-severity="warning"]{color:#9a6700}
