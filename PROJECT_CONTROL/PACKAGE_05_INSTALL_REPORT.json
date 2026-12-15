@@ -1,0 +1,29 @@
+{
+  "package": "PACKAGE_05_VALUATION",
+  "status": "PASS",
+  "installed_at": "2026-12-12T16:50:49.577250+00:00",
+  "project_root": "/storage/emulated/0/Download/BEHZAD_AI",
+  "database_backup": "/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_package05_20261212T164845Z/behzad_ai.sqlite3",
+  "files_installed": [
+    "PROJECT_CONTROL/PHASE05_ACCEPTANCE.json",
+    "PROJECT_CONTROL/PHASE05_STATUS.md",
+    "PROJECT_CONTROL/SESSION_LOG/PHASE05.md",
+    "docs/PHASE05_VALUATION_CATALOG.md",
+    "src/valuation/__init__.py",
+    "src/valuation/__pycache__/integration.cpython-313.pyc",
+    "src/valuation/integration.py",
+    "tests/__pycache__/test_package05_valuation_integration.cpython-313.pyc",
+    "tests/test_package05_valuation_integration.py"
+  ],
+  "migrations_applied": [],
+  "migration_count_before": 12,
+  "migration_count_after": 12,
+  "database_integrity": "ok",
+  "tests": {
+    "command": "/data/data/com.termux/files/usr/bin/python -m pytest -q",
+    "returncode": 0,
+    "output": "........................................................................ [ 19%]\n........................................................................ [ 39%]\n........................................................................ [ 58%]\n..........................................................s............. [ 78%]\n........................................................................ [ 98%]\n.......                                                                  [100%]\n366 passed, 1 skipped in 65.30s (0:01:05)\n"
+  },
+  "source_acceptance": "AWAITING_SOURCE",
+  "report": "PROJECT_CONTROL/PACKAGE_05_INSTALL_REPORT.json"
+}
