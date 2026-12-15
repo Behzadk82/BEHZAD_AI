@@ -1,0 +1,2767 @@
+{
+  "project": "BEHZAD_AI",
+  "created_utc": "20261211T093738Z",
+  "root": "/storage/emulated/0/Download/BEHZAD_AI",
+  "file_count": 359,
+  "skipped_count": 1,
+  "files": [
+    {
+      "path": ".gitignore",
+      "size": 36,
+      "sha256": "3823d05d48d31ca748e192542e55db51005af040c344080e56242c3d8e42c47a"
+    },
+    {
+      "path": "BEHZAD_AI_PROJECT_STRUCTURE.txt",
+      "size": 10241,
+      "sha256": "ef180b09c7fa5b906d8f8c15d46a254093a18b418f5ef8a13931d3f0e800d1cb"
+    },
+    {
+      "path": "BEHZAD_AI_SOURCE_FOR_STAGES_01_05.zip",
+      "size": 215149,
+      "sha256": "3ebd9f7a1bebbad77018f4149ba2c2d95f2277b1012e9d2029b62b7b4b941313"
+    },
+    {
+      "path": "BEHZAD_FULL_AUDIT.py",
+      "size": 5282,
+      "sha256": "be0788cbdc5859b4a4e8af85a9cd48664480b487bbdd609ab480af8685fdb08d"
+    },
+    {
+      "path": "INSTALL_PHASE034.py",
+      "size": 16083,
+      "sha256": "60e4edb8fb19f80b5bcc759ca5b8100527d68c1826febd94aa9060e58ba1248d"
+    },
+    {
+      "path": "INSTALL_PHASE035.py",
+      "size": 15694,
+      "sha256": "e372f7751cb8612fc396ad112586af21ac992ff2ef00cde0edd4cc62ab3803e1"
+    },
+    {
+      "path": "INSTALL_PHASE036.py",
+      "size": 17077,
+      "sha256": "442ed093b641b192d10e93ead942f2b3b9e675aaec70f31f4ff7fc77d77663ef"
+    },
+    {
+      "path": "INSTALL_PHASE04.py",
+      "size": 19867,
+      "sha256": "64fb445ac6386cff1fe1fbaf27689ceb6fd359e68b38d9188e7d55cd3723df5a"
+    },
+    {
+      "path": "README.md",
+      "size": 3116,
+      "sha256": "4070582db4cf57ccaf5d1c274a59e2faa50fd26b16f43cfa95ad3d4d6ecd463e"
+    },
+    {
+      "path": "RELEASE_MANIFEST.json",
+      "size": 398,
+      "sha256": "322ed6c99b0839193da6a2ffaaa370bd5d3449277c1af9ef6244437bbd85321c"
+    },
+    {
+      "path": "SHA256SUMS.txt",
+      "size": 1529,
+      "sha256": "2c129e0313cc98feb3bc6f5ad362a33d5507634191346b35cf1e0802a57c62b1"
+    },
+    {
+      "path": "behzad_phase11_15.py",
+      "size": 21112,
+      "sha256": "47e5edec13de582807808235d52b82a08a941470c0e9c58900b6db80277860b7"
+    },
+    {
+      "path": "config.py",
+      "size": 148,
+      "sha256": "ec20b15e9918f809729e09474dacac168295e5b20699b9111e2578fa53e4fdd1"
+    },
+    {
+      "path": "main.py",
+      "size": 151,
+      "sha256": "d3da576d53d6cd5359ec5a044e9a804dc3ff3fd804f772914c91cb29b7bcffe9"
+    },
+    {
+      "path": "pytest.ini",
+      "size": 86,
+      "sha256": "0c09d1406f2be74dcc157c53cfa803944ea02130a3f94026ec47c96a8b804238"
+    },
+    {
+      "path": "requirements.txt",
+      "size": 62,
+      "sha256": "8245fc6f8f9dd4cbf4ba32f23971428668a020bdfd05f70967224d91bf7fd7f2"
+    },
+    {
+      "path": "PROJECT_CONTROL/DECISIONS.md",
+      "size": 1058,
+      "sha256": "29afbb4dde7267811aaff78cdedb8dc248956b0ca532236a5e41d3b7c639cf54"
+    },
+    {
+      "path": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "size": 725,
+      "sha256": "2fac9508acc47a403cd369ac80d546bb0c8123e9b5e52552d4b878c461a6b31c"
+    },
+    {
+      "path": "PROJECT_CONTROL/MASTER_TASK_LIST_11_15.md",
+      "size": 14263,
+      "sha256": "1627a8612582ef58ccdbd07c0ea2397812c3ce8b901d3c11fa44711c6fdb9eb2"
+    },
+    {
+      "path": "PROJECT_CONTROL/MASTER_TASK_LIST_16_19.md",
+      "size": 1486,
+      "sha256": "06d15efea10c28862dcb212eeb2f6124f135c9bc07faf45c000b4b6dc97e7f50"
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE01_ZIP02_STATUS.md",
+      "size": 1599,
+      "sha256": "0e5567ba4453f8db938d460be71267ec902b42818f2fce5e0417948cac4f8243"
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE02_ZIP01_STATUS.md",
+      "size": 435,
+      "sha256": "11bdadfcac0ecc39ba1abc94a5e2436cbec62a92bb016fd16d52016268503179"
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE02_ZIP02_STATUS.md",
+      "size": 544,
+      "sha256": "6f852e1a636dc92b7a068bc0c13bb88f71c0b8f61249b2ddc56e644dccdc3a7a"
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE03_STATUS.md",
+      "size": 415,
+      "sha256": "add61fb76c29854604e3f48c429e16fa2c812667ae56c4be09d63e62f8e73b6e"
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE04_06_STATUS.md",
+      "size": 296,
+      "sha256": "e3378bddc026ed80025434599314772d38e45b47f6562475c2010b64030e1abd"
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE07_09_STATUS.md",
+      "size": 550,
+      "sha256": "10b3ef76f3e533da5c0a8d407cba5cc8b44d601c0da8645997c721affe8a2fb1"
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE10_12_STATUS.md",
+      "size": 349,
+      "sha256": "7c9357fde73ccf2b275af3375ac9f8995f98129be733ccb426fe61538554673f"
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE_STATUS.md",
+      "size": 353,
+      "sha256": "f2fd26eebd62aae5a37cc8aaccc77ef19a0279eac82161e1fbbc767a18a81684"
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE_STATUS_11_15.md",
+      "size": 833,
+      "sha256": "6dd1cc451966f9553c5bd832dc3ca835da0daecdd81f46719687bb98c6f1c72f"
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE_STATUS_16_19.md",
+      "size": 892,
+      "sha256": "6fa4776500156105679febd7e73f978ca3f1838b4441505a763d0a480074633b"
+    },
+    {
+      "path": "PROJECT_CONTROL/SESSION_LOG/PHASE02_ZIP01.md",
+      "size": 357,
+      "sha256": "054eb871236cff31f98fc8332beb060c80325fcbdaeb79e62e2c060597838063"
+    },
+    {
+      "path": "PROJECT_CONTROL/SESSION_LOG/PHASE02_ZIP02.md",
+      "size": 321,
+      "sha256": "d44a490bc3707ca5d070aa7dd7c3d49f3b13f1e388d157b0e754438ceb634f5e"
+    },
+    {
+      "path": "PROJECT_CONTROL/SESSION_LOG/PHASE03.md",
+      "size": 342,
+      "sha256": "6cf5d16c3f965f9259c8f429ce1a3cbd34514adc561165a82876eaf90aa99d09"
+    },
+    {
+      "path": "PROJECT_CONTROL/SESSION_LOG/PHASE04_06.md",
+      "size": 315,
+      "sha256": "6ad973616812371a0343bbace47e07af35f14647771311e3738cc4b618042408"
+    },
+    {
+      "path": "PROJECT_CONTROL/SESSION_LOG/PHASE07_09.md",
+      "size": 275,
+      "sha256": "c1216641c548eea650bdfe44c56362a180bda9e46dfe1ac57012eabb1f2999d2"
+    },
+    {
+      "path": "PROJECT_CONTROL/SESSION_LOG/PHASE10_12.md",
+      "size": 319,
+      "sha256": "71161d0d0f27d1de30bc5474f8c326811f343568fc877ee80651238416a54097"
+    },
+    {
+      "path": "PROJECT_CONTROL/SESSION_LOG/ZIP_01.md",
+      "size": 308,
+      "sha256": "88e92e19539f5e766a99790c4f9d2dff2342b7b9de32dbdd84957beef34a847e"
+    },
+    {
+      "path": "PROJECT_CONTROL/SESSION_LOG/ZIP_02.md",
+      "size": 622,
+      "sha256": "f9db5ac83075504e2004d46fd19ec44f945c144b426cd115a86eb2a99a3371c4"
+    },
+    {
+      "path": "database/behzad_ai.sqlite3",
+      "size": 638976,
+      "sha256": "4f23d304cc160661acfd75e86e627ed687c910ad72691a1cdd163d98feefddb7"
+    },
+    {
+      "path": "database/backups/.gitkeep",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "database/backups/advanced_20261210_165639.py",
+      "size": 16049,
+      "sha256": "2a0905bbea706a5f2a75a4a7ae4136a28e0b141d9f04e4b8fd756903c679c446"
+    },
+    {
+      "path": "database/backups/behzad_ai_20261210T035410Z.sqlite3",
+      "size": 290816,
+      "sha256": "aa72b1849c15d9f818b9fca0ebc70117dd2de8f2c23cf23e0f54150920cbc05f"
+    },
+    {
+      "path": "database/backups/behzad_ai_20261211T072047Z.sqlite3",
+      "size": 638976,
+      "sha256": "a373bcb8a73e62a7c8a4f51f28ce49ce3511a7addb489344f2e3104923f96d65"
+    },
+    {
+      "path": "database/backups/code74_stage03_test.py",
+      "size": 3614,
+      "sha256": "4e3fd2ce7ee93dd8b1947840c32a72935c36acf6135a49f07fb01aeccc9a9cbf"
+    },
+    {
+      "path": "database/backups/phase02_catalog_reconcile_20261210_164348.sqlite3",
+      "size": 327680,
+      "sha256": "722206e8ad332ed52ce748e16c94031a7d90c2b8ce54085a1236a7f0a9b8eb48"
+    },
+    {
+      "path": "database/backups/pre_code72_20261211T081932Z.py",
+      "size": 25766,
+      "sha256": "17cdf4eddc2e3adc839e90765c8fd7fca39cefd5d3b8b8f797ee8adec09f6289"
+    },
+    {
+      "path": "database/backups/pre_code73_20261211T082226Z.py",
+      "size": 25766,
+      "sha256": "17cdf4eddc2e3adc839e90765c8fd7fca39cefd5d3b8b8f797ee8adec09f6289"
+    },
+    {
+      "path": "database/backups/pre_code74_20261211T083546Z.py",
+      "size": 76174,
+      "sha256": "eb583e81e93c5618be21cf69ef494d81bf9941f7f33dbfe5573746b48867b0ed"
+    },
+    {
+      "path": "database/backups/pre_code76_stage03_20261211T085327Z.py",
+      "size": 76174,
+      "sha256": "eb583e81e93c5618be21cf69ef494d81bf9941f7f33dbfe5573746b48867b0ed"
+    },
+    {
+      "path": "database/backups/pre_code77_stage03_20261211T090704Z.py",
+      "size": 82151,
+      "sha256": "9a6ffcf7682b12b370d0c13421dc4a90a00b7173c8d90cb1ea77e83d1ea48eb0"
+    },
+    {
+      "path": "database/backups/pre_code78_stage03_20261211T090812Z.py",
+      "size": 91512,
+      "sha256": "2d24c6c10392d67302e3cdbb565945a3680370f537eec28531ebfdd8ce34dca3"
+    },
+    {
+      "path": "database/backups/pre_code79_stage03_20261211T090953Z.py",
+      "size": 100732,
+      "sha256": "2914e6d3be3551b696a8a0dca609485f0f0231fbf438a705b94de9018e955d13"
+    },
+    {
+      "path": "database/backups/pre_code80_stage04_20261211T091151Z.py",
+      "size": 29880,
+      "sha256": "2693682de303652067a8cfec211d4b8a6bbaeaebaf0797be6e31d482512bdb0d"
+    },
+    {
+      "path": "database/backups/pre_code80_stage04_20261211T091238Z.py",
+      "size": 38169,
+      "sha256": "59c11f788a5f29a089433abb53b75a6fbc37b8eae88fa879b20f4d5acd52a8dd"
+    },
+    {
+      "path": "database/backups/pre_code81_stage04_20261211T091441Z.py",
+      "size": 38169,
+      "sha256": "59c11f788a5f29a089433abb53b75a6fbc37b8eae88fa879b20f4d5acd52a8dd"
+    },
+    {
+      "path": "database/backups/pre_code82_stage04_20261211T091608Z.py",
+      "size": 38330,
+      "sha256": "ca04fd34186eef5735e932f0efeda8bddefa1da6f3debc1d2631e05f8820d39b"
+    },
+    {
+      "path": "database/backups/pre_code83_stage04_20261211T091743Z.py",
+      "size": 47432,
+      "sha256": "54af89cd6a637cf7d7b38d1e78a419693fab327c573a6c6782604fde48771833"
+    },
+    {
+      "path": "database/backups/pre_code84_stage04_20261211T091940Z.py",
+      "size": 57786,
+      "sha256": "d6d16576b8d203e786c2a1578ae746af3b55d4e6193244992035c57fad893a05"
+    },
+    {
+      "path": "database/backups/pre_code85_stage05_20261211T092057Z.py",
+      "size": 42646,
+      "sha256": "b86815c83a37feac1a16442be1d4c14b0766ecdf7a25123a0c8d4077bdb319cf"
+    },
+    {
+      "path": "database/backups/pre_code86_stage05_20261211T092207Z.py",
+      "size": 48195,
+      "sha256": "2e6c51280eef383136c724fdb136705f751b264c3e84307667762bfc5a704af9"
+    },
+    {
+      "path": "database/backups/registry_20261210_165639.py",
+      "size": 2018,
+      "sha256": "9197d8cd76a1470be7e8eaadac69c50caeb77d38e98162e35e8e3a2c0f6e42f4"
+    },
+    {
+      "path": "database/backups/pre_apply_migration_0009_20261211_085456/behzad_ai.sqlite3",
+      "size": 360448,
+      "sha256": "2446966df636aa856bf90964f64f0a114b17e84bf00cf408e766e7e1c17a2885"
+    },
+    {
+      "path": "database/backups/pre_codal_classification_20261210_221441/service.py",
+      "size": 13813,
+      "sha256": "e9a516430aa2d9515c8c633d6698ff6d335107e424ee8911420f13ba9c10ad22"
+    },
+    {
+      "path": "database/backups/pre_codal_dates_lineitems_20261210_233232/service.py",
+      "size": 41877,
+      "sha256": "ba93235453cc5c19896c5f95539cefa873c29ba2faf137eddbdbfa812d432948"
+    },
+    {
+      "path": "database/backups/pre_codal_detail_fetch_20261210_225741/providers.py",
+      "size": 4599,
+      "sha256": "0ea19fb770dcc5ffb83f5155e7c0d3844ae1d9f0850fe857b7d7fc8139e4e666"
+    },
+    {
+      "path": "database/backups/pre_codal_extraction_20261210_221901/service.py",
+      "size": 16701,
+      "sha256": "b60ab3df07877992136ab6de7d88e5dae0ca8da2cc377c83f6a2946ab148b707"
+    },
+    {
+      "path": "database/backups/pre_codal_extraction_fix_20261211_045606/service.py",
+      "size": 46223,
+      "sha256": "b2795744c97c3c2e9cfadb67f305a5caa0596ad1085023a3a566d9a4e8dbae25"
+    },
+    {
+      "path": "database/backups/pre_codal_financial_semantics_20261210_232846/service.py",
+      "size": 35663,
+      "sha256": "a43d5895804a34a27576652665b1af04855ccdfa0551234cc58369489cce59ea"
+    },
+    {
+      "path": "database/backups/pre_codal_identity_link_20261210_224815/service.py",
+      "size": 20719,
+      "sha256": "a31866a095cfaa98cf1462bbbe7405923320cf667d499133669add4d10715816"
+    },
+    {
+      "path": "database/backups/pre_codal_import_fix_20261210_222623/service.py",
+      "size": 20658,
+      "sha256": "8785d932ad128c3bf536c8fc9a85831b06c419eb2e822bc97c7d76039718d691"
+    },
+    {
+      "path": "database/backups/pre_codal_link_extraction_20261210_225327/service.py",
+      "size": 23540,
+      "sha256": "848457472633ee7f050a8cb5aa1f2447232cd20f00d219e23f895053a74bf214"
+    },
+    {
+      "path": "database/backups/pre_codal_local_import_fix_20261210_225629/service.py",
+      "size": 25376,
+      "sha256": "a79d6dc9f2d33bddb772dd2ae797ebd33f0944e9da8bde6b7b7e3230b6ddc768"
+    },
+    {
+      "path": "database/backups/pre_codal_metadata_repair_20261210_225056/service.py",
+      "size": 20826,
+      "sha256": "3cc9885af518ec0b0b0734bd6d9bdcc0ba5a2a6f3bdef88c748d5c4817b9e1b9"
+    },
+    {
+      "path": "database/backups/pre_codal_metadata_validation_20261210_225205/service.py",
+      "size": 21971,
+      "sha256": "cff616cb27bbefb7f3ea707d1e1bd7557f90ed4b11094ca255ac8ba008278ce0"
+    },
+    {
+      "path": "database/backups/pre_codal_persistence_20261210_232020/service.py",
+      "size": 27038,
+      "sha256": "4551de0f60c910dc0c68b0592a667bf7d5bd8d84fe94fc549437592753a47de1"
+    },
+    {
+      "path": "database/backups/pre_codal_pipeline_20261210_225830/service.py",
+      "size": 25423,
+      "sha256": "b6fa499ae1c6e84f04067dc573a2b8d6e09276223401365196ec263f62b1dca4"
+    },
+    {
+      "path": "database/backups/pre_codal_structured_tables_20261210_232738/service.py",
+      "size": 29772,
+      "sha256": "d8ea2da86801a6e07759ea19921748c04128b043ed0a3ae1353402e68464b690"
+    },
+    {
+      "path": "database/backups/pre_codal_urljoin_fix_20261210_225433/service.py",
+      "size": 25343,
+      "sha256": "ef64ee521046c7af3fa131f3d0b72423ca0ba08c2de528bf4c12d215b5559c74"
+    },
+    {
+      "path": "database/backups/pre_code47_codal_extraction_20261211_095559/behzad_ai.sqlite3",
+      "size": 606208,
+      "sha256": "a0d46e055640fba836f68eb882bd1d88071c2131595c2f45d6fab6f7b0e10c80"
+    },
+    {
+      "path": "database/backups/pre_code48_20261211_095755/codal_financial_extractor.py",
+      "size": 10688,
+      "sha256": "a3e0ff9a0a1e86bb0295b76420454583d05f1fa5ddf115df33c8eecd96a28ff9"
+    },
+    {
+      "path": "database/backups/pre_code48_20261211_095755/test_code47_codal_extraction.py",
+      "size": 3256,
+      "sha256": "44f4d8229171e393bbf20d436c1ec7156f3f74da7521d9845c647109f26c5760"
+    },
+    {
+      "path": "database/backups/pre_code49_20261211_095850/codal_financial_extractor.py",
+      "size": 11159,
+      "sha256": "5abfa7ed68c3257dca6fefbe72e05cd21bc5e77027acb427e066e47b0e15b701"
+    },
+    {
+      "path": "database/backups/pre_code49_20261211_095850/test_code47_codal_extraction.py",
+      "size": 3256,
+      "sha256": "44f4d8229171e393bbf20d436c1ec7156f3f74da7521d9845c647109f26c5760"
+    },
+    {
+      "path": "database/backups/pre_code52_20261211_102336/src/core/codal_financial_extractor.py",
+      "size": 11473,
+      "sha256": "85d7e9b3cffa61c21aa041cf64f369d91e20c915083fb5f86e2e3d8d407b4c48"
+    },
+    {
+      "path": "database/backups/pre_code52_20261211_102336/tests/test_core.py",
+      "size": 2391,
+      "sha256": "b8d1f1864990c0472264ab4f18f3ba16c6af4f893f35670b96422c4717944e23"
+    },
+    {
+      "path": "database/backups/pre_code52_20261211_102336/tests/test_data.py",
+      "size": 3117,
+      "sha256": "b6a1e8dc05aac96da2c15f5c0d60e75711b3cf1154f687bbc08fbf6240d097e0"
+    },
+    {
+      "path": "database/backups/pre_code52_20261211_102336/tests/test_indicators.py",
+      "size": 2599,
+      "sha256": "d80c0990af0dbd1f65b6a8795ef1b45964666fbd01e8456d6d4704d1ddd31dff"
+    },
+    {
+      "path": "database/backups/pre_code52_20261211_102336/tests/test_indicators_advanced.py",
+      "size": 4763,
+      "sha256": "4fdee5a7490e3ea064a7350705a452682a31f7044baca0d535c462ccacc5f00e"
+    },
+    {
+      "path": "database/backups/pre_code53_20261211_102601/src/core/codal_financial_extractor.py",
+      "size": 11473,
+      "sha256": "85d7e9b3cffa61c21aa041cf64f369d91e20c915083fb5f86e2e3d8d407b4c48"
+    },
+    {
+      "path": "database/backups/pre_code53_20261211_102601/tests/test_core.py",
+      "size": 2391,
+      "sha256": "b8d1f1864990c0472264ab4f18f3ba16c6af4f893f35670b96422c4717944e23"
+    },
+    {
+      "path": "database/backups/pre_code53_20261211_102601/tests/test_data.py",
+      "size": 3117,
+      "sha256": "b6a1e8dc05aac96da2c15f5c0d60e75711b3cf1154f687bbc08fbf6240d097e0"
+    },
+    {
+      "path": "database/backups/pre_code53_20261211_102601/tests/test_indicators.py",
+      "size": 2599,
+      "sha256": "d80c0990af0dbd1f65b6a8795ef1b45964666fbd01e8456d6d4704d1ddd31dff"
+    },
+    {
+      "path": "database/backups/pre_code53_20261211_102601/tests/test_indicators_advanced.py",
+      "size": 4763,
+      "sha256": "4fdee5a7490e3ea064a7350705a452682a31f7044baca0d535c462ccacc5f00e"
+    },
+    {
+      "path": "database/backups/pre_code54_20261211_103036/tests/test_indicators.py",
+      "size": 2599,
+      "sha256": "d80c0990af0dbd1f65b6a8795ef1b45964666fbd01e8456d6d4704d1ddd31dff"
+    },
+    {
+      "path": "database/backups/pre_code54_20261211_103036/tests/test_indicators_advanced.py",
+      "size": 4763,
+      "sha256": "4fdee5a7490e3ea064a7350705a452682a31f7044baca0d535c462ccacc5f00e"
+    },
+    {
+      "path": "database/backups/pre_code57_20261211_105656/src/fundamentals/engine.py",
+      "size": 17101,
+      "sha256": "c003f08ad1a5798b9a1216fdc9ee705ec1cc54810f777aa7cf367f1c5543356f"
+    },
+    {
+      "path": "database/backups/pre_code58_20261211_110006/src/fundamentals/engine.py",
+      "size": 17101,
+      "sha256": "c003f08ad1a5798b9a1216fdc9ee705ec1cc54810f777aa7cf367f1c5543356f"
+    },
+    {
+      "path": "database/backups/pre_code59_20261211_110319/src/valuation/engine.py",
+      "size": 23724,
+      "sha256": "15b2fd2377a9bf0e7336f465b138d2d7028b4084e085cb7ce796fb847c0fafb8"
+    },
+    {
+      "path": "database/backups/pre_code60_20261211_110423/src/valuation/engine.py",
+      "size": 23724,
+      "sha256": "15b2fd2377a9bf0e7336f465b138d2d7028b4084e085cb7ce796fb847c0fafb8"
+    },
+    {
+      "path": "database/backups/pre_code61_20261211_110523/src/valuation/engine.py",
+      "size": 29190,
+      "sha256": "f943a187344760d885a2f6b38bbf6fc2f49224d100d77f9b6f0bbaa08f3e53c2"
+    },
+    {
+      "path": "database/backups/pre_code62_20261211_110759/src/valuation/engine.py",
+      "size": 36085,
+      "sha256": "5c31cd2ac1b59d09af0d4ec2cef344ce2c3c45319f19a6cd10b1f814aed2a366"
+    },
+    {
+      "path": "database/backups/pre_code63_20261211_110859/src/valuation/engine.py",
+      "size": 42646,
+      "sha256": "b86815c83a37feac1a16442be1d4c14b0766ecdf7a25123a0c8d4077bdb319cf"
+    },
+    {
+      "path": "database/backups/pre_code64_20261211_111214/src/valuation/engine.py",
+      "size": 42646,
+      "sha256": "b86815c83a37feac1a16442be1d4c14b0766ecdf7a25123a0c8d4077bdb319cf"
+    },
+    {
+      "path": "database/backups/pre_code65_20261211T074457Z/mother_execution.py",
+      "size": 18651,
+      "sha256": "621063f3bfd35cd15f3f2408867092770d4f5f3c72d72a938621c273fcb460d9"
+    },
+    {
+      "path": "database/backups/pre_code65_20261211T074457Z/test_mother_execution.py",
+      "size": 2704,
+      "sha256": "30db8ee0bb1cb8b4e24bc635b5a362b2704a519630ab491c12a653e649c2a349"
+    },
+    {
+      "path": "database/backups/pre_code66_20261211T074700Z/mother_execution.py",
+      "size": 18651,
+      "sha256": "621063f3bfd35cd15f3f2408867092770d4f5f3c72d72a938621c273fcb460d9"
+    },
+    {
+      "path": "database/backups/pre_code67_20261211T075239Z/mother_execution.py",
+      "size": 18651,
+      "sha256": "621063f3bfd35cd15f3f2408867092770d4f5f3c72d72a938621c273fcb460d9"
+    },
+    {
+      "path": "database/backups/pre_code68_20261211T075651Z/mother_execution.py",
+      "size": 18651,
+      "sha256": "621063f3bfd35cd15f3f2408867092770d4f5f3c72d72a938621c273fcb460d9"
+    },
+    {
+      "path": "database/backups/pre_code69_20261211T080440Z/mother_execution.py",
+      "size": 18651,
+      "sha256": "621063f3bfd35cd15f3f2408867092770d4f5f3c72d72a938621c273fcb460d9"
+    },
+    {
+      "path": "database/backups/pre_code69_20261211T080930Z/mother_execution.py",
+      "size": 21352,
+      "sha256": "2dc723008776a46da7dcd4c26c76f86a0a10cc6274234ec4faaa96014eacc879"
+    },
+    {
+      "path": "database/backups/pre_code70_20261211T081102Z/mother_execution.py",
+      "size": 21352,
+      "sha256": "2dc723008776a46da7dcd4c26c76f86a0a10cc6274234ec4faaa96014eacc879"
+    },
+    {
+      "path": "database/backups/pre_code71_20261211T081621Z/mother_execution.py",
+      "size": 25409,
+      "sha256": "9585ab2a7cf034bb031d431142e8e54b9783cc1dea5042379ce1f33362b82f3b"
+    },
+    {
+      "path": "database/backups/pre_data_contracts_20261211_091338/behzad_ai.sqlite3",
+      "size": 507904,
+      "sha256": "bd59263eb5cb407cdd322b91fde5a843b32242044a553b9ca4f1d23b902023a3"
+    },
+    {
+      "path": "database/backups/pre_data_contracts_20261211_091450/behzad_ai.sqlite3",
+      "size": 536576,
+      "sha256": "0798035eac04a59271b401433b8c585a396c1578d247676a7c6711119fdcc96e"
+    },
+    {
+      "path": "database/backups/pre_data_contracts_20261211_091450/market_data_contracts.py",
+      "size": 14496,
+      "sha256": "d78c01c0af9633bddaddf60b96dceb204e10d760b5e5e05d0c47352cd11280a1"
+    },
+    {
+      "path": "database/backups/pre_data_contracts_20261211_091450/test_market_data_contracts.py",
+      "size": 4156,
+      "sha256": "40e55fdcdb0946accd26cc20bb1b287c7e7397178e81765fcae87cec7d0670fb"
+    },
+    {
+      "path": "database/backups/pre_data_contracts_20261211_092015/behzad_ai.sqlite3",
+      "size": 536576,
+      "sha256": "0798035eac04a59271b401433b8c585a396c1578d247676a7c6711119fdcc96e"
+    },
+    {
+      "path": "database/backups/pre_data_contracts_20261211_092015/market_data_contracts.py",
+      "size": 14496,
+      "sha256": "d78c01c0af9633bddaddf60b96dceb204e10d760b5e5e05d0c47352cd11280a1"
+    },
+    {
+      "path": "database/backups/pre_data_contracts_20261211_092015/test_market_data_contracts.py",
+      "size": 4156,
+      "sha256": "40e55fdcdb0946accd26cc20bb1b287c7e7397178e81765fcae87cec7d0670fb"
+    },
+    {
+      "path": "database/backups/pre_instrument_identity_20261211_092225/behzad_ai.sqlite3",
+      "size": 536576,
+      "sha256": "0798035eac04a59271b401433b8c585a396c1578d247676a7c6711119fdcc96e"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/__init__.py",
+      "size": 644,
+      "sha256": "c1aa07da5b6d09a98c903e307de750fc69173fb8b6ca6ef16d34d4773ba069b7"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/advanced.py",
+      "size": 15590,
+      "sha256": "31ca5968c17a489e740e3141268c01b223f6fc0432bb149fe3a0402a8ba6e9d0"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/advanced_cli.py",
+      "size": 1416,
+      "sha256": "8e37fbd34fd95c06d3f81aa4f837025d0fea5f647d412d0a3486c1e4f0cdbe04"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/advanced_service.py",
+      "size": 8481,
+      "sha256": "cfdd7ccbdd088eaea364e2440a288b0932a0c4de1157c0ef2fba8b298413597f"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/cli.py",
+      "size": 1231,
+      "sha256": "0ea7177764153431dbed719ac863ce202946142d6080e20a32e0c4d71cbb716a"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/composite.py",
+      "size": 12261,
+      "sha256": "e58b72d3b8360d5a6646be4199469e9327c599ebfde0caedf02c08db770978c4"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/cycles.py",
+      "size": 8642,
+      "sha256": "2594e45b807bab2bd7e36fdade1f067b32f9cd59780bfc9de7080e0b1508c012"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/engine.py",
+      "size": 8183,
+      "sha256": "afe39914d397f591e156b3862ae0a8e663e2f3df55bfdd1528baf5fe4893d055"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/iran_market.py",
+      "size": 3766,
+      "sha256": "7743fd061ce627fd81f1341215392121bbdc21e9e1aab089d4cad973eecb479a"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/momentum.py",
+      "size": 16826,
+      "sha256": "b187057ea379c6a540b993a3bebd07c87b21173b55bc2da6fdb1d55496ef7614"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/mother_catalog.py",
+      "size": 9345,
+      "sha256": "6ab7f4b93cede07610c8b378ae24c565fb5a39c7dbd4f100920c1428a9426223"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/orderflow.py",
+      "size": 10600,
+      "sha256": "47ca4ad1fd744d884913251c8fa2cd7f2f4aea157201c7258cc5d15191f55faf"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/price_structure.py",
+      "size": 13544,
+      "sha256": "3dd5ebff5e37bf2af5e0e18271a9bdbe111a0b0bb184bc15d7d85fc55500d262"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/registry.py",
+      "size": 2018,
+      "sha256": "9197d8cd76a1470be7e8eaadac69c50caeb77d38e98162e35e8e3a2c0f6e42f4"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/service.py",
+      "size": 557,
+      "sha256": "6237aeda7d53d7f8768373bf0c6db2ad01305385e9277db2375eea4776a478ff"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/statistical.py",
+      "size": 10593,
+      "sha256": "c7da3c25cbea99e72188415c09e71747fa75ef2f06ab92b5203ba7df52bb5c74"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/trend.py",
+      "size": 18841,
+      "sha256": "70456482cce9b842d153037fd89c59f6ba1b3bd4bc1cbe67f51df094237a6d7b"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/volatility.py",
+      "size": 13145,
+      "sha256": "e9a81ee3d9b2c2d14b53c5ff93f9bf1da4f51b899c76adc7634d7ffc1e89be4e"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/volume.py",
+      "size": 11917,
+      "sha256": "ca1efa32a01034db68e751a02ee2cab7bf3ec7c373623a4232e9ba7abf0d005d"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_core.py",
+      "size": 2391,
+      "sha256": "b8d1f1864990c0472264ab4f18f3ba16c6af4f893f35670b96422c4717944e23"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_data.py",
+      "size": 3117,
+      "sha256": "b6a1e8dc05aac96da2c15f5c0d60e75711b3cf1154f687bbc08fbf6240d097e0"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_finance_bundle.py",
+      "size": 11426,
+      "sha256": "62f95a88109df948e9a451dfedf2a8d3768c5d26c05aaee6d3ce15246a670de5"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_finance_bundle.py.pre_04_20261210_195524",
+      "size": 3223,
+      "sha256": "759bee410a16b79ab808e05b68da141bb3ec7c322ad8fcf44f35044577661ab7"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_finance_bundle.py.pre_05_20261210_195838",
+      "size": 7056,
+      "sha256": "2949344a9e4484c81930ccfdd6a50897741d979e43b7793f40cf98635a458b03"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_indicators.py",
+      "size": 2599,
+      "sha256": "d80c0990af0dbd1f65b6a8795ef1b45964666fbd01e8456d6d4704d1ddd31dff"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_indicators_advanced.py",
+      "size": 4763,
+      "sha256": "4fdee5a7490e3ea064a7350705a452682a31f7044baca0d535c462ccacc5f00e"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_market_intelligence.py",
+      "size": 5976,
+      "sha256": "969b62821934592707a76af87520eaa26c80c4e86abcc626bc4743aa11c4a2f0"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_phase11_15.py",
+      "size": 2614,
+      "sha256": "1b125407aab9234cc747dcc24aef9d1fe67df8ef744e12bdc03aca1540038993"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_phase16_19.py",
+      "size": 1609,
+      "sha256": "66a7d8011676adb86e26072a3b2599842e7b47cb2616bf2cd2ac1b043c04884b"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_quant_ai_sentiment.py",
+      "size": 3266,
+      "sha256": "085c968057b720a0dceae660cc0051eb7135c0b6a86cae44b37e76c10f9829b8"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_technical_analysis.py",
+      "size": 16004,
+      "sha256": "a7c5b4013896abd01c7c6d3c673b5cde9f14a1e61cc011fd8c20e3253b2c04a8"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_technical_analysis.py.pre_032_20261210_174813",
+      "size": 2181,
+      "sha256": "d6641bc49cb54ade87e70c8481302616ce877712ac8bdafcac9e6dd31f07d396"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_technical_analysis.py.pre_033_20261210_180114",
+      "size": 4308,
+      "sha256": "db494b16a5a32b94e4c8e2776cf71112a701ba75e6177d7e2481345403ba4a9b"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_technical_analysis.py.pre_034_20261210_192613",
+      "size": 7172,
+      "sha256": "11152c182f81b14b8ad286571e004f122d39d4a9a6578a632746689b6a8b0c8d"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_technical_analysis.py.pre_035_20261210_193657",
+      "size": 9762,
+      "sha256": "e6cb78e24928f63b982693596471cffc69403ff217e4fc6ebc6be6b2092da94b"
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_technical_analysis.py.pre_036_20261210_194100",
+      "size": 12967,
+      "sha256": "844257eabba4f2eba46f6cd730191514d02577b38ed0f0856cc961200ea6d86a"
+    },
+    {
+      "path": "database/backups/pre_mother_execution_20261211_093106/behzad_ai.sqlite3",
+      "size": 581632,
+      "sha256": "f5063be950916499d676d0c4ad20bebad75c21b015d79b80aecf000e66a1ef92"
+    },
+    {
+      "path": "database/backups/pre_phase01_active_flag_20261210_220745/service.py",
+      "size": 13696,
+      "sha256": "8065c51c1bc3cf7a03cc551deb38cdadc7ef840dfdd41b1b9d4ceebe1d6daa5a"
+    },
+    {
+      "path": "database/backups/pre_phase06_10_20261210_201645/src/macro/__init__.py",
+      "size": 108,
+      "sha256": "e7c0748e1415bc31b39ac70753a6cc1cb6bc4ad094d24433c18309fed0faf68e"
+    },
+    {
+      "path": "database/backups/pre_phase06_10_20261210_201645/src/macro/engine.py",
+      "size": 2031,
+      "sha256": "f1b7308d140c7da5e1973077223cb6b84594f6411c7269be8f144132aca3f728"
+    },
+    {
+      "path": "database/backups/pre_phase06_10_20261210_201645/src/market_intelligence/microstructure.py",
+      "size": 7773,
+      "sha256": "87d8a036a4eb61cf19b3d0e32ab62f91e280cc6a001e63044642eb62b320f831"
+    },
+    {
+      "path": "database/backups/pre_phase06_10_20261210_201645/src/quant_ai_sentiment/engine.py",
+      "size": 13059,
+      "sha256": "2e9385bc7f120f5bfeb32929d49fe20bacb8983e036227c9ab3cfff34d6d5ed7"
+    },
+    {
+      "path": "database/backups/pre_phase16_19_turnover_fix_20261210_214027/test_phase16_19.bak",
+      "size": 1609,
+      "sha256": "a70a18c7a0439829a264f52d640a99b7e83bf886798514ada5630f2b64a7e33d"
+    },
+    {
+      "path": "database/backups/pre_pytest_repair_20261211_091011/tests_init.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "database/backups/pre_quality_history_fix_20261211_083448/service.py",
+      "size": 48325,
+      "sha256": "a6cd2e3f3954b710770251a901f532c1135b3a6f79b674ae6944e3d12053efff"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0001_core.sql",
+      "size": 659,
+      "sha256": "bd510e9f64ba5b11422eea8e45197509aa7cc027676b2802d6ed6ea88bdabdf6"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0002_market_data.sql",
+      "size": 3462,
+      "sha256": "01f12de8f9100b7b94ad0c0eb670ae1b272fca950258750d5af8c2ab0e109798"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0003_indicators.sql",
+      "size": 951,
+      "sha256": "7ea31d5f7a02bdba9bf96129627a25799b1bc1dcfd4479b1bde600a7ebef934c"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0004_technical_analysis.sql",
+      "size": 607,
+      "sha256": "65e75a32710b1096f34cc5a6d3ac0c852b34809659306cbdc6bf4a623afc8430"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0005_fundamental_valuation_macro.sql",
+      "size": 572,
+      "sha256": "3e5abfa6be6d7ae9a72554fcd784506863fdaef544bdba0c93414180b8641a59"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0006_quant_ai_sentiment.sql",
+      "size": 495,
+      "sha256": "a7e8f0e95eb8ebf5d09f7e4d514fc4f3bf9d576bc584665445fea8fd8f02098f"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0007_market_industry_events.sql",
+      "size": 595,
+      "sha256": "13c09c408d11f1370db54f7b442c36e1532dd5658e1e7750b5a2f7101c3451c7"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0008_named_indicator_outputs.sql",
+      "size": 956,
+      "sha256": "582e95666a7eb6e604b78fc899284e687bad7e6790ce0ecb3a67817b65cd10e9"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_completion_20261211_084644/src/core/database.py",
+      "size": 5302,
+      "sha256": "33cb830b2dd3f2a7d362537168e7044b9daa09da11326ef7e6c6a9feaada215c"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_completion_20261211_084644/src/data/providers.py",
+      "size": 7448,
+      "sha256": "77c7e7d0f88e1943a3780ddba737e86f208ebd5418da61fc8066643b22a0e6a9"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_completion_20261211_084644/src/data/service.py",
+      "size": 53400,
+      "sha256": "423d65d0dd0c5603e7e1df85033fb271ee2f7f3076120e9aafcdf40c8ad16796"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_completion_20261211_084644/src/indicators/advanced_service.py",
+      "size": 8314,
+      "sha256": "eb7bfcb5bf595e0ee09c5889717d5e87cb2a157a40ee3e52267c1876645ed47e"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_completion_20261211_084644/src/indicators/registry.py",
+      "size": 2018,
+      "sha256": "9197d8cd76a1470be7e8eaadac69c50caeb77d38e98162e35e8e3a2c0f6e42f4"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/behzad_ai.sqlite3",
+      "size": 454656,
+      "sha256": "b09571941667ffc1e20d7cdb62e41ce2914cc1e699d676c94bde11af988e54dd"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/core/__init__.py",
+      "size": 229,
+      "sha256": "dbb0e6137f01306c016ff7dcbdf170a800fed9f525bf2d1a391baa6b2d5c409b"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/core/cli.py",
+      "size": 2245,
+      "sha256": "6f9b3ddad2526d392ef92c19217d0a598a06665fd835ba9ccc86e60053856d69"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/core/config.py",
+      "size": 1501,
+      "sha256": "dcf4188db3e89f2acc536ae8042f34e21eeb2a22a4d331265c4f7aea4a5fa999"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/core/database.py",
+      "size": 5302,
+      "sha256": "33cb830b2dd3f2a7d362537168e7044b9daa09da11326ef7e6c6a9feaada215c"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/core/orchestrator.py",
+      "size": 1214,
+      "sha256": "50af2b6ef4a91384c77cba10d6ee714afc3e68fdca19a86565f10ae51ddd979d"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/__init__.py",
+      "size": 644,
+      "sha256": "c1aa07da5b6d09a98c903e307de750fc69173fb8b6ca6ef16d34d4773ba069b7"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/advanced.py",
+      "size": 15590,
+      "sha256": "31ca5968c17a489e740e3141268c01b223f6fc0432bb149fe3a0402a8ba6e9d0"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/advanced_cli.py",
+      "size": 1416,
+      "sha256": "8e37fbd34fd95c06d3f81aa4f837025d0fea5f647d412d0a3486c1e4f0cdbe04"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/advanced_service.py",
+      "size": 8481,
+      "sha256": "cfdd7ccbdd088eaea364e2440a288b0932a0c4de1157c0ef2fba8b298413597f"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/cli.py",
+      "size": 1231,
+      "sha256": "0ea7177764153431dbed719ac863ce202946142d6080e20a32e0c4d71cbb716a"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/composite.py",
+      "size": 12261,
+      "sha256": "e58b72d3b8360d5a6646be4199469e9327c599ebfde0caedf02c08db770978c4"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/cycles.py",
+      "size": 8642,
+      "sha256": "2594e45b807bab2bd7e36fdade1f067b32f9cd59780bfc9de7080e0b1508c012"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/engine.py",
+      "size": 8183,
+      "sha256": "afe39914d397f591e156b3862ae0a8e663e2f3df55bfdd1528baf5fe4893d055"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/iran_market.py",
+      "size": 3766,
+      "sha256": "7743fd061ce627fd81f1341215392121bbdc21e9e1aab089d4cad973eecb479a"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/market_calculation.py",
+      "size": 9811,
+      "sha256": "b200893d1a3b6889deeab435a975d2bb4234ac262badd333190f90baf0a257a7"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/momentum.py",
+      "size": 16826,
+      "sha256": "b187057ea379c6a540b993a3bebd07c87b21173b55bc2da6fdb1d55496ef7614"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/mother_catalog.py",
+      "size": 9345,
+      "sha256": "6ab7f4b93cede07610c8b378ae24c565fb5a39c7dbd4f100920c1428a9426223"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/orderflow.py",
+      "size": 10600,
+      "sha256": "47ca4ad1fd744d884913251c8fa2cd7f2f4aea157201c7258cc5d15191f55faf"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/price_structure.py",
+      "size": 13544,
+      "sha256": "3dd5ebff5e37bf2af5e0e18271a9bdbe111a0b0bb184bc15d7d85fc55500d262"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/registry.py",
+      "size": 2018,
+      "sha256": "9197d8cd76a1470be7e8eaadac69c50caeb77d38e98162e35e8e3a2c0f6e42f4"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/service.py",
+      "size": 557,
+      "sha256": "6237aeda7d53d7f8768373bf0c6db2ad01305385e9277db2375eea4776a478ff"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/statistical.py",
+      "size": 10593,
+      "sha256": "c7da3c25cbea99e72188415c09e71747fa75ef2f06ab92b5203ba7df52bb5c74"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/trend.py",
+      "size": 18841,
+      "sha256": "70456482cce9b842d153037fd89c59f6ba1b3bd4bc1cbe67f51df094237a6d7b"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/volatility.py",
+      "size": 13145,
+      "sha256": "e9a81ee3d9b2c2d14b53c5ff93f9bf1da4f51b899c76adc7634d7ffc1e89be4e"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/volume.py",
+      "size": 11917,
+      "sha256": "ca1efa32a01034db68e751a02ee2cab7bf3ec7c373623a4232e9ba7abf0d005d"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_test_alignment_20261211_085050/test_core.py.bak",
+      "size": 2391,
+      "sha256": "b8d1f1864990c0472264ab4f18f3ba16c6af4f893f35670b96422c4717944e23"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_test_alignment_20261211_085050/test_data.py.bak",
+      "size": 3117,
+      "sha256": "b6a1e8dc05aac96da2c15f5c0d60e75711b3cf1154f687bbc08fbf6240d097e0"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_test_alignment_20261211_085050/test_indicators.py.bak",
+      "size": 2599,
+      "sha256": "d80c0990af0dbd1f65b6a8795ef1b45964666fbd01e8456d6d4704d1ddd31dff"
+    },
+    {
+      "path": "database/backups/pre_stage01_02_test_alignment_20261211_085050/test_indicators_advanced.py.bak",
+      "size": 4763,
+      "sha256": "5aa0c97cb91515e33673b72c6dba68cf82b938381138a615f879ea13e526f509"
+    },
+    {
+      "path": "database/backups/pre_stages01_05_completion_20261211_105046/src/core/codal_financial_extractor.py",
+      "size": 11473,
+      "sha256": "85d7e9b3cffa61c21aa041cf64f369d91e20c915083fb5f86e2e3d8d407b4c48"
+    },
+    {
+      "path": "database/backups/pre_stages01_05_completion_20261211_105046/src/data/service.py",
+      "size": 54694,
+      "sha256": "48e92d61d857306c57b346f67201d8ee16b087776d690cf34773b9fe9948a456"
+    },
+    {
+      "path": "database/backups/pre_stages01_05_completion_20261211_105046/tests/test_core.py",
+      "size": 2391,
+      "sha256": "b8d1f1864990c0472264ab4f18f3ba16c6af4f893f35670b96422c4717944e23"
+    },
+    {
+      "path": "database/backups/pre_stages01_05_completion_20261211_105046/tests/test_data.py",
+      "size": 3117,
+      "sha256": "b6a1e8dc05aac96da2c15f5c0d60e75711b3cf1154f687bbc08fbf6240d097e0"
+    },
+    {
+      "path": "database/backups/pre_stages01_05_completion_20261211_105046/tests/test_indicators.py",
+      "size": 2599,
+      "sha256": "d80c0990af0dbd1f65b6a8795ef1b45964666fbd01e8456d6d4704d1ddd31dff"
+    },
+    {
+      "path": "database/backups/pre_stages01_05_completion_20261211_105046/tests/test_indicators_advanced.py",
+      "size": 4763,
+      "sha256": "4fdee5a7490e3ea064a7350705a452682a31f7044baca0d535c462ccacc5f00e"
+    },
+    {
+      "path": "database/backups/test_file_backups/test_phase11_15_backup_20261210_211742.bak",
+      "size": 2615,
+      "sha256": "d8544df1c7c95a56dea22ca9ba6bbc5da78b0a939ae069e6dc68160a4a95a825"
+    },
+    {
+      "path": "database/schema/0001_core.sql",
+      "size": 659,
+      "sha256": "bd510e9f64ba5b11422eea8e45197509aa7cc027676b2802d6ed6ea88bdabdf6"
+    },
+    {
+      "path": "database/schema/0002_market_data.sql",
+      "size": 3462,
+      "sha256": "01f12de8f9100b7b94ad0c0eb670ae1b272fca950258750d5af8c2ab0e109798"
+    },
+    {
+      "path": "database/schema/0003_indicators.sql",
+      "size": 951,
+      "sha256": "7ea31d5f7a02bdba9bf96129627a25799b1bc1dcfd4479b1bde600a7ebef934c"
+    },
+    {
+      "path": "database/schema/0004_technical_analysis.sql",
+      "size": 607,
+      "sha256": "65e75a32710b1096f34cc5a6d3ac0c852b34809659306cbdc6bf4a623afc8430"
+    },
+    {
+      "path": "database/schema/0005_fundamental_valuation_macro.sql",
+      "size": 572,
+      "sha256": "3e5abfa6be6d7ae9a72554fcd784506863fdaef544bdba0c93414180b8641a59"
+    },
+    {
+      "path": "database/schema/0006_quant_ai_sentiment.sql",
+      "size": 495,
+      "sha256": "a7e8f0e95eb8ebf5d09f7e4d514fc4f3bf9d576bc584665445fea8fd8f02098f"
+    },
+    {
+      "path": "database/schema/0007_market_industry_events.sql",
+      "size": 595,
+      "sha256": "13c09c408d11f1370db54f7b442c36e1532dd5658e1e7750b5a2f7101c3451c7"
+    },
+    {
+      "path": "database/schema/0008_named_indicator_outputs.sql",
+      "size": 956,
+      "sha256": "582e95666a7eb6e604b78fc899284e687bad7e6790ce0ecb3a67817b65cd10e9"
+    },
+    {
+      "path": "database/schema/0009_stage01_02_reference_and_data_contracts.sql",
+      "size": 1314,
+      "sha256": "0cd9fb79cf294641c63b0364a821fb5e1fcfefe06d480e2ac43bda14b0a73d66"
+    },
+    {
+      "path": "database/schema/0010_codal_structured_extraction.sql",
+      "size": 1351,
+      "sha256": "945e871e9a85cb0ded42eb9d26504929fa4f55c4e0816e5572e2041427d01650"
+    },
+    {
+      "path": "docs/CHANGELOG.md",
+      "size": 446,
+      "sha256": "a2089b94ffa60a6743c3a00c6f20cde1d3812078442212c323babdc8ad09e843"
+    },
+    {
+      "path": "docs/DATABASE_DESIGN.md",
+      "size": 1633,
+      "sha256": "b5999dab23524bd12878e0e5aae229930270b1af41629b3b6645a0d4462e6f07"
+    },
+    {
+      "path": "docs/HANDOVER.md",
+      "size": 512,
+      "sha256": "c1f8d2d82f30cd1054ba0f3d00f4b2a7622eb76e7ced46e7c33ba0a14eee9e9e"
+    },
+    {
+      "path": "docs/PHASE01_DATA_CATALOG.md",
+      "size": 4899,
+      "sha256": "fdb2835185f7e385ba976ee51c0b8bace200908e7f744ad4ab6103ba15766a8e"
+    },
+    {
+      "path": "docs/PHASE02_INDICATOR_CATALOG.md",
+      "size": 4348,
+      "sha256": "d31bd19fa9a16fb696800ebb37a4a36e5f0c96ad4c816f1e63df01531eccff22"
+    },
+    {
+      "path": "docs/PHASE02_ZIP02_ADVANCED_INDICATORS.md",
+      "size": 4048,
+      "sha256": "8b2d549cfbb9917590d1e924c5015a37fb892d1c8fa42ce861023ebcdb9ecbdf"
+    },
+    {
+      "path": "docs/PHASE03_TECHNICAL_ANALYSIS_CATALOG.md",
+      "size": 1208,
+      "sha256": "b7f0dad9d9320ae1e10a877cd6ec637f97ee3a0b28f7440750f70277a2b3a1d7"
+    },
+    {
+      "path": "docs/PHASE04_06_CATALOG.md",
+      "size": 1559,
+      "sha256": "cd1be4a505c26eee7986935d7b996cf617a9013e1fd516f90ce72330c1cd7c91"
+    },
+    {
+      "path": "docs/PHASE07_09_CATALOG.md",
+      "size": 2614,
+      "sha256": "78e96f06b817bbe0438e7585b97b80d9bc2360c23e17a27a97a7874164fce49a"
+    },
+    {
+      "path": "docs/PHASE10_12_CATALOG.md",
+      "size": 1633,
+      "sha256": "2b486a9e5b4b40c075c8513aae55db71594fd0510e5692413e503885fad0e2fd"
+    },
+    {
+      "path": "docs/PROJECT_STATUS.md",
+      "size": 942,
+      "sha256": "dc36de9627ed0be22050a78f27abbc02f32d0e34135214eec04920a8423cc4b5"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "size": 583,
+      "sha256": "3af0bcaffa09a3d63d404b57f2f08a39aded6118556609bcb76d5723a51ea8c7"
+    },
+    {
+      "path": "reports/stage01_02_audit.json",
+      "size": 4774,
+      "sha256": "ef6e2cdb87ce17806dcf202621a5eef086e9ab4ed7948620d79d5e6ffae892fe"
+    },
+    {
+      "path": "scripts/install_phase01_zip02.sh",
+      "size": 555,
+      "sha256": "8e7956330959719909f1d2f44979f1111fc808abbb0478929f507b89540f6979"
+    },
+    {
+      "path": "scripts/install_phase02_zip01.sh",
+      "size": 576,
+      "sha256": "11b2cb64c580d423293b4ccaa9a2c5f8d6edc3108af583b4c5a9797558705677"
+    },
+    {
+      "path": "scripts/install_phase02_zip02.sh",
+      "size": 633,
+      "sha256": "6b6bd99471d30bd70c87283d3511e750f845aaaac58e55a652105f60dff18bff"
+    },
+    {
+      "path": "scripts/install_phase03.sh",
+      "size": 618,
+      "sha256": "52251797d56ef8e79dcd77bdad49184ceb4c56df2667092325967cc27048835c"
+    },
+    {
+      "path": "scripts/install_phase04_06.sh",
+      "size": 619,
+      "sha256": "24f3c07e5c66586fd77e8138fe2c5281e121e462d0fb9032d42d25d26a4445fe"
+    },
+    {
+      "path": "scripts/install_phase07_09.sh",
+      "size": 147,
+      "sha256": "4a81cb15aaafe8c11c17720c35e74bb98e24ad795040d9ce131d99fa503f2629"
+    },
+    {
+      "path": "scripts/install_termux.sh",
+      "size": 420,
+      "sha256": "070f499128f069c5a5c5ed44cbae7a83a65e8d6f24c0621e806c7035f7d1bc5d"
+    },
+    {
+      "path": "scripts/verify.sh",
+      "size": 147,
+      "sha256": "4a81cb15aaafe8c11c17720c35e74bb98e24ad795040d9ce131d99fa503f2629"
+    },
+    {
+      "path": "src/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/analyst_knowledge/__init__.py",
+      "size": 22,
+      "sha256": "65b90a65319f483f88b2bc069f541995631557d4aa5ab9297c0887e1148c1535"
+    },
+    {
+      "path": "src/analyst_knowledge/engine.py",
+      "size": 1916,
+      "sha256": "ebbae3d4fe5afe396d6b0f0b1df37a86fa2ddfd6ece11cab64aaf82d3c181305"
+    },
+    {
+      "path": "src/backtest/__init__.py",
+      "size": 22,
+      "sha256": "65b90a65319f483f88b2bc069f541995631557d4aa5ab9297c0887e1148c1535"
+    },
+    {
+      "path": "src/backtest/engine.py",
+      "size": 4719,
+      "sha256": "0b35eb7361fc2ab02588750a7b575a2ea6708715da33f812a76ae24eb3e0a281"
+    },
+    {
+      "path": "src/behavioral_finance/__init__.py",
+      "size": 22,
+      "sha256": "65b90a65319f483f88b2bc069f541995631557d4aa5ab9297c0887e1148c1535"
+    },
+    {
+      "path": "src/behavioral_finance/engine.py",
+      "size": 1827,
+      "sha256": "1c3bf747054961549dca7fb5cea5f776cfa95c275cd5f24779dca35c8f27af13"
+    },
+    {
+      "path": "src/core/__init__.py",
+      "size": 229,
+      "sha256": "dbb0e6137f01306c016ff7dcbdf170a800fed9f525bf2d1a391baa6b2d5c409b"
+    },
+    {
+      "path": "src/core/cli.py",
+      "size": 2245,
+      "sha256": "6f9b3ddad2526d392ef92c19217d0a598a06665fd835ba9ccc86e60053856d69"
+    },
+    {
+      "path": "src/core/codal_financial_extractor.py",
+      "size": 11893,
+      "sha256": "659703694b09c05877cff5ca49becb6ec93da8beabe9a28409bae46c53c60045"
+    },
+    {
+      "path": "src/core/config.py",
+      "size": 1501,
+      "sha256": "dcf4188db3e89f2acc536ae8042f34e21eeb2a22a4d331265c4f7aea4a5fa999"
+    },
+    {
+      "path": "src/core/database.py",
+      "size": 5302,
+      "sha256": "33cb830b2dd3f2a7d362537168e7044b9daa09da11326ef7e6c6a9feaada215c"
+    },
+    {
+      "path": "src/core/instrument_identity.py",
+      "size": 12511,
+      "sha256": "0f02c64b5cb2abba72a4e438eb986d8aba52db9fcfbd802a47df0e9d15924dec"
+    },
+    {
+      "path": "src/core/market_data_contracts.py",
+      "size": 14496,
+      "sha256": "d78c01c0af9633bddaddf60b96dceb204e10d760b5e5e05d0c47352cd11280a1"
+    },
+    {
+      "path": "src/core/market_data_service.py",
+      "size": 6932,
+      "sha256": "8a1dd325c86800a3cf4d5714d89702e9042e0d0e2648b20f58e1b5fe584f6275"
+    },
+    {
+      "path": "src/core/orchestrator.py",
+      "size": 1214,
+      "sha256": "50af2b6ef4a91384c77cba10d6ee714afc3e68fdca19a86565f10ae51ddd979d"
+    },
+    {
+      "path": "src/data/__init__.py",
+      "size": 113,
+      "sha256": "8021c2a6878a2f96d5169e6a25c19922f06c0642d5fa99c1fe77476f2f2871a3"
+    },
+    {
+      "path": "src/data/cli.py",
+      "size": 2839,
+      "sha256": "f80f1753149b4a0c8257867ec226c73a31cd78234bc9bb8f63a4fad15bf755d4"
+    },
+    {
+      "path": "src/data/contracts.py",
+      "size": 6128,
+      "sha256": "ebd4e8590423bf377a609711cfb157c572858356cf2346871a6e383d5709e1b6"
+    },
+    {
+      "path": "src/data/http.py",
+      "size": 2113,
+      "sha256": "98b1f0d52a13b853431dd28b58c80c431be76fd24c4be9605b965892bd236a43"
+    },
+    {
+      "path": "src/data/providers.py",
+      "size": 7448,
+      "sha256": "77c7e7d0f88e1943a3780ddba737e86f208ebd5418da61fc8066643b22a0e6a9"
+    },
+    {
+      "path": "src/data/service.py",
+      "size": 57835,
+      "sha256": "1383e502db15d8cdb8f14df6eb6f0a444d60fac8bc8b942e189678e075a96118"
+    },
+    {
+      "path": "src/derivatives/__init__.py",
+      "size": 22,
+      "sha256": "65b90a65319f483f88b2bc069f541995631557d4aa5ab9297c0887e1148c1535"
+    },
+    {
+      "path": "src/derivatives/engine.py",
+      "size": 5446,
+      "sha256": "3080f885732086069a593b6a3f1626d6f98df81d02336c8c43e6d41e66a08d04"
+    },
+    {
+      "path": "src/finance_bundle/__init__.py",
+      "size": 44,
+      "sha256": "a699b833a4f493d5b1d73628b22de6b60d01fe90aa8beb97a66efb75d7e58bd0"
+    },
+    {
+      "path": "src/finance_bundle/service.py",
+      "size": 1886,
+      "sha256": "4bf5a37af819774b251e6792157f1a7825e41da8c6d93c62cecd9c90ab5b43d6"
+    },
+    {
+      "path": "src/fundamentals/__init__.py",
+      "size": 316,
+      "sha256": "fe2ceab561f6fd441b30964a7654250c3dfeaaa377cbf0ea7b4db0bbb202d0d3"
+    },
+    {
+      "path": "src/fundamentals/__init__.py.pre_04_20261210_195524",
+      "size": 100,
+      "sha256": "8bbf888ac1be2ba9daec41ae66bc555cce6f26cbdf06fdee162c5ed42e08db6e"
+    },
+    {
+      "path": "src/fundamentals/engine.py",
+      "size": 65676,
+      "sha256": "297fcd5f895e0be38b855abe03aec8b62b28ed5713e2402732ec1ba14370d372"
+    },
+    {
+      "path": "src/fundamentals/engine.py.pre_04_20261210_195524",
+      "size": 2885,
+      "sha256": "6663da1364ecef1225f0e9d4099975b1505cccca91d4781f1dd4ba565436a391"
+    },
+    {
+      "path": "src/indicators/__init__.py",
+      "size": 644,
+      "sha256": "c1aa07da5b6d09a98c903e307de750fc69173fb8b6ca6ef16d34d4773ba069b7"
+    },
+    {
+      "path": "src/indicators/advanced.py",
+      "size": 15590,
+      "sha256": "31ca5968c17a489e740e3141268c01b223f6fc0432bb149fe3a0402a8ba6e9d0"
+    },
+    {
+      "path": "src/indicators/advanced_cli.py",
+      "size": 1416,
+      "sha256": "8e37fbd34fd95c06d3f81aa4f837025d0fea5f647d412d0a3486c1e4f0cdbe04"
+    },
+    {
+      "path": "src/indicators/advanced_service.py",
+      "size": 8481,
+      "sha256": "cfdd7ccbdd088eaea364e2440a288b0932a0c4de1157c0ef2fba8b298413597f"
+    },
+    {
+      "path": "src/indicators/cli.py",
+      "size": 1231,
+      "sha256": "0ea7177764153431dbed719ac863ce202946142d6080e20a32e0c4d71cbb716a"
+    },
+    {
+      "path": "src/indicators/composite.py",
+      "size": 12261,
+      "sha256": "e58b72d3b8360d5a6646be4199469e9327c599ebfde0caedf02c08db770978c4"
+    },
+    {
+      "path": "src/indicators/cycles.py",
+      "size": 8642,
+      "sha256": "2594e45b807bab2bd7e36fdade1f067b32f9cd59780bfc9de7080e0b1508c012"
+    },
+    {
+      "path": "src/indicators/engine.py",
+      "size": 8183,
+      "sha256": "afe39914d397f591e156b3862ae0a8e663e2f3df55bfdd1528baf5fe4893d055"
+    },
+    {
+      "path": "src/indicators/iran_market.py",
+      "size": 3766,
+      "sha256": "7743fd061ce627fd81f1341215392121bbdc21e9e1aab089d4cad973eecb479a"
+    },
+    {
+      "path": "src/indicators/market_calculation.py",
+      "size": 9811,
+      "sha256": "b200893d1a3b6889deeab435a975d2bb4234ac262badd333190f90baf0a257a7"
+    },
+    {
+      "path": "src/indicators/momentum.py",
+      "size": 16826,
+      "sha256": "b187057ea379c6a540b993a3bebd07c87b21173b55bc2da6fdb1d55496ef7614"
+    },
+    {
+      "path": "src/indicators/mother_catalog.py",
+      "size": 9345,
+      "sha256": "6ab7f4b93cede07610c8b378ae24c565fb5a39c7dbd4f100920c1428a9426223"
+    },
+    {
+      "path": "src/indicators/mother_engine.py",
+      "size": 6086,
+      "sha256": "81261dc58a7b6f475801bf81f189c1a0aff97e8d4a2b4a2e9a6a0d0640539d6e"
+    },
+    {
+      "path": "src/indicators/mother_execution.py",
+      "size": 27957,
+      "sha256": "8ac24c3aa17d554807e2380e5d902d477408cbd56eda5e4b200a885d7891b938"
+    },
+    {
+      "path": "src/indicators/orderflow.py",
+      "size": 10600,
+      "sha256": "47ca4ad1fd744d884913251c8fa2cd7f2f4aea157201c7258cc5d15191f55faf"
+    },
+    {
+      "path": "src/indicators/price_structure.py",
+      "size": 13544,
+      "sha256": "3dd5ebff5e37bf2af5e0e18271a9bdbe111a0b0bb184bc15d7d85fc55500d262"
+    },
+    {
+      "path": "src/indicators/registry.py",
+      "size": 2018,
+      "sha256": "9197d8cd76a1470be7e8eaadac69c50caeb77d38e98162e35e8e3a2c0f6e42f4"
+    },
+    {
+      "path": "src/indicators/service.py",
+      "size": 557,
+      "sha256": "6237aeda7d53d7f8768373bf0c6db2ad01305385e9277db2375eea4776a478ff"
+    },
+    {
+      "path": "src/indicators/statistical.py",
+      "size": 10593,
+      "sha256": "c7da3c25cbea99e72188415c09e71747fa75ef2f06ab92b5203ba7df52bb5c74"
+    },
+    {
+      "path": "src/indicators/trend.py",
+      "size": 18841,
+      "sha256": "70456482cce9b842d153037fd89c59f6ba1b3bd4bc1cbe67f51df094237a6d7b"
+    },
+    {
+      "path": "src/indicators/volatility.py",
+      "size": 13145,
+      "sha256": "e9a81ee3d9b2c2d14b53c5ff93f9bf1da4f51b899c76adc7634d7ffc1e89be4e"
+    },
+    {
+      "path": "src/indicators/volume.py",
+      "size": 11917,
+      "sha256": "ca1efa32a01034db68e751a02ee2cab7bf3ec7c373623a4232e9ba7abf0d005d"
+    },
+    {
+      "path": "src/macro/__init__.py",
+      "size": 291,
+      "sha256": "f39c4b571aae0103f5beb720e0668fba510ec6e5e9524cc87ecc94478d4ce966"
+    },
+    {
+      "path": "src/macro/engine.py",
+      "size": 5576,
+      "sha256": "cfaec8a2318d253271f278d36280e7bcacfa1a67cd2b6540566c9e0046c7c520"
+    },
+    {
+      "path": "src/market_intelligence/__init__.py",
+      "size": 193,
+      "sha256": "296e92dbfcf5a175746a7402dd99545d98e7e43b69ff5c3aebdefb6cfb1405fb"
+    },
+    {
+      "path": "src/market_intelligence/events.py",
+      "size": 6057,
+      "sha256": "9f460f19fd3481f8dd38a14821e5b6660cfb4a8d7f73d8dc6d916f36adf3a8c5"
+    },
+    {
+      "path": "src/market_intelligence/industry.py",
+      "size": 5716,
+      "sha256": "e58d68394adb9a83466ecf222b280ac331c072516689604e79fcb651c438f175"
+    },
+    {
+      "path": "src/market_intelligence/microstructure.py",
+      "size": 12040,
+      "sha256": "39a8ef8db80aa2d03dc1fcbd6e53a3e9d02338c3aa1ae85dffa983d53b984f66"
+    },
+    {
+      "path": "src/market_intelligence/service.py",
+      "size": 2929,
+      "sha256": "682a87138a8c8affc017f11f3ed2370c3c21e9a97c29f9165eed92aa66148f36"
+    },
+    {
+      "path": "src/portfolio/__init__.py",
+      "size": 22,
+      "sha256": "65b90a65319f483f88b2bc069f541995631557d4aa5ab9297c0887e1148c1535"
+    },
+    {
+      "path": "src/portfolio/engine.py",
+      "size": 4670,
+      "sha256": "a20a6f74e8af811b6321c4ffde7e5bf3222327b0319ff350e70141265b451d09"
+    },
+    {
+      "path": "src/quant_ai_sentiment/__init__.py",
+      "size": 114,
+      "sha256": "c647e14e824f9d84c88a515f3aa5791713f9f708b95e7ec178a82026950cf37f"
+    },
+    {
+      "path": "src/quant_ai_sentiment/engine.py",
+      "size": 19430,
+      "sha256": "ad6a9c340fbb3a4ff2c350d18b8a50050e17e94a459bea7b4c72d8aaec31a09c"
+    },
+    {
+      "path": "src/quant_ai_sentiment/service.py",
+      "size": 2569,
+      "sha256": "24f64d1118f3c5da058234882ecf86c079aebeafef290906b341f338399d2aa8"
+    },
+    {
+      "path": "src/reporting/__init__.py",
+      "size": 22,
+      "sha256": "65b90a65319f483f88b2bc069f541995631557d4aa5ab9297c0887e1148c1535"
+    },
+    {
+      "path": "src/reporting/engine.py",
+      "size": 2290,
+      "sha256": "16a6102b6385927522afbeea513495b3f9c151ddb545ff303c1fb09e23c45dbc"
+    },
+    {
+      "path": "src/risk/__init__.py",
+      "size": 22,
+      "sha256": "65b90a65319f483f88b2bc069f541995631557d4aa5ab9297c0887e1148c1535"
+    },
+    {
+      "path": "src/risk/engine.py",
+      "size": 3286,
+      "sha256": "b9b865c1104dd171d83a1a1a5405790f25cf51e8dc6bdeaf1de3c042481b4ffd"
+    },
+    {
+      "path": "src/technical_analysis/__init__.py",
+      "size": 1673,
+      "sha256": "beead1e1a0f42736627f6b429110b839e6d89abbecd4012f0f16779679b54f13"
+    },
+    {
+      "path": "src/technical_analysis/__init__.py.pre_032_20261210_174813",
+      "size": 215,
+      "sha256": "a044f2d785d39d993f8f2096b29ada2bcc4a88ce27ace4b3968318869c33962e"
+    },
+    {
+      "path": "src/technical_analysis/__init__.py.pre_033_20261210_180114",
+      "size": 417,
+      "sha256": "edf806e1c13c385ef8fb5a49a3538ba3442f97f40566fee8182971c9f5734fe3"
+    },
+    {
+      "path": "src/technical_analysis/__init__.py.pre_034_20261210_192613",
+      "size": 791,
+      "sha256": "3488549ed338d79f825d98c6a906e7431b54a985dba33a505944aa17ec463259"
+    },
+    {
+      "path": "src/technical_analysis/__init__.py.pre_035_20261210_193657",
+      "size": 1145,
+      "sha256": "439732e67ed7ab50d4914946ebc03f5bbbf28f09ee6d8480136dc69ebf28af83"
+    },
+    {
+      "path": "src/technical_analysis/__init__.py.pre_036_20261210_194100",
+      "size": 1529,
+      "sha256": "19b242bebf706546b7ddc5060d590b83d8c5b3064084b1369f73f344f3d857a4"
+    },
+    {
+      "path": "src/technical_analysis/cli.py",
+      "size": 787,
+      "sha256": "a74d3206cde22215bb82d1045d856ca7139cd636bc3013fa8d570d62565c7181"
+    },
+    {
+      "path": "src/technical_analysis/engine.py",
+      "size": 105172,
+      "sha256": "783bbf31ea93a82db6d5633f7d0937529a8227d90911718608757487441fe332"
+    },
+    {
+      "path": "src/technical_analysis/engine.py.pre_032_20261210_174813",
+      "size": 15892,
+      "sha256": "7e40c3a8e0257e0604329d144720566edb375ec2bdd609bf8e3a36bd2831c344"
+    },
+    {
+      "path": "src/technical_analysis/engine.py.pre_033_20261210_180114",
+      "size": 30027,
+      "sha256": "0372f085ad45a20f5d8ca5ac382e00987d39b6b9ef55666cbc595a0c53079db3"
+    },
+    {
+      "path": "src/technical_analysis/engine.py.pre_034_20261210_192613",
+      "size": 46281,
+      "sha256": "6b4a886ebf6cf20467b34c24069425aefb2c90630bb1f04d8feefc3b1bd7b90d"
+    },
+    {
+      "path": "src/technical_analysis/engine.py.pre_035_20261210_193657",
+      "size": 56869,
+      "sha256": "db71cf82eaed2fa637f09d6ed8ddad3ba7949590e8294fd93c983998d70593c1"
+    },
+    {
+      "path": "src/technical_analysis/engine.py.pre_036_20261210_194100",
+      "size": 65711,
+      "sha256": "d8b92d3f1ec75b5a307ed4c85496313cc8d61d4a4e2ef9d164adc840a6a44f32"
+    },
+    {
+      "path": "src/technical_analysis/engine.py.pre_036_marker_fix_20261210_194204",
+      "size": 76172,
+      "sha256": "a51922af0e9d9dcbad2444f72bb7227ff408f26788b791f99dc36eb942ab1136"
+    },
+    {
+      "path": "src/technical_analysis/service.py",
+      "size": 3117,
+      "sha256": "89fda5b90ce56e512aeaae8d93ba9039a559e9227332ac28e11bc5ce7687e8ad"
+    },
+    {
+      "path": "src/valuation/__init__.py",
+      "size": 643,
+      "sha256": "22674f769908c69af478b4113647aae243d36bd6a71f6c04f75c0bef0e4be50d"
+    },
+    {
+      "path": "src/valuation/__init__.py.pre_05_20261210_195838",
+      "size": 111,
+      "sha256": "b87a9c0dfaed43c4def35fe077142a38333ecd02d2b2965508523147f84489ea"
+    },
+    {
+      "path": "src/valuation/engine.py",
+      "size": 48195,
+      "sha256": "2e6c51280eef383136c724fdb136705f751b264c3e84307667762bfc5a704af9"
+    },
+    {
+      "path": "src/valuation/engine.py.pre_05_20261210_195838",
+      "size": 3204,
+      "sha256": "475dbe4a6cbfc12b132a1f108223bbc675f81e131c6bdad363fe2ce7c23ee0e6"
+    },
+    {
+      "path": "src/valuation/engine.py.pre_05_floatfix_20261210_200227",
+      "size": 23713,
+      "sha256": "31b05424e598509b2e03f92eceaad5cf022a455db0aff2de2e7a16f1a2f46aec"
+    },
+    {
+      "path": "tests/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/test_code47_codal_extraction.py",
+      "size": 3256,
+      "sha256": "44f4d8229171e393bbf20d436c1ec7156f3f74da7521d9845c647109f26c5760"
+    },
+    {
+      "path": "tests/test_core.py",
+      "size": 2433,
+      "sha256": "32c000820266309d9e00a263a1af3ad0e92db30416734ba35d558533e70b5e4e"
+    },
+    {
+      "path": "tests/test_data.py",
+      "size": 4593,
+      "sha256": "df4b5be288e6b20ad51b6823b99efb0580e421bb7e47973e42a26804a84e1e25"
+    },
+    {
+      "path": "tests/test_finance_bundle.py",
+      "size": 11426,
+      "sha256": "62f95a88109df948e9a451dfedf2a8d3768c5d26c05aaee6d3ce15246a670de5"
+    },
+    {
+      "path": "tests/test_finance_bundle.py.pre_04_20261210_195524",
+      "size": 3223,
+      "sha256": "759bee410a16b79ab808e05b68da141bb3ec7c322ad8fcf44f35044577661ab7"
+    },
+    {
+      "path": "tests/test_finance_bundle.py.pre_05_20261210_195838",
+      "size": 7056,
+      "sha256": "2949344a9e4484c81930ccfdd6a50897741d979e43b7793f40cf98635a458b03"
+    },
+    {
+      "path": "tests/test_indicators.py",
+      "size": 2600,
+      "sha256": "e9742cda1909e123f0f08e04b868f618e6aa88bcc6206dd0f8fc9dbe1830db3c"
+    },
+    {
+      "path": "tests/test_indicators_advanced.py",
+      "size": 4764,
+      "sha256": "7c8cff4f429a48458b0798800d6dd652f984f5bec1dec71e60731f794dd6e423"
+    },
+    {
+      "path": "tests/test_instrument_identity.py",
+      "size": 3288,
+      "sha256": "9edc5aff07bf1c8b63cbb1f855188773c8a585149a185aa5ee2220a1201f4946"
+    },
+    {
+      "path": "tests/test_market_calculation.py",
+      "size": 1488,
+      "sha256": "305c129d235121615b77854f3045575764e07e751106b8dd96b157569099f87a"
+    },
+    {
+      "path": "tests/test_market_data_contracts.py",
+      "size": 4156,
+      "sha256": "40e55fdcdb0946accd26cc20bb1b287c7e7397178e81765fcae87cec7d0670fb"
+    },
+    {
+      "path": "tests/test_market_intelligence.py",
+      "size": 5976,
+      "sha256": "969b62821934592707a76af87520eaa26c80c4e86abcc626bc4743aa11c4a2f0"
+    },
+    {
+      "path": "tests/test_mother_execution.py",
+      "size": 2704,
+      "sha256": "30db8ee0bb1cb8b4e24bc635b5a362b2704a519630ab491c12a653e649c2a349"
+    },
+    {
+      "path": "tests/test_phase11_15.py",
+      "size": 2614,
+      "sha256": "1b125407aab9234cc747dcc24aef9d1fe67df8ef744e12bdc03aca1540038993"
+    },
+    {
+      "path": "tests/test_phase16_19.py",
+      "size": 1609,
+      "sha256": "66a7d8011676adb86e26072a3b2599842e7b47cb2616bf2cd2ac1b043c04884b"
+    },
+    {
+      "path": "tests/test_quant_ai_sentiment.py",
+      "size": 3266,
+      "sha256": "085c968057b720a0dceae660cc0051eb7135c0b6a86cae44b37e76c10f9829b8"
+    },
+    {
+      "path": "tests/test_stage01_02_runtime.py",
+      "size": 2825,
+      "sha256": "dd5d6ec3844c82fd49025c22cf1eb3a54367101bc84b77f7bd5437779a88b4fb"
+    },
+    {
+      "path": "tests/test_technical_analysis.py",
+      "size": 16004,
+      "sha256": "a7c5b4013896abd01c7c6d3c673b5cde9f14a1e61cc011fd8c20e3253b2c04a8"
+    },
+    {
+      "path": "tests/test_technical_analysis.py.pre_032_20261210_174813",
+      "size": 2181,
+      "sha256": "d6641bc49cb54ade87e70c8481302616ce877712ac8bdafcac9e6dd31f07d396"
+    },
+    {
+      "path": "tests/test_technical_analysis.py.pre_033_20261210_180114",
+      "size": 4308,
+      "sha256": "db494b16a5a32b94e4c8e2776cf71112a701ba75e6177d7e2481345403ba4a9b"
+    },
+    {
+      "path": "tests/test_technical_analysis.py.pre_034_20261210_192613",
+      "size": 7172,
+      "sha256": "11152c182f81b14b8ad286571e004f122d39d4a9a6578a632746689b6a8b0c8d"
+    },
+    {
+      "path": "tests/test_technical_analysis.py.pre_035_20261210_193657",
+      "size": 9762,
+      "sha256": "e6cb78e24928f63b982693596471cffc69403ff217e4fc6ebc6be6b2092da94b"
+    },
+    {
+      "path": "tests/test_technical_analysis.py.pre_036_20261210_194100",
+      "size": 12967,
+      "sha256": "844257eabba4f2eba46f6cd730191514d02577b38ed0f0856cc961200ea6d86a"
+    }
+  ],
+  "skipped": [
+    {
+      "path": ".env.example",
+      "reason": "sensitive_name"
+    }
+  ],
+  "databases": [
+    {
+      "path": "database/behzad_ai.sqlite3",
+      "integrity": "ok",
+      "tables": [
+        "app_metadata",
+        "audit_log",
+        "codal_extracted_statement_rows",
+        "codal_extracted_statements",
+        "company_documents",
+        "company_identity_registry",
+        "data_contract_audits",
+        "data_quality_issues",
+        "data_sources",
+        "financial_research_artifacts",
+        "identity_resolution_audit",
+        "indicator_calculation_runs",
+        "indicator_definitions",
+        "indicator_value_outputs",
+        "indicator_values",
+        "ingestion_runs",
+        "instrument_company_links",
+        "instrument_identity_aliases",
+        "instrument_identity_registry",
+        "instruments",
+        "market_data_batches",
+        "market_data_contract_audit_log",
+        "market_data_contract_records",
+        "market_data_quality_issues",
+        "market_data_records",
+        "market_data_source_registry",
+        "market_data_source_status",
+        "market_intelligence_artifacts",
+        "market_observations",
+        "mother_indicator_execution_registry",
+        "mother_indicator_references",
+        "mother_indicator_specs",
+        "quant_ai_sentiment_artifacts",
+        "schema_migrations",
+        "source_checkpoints",
+        "sqlite_sequence",
+        "technical_analysis_runs"
+      ],
+      "migrations": [
+        [
+          "0001_core.sql",
+          "bd510e9f64ba5b11422eea8e45197509aa7cc027676b2802d6ed6ea88bdabdf6",
+          "2026-12-09T21:18:50.666690+00:00"
+        ],
+        [
+          "0002_market_data.sql",
+          "01f12de8f9100b7b94ad0c0eb670ae1b272fca950258750d5af8c2ab0e109798",
+          "2026-12-09T21:28:39.418455+00:00"
+        ],
+        [
+          "0003_indicators.sql",
+          "7ea31d5f7a02bdba9bf96129627a25799b1bc1dcfd4479b1bde600a7ebef934c",
+          "2026-12-09T21:33:39.920121+00:00"
+        ],
+        [
+          "0004_technical_analysis.sql",
+          "65e75a32710b1096f34cc5a6d3ac0c852b34809659306cbdc6bf4a623afc8430",
+          "2026-12-09T21:44:53.756060+00:00"
+        ],
+        [
+          "0005_fundamental_valuation_macro.sql",
+          "3e5abfa6be6d7ae9a72554fcd784506863fdaef544bdba0c93414180b8641a59",
+          "2026-12-09T21:48:45.713922+00:00"
+        ],
+        [
+          "0006_quant_ai_sentiment.sql",
+          "a7e8f0e95eb8ebf5d09f7e4d514fc4f3bf9d576bc584665445fea8fd8f02098f",
+          "2026-12-09T22:13:34.207109+00:00"
+        ],
+        [
+          "0007_market_industry_events.sql",
+          "13c09c408d11f1370db54f7b442c36e1532dd5658e1e7750b5a2f7101c3451c7",
+          "2026-12-10T03:54:11.334053+00:00"
+        ],
+        [
+          "0008_named_indicator_outputs.sql",
+          "582e95666a7eb6e604b78fc899284e687bad7e6790ce0ecb3a67817b65cd10e9",
+          "2026-12-10T10:04:22.217021+00:00"
+        ],
+        [
+          "0009_stage01_02_reference_and_data_contracts.sql",
+          "0cd9fb79cf294641c63b0364a821fb5e1fcfefe06d480e2ac43bda14b0a73d66",
+          "2026-12-11T05:24:57.335299+00:00"
+        ],
+        [
+          "0010_codal_structured_extraction.sql",
+          "945e871e9a85cb0ded42eb9d26504929fa4f55c4e0816e5572e2041427d01650",
+          "2026-12-11T07:20:47.899836+00:00"
+        ]
+      ]
+    },
+    {
+      "path": "database/backups/behzad_ai_20261210T035410Z.sqlite3",
+      "integrity": "ok",
+      "tables": [
+        "app_metadata",
+        "audit_log",
+        "company_documents",
+        "data_quality_issues",
+        "data_sources",
+        "financial_research_artifacts",
+        "indicator_definitions",
+        "indicator_values",
+        "ingestion_runs",
+        "instruments",
+        "market_observations",
+        "quant_ai_sentiment_artifacts",
+        "schema_migrations",
+        "source_checkpoints",
+        "sqlite_sequence",
+        "technical_analysis_runs"
+      ],
+      "migrations": [
+        [
+          "0001_core.sql",
+          "bd510e9f64ba5b11422eea8e45197509aa7cc027676b2802d6ed6ea88bdabdf6",
+          "2026-12-09T21:18:50.666690+00:00"
+        ],
+        [
+          "0002_market_data.sql",
+          "01f12de8f9100b7b94ad0c0eb670ae1b272fca950258750d5af8c2ab0e109798",
+          "2026-12-09T21:28:39.418455+00:00"
+        ],
+        [
+          "0003_indicators.sql",
+          "7ea31d5f7a02bdba9bf96129627a25799b1bc1dcfd4479b1bde600a7ebef934c",
+          "2026-12-09T21:33:39.920121+00:00"
+        ],
+        [
+          "0004_technical_analysis.sql",
+          "65e75a32710b1096f34cc5a6d3ac0c852b34809659306cbdc6bf4a623afc8430",
+          "2026-12-09T21:44:53.756060+00:00"
+        ],
+        [
+          "0005_fundamental_valuation_macro.sql",
+          "3e5abfa6be6d7ae9a72554fcd784506863fdaef544bdba0c93414180b8641a59",
+          "2026-12-09T21:48:45.713922+00:00"
+        ],
+        [
+          "0006_quant_ai_sentiment.sql",
+          "a7e8f0e95eb8ebf5d09f7e4d514fc4f3bf9d576bc584665445fea8fd8f02098f",
+          "2026-12-09T22:13:34.207109+00:00"
+        ]
+      ]
+    },
+    {
+      "path": "database/backups/phase02_catalog_reconcile_20261210_164348.sqlite3",
+      "integrity": "ok",
+      "tables": [
+        "app_metadata",
+        "audit_log",
+        "company_documents",
+        "data_quality_issues",
+        "data_sources",
+        "financial_research_artifacts",
+        "indicator_definitions",
+        "indicator_value_outputs",
+        "indicator_values",
+        "ingestion_runs",
+        "instruments",
+        "market_intelligence_artifacts",
+        "market_observations",
+        "quant_ai_sentiment_artifacts",
+        "schema_migrations",
+        "source_checkpoints",
+        "sqlite_sequence",
+        "technical_analysis_runs"
+      ],
+      "migrations": [
+        [
+          "0001_core.sql",
+          "bd510e9f64ba5b11422eea8e45197509aa7cc027676b2802d6ed6ea88bdabdf6",
+          "2026-12-09T21:18:50.666690+00:00"
+        ],
+        [
+          "0002_market_data.sql",
+          "01f12de8f9100b7b94ad0c0eb670ae1b272fca950258750d5af8c2ab0e109798",
+          "2026-12-09T21:28:39.418455+00:00"
+        ],
+        [
+          "0003_indicators.sql",
+          "7ea31d5f7a02bdba9bf96129627a25799b1bc1dcfd4479b1bde600a7ebef934c",
+          "2026-12-09T21:33:39.920121+00:00"
+        ],
+        [
+          "0004_technical_analysis.sql",
+          "65e75a32710b1096f34cc5a6d3ac0c852b34809659306cbdc6bf4a623afc8430",
+          "2026-12-09T21:44:53.756060+00:00"
+        ],
+        [
+          "0005_fundamental_valuation_macro.sql",
+          "3e5abfa6be6d7ae9a72554fcd784506863fdaef544bdba0c93414180b8641a59",
+          "2026-12-09T21:48:45.713922+00:00"
+        ],
+        [
+          "0006_quant_ai_sentiment.sql",
+          "a7e8f0e95eb8ebf5d09f7e4d514fc4f3bf9d576bc584665445fea8fd8f02098f",
+          "2026-12-09T22:13:34.207109+00:00"
+        ],
+        [
+          "0007_market_industry_events.sql",
+          "13c09c408d11f1370db54f7b442c36e1532dd5658e1e7750b5a2f7101c3451c7",
+          "2026-12-10T03:54:11.334053+00:00"
+        ],
+        [
+          "0008_named_indicator_outputs.sql",
+          "582e95666a7eb6e604b78fc899284e687bad7e6790ce0ecb3a67817b65cd10e9",
+          "2026-12-10T10:04:22.217021+00:00"
+        ]
+      ]
+    },
+    {
+      "path": "database/backups/behzad_ai_20261211T072047Z.sqlite3",
+      "integrity": "ok",
+      "tables": [
+        "app_metadata",
+        "audit_log",
+        "codal_extracted_statement_rows",
+        "codal_extracted_statements",
+        "company_documents",
+        "company_identity_registry",
+        "data_contract_audits",
+        "data_quality_issues",
+        "data_sources",
+        "financial_research_artifacts",
+        "identity_resolution_audit",
+        "indicator_calculation_runs",
+        "indicator_definitions",
+        "indicator_value_outputs",
+        "indicator_values",
+        "ingestion_runs",
+        "instrument_company_links",
+        "instrument_identity_aliases",
+        "instrument_identity_registry",
+        "instruments",
+        "market_data_batches",
+        "market_data_contract_audit_log",
+        "market_data_contract_records",
+        "market_data_quality_issues",
+        "market_data_records",
+        "market_data_source_registry",
+        "market_data_source_status",
+        "market_intelligence_artifacts",
+        "market_observations",
+        "mother_indicator_execution_registry",
+        "mother_indicator_references",
+        "mother_indicator_specs",
+        "quant_ai_sentiment_artifacts",
+        "schema_migrations",
+        "source_checkpoints",
+        "sqlite_sequence",
+        "technical_analysis_runs"
+      ],
+      "migrations": [
+        [
+          "0001_core.sql",
+          "bd510e9f64ba5b11422eea8e45197509aa7cc027676b2802d6ed6ea88bdabdf6",
+          "2026-12-09T21:18:50.666690+00:00"
+        ],
+        [
+          "0002_market_data.sql",
+          "01f12de8f9100b7b94ad0c0eb670ae1b272fca950258750d5af8c2ab0e109798",
+          "2026-12-09T21:28:39.418455+00:00"
+        ],
+        [
+          "0003_indicators.sql",
+          "7ea31d5f7a02bdba9bf96129627a25799b1bc1dcfd4479b1bde600a7ebef934c",
+          "2026-12-09T21:33:39.920121+00:00"
+        ],
+        [
+          "0004_technical_analysis.sql",
+          "65e75a32710b1096f34cc5a6d3ac0c852b34809659306cbdc6bf4a623afc8430",
+          "2026-12-09T21:44:53.756060+00:00"
+        ],
+        [
+          "0005_fundamental_valuation_macro.sql",
+          "3e5abfa6be6d7ae9a72554fcd784506863fdaef544bdba0c93414180b8641a59",
+          "2026-12-09T21:48:45.713922+00:00"
+        ],
+        [
+          "0006_quant_ai_sentiment.sql",
+          "a7e8f0e95eb8ebf5d09f7e4d514fc4f3bf9d576bc584665445fea8fd8f02098f",
+          "2026-12-09T22:13:34.207109+00:00"
+        ],
+        [
+          "0007_market_industry_events.sql",
+          "13c09c408d11f1370db54f7b442c36e1532dd5658e1e7750b5a2f7101c3451c7",
+          "2026-12-10T03:54:11.334053+00:00"
+        ],
+        [
+          "0008_named_indicator_outputs.sql",
+          "582e95666a7eb6e604b78fc899284e687bad7e6790ce0ecb3a67817b65cd10e9",
+          "2026-12-10T10:04:22.217021+00:00"
+        ],
+        [
+          "0009_stage01_02_reference_and_data_contracts.sql",
+          "0cd9fb79cf294641c63b0364a821fb5e1fcfefe06d480e2ac43bda14b0a73d66",
+          "2026-12-11T05:24:57.335299+00:00"
+        ]
+      ]
+    },
+    {
+      "path": "database/backups/pre_apply_migration_0009_20261211_085456/behzad_ai.sqlite3",
+      "integrity": "ok",
+      "tables": [
+        "app_metadata",
+        "audit_log",
+        "company_documents",
+        "data_quality_issues",
+        "data_sources",
+        "financial_research_artifacts",
+        "indicator_definitions",
+        "indicator_value_outputs",
+        "indicator_values",
+        "ingestion_runs",
+        "instruments",
+        "market_intelligence_artifacts",
+        "market_observations",
+        "quant_ai_sentiment_artifacts",
+        "schema_migrations",
+        "source_checkpoints",
+        "sqlite_sequence",
+        "technical_analysis_runs"
+      ],
+      "migrations": [
+        [
+          "0001_core.sql",
+          "bd510e9f64ba5b11422eea8e45197509aa7cc027676b2802d6ed6ea88bdabdf6",
+          "2026-12-09T21:18:50.666690+00:00"
+        ],
+        [
+          "0002_market_data.sql",
+          "01f12de8f9100b7b94ad0c0eb670ae1b272fca950258750d5af8c2ab0e109798",
+          "2026-12-09T21:28:39.418455+00:00"
+        ],
+        [
+          "0003_indicators.sql",
+          "7ea31d5f7a02bdba9bf96129627a25799b1bc1dcfd4479b1bde600a7ebef934c",
+          "2026-12-09T21:33:39.920121+00:00"
+        ],
+        [
+          "0004_technical_analysis.sql",
+          "65e75a32710b1096f34cc5a6d3ac0c852b34809659306cbdc6bf4a623afc8430",
+          "2026-12-09T21:44:53.756060+00:00"
+        ],
+        [
+          "0005_fundamental_valuation_macro.sql",
+          "3e5abfa6be6d7ae9a72554fcd784506863fdaef544bdba0c93414180b8641a59",
+          "2026-12-09T21:48:45.713922+00:00"
+        ],
+        [
+          "0006_quant_ai_sentiment.sql",
+          "a7e8f0e95eb8ebf5d09f7e4d514fc4f3bf9d576bc584665445fea8fd8f02098f",
+          "2026-12-09T22:13:34.207109+00:00"
+        ],
+        [
+          "0007_market_industry_events.sql",
+          "13c09c408d11f1370db54f7b442c36e1532dd5658e1e7750b5a2f7101c3451c7",
+          "2026-12-10T03:54:11.334053+00:00"
+        ],
+        [
+          "0008_named_indicator_outputs.sql",
+          "582e95666a7eb6e604b78fc899284e687bad7e6790ce0ecb3a67817b65cd10e9",
+          "2026-12-10T10:04:22.217021+00:00"
+        ]
+      ]
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/behzad_ai.sqlite3",
+      "integrity": "ok",
+      "tables": [
+        "app_metadata",
+        "audit_log",
+        "company_documents",
+        "data_contract_audits",
+        "data_quality_issues",
+        "data_sources",
+        "financial_research_artifacts",
+        "indicator_definitions",
+        "indicator_value_outputs",
+        "indicator_values",
+        "ingestion_runs",
+        "instruments",
+        "market_intelligence_artifacts",
+        "market_observations",
+        "mother_indicator_references",
+        "quant_ai_sentiment_artifacts",
+        "schema_migrations",
+        "source_checkpoints",
+        "sqlite_sequence",
+        "technical_analysis_runs"
+      ],
+      "migrations": [
+        [
+          "0001_core.sql",
+          "bd510e9f64ba5b11422eea8e45197509aa7cc027676b2802d6ed6ea88bdabdf6",
+          "2026-12-09T21:18:50.666690+00:00"
+        ],
+        [
+          "0002_market_data.sql",
+          "01f12de8f9100b7b94ad0c0eb670ae1b272fca950258750d5af8c2ab0e109798",
+          "2026-12-09T21:28:39.418455+00:00"
+        ],
+        [
+          "0003_indicators.sql",
+          "7ea31d5f7a02bdba9bf96129627a25799b1bc1dcfd4479b1bde600a7ebef934c",
+          "2026-12-09T21:33:39.920121+00:00"
+        ],
+        [
+          "0004_technical_analysis.sql",
+          "65e75a32710b1096f34cc5a6d3ac0c852b34809659306cbdc6bf4a623afc8430",
+          "2026-12-09T21:44:53.756060+00:00"
+        ],
+        [
+          "0005_fundamental_valuation_macro.sql",
+          "3e5abfa6be6d7ae9a72554fcd784506863fdaef544bdba0c93414180b8641a59",
+          "2026-12-09T21:48:45.713922+00:00"
+        ],
+        [
+          "0006_quant_ai_sentiment.sql",
+          "a7e8f0e95eb8ebf5d09f7e4d514fc4f3bf9d576bc584665445fea8fd8f02098f",
+          "2026-12-09T22:13:34.207109+00:00"
+        ],
+        [
+          "0007_market_industry_events.sql",
+          "13c09c408d11f1370db54f7b442c36e1532dd5658e1e7750b5a2f7101c3451c7",
+          "2026-12-10T03:54:11.334053+00:00"
+        ],
+        [
+          "0008_named_indicator_outputs.sql",
+          "582e95666a7eb6e604b78fc899284e687bad7e6790ce0ecb3a67817b65cd10e9",
+          "2026-12-10T10:04:22.217021+00:00"
+        ],
+        [
+          "0009_stage01_02_reference_and_data_contracts.sql",
+          "0cd9fb79cf294641c63b0364a821fb5e1fcfefe06d480e2ac43bda14b0a73d66",
+          "2026-12-11T05:24:57.335299+00:00"
+        ]
+      ]
+    },
+    {
+      "path": "database/backups/pre_data_contracts_20261211_091338/behzad_ai.sqlite3",
+      "integrity": "ok",
+      "tables": [
+        "app_metadata",
+        "audit_log",
+        "company_documents",
+        "data_contract_audits",
+        "data_quality_issues",
+        "data_sources",
+        "financial_research_artifacts",
+        "indicator_calculation_runs",
+        "indicator_definitions",
+        "indicator_value_outputs",
+        "indicator_values",
+        "ingestion_runs",
+        "instruments",
+        "market_data_batches",
+        "market_data_quality_issues",
+        "market_data_records",
+        "market_data_source_status",
+        "market_intelligence_artifacts",
+        "market_observations",
+        "mother_indicator_references",
+        "mother_indicator_specs",
+        "quant_ai_sentiment_artifacts",
+        "schema_migrations",
+        "source_checkpoints",
+        "sqlite_sequence",
+        "technical_analysis_runs"
+      ],
+      "migrations": [
+        [
+          "0001_core.sql",
+          "bd510e9f64ba5b11422eea8e45197509aa7cc027676b2802d6ed6ea88bdabdf6",
+          "2026-12-09T21:18:50.666690+00:00"
+        ],
+        [
+          "0002_market_data.sql",
+          "01f12de8f9100b7b94ad0c0eb670ae1b272fca950258750d5af8c2ab0e109798",
+          "2026-12-09T21:28:39.418455+00:00"
+        ],
+        [
+          "0003_indicators.sql",
+          "7ea31d5f7a02bdba9bf96129627a25799b1bc1dcfd4479b1bde600a7ebef934c",
+          "2026-12-09T21:33:39.920121+00:00"
+        ],
+        [
+          "0004_technical_analysis.sql",
+          "65e75a32710b1096f34cc5a6d3ac0c852b34809659306cbdc6bf4a623afc8430",
+          "2026-12-09T21:44:53.756060+00:00"
+        ],
+        [
+          "0005_fundamental_valuation_macro.sql",
+          "3e5abfa6be6d7ae9a72554fcd784506863fdaef544bdba0c93414180b8641a59",
+          "2026-12-09T21:48:45.713922+00:00"
+        ],
+        [
+          "0006_quant_ai_sentiment.sql",
+          "a7e8f0e95eb8ebf5d09f7e4d514fc4f3bf9d576bc584665445fea8fd8f02098f",
+          "2026-12-09T22:13:34.207109+00:00"
+        ],
+        [
+          "0007_market_industry_events.sql",
+          "13c09c408d11f1370db54f7b442c36e1532dd5658e1e7750b5a2f7101c3451c7",
+          "2026-12-10T03:54:11.334053+00:00"
+        ],
+        [
+          "0008_named_indicator_outputs.sql",
+          "582e95666a7eb6e604b78fc899284e687bad7e6790ce0ecb3a67817b65cd10e9",
+          "2026-12-10T10:04:22.217021+00:00"
+        ],
+        [
+          "0009_stage01_02_reference_and_data_contracts.sql",
+          "0cd9fb79cf294641c63b0364a821fb5e1fcfefe06d480e2ac43bda14b0a73d66",
+          "2026-12-11T05:24:57.335299+00:00"
+        ]
+      ]
+    },
+    {
+      "path": "database/backups/pre_data_contracts_20261211_091450/behzad_ai.sqlite3",
+      "integrity": "ok",
+      "tables": [
+        "app_metadata",
+        "audit_log",
+        "company_documents",
+        "data_contract_audits",
+        "data_quality_issues",
+        "data_sources",
+        "financial_research_artifacts",
+        "indicator_calculation_runs",
+        "indicator_definitions",
+        "indicator_value_outputs",
+        "indicator_values",
+        "ingestion_runs",
+        "instruments",
+        "market_data_batches",
+        "market_data_contract_audit_log",
+        "market_data_contract_records",
+        "market_data_quality_issues",
+        "market_data_records",
+        "market_data_source_registry",
+        "market_data_source_status",
+        "market_intelligence_artifacts",
+        "market_observations",
+        "mother_indicator_references",
+        "mother_indicator_specs",
+        "quant_ai_sentiment_artifacts",
+        "schema_migrations",
+        "source_checkpoints",
+        "sqlite_sequence",
+        "technical_analysis_runs"
+      ],
+      "migrations": [
+        [
+          "0001_core.sql",
+          "bd510e9f64ba5b11422eea8e45197509aa7cc027676b2802d6ed6ea88bdabdf6",
+          "2026-12-09T21:18:50.666690+00:00"
+        ],
+        [
+          "0002_market_data.sql",
+          "01f12de8f9100b7b94ad0c0eb670ae1b272fca950258750d5af8c2ab0e109798",
+          "2026-12-09T21:28:39.418455+00:00"
+        ],
+        [
+          "0003_indicators.sql",
+          "7ea31d5f7a02bdba9bf96129627a25799b1bc1dcfd4479b1bde600a7ebef934c",
+          "2026-12-09T21:33:39.920121+00:00"
+        ],
+        [
+          "0004_technical_analysis.sql",
+          "65e75a32710b1096f34cc5a6d3ac0c852b34809659306cbdc6bf4a623afc8430",
+          "2026-12-09T21:44:53.756060+00:00"
+        ],
+        [
+          "0005_fundamental_valuation_macro.sql",
+          "3e5abfa6be6d7ae9a72554fcd784506863fdaef544bdba0c93414180b8641a59",
+          "2026-12-09T21:48:45.713922+00:00"
+        ],
+        [
+          "0006_quant_ai_sentiment.sql",
+          "a7e8f0e95eb8ebf5d09f7e4d514fc4f3bf9d576bc584665445fea8fd8f02098f",
+          "2026-12-09T22:13:34.207109+00:00"
+        ],
+        [
+          "0007_market_industry_events.sql",
+          "13c09c408d11f1370db54f7b442c36e1532dd5658e1e7750b5a2f7101c3451c7",
+          "2026-12-10T03:54:11.334053+00:00"
+        ],
+        [
+          "0008_named_indicator_outputs.sql",
+          "582e95666a7eb6e604b78fc899284e687bad7e6790ce0ecb3a67817b65cd10e9",
+          "2026-12-10T10:04:22.217021+00:00"
+        ],
+        [
+          "0009_stage01_02_reference_and_data_contracts.sql",
+          "0cd9fb79cf294641c63b0364a821fb5e1fcfefe06d480e2ac43bda14b0a73d66",
+          "2026-12-11T05:24:57.335299+00:00"
+        ]
+      ]
+    },
+    {
+      "path": "database/backups/pre_data_contracts_20261211_092015/behzad_ai.sqlite3",
+      "integrity": "ok",
+      "tables": [
+        "app_metadata",
+        "audit_log",
+        "company_documents",
+        "data_contract_audits",
+        "data_quality_issues",
+        "data_sources",
+        "financial_research_artifacts",
+        "indicator_calculation_runs",
+        "indicator_definitions",
+        "indicator_value_outputs",
+        "indicator_values",
+        "ingestion_runs",
+        "instruments",
+        "market_data_batches",
+        "market_data_contract_audit_log",
+        "market_data_contract_records",
+        "market_data_quality_issues",
+        "market_data_records",
+        "market_data_source_registry",
+        "market_data_source_status",
+        "market_intelligence_artifacts",
+        "market_observations",
+        "mother_indicator_references",
+        "mother_indicator_specs",
+        "quant_ai_sentiment_artifacts",
+        "schema_migrations",
+        "source_checkpoints",
+        "sqlite_sequence",
+        "technical_analysis_runs"
+      ],
+      "migrations": [
+        [
+          "0001_core.sql",
+          "bd510e9f64ba5b11422eea8e45197509aa7cc027676b2802d6ed6ea88bdabdf6",
+          "2026-12-09T21:18:50.666690+00:00"
+        ],
+        [
+          "0002_market_data.sql",
+          "01f12de8f9100b7b94ad0c0eb670ae1b272fca950258750d5af8c2ab0e109798",
+          "2026-12-09T21:28:39.418455+00:00"
+        ],
+        [
+          "0003_indicators.sql",
+          "7ea31d5f7a02bdba9bf96129627a25799b1bc1dcfd4479b1bde600a7ebef934c",
+          "2026-12-09T21:33:39.920121+00:00"
+        ],
+        [
+          "0004_technical_analysis.sql",
+          "65e75a32710b1096f34cc5a6d3ac0c852b34809659306cbdc6bf4a623afc8430",
+          "2026-12-09T21:44:53.756060+00:00"
+        ],
+        [
+          "0005_fundamental_valuation_macro.sql",
+          "3e5abfa6be6d7ae9a72554fcd784506863fdaef544bdba0c93414180b8641a59",
+          "2026-12-09T21:48:45.713922+00:00"
+        ],
+        [
+          "0006_quant_ai_sentiment.sql",
+          "a7e8f0e95eb8ebf5d09f7e4d514fc4f3bf9d576bc584665445fea8fd8f02098f",
+          "2026-12-09T22:13:34.207109+00:00"
+        ],
+        [
+          "0007_market_industry_events.sql",
+          "13c09c408d11f1370db54f7b442c36e1532dd5658e1e7750b5a2f7101c3451c7",
+          "2026-12-10T03:54:11.334053+00:00"
+        ],
+        [
+          "0008_named_indicator_outputs.sql",
+          "582e95666a7eb6e604b78fc899284e687bad7e6790ce0ecb3a67817b65cd10e9",
+          "2026-12-10T10:04:22.217021+00:00"
+        ],
+        [
+          "0009_stage01_02_reference_and_data_contracts.sql",
+          "0cd9fb79cf294641c63b0364a821fb5e1fcfefe06d480e2ac43bda14b0a73d66",
+          "2026-12-11T05:24:57.335299+00:00"
+        ]
+      ]
+    },
+    {
+      "path": "database/backups/pre_instrument_identity_20261211_092225/behzad_ai.sqlite3",
+      "integrity": "ok",
+      "tables": [
+        "app_metadata",
+        "audit_log",
+        "company_documents",
+        "data_contract_audits",
+        "data_quality_issues",
+        "data_sources",
+        "financial_research_artifacts",
+        "indicator_calculation_runs",
+        "indicator_definitions",
+        "indicator_value_outputs",
+        "indicator_values",
+        "ingestion_runs",
+        "instruments",
+        "market_data_batches",
+        "market_data_contract_audit_log",
+        "market_data_contract_records",
+        "market_data_quality_issues",
+        "market_data_records",
+        "market_data_source_registry",
+        "market_data_source_status",
+        "market_intelligence_artifacts",
+        "market_observations",
+        "mother_indicator_references",
+        "mother_indicator_specs",
+        "quant_ai_sentiment_artifacts",
+        "schema_migrations",
+        "source_checkpoints",
+        "sqlite_sequence",
+        "technical_analysis_runs"
+      ],
+      "migrations": [
+        [
+          "0001_core.sql",
+          "bd510e9f64ba5b11422eea8e45197509aa7cc027676b2802d6ed6ea88bdabdf6",
+          "2026-12-09T21:18:50.666690+00:00"
+        ],
+        [
+          "0002_market_data.sql",
+          "01f12de8f9100b7b94ad0c0eb670ae1b272fca950258750d5af8c2ab0e109798",
+          "2026-12-09T21:28:39.418455+00:00"
+        ],
+        [
+          "0003_indicators.sql",
+          "7ea31d5f7a02bdba9bf96129627a25799b1bc1dcfd4479b1bde600a7ebef934c",
+          "2026-12-09T21:33:39.920121+00:00"
+        ],
+        [
+          "0004_technical_analysis.sql",
+          "65e75a32710b1096f34cc5a6d3ac0c852b34809659306cbdc6bf4a623afc8430",
+          "2026-12-09T21:44:53.756060+00:00"
+        ],
+        [
+          "0005_fundamental_valuation_macro.sql",
+          "3e5abfa6be6d7ae9a72554fcd784506863fdaef544bdba0c93414180b8641a59",
+          "2026-12-09T21:48:45.713922+00:00"
+        ],
+        [
+          "0006_quant_ai_sentiment.sql",
+          "a7e8f0e95eb8ebf5d09f7e4d514fc4f3bf9d576bc584665445fea8fd8f02098f",
+          "2026-12-09T22:13:34.207109+00:00"
+        ],
+        [
+          "0007_market_industry_events.sql",
+          "13c09c408d11f1370db54f7b442c36e1532dd5658e1e7750b5a2f7101c3451c7",
+          "2026-12-10T03:54:11.334053+00:00"
+        ],
+        [
+          "0008_named_indicator_outputs.sql",
+          "582e95666a7eb6e604b78fc899284e687bad7e6790ce0ecb3a67817b65cd10e9",
+          "2026-12-10T10:04:22.217021+00:00"
+        ],
+        [
+          "0009_stage01_02_reference_and_data_contracts.sql",
+          "0cd9fb79cf294641c63b0364a821fb5e1fcfefe06d480e2ac43bda14b0a73d66",
+          "2026-12-11T05:24:57.335299+00:00"
+        ]
+      ]
+    },
+    {
+      "path": "database/backups/pre_mother_execution_20261211_093106/behzad_ai.sqlite3",
+      "integrity": "ok",
+      "tables": [
+        "app_metadata",
+        "audit_log",
+        "company_documents",
+        "company_identity_registry",
+        "data_contract_audits",
+        "data_quality_issues",
+        "data_sources",
+        "financial_research_artifacts",
+        "identity_resolution_audit",
+        "indicator_calculation_runs",
+        "indicator_definitions",
+        "indicator_value_outputs",
+        "indicator_values",
+        "ingestion_runs",
+        "instrument_company_links",
+        "instrument_identity_aliases",
+        "instrument_identity_registry",
+        "instruments",
+        "market_data_batches",
+        "market_data_contract_audit_log",
+        "market_data_contract_records",
+        "market_data_quality_issues",
+        "market_data_records",
+        "market_data_source_registry",
+        "market_data_source_status",
+        "market_intelligence_artifacts",
+        "market_observations",
+        "mother_indicator_references",
+        "mother_indicator_specs",
+        "quant_ai_sentiment_artifacts",
+        "schema_migrations",
+        "source_checkpoints",
+        "sqlite_sequence",
+        "technical_analysis_runs"
+      ],
+      "migrations": [
+        [
+          "0001_core.sql",
+          "bd510e9f64ba5b11422eea8e45197509aa7cc027676b2802d6ed6ea88bdabdf6",
+          "2026-12-09T21:18:50.666690+00:00"
+        ],
+        [
+          "0002_market_data.sql",
+          "01f12de8f9100b7b94ad0c0eb670ae1b272fca950258750d5af8c2ab0e109798",
+          "2026-12-09T21:28:39.418455+00:00"
+        ],
+        [
+          "0003_indicators.sql",
+          "7ea31d5f7a02bdba9bf96129627a25799b1bc1dcfd4479b1bde600a7ebef934c",
+          "2026-12-09T21:33:39.920121+00:00"
+        ],
+        [
+          "0004_technical_analysis.sql",
+          "65e75a32710b1096f34cc5a6d3ac0c852b34809659306cbdc6bf4a623afc8430",
+          "2026-12-09T21:44:53.756060+00:00"
+        ],
+        [
+          "0005_fundamental_valuation_macro.sql",
+          "3e5abfa6be6d7ae9a72554fcd784506863fdaef544bdba0c93414180b8641a59",
+          "2026-12-09T21:48:45.713922+00:00"
+        ],
+        [
+          "0006_quant_ai_sentiment.sql",
+          "a7e8f0e95eb8ebf5d09f7e4d514fc4f3bf9d576bc584665445fea8fd8f02098f",
+          "2026-12-09T22:13:34.207109+00:00"
+        ],
+        [
+          "0007_market_industry_events.sql",
+          "13c09c408d11f1370db54f7b442c36e1532dd5658e1e7750b5a2f7101c3451c7",
+          "2026-12-10T03:54:11.334053+00:00"
+        ],
+        [
+          "0008_named_indicator_outputs.sql",
+          "582e95666a7eb6e604b78fc899284e687bad7e6790ce0ecb3a67817b65cd10e9",
+          "2026-12-10T10:04:22.217021+00:00"
+        ],
+        [
+          "0009_stage01_02_reference_and_data_contracts.sql",
+          "0cd9fb79cf294641c63b0364a821fb5e1fcfefe06d480e2ac43bda14b0a73d66",
+          "2026-12-11T05:24:57.335299+00:00"
+        ]
+      ]
+    },
+    {
+      "path": "database/backups/pre_code47_codal_extraction_20261211_095559/behzad_ai.sqlite3",
+      "integrity": "ok",
+      "tables": [
+        "app_metadata",
+        "audit_log",
+        "company_documents",
+        "company_identity_registry",
+        "data_contract_audits",
+        "data_quality_issues",
+        "data_sources",
+        "financial_research_artifacts",
+        "identity_resolution_audit",
+        "indicator_calculation_runs",
+        "indicator_definitions",
+        "indicator_value_outputs",
+        "indicator_values",
+        "ingestion_runs",
+        "instrument_company_links",
+        "instrument_identity_aliases",
+        "instrument_identity_registry",
+        "instruments",
+        "market_data_batches",
+        "market_data_contract_audit_log",
+        "market_data_contract_records",
+        "market_data_quality_issues",
+        "market_data_records",
+        "market_data_source_registry",
+        "market_data_source_status",
+        "market_intelligence_artifacts",
+        "market_observations",
+        "mother_indicator_execution_registry",
+        "mother_indicator_references",
+        "mother_indicator_specs",
+        "quant_ai_sentiment_artifacts",
+        "schema_migrations",
+        "source_checkpoints",
+        "sqlite_sequence",
+        "technical_analysis_runs"
+      ],
+      "migrations": [
+        [
+          "0001_core.sql",
+          "bd510e9f64ba5b11422eea8e45197509aa7cc027676b2802d6ed6ea88bdabdf6",
+          "2026-12-09T21:18:50.666690+00:00"
+        ],
+        [
+          "0002_market_data.sql",
+          "01f12de8f9100b7b94ad0c0eb670ae1b272fca950258750d5af8c2ab0e109798",
+          "2026-12-09T21:28:39.418455+00:00"
+        ],
+        [
+          "0003_indicators.sql",
+          "7ea31d5f7a02bdba9bf96129627a25799b1bc1dcfd4479b1bde600a7ebef934c",
+          "2026-12-09T21:33:39.920121+00:00"
+        ],
+        [
+          "0004_technical_analysis.sql",
+          "65e75a32710b1096f34cc5a6d3ac0c852b34809659306cbdc6bf4a623afc8430",
+          "2026-12-09T21:44:53.756060+00:00"
+        ],
+        [
+          "0005_fundamental_valuation_macro.sql",
+          "3e5abfa6be6d7ae9a72554fcd784506863fdaef544bdba0c93414180b8641a59",
+          "2026-12-09T21:48:45.713922+00:00"
+        ],
+        [
+          "0006_quant_ai_sentiment.sql",
+          "a7e8f0e95eb8ebf5d09f7e4d514fc4f3bf9d576bc584665445fea8fd8f02098f",
+          "2026-12-09T22:13:34.207109+00:00"
+        ],
+        [
+          "0007_market_industry_events.sql",
+          "13c09c408d11f1370db54f7b442c36e1532dd5658e1e7750b5a2f7101c3451c7",
+          "2026-12-10T03:54:11.334053+00:00"
+        ],
+        [
+          "0008_named_indicator_outputs.sql",
+          "582e95666a7eb6e604b78fc899284e687bad7e6790ce0ecb3a67817b65cd10e9",
+          "2026-12-10T10:04:22.217021+00:00"
+        ],
+        [
+          "0009_stage01_02_reference_and_data_contracts.sql",
+          "0cd9fb79cf294641c63b0364a821fb5e1fcfefe06d480e2ac43bda14b0a73d66",
+          "2026-12-11T05:24:57.335299+00:00"
+        ]
+      ]
+    }
+  ],
+  "git": {
+    "branch": "",
+    "commit": "",
+    "status": "",
+    "last_commit": ""
+  },
+  "test_result": {
+    "returncode": 0,
+    "stdout": "........................................................................ [ 32%]\n........................................................................ [ 64%]\n........................................................................ [ 96%]\n.........                                                                [100%]\n225 passed in 11.23s\n",
+    "stderr": ""
+  }
+}

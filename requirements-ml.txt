@@ -1,0 +1,7 @@
+# Optional workstation/server ML stack; not required for Termux core tests.
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4
+optuna>=3.6
+shap>=0.45
+psutil>=5.9

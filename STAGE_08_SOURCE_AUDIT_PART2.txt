@@ -1,0 +1,3306 @@
+==================================================
+BEHZAD_AI - STAGE 08 AUDIT PART 2
+DATE: Sun Dec 13 14:54:54 +0330 2026
+==================================================
+
+========== FILE: tests/test_stage08_ai_ecosystem.py ==========
+from src.ai_ecosystem import all_components, categories, get_component, plan_profile
+from src.ai_ecosystem.modeling import chronological_holdout, fit_optional_estimator
+import pytest
+
+def test_full_inventory_categories_and_unique_ids():
+    items=all_components()
+    assert len(categories())==18
+    assert len(items)>=170
+    assert len({x["id"] for x in items})==len(items)
+    assert any(x["name"]=="ONNX Runtime" for x in items)  # duplicates retain independent IDs
+
+def test_required_catalog_entries_present():
+    for name in ["PyTorch","XGBoost","LangGraph","Qdrant","TimesFM","SHAP","NIST AI RMF","FLUX.1","NVIDIA CUDA Toolkit"]:
+        assert get_component(name)
+
+def test_termux_profile_never_bulk_installs():
+    p=plan_profile("termux_core")
+    assert p["install"]==[] and p["automatic_install"] is False
+
+def test_linux_profiles_are_explicit_and_separate():
+    assert "transformers" in plan_profile("linux_nlp")["install"]
+    assert "torch" in plan_profile("linux_cuda")["install"]
+
+def test_chronological_split_no_shuffle():
+    x=chronological_holdout([[i] for i in range(10)],list(range(10)),.2)
+    assert x["train_indices"]==list(range(8))
+    assert x["test_indices"]==[8,9]
+    assert x["leakage_guard"] is True
+
+def test_invalid_chronological_split_rejected():
+    with pytest.raises(ValueError): chronological_holdout([1,2],[1],.2)
+
+def test_optional_estimator_contract():
+    class M:
+        def fit(self,X,y): self.v=sum(y)/len(y); return self
+        def predict(self,X): return [self.v for _ in X]
+    out=fit_optional_estimator(M(),[[1],[2]],[1,2],[[3]])
+    assert out["fit_status"]=="completed" and out["predictions"]==[1.5]
+
+========== FILE: tests/test_ml_pipeline.py ==========
+import pytest
+
+from src.quant_ai_sentiment import ml_pipeline as ml
+
+
+def test_missing_values_are_preserved_by_default():
+    result = ml.prepare_features([[1, None], [2, 4]])
+    assert result["values"] == [[1.0, None], [2.0, 4.0]]
+    assert result["missing_values_remaining"] == 1
+    assert result["missing_mask"][0] == [False, True]
+
+
+def test_imputation_fit_and_transform_are_explicit():
+    train = ml.prepare_features([[1, None], [3, 5]], missing="mean")
+    assert train["imputer"]["statistics"] == [2.0, 5.0]
+    test = ml.prepare_features([[None, 7]], missing="mean", means=train["imputer"]["statistics"])
+    assert test["values"] == [[2.0, 7.0]]
+
+
+def test_drop_rows_reports_original_indices():
+    out = ml.prepare_features([[1, 2], [None, 3], [4, 5]], missing="drop_rows")
+    assert out["row_indices"] == [0, 2]
+
+
+def test_feature_engineering_lag_and_diff():
+    out = ml.engineer_features([[2], [5]], ["close"])
+    assert out["feature_names"] == ["close", "close__lag1", "close__diff1"]
+    assert out["values"] == [[2.0, None, None], [5.0, 2.0, 3.0]]
+
+
+def test_scaler_reuses_training_statistics():
+    scaler = ml.fit_scaler([[1, 10], [3, 20]])
+    transformed = ml.transform_features([[5, 30]], scaler)
+    assert transformed[0][0] > 0
+    assert transformed[0][1] > 0
+
+
+def test_time_cv_never_shuffles_or_leaks():
+    folds = ml.time_series_cv(12, initial_train=6, test_size=2)
+    assert len(folds) == 3
+    for fold in folds:
+        assert max(fold["train_indices"]) < min(fold["test_indices"])
+
+
+def test_classification_metrics():
+    out = ml.evaluate_classification([1, 1, 0, 0], [1, 0, 0, 1])
+    assert out["accuracy"] == 0.5
+    assert out["precision"] == 0.5
+    assert out["recall"] == 0.5
+    assert out["f1"] == 0.5
+
+
+def test_regression_metrics():
+    out = ml.evaluate_regression([1, 2, 3], [1, 3, 2])
+    assert out["mae"] == pytest.approx(2/3)
+    assert out["rmse"] == pytest.approx((2/3)**0.5)
+
+
+def test_overfitting_assessment():
+    out = ml.assess_overfitting({"rmse": 1.0}, {"rmse": 1.4}, tolerance=0.2)
+    assert out["overfitting_warning"] is True
+
+
+def test_monitoring_alert():
+    out = ml.monitor_model({"f1": .9, "rmse": 1.0}, {"f1": .7, "rmse": 1.5},
+                           metric_directions={"f1": "higher", "rmse": "lower"},
+                           thresholds={"f1": .1, "rmse": .2})
+    assert out["alert_count"] == 2
+
+
+def test_reproducibility_record_has_hash():
+    record = ml.build_reproducibility_record(dataset_hash="abc", feature_names=["x"],
+                                             parameters={"depth": 2}, model_name="baseline")
+    assert len(record["record_hash"]) == 64
+    assert record["dataset_hash"] == "abc"
+
+
+def test_invalid_nonfinite_feature_rejected():
+    with pytest.raises(ValueError):
+        ml.prepare_features([[float("nan")]])
+
+
+class MeanRegressor:
+    def fit(self, X, y):
+        self.value = sum(y) / len(y)
+        return self
+    def predict(self, X):
+        return [self.value for _ in X]
+
+
+def test_time_split_training_produces_oos_metrics():
+    out = ml.fit_evaluate_time_split(MeanRegressor, [[i] for i in range(10)],
+                                    [float(i) for i in range(10)], test_fraction=0.2)
+    assert out["out_of_sample_verified"] is True
+    assert out["train_count"] == 8
+    assert out["test_count"] == 2
+
+
+def test_compare_estimators_uses_chronological_holdout():
+    out = ml.compare_estimators({"mean": MeanRegressor}, [[i] for i in range(10)],
+                                [float(i) for i in range(10)])
+    assert out["ranking"][0][0] == "mean"
+    assert out["selection_metric"] == "rmse"
+
+========== FILE: PROJECT_CONTROL/PHASE08_STATUS.md ==========
+# Stage 08 — AI/ML Ecosystem
+
+Implementation package: V2
+Inventory: 211 component records / 18 categories
+Roadmap: references 74–95 (22 items)
+
+## Implemented in source package
+- Expanded component taxonomy and four runtime profiles.
+- Classical ML estimator adapters: Decision Tree, Random Forest, Gradient Boosting, XGBoost, LightGBM, CatBoost, SVM and KNN.
+- Optional PyTorch architectures: MLP, CNN1D, LSTM, GRU, Transformer encoder, Autoencoder and VAE.
+- Optional RL environment/agent adapters.
+- Feature screening and model feature-importance extraction.
+- Chronological, walk-forward and purged time split helpers.
+- Regression/classification metrics, regime diagnostics, drift diagnostics and alert decision rules.
+- SHAP/LIME and AutoML optional integration boundaries.
+- In-memory model registry, FastAPI serving scaffold, React/TypeScript dashboard component and CPU Docker artifacts.
+
+## Explicitly not claimed
+- No package is claimed installed or validated.
+- No model is trained or evaluated on BEHZAD_AI market data.
+- No connection to market data, SQLite, PostgreSQL, TimescaleDB or cloud accounts is made.
+- No tests are run in this implementation phase, per project sequence.
+- No production deployment is claimed.
+
+## Next acceptance phase
+After the implementation package is reviewed and installed: connect project data contracts, connect the central database, run unit/integration/operational tests, validate each supported environment, and record source/infrastructure acceptance evidence.
+
+Current phase state: IMPLEMENTATION_PACKAGE_PREPARED — ACCEPTANCE_DEFERRED.
+
+========== FILE: PROJECT_CONTROL/SESSION_LOG/PHASE08.md ==========
+# Stage 08 V2 implementation log
+
+- Preserved all 211 component IDs and all 18 categories.
+- Added per-component artifact classification and runtime-profile metadata.
+- Added modular model, feature, evaluation, monitoring, explainability, AutoML and serving boundaries.
+- Added React/TypeScript model-health view and CPU container artifacts.
+- Did not connect project data sources or databases; did not run tests or deploy services.
+
+========== FILE: PROJECT_CONTROL/PACKAGE_08_COMPLETION_REPORT.json ==========
+{
+  "package": "BEHZAD_AI_PACKAGE_08_COMPLETION",
+  "stage": 8,
+  "profile": "termux",
+  "timestamp_utc": "2026-12-13T03:05:52.961576+00:00",
+  "platform": "Android-13-aarch64-64bit-ELF",
+  "catalog_components": 211,
+  "categories": 18,
+  "database_backup": "/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_package08_completion_20261213T030552Z/behzad_ai.sqlite3",
+  "database_integrity": "ok",
+  "component_results": [
+    {
+      "id": "AI08-01-001",
+      "name": "Python (3.8–3.10)",
+      "category": "01_infrastructure_environment",
+      "component_type": "development_tooling",
+      "install_method": "manual_or_governance",
+      "pip_distribution": null,
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-01-002",
+      "name": "Conda",
+      "category": "01_infrastructure_environment",
+      "component_type": "development_tooling",
+      "install_method": "manual_or_governance",
+      "pip_distribution": null,
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-01-003",
+      "name": "Miniconda",
+      "category": "01_infrastructure_environment",
+      "component_type": "development_tooling",
+      "install_method": "manual_or_governance",
+      "pip_distribution": null,
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-01-004",
+      "name": "Anaconda",
+      "category": "01_infrastructure_environment",
+      "component_type": "development_tooling",
+      "install_method": "manual_or_governance",
+      "pip_distribution": null,
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-01-005",
+      "name": "Git",
+      "category": "01_infrastructure_environment",
+      "component_type": "development_tooling",
+      "install_method": "manual_or_governance",
+      "pip_distribution": null,
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-01-006",
+      "name": "VS Code",
+      "category": "01_infrastructure_environment",
+      "component_type": "development_tooling",
+      "install_method": "manual_or_governance",
+      "pip_distribution": null,
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-01-007",
+      "name": "PyCharm",
+      "category": "01_infrastructure_environment",
+      "component_type": "development_tooling",
+      "install_method": "manual_or_governance",
+      "pip_distribution": null,
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-01-008",
+      "name": "Jupyter Notebook",
+      "category": "01_infrastructure_environment",
+      "component_type": "development_tooling",
+      "install_method": "manual_or_governance",
+      "pip_distribution": "notebook",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-01-009",
+      "name": "JupyterLab",
+      "category": "01_infrastructure_environment",
+      "component_type": "development_tooling",
+      "install_method": "manual_or_governance",
+      "pip_distribution": "jupyterlab",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-01-010",
+      "name": "NVIDIA CUDA Toolkit",
+      "category": "01_infrastructure_environment",
+      "component_type": "gpu_accelerated",
+      "install_method": "system_or_container",
+      "pip_distribution": null,
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-01-011",
+      "name": "cuDNN",
+      "category": "01_infrastructure_environment",
+      "component_type": "gpu_accelerated",
+      "install_method": "system_or_container",
+      "pip_distribution": null,
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-01-012",
+      "name": "NVIDIA GPU Driver",
+      "category": "01_infrastructure_environment",
+      "component_type": "gpu_accelerated",
+      "install_method": "system_or_container",
+      "pip_distribution": null,
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-02-001",
+      "name": "NumPy",
+      "category": "02_data_processing_numeric",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "numpy",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-02-002",
+      "name": "pandas",
+      "category": "02_data_processing_numeric",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "pandas",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-02-003",
+      "name": "SciPy",
+      "category": "02_data_processing_numeric",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "scipy",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-02-004",
+      "name": "Polars",
+      "category": "02_data_processing_numeric",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "polars",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-02-005",
+      "name": "DuckDB",
+      "category": "02_data_processing_numeric",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "duckdb",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-02-006",
+      "name": "PySpark",
+      "category": "02_data_processing_numeric",
+      "component_type": "platform_or_native_dependency",
+      "install_method": "system_or_container",
+      "pip_distribution": "pyspark",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-02-007",
+      "name": "Dask",
+      "category": "02_data_processing_numeric",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "dask[complete]",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-02-008",
+      "name": "cuDF (RAPIDS)",
+      "category": "02_data_processing_numeric",
+      "component_type": "gpu_accelerated",
+      "install_method": "system_or_container",
+      "pip_distribution": "cudf-cu12",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-02-009",
+      "name": "NetworkX",
+      "category": "02_data_processing_numeric",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "networkx",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-02-010",
+      "name": "Zarr",
+      "category": "02_data_processing_numeric",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "zarr",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-02-011",
+      "name": "Apache Arrow",
+      "category": "02_data_processing_numeric",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "pyarrow",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-03-001",
+      "name": "scikit-learn",
+      "category": "03_classical_machine_learning",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "scikit-learn",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-03-002",
+      "name": "XGBoost",
+      "category": "03_classical_machine_learning",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "xgboost",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-03-003",
+      "name": "LightGBM",
+      "category": "03_classical_machine_learning",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "lightgbm",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-03-004",
+      "name": "CatBoost",
+      "category": "03_classical_machine_learning",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "catboost",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-03-005",
+      "name": "H2O",
+      "category": "03_classical_machine_learning",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "h2o",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-03-006",
+      "name": "Vowpal Wabbit",
+      "category": "03_classical_machine_learning",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "vowpalwabbit",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-03-007",
+      "name": "River",
+      "category": "03_classical_machine_learning",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "river",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-03-008",
+      "name": "RAPIDS cuML",
+      "category": "03_classical_machine_learning",
+      "component_type": "gpu_accelerated",
+      "install_method": "system_or_container",
+      "pip_distribution": "cuml-cu12",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-03-009",
+      "name": "MLlib",
+      "category": "03_classical_machine_learning",
+      "component_type": "platform_or_native_dependency",
+      "install_method": "system_or_container",
+      "pip_distribution": "pyspark",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-04-001",
+      "name": "PyTorch",
+      "category": "04_deep_learning_frameworks",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "torch",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-04-002",
+      "name": "TensorFlow",
+      "category": "04_deep_learning_frameworks",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "tensorflow",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-04-003",
+      "name": "Keras",
+      "category": "04_deep_learning_frameworks",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "keras",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-04-004",
+      "name": "JAX",
+      "category": "04_deep_learning_frameworks",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "jax",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-04-005",
+      "name": "Flax",
+      "category": "04_deep_learning_frameworks",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "flax",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-04-006",
+      "name": "dm-haiku",
+      "category": "04_deep_learning_frameworks",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "dm-haiku",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-04-007",
+      "name": "Equinox",
+      "category": "04_deep_learning_frameworks",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "equinox",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-04-008",
+      "name": "PaddlePaddle",
+      "category": "04_deep_learning_frameworks",
+      "component_type": "platform_or_native_dependency",
+      "install_method": "system_or_container",
+      "pip_distribution": "paddlepaddle",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-04-009",
+      "name": "tinygrad",
+      "category": "04_deep_learning_frameworks",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "tinygrad",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-04-010",
+      "name": "PyTorch Lightning",
+      "category": "04_deep_learning_frameworks",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "lightning",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-05-001",
+      "name": "Triton",
+      "category": "05_optimization_acceleration",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "triton",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-05-002",
+      "name": "ONNX",
+      "category": "05_optimization_acceleration",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "onnx",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-05-003",
+      "name": "ONNX Runtime",
+      "category": "05_optimization_acceleration",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "onnxruntime",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-05-004",
+      "name": "OpenVINO",
+      "category": "05_optimization_acceleration",
+      "component_type": "platform_or_native_dependency",
+      "install_method": "system_or_container",
+      "pip_distribution": "openvino",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-05-005",
+      "name": "TensorRT",
+      "category": "05_optimization_acceleration",
+      "component_type": "gpu_accelerated",
+      "install_method": "system_or_container",
+      "pip_distribution": "tensorrt",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-05-006",
+      "name": "oneDNN",
+      "category": "05_optimization_acceleration",
+      "component_type": "python_library",
+      "install_method": "manual_review",
+      "pip_distribution": null,
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-05-007",
+      "name": "GGML",
+      "category": "05_optimization_acceleration",
+      "component_type": "python_library",
+      "install_method": "manual_review",
+      "pip_distribution": null,
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-05-008",
+      "name": "DeepSpeed",
+      "category": "05_optimization_acceleration",
+      "component_type": "gpu_accelerated",
+      "install_method": "system_or_container",
+      "pip_distribution": "deepspeed",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-05-009",
+      "name": "Megatron-LM",
+      "category": "05_optimization_acceleration",
+      "component_type": "gpu_accelerated",
+      "install_method": "system_or_container",
+      "pip_distribution": "megatron-core",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-05-010",
+      "name": "Ray Tune",
+      "category": "05_optimization_acceleration",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "ray[tune]",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-05-011",
+      "name": "Optuna",
+      "category": "05_optimization_acceleration",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "optuna",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-05-012",
+      "name": "Hyperopt",
+      "category": "05_optimization_acceleration",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "hyperopt",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-06-001",
+      "name": "Hugging Face Transformers",
+      "category": "06_nlp",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "transformers",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-06-002",
+      "name": "spaCy",
+      "category": "06_nlp",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "spacy",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-06-003",
+      "name": "NLTK",
+      "category": "06_nlp",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "nltk",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-06-004",
+      "name": "sentence-transformers",
+      "category": "06_nlp",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "sentence-transformers",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-06-005",
+      "name": "tokenizers",
+      "category": "06_nlp",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "tokenizers",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-06-006",
+      "name": "fairseq2",
+      "category": "06_nlp",
+      "component_type": "platform_or_native_dependency",
+      "install_method": "system_or_container",
+      "pip_distribution": "fairseq2",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-06-007",
+      "name": "LibreTranslate",
+      "category": "06_nlp",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "libretranslate",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-06-008",
+      "name": "Stanza",
+      "category": "06_nlp",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "stanza",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-07-001",
+      "name": "OpenCV",
+      "category": "07_computer_vision",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "opencv-python-headless",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-07-002",
+      "name": "scikit-image",
+      "category": "07_computer_vision",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "scikit-image",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-07-003",
+      "name": "Kornia",
+      "category": "07_computer_vision",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "kornia",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-07-004",
+      "name": "Albumentations",
+      "category": "07_computer_vision",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "albumentations",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-07-005",
+      "name": "timm",
+      "category": "07_computer_vision",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "timm",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-07-006",
+      "name": "Ultralytics (YOLO)",
+      "category": "07_computer_vision",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "ultralytics",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-07-007",
+      "name": "Detectron2",
+      "category": "07_computer_vision",
+      "component_type": "platform_or_native_dependency",
+      "install_method": "system_or_container",
+      "pip_distribution": "detectron2",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-07-008",
+      "name": "MMDetection",
+      "category": "07_computer_vision",
+      "component_type": "platform_or_native_dependency",
+      "install_method": "system_or_container",
+      "pip_distribution": "mmdet",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-07-009",
+      "name": "Segment Anything (SAM)",
+      "category": "07_computer_vision",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "segment-anything",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-07-010",
+      "name": "Mask2Former",
+      "category": "07_computer_vision",
+      "component_type": "python_library",
+      "install_method": "manual_review",
+      "pip_distribution": null,
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-07-011",
+      "name": "PaddleOCR",
+      "category": "07_computer_vision",
+      "component_type": "platform_or_native_dependency",
+      "install_method": "system_or_container",
+      "pip_distribution": "paddleocr",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-07-012",
+      "name": "Tesseract",
+      "category": "07_computer_vision",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "pytesseract",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-07-013",
+      "name": "EasyOCR",
+      "category": "07_computer_vision",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "easyocr",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-07-014",
+      "name": "MediaPipe",
+      "category": "07_computer_vision",
+      "component_type": "platform_or_native_dependency",
+      "install_method": "system_or_container",
+      "pip_distribution": "mediapipe",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-07-015",
+      "name": "InsightFace",
+      "category": "07_computer_vision",
+      "component_type": "platform_or_native_dependency",
+      "install_method": "system_or_container",
+      "pip_distribution": "insightface",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-07-016",
+      "name": "DeepFace",
+      "category": "07_computer_vision",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "deepface",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-07-017",
+      "name": "MMAction2",
+      "category": "07_computer_vision",
+      "component_type": "platform_or_native_dependency",
+      "install_method": "system_or_container",
+      "pip_distribution": "mmaction2",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-07-018",
+      "name": "ByteTrack",
+      "category": "07_computer_vision",
+      "component_type": "python_library",
+      "install_method": "manual_review",
+      "pip_distribution": null,
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-08-001",
+      "name": "Gymnasium",
+      "category": "08_specialized_domains",
+      "component_type": "python_library",
+      "install_method": "manual_review",
+      "pip_distribution": null,
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-08-002",
+      "name": "Stable-Baselines3",
+      "category": "08_specialized_domains",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "stable-baselines3",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-08-003",
+      "name": "OpenRLHF",
+      "category": "08_specialized_domains",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "openrlhf",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-08-004",
+      "name": "RecBole",
+      "category": "08_specialized_domains",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "recbole",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-08-005",
+      "name": "TensorFlow Recommenders",
+      "category": "08_specialized_domains",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "tensorflow-recommenders",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-08-006",
+      "name": "NVIDIA Merlin",
+      "category": "08_specialized_domains",
+      "component_type": "gpu_accelerated",
+      "install_method": "system_or_container",
+      "pip_distribution": "merlin",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-08-007",
+      "name": "Surprise",
+      "category": "08_specialized_domains",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "scikit-surprise",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-08-008",
+      "name": "LightFM",
+      "category": "08_specialized_domains",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "lightfm",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-08-009",
+      "name": "Implicit",
+      "category": "08_specialized_domains",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "implicit",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-08-010",
+      "name": "Darts",
+      "category": "08_specialized_domains",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "u8darts",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-08-011",
+      "name": "sktime",
+      "category": "08_specialized_domains",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "sktime",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-08-012",
+      "name": "GluonTS",
+      "category": "08_specialized_domains",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "gluonts",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-08-013",
+      "name": "Prophet",
+      "category": "08_specialized_domains",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "prophet",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-08-014",
+      "name": "NeuralForecast",
+      "category": "08_specialized_domains",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "neuralforecast",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-08-015",
+      "name": "StatsForecast",
+      "category": "08_specialized_domains",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "statsforecast",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-08-016",
+      "name": "tsai",
+      "category": "08_specialized_domains",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "tsai",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-08-017",
+      "name": "Kats",
+      "category": "08_specialized_domains",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "kats",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-08-018",
+      "name": "PyTorch Forecasting",
+      "category": "08_specialized_domains",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "pytorch-forecasting",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-08-019",
+      "name": "Merlion",
+      "category": "08_specialized_domains",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "salesforce-merlion",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-08-020",
+      "name": "TimesFM",
+      "category": "08_specialized_domains",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "timesfm",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-08-021",
+      "name": "PyOD",
+      "category": "08_specialized_domains",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "pyod",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-08-022",
+      "name": "Alibi Detect",
+      "category": "08_specialized_domains",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "alibi-detect",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-08-023",
+      "name": "Anomalib",
+      "category": "08_specialized_domains",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "anomalib",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-08-024",
+      "name": "ADTK",
+      "category": "08_specialized_domains",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "adtk",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-08-025",
+      "name": "PyTorch Geometric",
+      "category": "08_specialized_domains",
+      "component_type": "platform_or_native_dependency",
+      "install_method": "system_or_container",
+      "pip_distribution": "torch-geometric",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-08-026",
+      "name": "DGL",
+      "category": "08_specialized_domains",
+      "component_type": "platform_or_native_dependency",
+      "install_method": "system_or_container",
+      "pip_distribution": "dgl",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-08-027",
+      "name": "cuGraph",
+      "category": "08_specialized_domains",
+      "component_type": "gpu_accelerated",
+      "install_method": "system_or_container",
+      "pip_distribution": "cugraph-cu12",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-09-001",
+      "name": "AutoGluon",
+      "category": "09_automl_optimization",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "autogluon",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-09-002",
+      "name": "auto-sklearn",
+      "category": "09_automl_optimization",
+      "component_type": "platform_or_native_dependency",
+      "install_method": "system_or_container",
+      "pip_distribution": "auto-sklearn",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-09-003",
+      "name": "FLAML",
+      "category": "09_automl_optimization",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "flaml",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-09-004",
+      "name": "TPOT",
+      "category": "09_automl_optimization",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "tpot",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-09-005",
+      "name": "AutoKeras",
+      "category": "09_automl_optimization",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "autokeras",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-09-006",
+      "name": "NNI",
+      "category": "09_automl_optimization",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "nni",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-09-007",
+      "name": "PyCaret",
+      "category": "09_automl_optimization",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "pycaret",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-09-008",
+      "name": "H2O AutoML",
+      "category": "09_automl_optimization",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "h2o",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-09-009",
+      "name": "BOHB",
+      "category": "09_automl_optimization",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "hpbandster",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-10-001",
+      "name": "LangChain",
+      "category": "10_agents_rag",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "langchain",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-10-002",
+      "name": "LangGraph",
+      "category": "10_agents_rag",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "langgraph",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-10-003",
+      "name": "LlamaIndex",
+      "category": "10_agents_rag",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "llama-index",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-10-004",
+      "name": "CrewAI",
+      "category": "10_agents_rag",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "crewai",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-10-005",
+      "name": "AutoGen",
+      "category": "10_agents_rag",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "autogen-agentchat",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-10-006",
+      "name": "OpenHands",
+      "category": "10_agents_rag",
+      "component_type": "platform_or_native_dependency",
+      "install_method": "system_or_container",
+      "pip_distribution": "openhands-ai",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-10-007",
+      "name": "PydanticAI",
+      "category": "10_agents_rag",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "pydantic-ai",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-10-008",
+      "name": "browser-use",
+      "category": "10_agents_rag",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "browser-use",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-10-009",
+      "name": "Mem0",
+      "category": "10_agents_rag",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "mem0ai",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-10-010",
+      "name": "RAGFlow",
+      "category": "10_agents_rag",
+      "component_type": "service_or_native_runtime",
+      "install_method": "system_or_container",
+      "pip_distribution": "ragflow",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-10-011",
+      "name": "Cognita",
+      "category": "10_agents_rag",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "cognita",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-10-012",
+      "name": "Langroid",
+      "category": "10_agents_rag",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "langroid",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-10-013",
+      "name": "ScrapeGraphAI",
+      "category": "10_agents_rag",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "scrapegraphai",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-10-014",
+      "name": "Model Context Protocol (MCP)",
+      "category": "10_agents_rag",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "mcp",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-11-001",
+      "name": "FAISS",
+      "category": "11_vector_databases",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "faiss-cpu",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-11-002",
+      "name": "Qdrant",
+      "category": "11_vector_databases",
+      "component_type": "service_or_native_runtime",
+      "install_method": "system_or_container",
+      "pip_distribution": "qdrant-client",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-11-003",
+      "name": "Weaviate",
+      "category": "11_vector_databases",
+      "component_type": "service_or_native_runtime",
+      "install_method": "system_or_container",
+      "pip_distribution": "weaviate-client",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-11-004",
+      "name": "Milvus",
+      "category": "11_vector_databases",
+      "component_type": "service_or_native_runtime",
+      "install_method": "system_or_container",
+      "pip_distribution": "pymilvus",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-11-005",
+      "name": "Chroma",
+      "category": "11_vector_databases",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "chromadb",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-11-006",
+      "name": "Pinecone",
+      "category": "11_vector_databases",
+      "component_type": "cloud_or_managed_service",
+      "install_method": "external_account_or_manual",
+      "pip_distribution": "pinecone",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-11-007",
+      "name": "pgvector",
+      "category": "11_vector_databases",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "pgvector",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-11-008",
+      "name": "LanceDB",
+      "category": "11_vector_databases",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "lancedb",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-11-009",
+      "name": "Deep Lake",
+      "category": "11_vector_databases",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "deeplake",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-12-001",
+      "name": "MLflow",
+      "category": "12_mlops_llmops",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "mlflow",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-12-002",
+      "name": "Weights & Biases",
+      "category": "12_mlops_llmops",
+      "component_type": "cloud_or_managed_service",
+      "install_method": "external_account_or_manual",
+      "pip_distribution": "wandb",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-12-003",
+      "name": "DVC",
+      "category": "12_mlops_llmops",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "dvc",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-12-004",
+      "name": "Oxen",
+      "category": "12_mlops_llmops",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "oxenai",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-12-005",
+      "name": "Kubeflow Pipelines",
+      "category": "12_mlops_llmops",
+      "component_type": "platform_or_native_dependency",
+      "install_method": "system_or_container",
+      "pip_distribution": "kfp",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-12-006",
+      "name": "Apache Airflow",
+      "category": "12_mlops_llmops",
+      "component_type": "platform_or_native_dependency",
+      "install_method": "system_or_container",
+      "pip_distribution": "apache-airflow",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-12-007",
+      "name": "Flyte",
+      "category": "12_mlops_llmops",
+      "component_type": "platform_or_native_dependency",
+      "install_method": "system_or_container",
+      "pip_distribution": "flytekit",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-12-008",
+      "name": "Prefect",
+      "category": "12_mlops_llmops",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "prefect",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-12-009",
+      "name": "Dagster",
+      "category": "12_mlops_llmops",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "dagster",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-12-010",
+      "name": "FastAPI",
+      "category": "12_mlops_llmops",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "fastapi",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-12-011",
+      "name": "vLLM",
+      "category": "12_mlops_llmops",
+      "component_type": "gpu_accelerated",
+      "install_method": "system_or_container",
+      "pip_distribution": "vllm",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-12-012",
+      "name": "KServe",
+      "category": "12_mlops_llmops",
+      "component_type": "platform_or_native_dependency",
+      "install_method": "system_or_container",
+      "pip_distribution": "kserve",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-12-013",
+      "name": "Triton Inference Server",
+      "category": "12_mlops_llmops",
+      "component_type": "gpu_accelerated",
+      "install_method": "system_or_container",
+      "pip_distribution": "tritonclient[all]",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-12-014",
+      "name": "BentoML",
+      "category": "12_mlops_llmops",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "bentoml",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-12-015",
+      "name": "TorchServe",
+      "category": "12_mlops_llmops",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "torchserve",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-12-016",
+      "name": "TensorFlow Serving",
+      "category": "12_mlops_llmops",
+      "component_type": "platform_or_native_dependency",
+      "install_method": "system_or_container",
+      "pip_distribution": null,
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-12-017",
+      "name": "OpenLLM",
+      "category": "12_mlops_llmops",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "openllm",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-12-018",
+      "name": "Text Generation Inference (TGI)",
+      "category": "12_mlops_llmops",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "text-generation",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-12-019",
+      "name": "Evidently",
+      "category": "12_mlops_llmops",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "evidently",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-12-020",
+      "name": "WhyLabs",
+      "category": "12_mlops_llmops",
+      "component_type": "cloud_or_managed_service",
+      "install_method": "external_account_or_manual",
+      "pip_distribution": "whylabs-client",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-12-021",
+      "name": "Arize",
+      "category": "12_mlops_llmops",
+      "component_type": "cloud_or_managed_service",
+      "install_method": "external_account_or_manual",
+      "pip_distribution": "arize",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-13-001",
+      "name": "llama.cpp",
+      "category": "13_edge_ai",
+      "component_type": "service_or_native_runtime",
+      "install_method": "system_or_container",
+      "pip_distribution": null,
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-13-002",
+      "name": "Ollama",
+      "category": "13_edge_ai",
+      "component_type": "service_or_native_runtime",
+      "install_method": "system_or_container",
+      "pip_distribution": null,
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-13-003",
+      "name": "ExecuTorch",
+      "category": "13_edge_ai",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "executorch",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-13-004",
+      "name": "LiteRT (TFLite)",
+      "category": "13_edge_ai",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "ai-edge-litert",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-13-005",
+      "name": "ONNX Runtime",
+      "category": "13_edge_ai",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "onnxruntime",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-13-006",
+      "name": "MLC LLM",
+      "category": "13_edge_ai",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "mlc-llm",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-13-007",
+      "name": "TinyChatEngine",
+      "category": "13_edge_ai",
+      "component_type": "python_library",
+      "install_method": "manual_review",
+      "pip_distribution": null,
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-13-008",
+      "name": "Edge Impulse",
+      "category": "13_edge_ai",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "edge-impulse-linux",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-13-009",
+      "name": "microTVM",
+      "category": "13_edge_ai",
+      "component_type": "python_library",
+      "install_method": "manual_review",
+      "pip_distribution": null,
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-14-001",
+      "name": "Matplotlib",
+      "category": "14_visualization_interpretability",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "matplotlib",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-14-002",
+      "name": "Seaborn",
+      "category": "14_visualization_interpretability",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "seaborn",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-14-003",
+      "name": "Plotly",
+      "category": "14_visualization_interpretability",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "plotly",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-14-004",
+      "name": "Bokeh",
+      "category": "14_visualization_interpretability",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "bokeh",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-14-005",
+      "name": "Altair",
+      "category": "14_visualization_interpretability",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "altair",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-14-006",
+      "name": "Streamlit",
+      "category": "14_visualization_interpretability",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "streamlit",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-14-007",
+      "name": "Gradio",
+      "category": "14_visualization_interpretability",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "gradio",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-14-008",
+      "name": "Panel",
+      "category": "14_visualization_interpretability",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "panel",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-14-009",
+      "name": "SHAP",
+      "category": "14_visualization_interpretability",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "shap",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-14-010",
+      "name": "LIME",
+      "category": "14_visualization_interpretability",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "lime",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-14-011",
+      "name": "omni-eda",
+      "category": "14_visualization_interpretability",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "omni-eda",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-14-012",
+      "name": "Datashader",
+      "category": "14_visualization_interpretability",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "datashader",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-15-001",
+      "name": "Statsmodels",
+      "category": "15_statistics_probability",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "statsmodels",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-15-002",
+      "name": "PyMC",
+      "category": "15_statistics_probability",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "pymc",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-15-003",
+      "name": "ArviZ",
+      "category": "15_statistics_probability",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "arviz",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-15-004",
+      "name": "Pyro",
+      "category": "15_statistics_probability",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "pyro-ppl",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-15-005",
+      "name": "NumPyro",
+      "category": "15_statistics_probability",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "numpyro",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-15-006",
+      "name": "Stan",
+      "category": "15_statistics_probability",
+      "component_type": "platform_or_native_dependency",
+      "install_method": "system_or_container",
+      "pip_distribution": "pystan",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-15-007",
+      "name": "Edward2",
+      "category": "15_statistics_probability",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "edward2",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-16-001",
+      "name": "TorchMetrics",
+      "category": "16_evaluation_safety_compliance",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "torchmetrics",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-16-002",
+      "name": "Evaluate (Hugging Face)",
+      "category": "16_evaluation_safety_compliance",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "evaluate",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-16-003",
+      "name": "MMLU",
+      "category": "16_evaluation_safety_compliance",
+      "component_type": "framework_or_benchmark",
+      "install_method": "manual_or_governance",
+      "pip_distribution": null,
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-16-004",
+      "name": "HumanEval",
+      "category": "16_evaluation_safety_compliance",
+      "component_type": "framework_or_benchmark",
+      "install_method": "manual_or_governance",
+      "pip_distribution": null,
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-16-005",
+      "name": "SWE-bench",
+      "category": "16_evaluation_safety_compliance",
+      "component_type": "framework_or_benchmark",
+      "install_method": "manual_or_governance",
+      "pip_distribution": null,
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-16-006",
+      "name": "Guidance",
+      "category": "16_evaluation_safety_compliance",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "guidance",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-16-007",
+      "name": "Guardrails AI",
+      "category": "16_evaluation_safety_compliance",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "guardrails-ai",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-16-008",
+      "name": "NeMo Guardrails",
+      "category": "16_evaluation_safety_compliance",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "nemoguardrails",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-16-009",
+      "name": "Langtrace",
+      "category": "16_evaluation_safety_compliance",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "langtrace-python-sdk",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-16-010",
+      "name": "EU AI Act",
+      "category": "16_evaluation_safety_compliance",
+      "component_type": "framework_or_benchmark",
+      "install_method": "manual_or_governance",
+      "pip_distribution": null,
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-16-011",
+      "name": "NIST AI RMF",
+      "category": "16_evaluation_safety_compliance",
+      "component_type": "framework_or_benchmark",
+      "install_method": "manual_or_governance",
+      "pip_distribution": null,
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-16-012",
+      "name": "ISO 42001",
+      "category": "16_evaluation_safety_compliance",
+      "component_type": "framework_or_benchmark",
+      "install_method": "manual_or_governance",
+      "pip_distribution": null,
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-17-001",
+      "name": "AWS SageMaker",
+      "category": "17_cloud_platforms",
+      "component_type": "cloud_or_managed_service",
+      "install_method": "external_account_or_manual",
+      "pip_distribution": "sagemaker",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-17-002",
+      "name": "Google Vertex AI",
+      "category": "17_cloud_platforms",
+      "component_type": "cloud_or_managed_service",
+      "install_method": "external_account_or_manual",
+      "pip_distribution": "google-cloud-aiplatform",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-17-003",
+      "name": "Azure Machine Learning",
+      "category": "17_cloud_platforms",
+      "component_type": "cloud_or_managed_service",
+      "install_method": "external_account_or_manual",
+      "pip_distribution": "azure-ai-ml",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-17-004",
+      "name": "Databricks",
+      "category": "17_cloud_platforms",
+      "component_type": "cloud_or_managed_service",
+      "install_method": "external_account_or_manual",
+      "pip_distribution": "databricks-sdk",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-17-005",
+      "name": "Modal",
+      "category": "17_cloud_platforms",
+      "component_type": "cloud_or_managed_service",
+      "install_method": "external_account_or_manual",
+      "pip_distribution": "modal",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-17-006",
+      "name": "Replicate",
+      "category": "17_cloud_platforms",
+      "component_type": "cloud_or_managed_service",
+      "install_method": "external_account_or_manual",
+      "pip_distribution": "replicate",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-18-001",
+      "name": "Diffusers",
+      "category": "18_generative_ai",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "diffusers",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-18-002",
+      "name": "ComfyUI",
+      "category": "18_generative_ai",
+      "component_type": "service_or_native_runtime",
+      "install_method": "system_or_container",
+      "pip_distribution": "comfyui",
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-18-003",
+      "name": "Stable Diffusion WebUI",
+      "category": "18_generative_ai",
+      "component_type": "service_or_native_runtime",
+      "install_method": "system_or_container",
+      "pip_distribution": null,
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-18-004",
+      "name": "FLUX.1",
+      "category": "18_generative_ai",
+      "component_type": "python_library",
+      "install_method": "pip",
+      "pip_distribution": "diffusers",
+      "termux_status": "not_validated_on_termux",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    },
+    {
+      "id": "AI08-18-005",
+      "name": "Dify",
+      "category": "18_generative_ai",
+      "component_type": "service_or_native_runtime",
+      "install_method": "system_or_container",
+      "pip_distribution": null,
+      "termux_status": "unsupported_or_not_recommended",
+      "installation_state": "NOT_VERIFIED",
+      "import_or_binary_check": "NOT_RUN",
+      "smoke_test": "NOT_RUN",
+      "integration_check": "NOT_RUN"
+    }
+  ],
+  "profile_install_attempted": true,
+  "source_acceptance": "AWAITING_SOURCE",
+  "infrastructure_acceptance": "AWAITING_INFRASTRUCTURE",
+  "foreign_key_violations": 0,
+  "project_test_returncode": 0,
+  "project_test_output": "........................................................................ [ 17%]\n........................................................................ [ 35%]\n........................................................................ [ 53%]\n..........................................................s............. [ 71%]\n........................................................................ [ 89%]\n............................................                             [100%]\n403 passed, 1 skipped in 79.86s (0:01:19)\n\n",
+  "inventory_probe_returncode": 0,
+  "inventory_probe_output": "{'components': 211, 'categories': 18, 'by_type': {'cloud_or_managed_service': 10, 'development_tooling': 9, 'framework_or_benchmark': 6, 'gpu_accelerated': 12, 'platform_or_native_dependency': 21, 'python_library': 144, 'service_or_native_runtime': 9}, 'by_termux_status': {'not_validated_on_termux': 144, 'unsupported_or_not_recommended': 67}, 'by_install_method': {'external_account_or_manual': 10, 'manual_or_governance': 15, 'manual_review': 7, 'pip': 137, 'system_or_container': 42}}\n",
+  "sha256_catalog": "c57949a908900bff53b5acf51045d2000c4a1725822d6590af827b1ddbaa7319",
+  "completion_rule": "Stage 08 cannot be marked complete until each component has environment-appropriate install/import/smoke/integration evidence; external source and infrastructure gates remain separate."
+}
+
+========== FILE: PROJECT_CONTROL/PACKAGE_08_INSTALL_REPORT.json ==========
+{
+  "package": "PACKAGE_08_AI_ML_ECOSYSTEM",
+  "status": "PASS",
+  "stage_status": "In_progress",
+  "source_acceptance": "Awaiting_source",
+  "infrastructure_acceptance": "Awaiting_infrastructure",
+  "catalog_components": 211,
+  "category_count": 18,
+  "database_backup": "/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_package08_20261213T025540Z/behzad_ai_before_package08.sqlite3",
+  "migrations_applied": [],
+  "migration_count": 14,
+  "database_integrity": "ok",
+  "foreign_key_violations": 0,
+  "test_output": "..............................                                           [100%]\n30 passed in 1.36s\n",
+  "termux_profile": {
+    "profile": "termux_core",
+    "install": [],
+    "reason": "Preserve Android/Termux compatibility; core BEHZAD_AI AI pipeline is dependency-light. No bulk pip installation.",
+    "automatic_install": false,
+    "requires_operator_review": true
+  },
+  "finished_at": "2026-12-13T02:55:44.568466+00:00"
+}
+========== FILE: PROJECT_CONTROL/PACKAGE_08_V2_IMPLEMENTATION_INSTALL_REPORT.json ==========
+{
+  "package": "BEHZAD_AI_PACKAGE_08_IMPLEMENTATION_V2",
+  "stage": 8,
+  "installed_at_utc": "2026-12-13T05:06:53.989679+00:00",
+  "project_root": "/storage/emulated/0/Download/BEHZAD_AI",
+  "catalog_components": 211,
+  "categories": 18,
+  "files_copied": 40,
+  "files_backed_up": 13,
+  "backup_directory": "/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_package08_v2_20261213T050651Z",
+  "database_modified": false,
+  "network_used": false,
+  "dependencies_installed": false,
+  "tests_run": false,
+  "deployment_run": false,
+  "next_phase": "project integration, central storage connection, tests and runtime acceptance",
+  "files": [
+    {
+      "path": "src/ai_ecosystem/__init__.py",
+      "sha256": "ed60cb78b2599eeeb51964bc0d0685d863cd2816de1adca88147e921ec093e24",
+      "bytes": 965
+    },
+    {
+      "path": "src/ai_ecosystem/capabilities.py",
+      "sha256": "c8f24aa5882231df99e92c06c656aa960fdb418bd835f39f9abb511620994e2f",
+      "bytes": 392
+    },
+    {
+      "path": "src/ai_ecosystem/catalog.json",
+      "sha256": "3b96708d11abd04122fa7679aa7dd9220dee447d40ef524ceb5a9a316b0c3bf9",
+      "bytes": 421015
+    },
+    {
+      "path": "src/ai_ecosystem/catalog.py",
+      "sha256": "77b0ff42606f92bf59a59f21b8782bc090ca5968cac7281b03dd25fa0962a06f",
+      "bytes": 2915
+    },
+    {
+      "path": "src/ai_ecosystem/installation.py",
+      "sha256": "4b75ccbbf6c5e662889d1bf0932ba6572be5ffd8f9d3af1ca2c1317dadf91e14",
+      "bytes": 1377
+    },
+    {
+      "path": "src/ai_ecosystem/modeling.py",
+      "sha256": "51cd002e58ada697ac4b7ae0155f0aa62ca2a016514f73e6078a6c2073f4457e",
+      "bytes": 2439
+    },
+    {
+      "path": "src/ai_ecosystem/workflows.py",
+      "sha256": "324bf8faccc35d6e6692d8fff1c12190446874da28452d2a326996bc7337d9d9",
+      "bytes": 2674
+    },
+    {
+      "path": "src/ai_ecosystem/evaluation/__init__.py",
+      "sha256": "45aaed025db9a8ae1855ac2e641e5a90cf61817c23a3890cbaddbbd5799ccc7a",
+      "bytes": 526
+    },
+    {
+      "path": "src/ai_ecosystem/evaluation/drift.py",
+      "sha256": "ff2e798dcb30a235db07a8d95b56cfd000af4ec100e50cbbd36c4e3bc432669b",
+      "bytes": 2108
+    },
+    {
+      "path": "src/ai_ecosystem/evaluation/metrics.py",
+      "sha256": "2283839c68ee4979f64f0ed556a5a54676af2f62c6376cfcbaab6d29ff860488",
+      "bytes": 1647
+    },
+    {
+      "path": "src/ai_ecosystem/evaluation/monitoring.py",
+      "sha256": "d46cd0d0732361d07b1b40d39424499d365cb1cb9cddd8dc34f22fecc6868461",
+      "bytes": 1430
+    },
+    {
+      "path": "src/ai_ecosystem/evaluation/regimes.py",
+      "sha256": "13b39ec61785a32855395b8a39163e27b2b62951d493fd18530a32e642704605",
+      "bytes": 1574
+    },
+    {
+      "path": "src/ai_ecosystem/evaluation/splits.py",
+      "sha256": "0ac938d6b2ac721dd08713fb3d3b9370560c06acc0d2df221c351a80675c6864",
+      "bytes": 2076
+    },
+    {
+      "path": "src/ai_ecosystem/features/__init__.py",
+      "sha256": "9b21c170e461600a37bd2daad7fcc2da7b6f0035043f1597857ebfb587089cdc",
+      "bytes": 194
+    },
+    {
+      "path": "src/ai_ecosystem/features/selection.py",
+      "sha256": "581e32cdef6e69be83247b9b2ec95022e969b3598308175f3d72520343efcf53",
+      "bytes": 2922
+    },
+    {
+      "path": "src/ai_ecosystem/integrations/__init__.py",
+      "sha256": "ca02c9568499ae11e755b6be4ac91263e1b88e234c6cece06eaac09746aa91d9",
+      "bytes": 322
+    },
+    {
+      "path": "src/ai_ecosystem/integrations/automl.py",
+      "sha256": "57af6c1584a9480c832057fb3710c809ed7766fb31ba7d42a7de2bef9951ee73",
+      "bytes": 778
+    },
+    {
+      "path": "src/ai_ecosystem/integrations/explainability.py",
+      "sha256": "a2a28a6e2130edfffcb7542d4677741f74ca83c014fd6981de25bd54ec3e4add",
+      "bytes": 1243
+    },
+    {
+      "path": "src/ai_ecosystem/integrations/optuna_tuning.py",
+      "sha256": "2bd6eb3201e87ada4d9412c7c0f150ff2f3abfb887d6f154a5b68f3e2382e2a5",
+      "bytes": 959
+    },
+    {
+      "path": "src/ai_ecosystem/models/__init__.py",
+      "sha256": "a4dda15fd11dcd226ea02f2c9b5c3b5be0114666cd7cf2bb03e2a4d5db3fadd6",
+      "bytes": 237
+    },
+    {
+      "path": "src/ai_ecosystem/models/classical.py",
+      "sha256": "817d425a42e55a23d897f79bd6ba2cf7a51d5331a65a3386ca13a38bce7ef525",
+      "bytes": 2655
+    },
+    {
+      "path": "src/ai_ecosystem/models/deep_learning.py",
+      "sha256": "75c147e1ad96bdeb8c535b07324074d6336dac3da9afa17b9fb276a13e16b857",
+      "bytes": 6273
+    },
+    {
+      "path": "src/ai_ecosystem/models/reinforcement.py",
+      "sha256": "58c2cc8ad7a94378aa9531f8ff74a84e2a38b1449b01dd654c364db172a67807",
+      "bytes": 684
+    },
+    {
+      "path": "src/ai_ecosystem/serving/README.md",
+      "sha256": "352f16c13426ee4636da038a14d082345f6cc59601969329f2832e7de925b501",
+      "bytes": 468
+    },
+    {
+      "path": "src/ai_ecosystem/serving/__init__.py",
+      "sha256": "110af281d1bc9d1bc7ee9e52604baff4657ff2e1694ad3ecfce331ac67261c44",
+      "bytes": 99
+    },
+    {
+      "path": "src/ai_ecosystem/serving/app.py",
+      "sha256": "8275f6f6574441ce03cd4b589c7e1e6d4b3d5e3a94eab6489021931f5e7b1bce",
+      "bytes": 1174
+    },
+    {
+      "path": "src/ai_ecosystem/serving/registry.py",
+      "sha256": "dadab87f1e8b213d73b11b80ab2607ce30cd88cff2e0514161518b943209dfc3",
+      "bytes": 1129
+    },
+    {
+      "path": "docs/PHASE08_AI_ML_ECOSYSTEM_CATALOG.md",
+      "sha256": "ee2bb4b68012aa3021fdaed3a8db9f9c165a34c78a48a2412d6cf26eddef9ca1",
+      "bytes": 4693
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE08_STATUS.md",
+      "sha256": "fac89d4eca0c652b6f5d06bd21da0aa69a8841ba31fe4a2df91da861bc47d456",
+      "bytes": 1596
+    },
+    {
+      "path": "PROJECT_CONTROL/SESSION_LOG/PHASE08.md",
+      "sha256": "7fa994507b155c07b03ea291a793e638eeeb98318d89d13237d9cb94c81ff5b7",
+      "bytes": 433
+    },
+    {
+      "path": "requirements/requirements-ml-termux-core.txt",
+      "sha256": "ffe3579e6288ddda585a0f2e5f84a5bef657a6fb71118b2a5e405c5135edd2a0",
+      "bytes": 155
+    },
+    {
+      "path": "requirements/requirements-ml-linux-cpu.txt",
+      "sha256": "2ba95b1ab7ceaeb80b15fdeb40ee94f3cbc33f6ef7bfd53d99f2bd2225ff4fb6",
+      "bytes": 84
+    },
+    {
+      "path": "requirements/requirements-ml-linux-nlp.txt",
+      "sha256": "8afc71d240ed65ba3c2728ac481ee2e4d84cba90089b434a4428694ad9d6c4b1",
+      "bytes": 96
+    },
+    {
+      "path": "requirements/requirements-ml-linux-vision.txt",
+      "sha256": "986011fd62bbdc9876b91da235cb2ba029b22a8ae6cf092be9be753797f6f152",
+      "bytes": 119
+    },
+    {
+      "path": "requirements/requirements-ml-linux-gpu.NOTES.txt",
+      "sha256": "2c5d72464cbf40d0f5d7c8956dac62bad43f7eaed19387d31a71f17ab95faaea",
+      "bytes": 250
+    },
+    {
+      "path": "requirements/requirements-ml-server.txt",
+      "sha256": "ec33664e4c409989ffbe55b4eb29a798c9b9e654b2e7bbf5a0ce857659358499",
+      "bytes": 53
+    },
+    {
+      "path": "frontend_stage08/src/ModelHealthDashboard.tsx",
+      "sha256": "dd0f0a18b013a31466b2a6d5d86ff22c98f7e208ad88f8837dabc569888b5b99",
+      "bytes": 1786
+    },
+    {
+      "path": "frontend_stage08/src/model-health.css",
+      "sha256": "db73cdd325ea999ca742d724e88200da6e4d66bcb0349a098661924b3b683203",
+      "bytes": 1123
+    },
+    {
+      "path": "deployment/docker-compose.ml.yml",
+      "sha256": "1c44d9d17f2a5579846b7f0c12aa41c0ea1cf0c47f41d6cfecde9a4312549f0c",
+      "bytes": 455
+    },
+    {
+      "path": "Dockerfile.ml",
+      "sha256": "de3c6c0b41dcb1760e4eeedacb23cf720daddfab08cb8c8f4146e6529461fd6a",
+      "bytes": 416
+    }
+  ]
+}
+
+========== FILE: frontend_stage08/src/ModelHealthDashboard.tsx ==========
+import React from "react";
+
+type Alert = { type: string; severity: "normal" | "warning" | "critical"; feature?: string };
+type ModelHealth = { modelId: string; version: string; status: string; lastEvaluatedAt?: string; metrics: Record<string, number | null>; alerts: Alert[] };
+
+/** Presentational component only. Data is supplied by the future BEHZAD_AI API adapter. */
+export function ModelHealthDashboard({ models }: { models: ModelHealth[] }) {
+  const alertCount = models.reduce((n, m) => n + m.alerts.filter(a => a.severity !== "normal").length, 0);
+  return <main className="behzad-ml-dashboard">
+    <header><h1>BEHZAD_AI · Model Health</h1><p>AI/ML lifecycle monitoring</p></header>
+    <section className="summary" aria-label="Summary">
+      <article><span>Models</span><strong>{models.length}</strong></article>
+      <article><span>Active alerts</span><strong>{alertCount}</strong></article>
+    </section>
+    <section aria-label="Models">
+      {models.map(model => <article className="model-card" key={`${model.modelId}:${model.version}`}>
+        <div className="model-heading"><h2>{model.modelId}</h2><span>{model.version}</span><b>{model.status}</b></div>
+        <dl>{Object.entries(model.metrics).map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value == null ? "—" : Number(value).toFixed(4)}</dd></div>)}</dl>
+        <ul>{model.alerts.map((alert, i) => <li key={`${alert.type}:${i}`} data-severity={alert.severity}>{alert.severity}: {alert.type}{alert.feature ? ` · ${alert.feature}` : ""}</li>)}</ul>
+        <small>{model.lastEvaluatedAt ?? "Evaluation time unavailable"}</small>
+      </article>)}
+      {models.length === 0 && <p>No model telemetry supplied. Connect the BEHZAD_AI API in the integration phase.</p>}
+    </section>
+  </main>;
+}
+
+========== FILE: frontend_stage08/src/model-health.css ==========
+.behzad-ml-dashboard{font:14px/1.5 system-ui,sans-serif;max-width:1100px;margin:auto;padding:24px;color:#18212f}
+.behzad-ml-dashboard header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.behzad-ml-dashboard h1{font-size:1.6rem}.behzad-ml-dashboard h2{font-size:1.05rem;margin:0}
+.behzad-ml-dashboard .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.behzad-ml-dashboard article{border:1px solid #d8dee8;border-radius:10px;padding:14px;background:#fff}
+.behzad-ml-dashboard .summary article{display:flex;justify-content:space-between;align-items:center}
+.behzad-ml-dashboard .summary strong{font-size:1.5rem}.behzad-ml-dashboard .model-card{margin:12px 0}
+.behzad-ml-dashboard .model-heading{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.behzad-ml-dashboard dl{display:flex;gap:20px;flex-wrap:wrap}.behzad-ml-dashboard dt{color:#667085}.behzad-ml-dashboard dd{margin:0;font-weight:600}
+.behzad-ml-dashboard li[data-severity="critical"]{color:#b42318}.behzad-ml-dashboard li[data-severity="warning"]{color:#9a6700}
+
+========== FILE: Dockerfile.ml ==========
+# CPU-first inference image. GPU image must be built from a vendor-matched CUDA base.
+FROM python:3.11-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
+COPY requirements/requirements-ml-server.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r /app/requirements.txt
+COPY src/ /app/src/
+EXPOSE 8000
+CMD ["uvicorn", "src.ai_ecosystem.serving.app:app", "--host", "0.0.0.0", "--port", "8000"]
+
+========== FILE: deployment/docker-compose.ml.yml ==========
+services:
+  behzad-ml-api:
+    build:
+      context: ..
+      dockerfile: Dockerfile.ml
+    image: behzad-ai-ml-api:stage08
+    ports:
+      - "8000:8000"
+    environment:
+      BEHZAD_ML_PERSISTENCE: "disabled"
+      BEHZAD_MARKET_DATA_CONNECTION: "disabled"
+    restart: unless-stopped
+    # No database service or volume is declared in this implementation package.
+    # PostgreSQL/TimescaleDB and central project integration belong to the next phase.
+
+========== FILE: requirements/requirements-ml-termux-core.txt ==========
+# No bulk ML dependencies are installed on Termux by this package.
+# Runtime-aware core uses the Python standard library until compatibility is validated.
+
+========== FILE: requirements/requirements-ml-linux-cpu.txt ==========
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4
+statsmodels>=0.14
+optuna>=3.5
+
+========== FILE: requirements/requirements-ml-linux-nlp.txt ==========
+transformers>=4.40
+spacy>=3.7
+nltk>=3.8
+sentence-transformers>=2.6
+tokenizers>=0.19
+stanza>=1.8
+
+========== FILE: requirements/requirements-ml-linux-vision.txt ==========
+opencv-python-headless>=4.9
+scikit-image>=0.22
+kornia>=0.7
+albumentations>=1.4
+timm>=0.9
+ultralytics>=8.2
+easyocr>=1.7
+
+========== FILE: requirements/requirements-ml-linux-gpu.NOTES.txt ==========
+GPU dependencies are intentionally not pinned here. Install the exact PyTorch/TensorFlow/CUDA/cuDNN/TensorRT build selected from the official vendor compatibility matrix for the target driver, OS, Python and GPU. Do not install a guessed CUDA wheel.
+
+========== FILE: requirements/requirements-ml-server.txt ==========
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.6
+
+========== END OF AUDIT PART 2 ==========

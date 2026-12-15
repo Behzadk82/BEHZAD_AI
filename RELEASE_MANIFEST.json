@@ -1,0 +1,34 @@
+{
+  "package": "PACKAGE_03_TECHNICAL_ANALYSIS",
+  "version": "1.0.0",
+  "stage": 3,
+  "payload_file_count": 13,
+  "payload_sha256": {
+    "PROJECT_CONTROL/PHASE03_ACCEPTANCE.json": "45d71f1c840976faf09aed52be81a513961dc4b09d2ccac5fd4e27fd0a0bda8c",
+    "PROJECT_CONTROL/PHASE03_STATUS.md": "f02a8ef9c7edab8843f840545b9d778c4b91c87c20098c740763203262190016",
+    "PROJECT_CONTROL/SESSION_LOG/PHASE03.md": "873124b4b1492d4708bfb2dc0967753bb7224c7162793970cf3f5cf177700aa3",
+    "docs/PHASE03_TECHNICAL_ANALYSIS_CATALOG.md": "0620eec84abfa1635f529012cb117e28b2ec926be9a5481dc961aa832e36b473",
+    "src/technical_analysis/__init__.py": "1c31f45b18243e3ea3e4191913403e0702b5b27476bc12c9b80cd97e49140298",
+    "src/technical_analysis/catalog.py": "c2c5d762c9e7eaa8d96649016085f3a55bd30fdd325478d4988a6d6fe5651524",
+    "src/technical_analysis/cli.py": "0893f3cb0ba3f22c93d7cff99ec5ab0f64770ed10ba45943f41934ac31c7490f",
+    "src/technical_analysis/engine.py": "eb583e81e93c5618be21cf69ef494d81bf9941f7f33dbfe5573746b48867b0ed",
+    "src/technical_analysis/provenance.py": "ea8f39f9a222cff16cf2997ceb9fb9439c9eb33e36a9f54af5e04cde6754f5e8",
+    "src/technical_analysis/service.py": "1d10a253923645119e7804ce82dbd3a80d466cdeacecc9004a0c52e16f5d0a8a",
+    "tests/fixtures/stage03_labeled_fixture.json": "30c5751f8ddf98d761fb61abfe0d69ddf086c2a2a645bfacc311839f703c79ba",
+    "tests/test_stage03_provenance.py": "dc48b424f83239e868c56daa588f4e4d07895582b446990bce2a123e0231d9bc",
+    "tests/test_stage03_registry.py": "10ba9c775d372121d4c94e6fe19ccb1f9649734666284909f8436f3eb80f5407"
+  },
+  "installer_sha256": "8ebaa738c2ccb7f96bec678eb0591c13299d3986e08bb7f209db9c9b46a8140a",
+  "readme_sha256": "c7795c74dd5be2824a9246074d11175c35060a3cb2455355697e565f8d1ac395",
+  "database_schema_changes": false,
+  "migrations_added": 0,
+  "local_verification": {
+    "stage03_tests": "65 passed",
+    "full_suite_source_snapshot": "180 passed",
+    "zip_extraction_install_simulation": "180 passed",
+    "database_integrity": "ok",
+    "migration_count_changed": false
+  },
+  "real_market_data_acceptance": "Awaiting_source",
+  "release_fix": "FIX1: robust manifest verification; ignores stale unlisted extraction files and installs only manifest-listed payload files"
+}

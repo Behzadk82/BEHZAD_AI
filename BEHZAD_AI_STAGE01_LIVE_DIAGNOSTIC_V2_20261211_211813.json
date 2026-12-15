@@ -1,0 +1,51 @@
+{
+  "generated_at": "2026-12-11T17:48:13.439695+00:00",
+  "project_root": "/storage/emulated/0/Download/BEHZAD_AI",
+  "database_modified": false,
+  "codal": {
+    "codal_home": {
+      "dns": {
+        "ok": true,
+        "addresses": [
+          "185.117.205.17"
+        ],
+        "error": null
+      },
+      "http": {
+        "ok": false,
+        "elapsed_seconds": 45.103,
+        "error": "URLError: <urlopen error timed out>"
+      }
+    },
+    "codal_search_api": {
+      "dns": {
+        "ok": true,
+        "addresses": [
+          "185.117.204.15"
+        ],
+        "error": null
+      },
+      "http": {
+        "ok": false,
+        "elapsed_seconds": 45.129,
+        "error": "URLError: <urlopen error timed out>"
+      }
+    },
+    "status": "FAIL"
+  },
+  "rss": {
+    "database_registry": {
+      "available": true,
+      "feeds": [],
+      "error": null
+    },
+    "configured_feed_count": 0,
+    "feed_tests": [],
+    "status": "NO_FEEDS_CONFIGURED"
+  },
+  "notes": [
+    "HTTP success confirms a response only, not complete ingestion or data quality.",
+    "RSS feeds are not invented or enabled automatically; only operator-configured feeds are tested.",
+    "No database writes, migrations, source registration, or document ingestion are performed."
+  ]
+}
