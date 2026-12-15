@@ -1,0 +1,17 @@
+{
+  "package": "PACKAGE_04_FUNDAMENTAL_ANALYSIS",
+  "master_missing_items": [41, 42, 43, 44, 45, 46],
+  "local_capabilities": [
+    "xlsx_row_extraction", "csv_json_extraction", "canonical_account_mapping",
+    "period_frequency_unit_currency_adjustment_validation", "metric_lineage_envelope",
+    "financial_ratios", "earnings_quality", "historical_period_inputs",
+    "peer_comparability_gates", "ownership_management_competitive_industry_completeness"
+  ],
+  "awaiting_source": [
+    "complete_codal_pdf_excel_document_corpus", "actual_codal_source_row_lineage",
+    "real_peer_and_industry_records", "real_ownership_and_management_records",
+    "real_competitive_advantage_and_market_share_records"
+  ],
+  "database_migration": false,
+  "acceptance": "pending_termux"
+}
