@@ -1,0 +1,41 @@
+{
+  "package": "PACKAGE_09_MARKET_SENTIMENT_UNIFIED",
+  "stage": 9,
+  "version": "R6",
+  "scope": "integrated implementation and source-operations completion for capabilities 96-106",
+  "capability_ids": [
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106
+  ],
+  "migrations": [
+    "0015_market_sentiment_behavior.sql",
+    "0016_market_sentiment_source_monitoring.sql",
+    "0017_market_sentiment_quality_assessments.sql",
+    "0018_market_sentiment_llm_runs.sql",
+    "0021_market_sentiment_operational_completion.sql"
+  ],
+  "database": "central SQLite via src.core.database.Database",
+  "source_admin_cli": "scripts/stage09_source_admin.py",
+  "live_source_acceptance": "AWAITING_SOURCE",
+  "stage_status_after_install": "IN_PROGRESS",
+  "no_synthetic_data": true,
+  "rollback": "file and database backup restored on failed tests or health check",
+  "test_files": [
+    "test_stage09_market_sentiment.py",
+    "test_stage09_quality.py",
+    "test_stage09_operational_completion.py",
+    "test_stage09_nlp.py",
+    "test_stage09_source_admin.py"
+  ],
+  "final_acceptance_doc": "docs/STAGE09_FINAL_ACCEPTANCE.md",
+  "test_root_path_defect_fixed": true
+}
