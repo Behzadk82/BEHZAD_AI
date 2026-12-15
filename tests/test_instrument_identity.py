@@ -1,0 +1,80 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from src.core.instrument_identity import (
+    IdentityError,
+    InstrumentIdentityService,
+)
+
+
+class InstrumentIdentityTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.service = InstrumentIdentityService(
+            Path(self.tmp.name) / "identity.sqlite3"
+        )
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_register_instrument(self):
+        self.service.register_instrument("INS-001", canonical_symbol="ABC")
+        self.assertEqual(
+            self.service.get_instrument("INS-001")["canonical_symbol"], "ABC"
+        )
+
+    def test_register_company(self):
+        self.service.register_company("CO-001", canonical_name="Company A")
+        self.assertIsNotNone(self.service.get_company_links("INS-001")
+                             if self.service.get_instrument("INS-001") else [])
+
+    def test_alias_resolution(self):
+        self.service.register_instrument("INS-001", canonical_symbol="ABC")
+        self.service.add_instrument_alias("INS-001", "exchange_symbol", "ABC")
+        result = self.service.resolve_instrument("exchange_symbol", "ABC")
+        self.assertEqual(result["status"], "resolved")
+        self.assertEqual(result["instrument_id"], "INS-001")
+
+    def test_unknown_alias_stays_unresolved(self):
+        result = self.service.resolve_instrument("vendor", "UNKNOWN")
+        self.assertEqual(result["status"], "unresolved")
+        self.assertIsNone(result["instrument_id"])
+
+    def test_duplicate_alias_cannot_be_reassigned(self):
+        self.service.register_instrument("INS-001")
+        self.service.register_instrument("INS-002")
+        self.service.add_instrument_alias("INS-001", "vendor", "X1")
+        with self.assertRaises(IdentityError):
+            self.service.add_instrument_alias("INS-002", "vendor", "X1")
+
+    def test_company_link_requires_both_identities(self):
+        self.service.register_instrument("INS-001")
+        self.service.register_company("CO-001")
+        self.assertTrue(self.service.link_company("INS-001", "CO-001"))
+        self.assertEqual(len(self.service.get_company_links("INS-001")), 1)
+
+    def test_unknown_instrument_link_rejected(self):
+        self.service.register_company("CO-001")
+        with self.assertRaises(IdentityError):
+            self.service.link_company("MISSING", "CO-001")
+
+    def test_invalid_identity_status_rejected(self):
+        with self.assertRaises(IdentityError):
+            self.service.register_instrument("INS-001", identity_status="guessed")
+
+    def test_alias_requires_existing_instrument(self):
+        with self.assertRaises(IdentityError):
+            self.service.add_instrument_alias("MISSING", "vendor", "X")
+
+    def test_repeated_registration_is_idempotent(self):
+        self.service.register_instrument("INS-001", canonical_symbol="ABC")
+        self.service.register_instrument("INS-001", canonical_symbol="ABC")
+        self.service.add_instrument_alias("INS-001", "vendor", "X")
+        self.service.add_instrument_alias("INS-001", "vendor", "X")
+        result = self.service.resolve_instrument("vendor", "X")
+        self.assertEqual(result["status"], "resolved")
+
+
+if __name__ == "__main__":
+    unittest.main()

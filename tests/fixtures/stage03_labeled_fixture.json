@@ -1,0 +1,15 @@
+{
+  "fixture_id": "P03-FIXTURE-001",
+  "fixture_type": "synthetic_controlled_unit_test_not_market_data",
+  "not_real_market_data": true,
+  "labeling_method": "manually specified alternating swing geometry for deterministic contract tests",
+  "expected_labels": {
+    "elliott_wave": "candidate_valid_bullish_five_wave_impulse",
+    "harmonic": "no_harmonic_candidate_detected",
+    "gann": "calculated_with_explicit_scale_assumption",
+    "andrews_pitchfork": "calculated_from_three_alternating_pivots"
+  },
+  "high": [16, 18, 20, 19, 25, 24, 35, 32, 40, 36, 38],
+  "low": [15, 10, 14, 13, 22, 21, 28, 26, 30, 32, 34],
+  "close": [15.5, 14, 17, 16, 23.5, 22.5, 31.5, 29, 37, 34, 36]
+}

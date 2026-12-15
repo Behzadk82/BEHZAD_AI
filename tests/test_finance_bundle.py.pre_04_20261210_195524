@@ -1,0 +1,41 @@
+import unittest,sqlite3
+from pathlib import Path
+from src.fundamentals.engine import calculate_financial_ratios,analyze_financial_statements,FundamentalInputError
+from src.valuation.engine import dcf_value,ddm_value,relative_valuation,nav_value,sensitivity_grid,ValuationInputError
+from src.macro.engine import real_interest_rate,yoy_change,correlation,rolling_correlation,beta,MacroInputError
+class FundamentalTests(unittest.TestCase):
+ def test_ratios(self):
+  r=calculate_financial_ratios({"revenue":100,"cost_of_goods_sold":60,"operating_income":20,"net_income":10,"total_assets":200,"total_equity":100,"total_liabilities":100,"current_assets":80,"current_liabilities":40,"inventory":20,"accounts_receivable":10,"cash_and_equivalents":30,"ebit":20,"interest_expense":5,"operating_cash_flow":18,"capital_expenditure":8,"shares_outstanding":10,"dividends_paid":2})
+  self.assertAlmostEqual(r["ratios"]["gross_margin"],.4); self.assertEqual(r["ratios"]["free_cash_flow"],10); self.assertEqual(r["ratios"]["eps"],1)
+ def test_missing(self):
+  r=calculate_financial_ratios({"revenue":100}); self.assertIsNone(r["ratios"]["net_margin"]); self.assertEqual(r["data_completeness"],"partial")
+ def test_bad_input(self):
+  with self.assertRaises(FundamentalInputError): calculate_financial_ratios({"revenue":"bad"})
+ def test_screen(self):
+  r=analyze_financial_statements({"current_assets":10,"current_liabilities":20,"operating_cash_flow":1,"capital_expenditure":3})
+  self.assertIn("current_ratio_below_1",r["screening_flags"])
+class ValuationTests(unittest.TestCase):
+ def test_dcf(self): self.assertGreater(dcf_value([100,110,120],.1,.02)["intrinsic_value"],0)
+ def test_dcf_bad(self):
+  with self.assertRaises(ValuationInputError): dcf_value([1,2],.03,.04)
+ def test_ddm(self): self.assertAlmostEqual(ddm_value(5,.1,.05),100)
+ def test_relative(self): self.assertEqual(relative_valuation(10,8,4,12)["implied_value_per_share"],17)
+ def test_nav(self): self.assertEqual(nav_value([100,50],30,6)["nav_per_share"],20)
+ def test_sensitivity(self): self.assertEqual(len(sensitivity_grid([10,12],[.1,.12],[.01,.02])["rows"]),2)
+class MacroTests(unittest.TestCase):
+ def test_real_rate(self): self.assertAlmostEqual(real_interest_rate(.1,.05),1.1/1.05-1)
+ def test_yoy(self): self.assertAlmostEqual(yoy_change([100,110,120],2),.2)
+ def test_corr(self): self.assertAlmostEqual(correlation([1,2,3],[2,4,6]),1)
+ def test_roll(self): self.assertEqual(len(rolling_correlation([1,2,3,4],[2,4,6,8],3)),2)
+ def test_beta(self): self.assertAlmostEqual(beta([2,4,6],[1,2,3]),2)
+ def test_bad_series(self):
+  with self.assertRaises(MacroInputError): correlation([1,2],[1])
+ def test_zero_base(self):
+  with self.assertRaises(MacroInputError): yoy_change([0,1],1)
+class MigrationTests(unittest.TestCase):
+ def test_migration(self):
+  sql=Path(__file__).resolve().parents[1]/"database/schema/0005_fundamental_valuation_macro.sql"
+  with sqlite3.connect(":memory:") as c:
+   c.executescript(sql.read_text()); cols={r[1] for r in c.execute("pragma table_info(financial_research_artifacts)")}
+   self.assertTrue({"artifact_id","domain","subject_key","period","data_hash","payload_json","created_at"}<=cols)
+if __name__=="__main__": unittest.main()

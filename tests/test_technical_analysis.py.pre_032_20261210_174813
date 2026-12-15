@@ -1,0 +1,45 @@
+import unittest
+from src.technical_analysis.engine import (
+    analyze_price_action, candlestick_patterns, fibonacci_levels,
+    market_structure, price_gaps, validate_ohlcv, TechnicalAnalysisInputError,
+    trend_analysis, price_action_context, multi_timeframe_analysis,
+    relative_chart_strength
+)
+
+class TechnicalAnalysisTests(unittest.TestCase):
+    def setUp(self):
+        self.o=[10,11,12,11,10,11,12,13,12,14,15,14,16,17,16]
+        self.h=[12,13,13,12,11,13,14,14,13,15,16,15,17,18,17]
+        self.l=[9,10,11,10,9,10,11,12,11,13,14,13,15,16,15]
+        self.c=[11,12,11.5,10.5,10,12,13,12.5,12,14.5,15.5,14,16.5,17,16.5]
+    def test_ohlc_validation(self):
+        with self.assertRaises(TechnicalAnalysisInputError):
+            validate_ohlcv([10],[9],[8],[10])
+    def test_mismatched_lengths(self):
+        with self.assertRaises(TechnicalAnalysisInputError):
+            validate_ohlcv([1,2],[2],[0,1],[1,2])
+    def test_swing_structure(self):
+        r=market_structure(self.h,self.l,1,1)
+        self.assertIn("structure",r)
+        self.assertTrue(all("label" in x for x in r["swing_highs"]))
+    def test_patterns_return_descriptors(self):
+        r=candlestick_patterns(self.o,self.h,self.l,self.c)
+        self.assertIsInstance(r,list)
+        self.assertTrue(all("pattern" in x and "index" in x for x in r))
+    def test_fibonacci_levels(self):
+        r=fibonacci_levels(100,200)
+        self.assertAlmostEqual(r["0.5"],150)
+    def test_invalid_fibonacci(self):
+        with self.assertRaises(TechnicalAnalysisInputError): fibonacci_levels(200,100)
+    def test_gap_detection(self):
+        o=[10,13]; h=[12,15]; l=[9,13]; c=[11,14]
+        self.assertEqual(price_gaps(o,h,l,c)[0]["type"],"up_gap")
+    def test_full_analysis_no_signal(self):
+        r=analyze_price_action(self.o,self.h,self.l,self.c,[100]*len(self.c),1,1)
+        self.assertFalse(r["trading_signal"])
+        self.assertEqual(r["data_points"],len(self.c))
+    def test_negative_volume_rejected(self):
+        with self.assertRaises(TechnicalAnalysisInputError):
+            analyze_price_action(self.o,self.h,self.l,self.c,[-1]*len(self.c))
+
+if __name__=="__main__": unittest.main()
