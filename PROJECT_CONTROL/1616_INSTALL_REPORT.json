@@ -1,0 +1,18 @@
+{
+  "package": 16,
+  "project_root": "/storage/emulated/0/Download/BEHZAD_AI",
+  "backup_directory": "/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage16_install_20261214T125948Z",
+  "database_backup": "/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage16_install_20261214T125948Z/behzad_ai_pre_install.sqlite3",
+  "migrations_applied": [
+    "0026_behavioral_evidence.sql"
+  ],
+  "database_health": {
+    "ok": true,
+    "database_exists": true,
+    "integrity": "ok",
+    "migration_count": 26,
+    "path": "/storage/emulated/0/Download/BEHZAD_AI/database/behzad_ai.sqlite3"
+  },
+  "stage_status": "IN_PROGRESS",
+  "operational_acceptance": "AWAITING_REAL_DATA_AND_TERMUX_EVIDENCE"
+}
