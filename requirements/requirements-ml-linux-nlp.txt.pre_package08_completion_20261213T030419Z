@@ -1,0 +1,7 @@
+# Optional Linux NLP profile. Model weights are separate downloads.
+transformers
+spacy
+nltk
+sentence-transformers
+tokenizers
+stanza

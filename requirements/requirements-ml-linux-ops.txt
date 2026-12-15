@@ -1,0 +1,6 @@
+# Optional Linux MLOps API/monitoring profile.
+mlflow
+fastapi
+uvicorn
+evidently
+prefect
