@@ -1,0 +1,153 @@
+{
+  "code": 129,
+  "target_symbol": "ClassificationRequest",
+  "files": [
+    {
+      "file": "src/quant_ai_sentiment/engine.py",
+      "classes": [],
+      "functions": [
+        "_nums",
+        "mean",
+        "median",
+        "variance",
+        "stddev",
+        "covariance",
+        "correlation",
+        "z_scores",
+        "percentile",
+        "rolling_mean",
+        "rolling_volatility",
+        "returns",
+        "cumulative_returns",
+        "max_drawdown",
+        "sharpe_ratio",
+        "sortino_ratio",
+        "beta",
+        "alpha",
+        "linear_regression",
+        "moving_average_forecast",
+        "exponential_smoothing",
+        "time_split",
+        "mae",
+        "rmse",
+        "confusion_matrix",
+        "classification_metrics",
+        "kmeans_1d",
+        "detect_outliers_zscore",
+        "monte_carlo_terminal_values",
+        "seasonal_average",
+        "naive_bayes_text_fit",
+        "naive_bayes_text_predict",
+        "sentiment_score",
+        "sentiment_batch",
+        "sentiment_trend",
+        "keyword_counts",
+        "classify_news_rule_based",
+        "rolling_correlation",
+        "cointegration_spread_proxy",
+        "regime_by_volatility",
+        "bootstrap_mean",
+        "event_study_returns",
+        "downside_deviation",
+        "historical_var",
+        "historical_expected_shortfall",
+        "calmar_ratio",
+        "tracking_error",
+        "information_ratio",
+        "rolling_beta",
+        "lag_autocorrelation",
+        "walk_forward_splits",
+        "standardize_features",
+        "regression_evaluation",
+        "model_validation_summary"
+      ],
+      "imports": [
+        "from __future__ import annotations",
+        "import math",
+        "import re",
+        "import statistics",
+        "from collections import Counter"
+      ],
+      "references": []
+    },
+    {
+      "file": "src/quant_ai_sentiment/ml_pipeline.py",
+      "classes": [
+        "MLModelRegistry"
+      ],
+      "functions": [
+        "_finite_matrix",
+        "prepare_features",
+        "fit_scaler",
+        "transform_features",
+        "engineer_features",
+        "select_classification_metrics",
+        "evaluate_regression",
+        "evaluate_classification",
+        "time_series_cv",
+        "cross_validate",
+        "assess_overfitting",
+        "benchmark_callable",
+        "build_reproducibility_record",
+        "monitor_model",
+        "optimize_with_optuna",
+        "explain_with_shap",
+        "create_fastapi_app",
+        "fit_evaluate_time_split",
+        "compare_estimators"
+      ],
+      "imports": [
+        "from __future__ import annotations",
+        "import hashlib",
+        "import json",
+        "import math",
+        "import platform",
+        "import random",
+        "import resource",
+        "import statistics",
+        "import time",
+        "import uuid",
+        "from datetime import datetime, timezone",
+        "from typing import Any, Callable, Iterable, Sequence",
+        "from . import engine",
+        "from .service import QuantAISentimentService"
+      ],
+      "references": [
+        {
+          "file": "src/quant_ai_sentiment/ml_pipeline.py",
+          "line": 315,
+          "node": "Name",
+          "source": "ClassificationRequest"
+        }
+      ]
+    },
+    {
+      "file": "src/quant_ai_sentiment/service.py",
+      "classes": [
+        "QuantAISentimentService"
+      ],
+      "functions": [],
+      "imports": [
+        "import hashlib",
+        "import json",
+        "import uuid",
+        "from datetime import datetime, timezone",
+        "from contextlib import closing",
+        "from src.core.database import Database",
+        "from src.core.config import load_settings"
+      ],
+      "references": []
+    }
+  ],
+  "references": [
+    {
+      "file": "src/quant_ai_sentiment/ml_pipeline.py",
+      "line": 315,
+      "node": "Name",
+      "source": "ClassificationRequest"
+    }
+  ],
+  "definitions": [],
+  "imports": [],
+  "errors": []
+}

@@ -1,0 +1,19 @@
+STAGE02_ROLLING_STD_SOURCE_AUDIT_CODE112: COMPLETE
+CALLABLE: False
+SIGNATURE: N/A
+SOURCE_FILE: N/A
+SOURCE_LINE: N/A
+SOURCE_AST_PARSE: N/A
+TEST_FILES_MENTIONING_ROLLING_STD: 2
+TEST_AST_PARSE_ERRORS: 0
+TEST_EVIDENCE: LEXICAL_ONLY
+DATABASE_MODIFIED: NO
+MIGRATION_ADDED: NO
+JSON_REPORT: /storage/emulated/0/Download/BEHZAD_AI/reports/STAGE02_ROLLING_STD_SOURCE_AUDIT_CODE112_20261211T183813Z.json
+TEXT_REPORT: /storage/emulated/0/Download/BEHZAD_AI/reports/STAGE02_ROLLING_STD_SOURCE_AUDIT_CODE112_20261211T183813Z.txt
+
+----- ROLLING_STD SOURCE -----
+ImportError: cannot import name 'ROLLING_STD' from 'src.indicators.advanced' (/storage/emulated/0/Download/BEHZAD_AI/src/indicators/advanced.py)
+----- TEST REFERENCES -----
+tests/test_code99_stage02_batch2.py | mentions=4
+tests/test_indicators_advanced.py | mentions=1

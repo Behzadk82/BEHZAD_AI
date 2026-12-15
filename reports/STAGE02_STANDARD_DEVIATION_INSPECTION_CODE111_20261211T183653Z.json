@@ -1,0 +1,77 @@
+{
+  "audit": "STAGE02_STANDARD_DEVIATION_DEEP_INSPECTION_CODE111",
+  "generated_at": "2026-12-11T18:36:53.457018+00:00",
+  "database_read_only": true,
+  "database_integrity": "ok",
+  "foreign_key_errors": 0,
+  "mother_reference_table_columns": [
+    "reference_id",
+    "subgroup",
+    "ordinal",
+    "exact_name",
+    "normalized_name",
+    "implementation_key",
+    "implementation_status",
+    "inputs_json",
+    "parameters_json",
+    "limitations_json",
+    "updated_at"
+  ],
+  "target_reference_row": {
+    "reference_id": "01.2.3.013",
+    "subgroup": "2.3",
+    "ordinal": 13,
+    "exact_name": "Standard Deviation",
+    "normalized_name": "standard_deviation",
+    "implementation_key": "ROLLING_STD",
+    "implementation_status": "implemented",
+    "inputs_json": "\"values\"",
+    "parameters_json": "\"period\"",
+    "limitations_json": "[]",
+    "updated_at": "2026-12-11T18:14:08.662924+00:00"
+  },
+  "matching_mother_catalog_entries": [
+    {
+      "catalog_key": "67",
+      "value_repr": "{'reference_id': '01.2.3.013', 'subgroup': '2.3', 'ordinal': 13, 'exact_name': 'Standard Deviation', 'normalized_name': 'standard_deviation'}"
+    },
+    {
+      "catalog_key": "136",
+      "value_repr": "{'reference_id': '01.2.6.017', 'subgroup': '2.6', 'ordinal': 17, 'exact_name': 'VWAP Deviation', 'normalized_name': 'vwap_deviation'}"
+    },
+    {
+      "catalog_key": "141",
+      "value_repr": "{'reference_id': '01.2.7.002', 'subgroup': '2.7', 'ordinal': 2, 'exact_name': 'Standard Score', 'normalized_name': 'standard_score'}"
+    }
+  ],
+  "matching_function_registry_entries": [
+    {
+      "key": "ROLLING_STD",
+      "callable": true,
+      "signature": "(values, period=20)",
+      "module": "src.indicators.advanced",
+      "source_file": "src/indicators/advanced.py",
+      "source_line": 101
+    },
+    {
+      "key": "VWAP_DEVIATION",
+      "callable": true,
+      "signature": "(price, vwap)",
+      "module": "src.indicators.orderflow",
+      "source_file": "src/indicators/orderflow.py",
+      "source_line": 169
+    },
+    {
+      "key": "STANDARD_SCORE",
+      "callable": true,
+      "signature": "(values, period=20)",
+      "module": "src.indicators.statistical",
+      "source_file": "src/indicators/statistical.py",
+      "source_line": 60
+    }
+  ],
+  "function_registry_total": 230,
+  "interpretation": "Discovery only. No function is treated as equivalent unless the reference mapping and source implementation support it.",
+  "live_data_validation": "NOT_ESTABLISHED",
+  "trading_signals": "NONE"
+}

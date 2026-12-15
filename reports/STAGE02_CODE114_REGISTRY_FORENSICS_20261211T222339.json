@@ -1,0 +1,599 @@
+{
+  "audit": "STAGE02_CODE114_REGISTRY_FORENSICS",
+  "project": "/storage/emulated/0/Download/BEHZAD_AI",
+  "module_inspection": {
+    "src.indicators.advanced": {
+      "import_error": "ModuleNotFoundError(\"No module named 'src'\")"
+    },
+    "src.indicators.mother_execution": {
+      "import_error": "ModuleNotFoundError(\"No module named 'src'\")"
+    },
+    "src.indicators.registry": {
+      "import_error": "ModuleNotFoundError(\"No module named 'src'\")"
+    },
+    "src.indicators": {
+      "import_error": "ModuleNotFoundError(\"No module named 'src'\")"
+    }
+  },
+  "source_hits": [
+    {
+      "file": "src/indicators/registry.py",
+      "line": 10,
+      "text": "# The base engine defines functions individually rather than"
+    },
+    {
+      "file": "src/indicators/registry.py",
+      "line": 11,
+      "text": "# exposing a FUNCTIONS dictionary."
+    },
+    {
+      "file": "src/indicators/registry.py",
+      "line": 12,
+      "text": "BASE_FUNCTIONS = {}"
+    },
+    {
+      "file": "src/indicators/registry.py",
+      "line": 19,
+      "text": "BASE_FUNCTIONS[name] = function"
+    },
+    {
+      "file": "src/indicators/registry.py",
+      "line": 21,
+      "text": "ADVANCED_FUNCTIONS = dict(advanced.FUNCTIONS)"
+    },
+    {
+      "file": "src/indicators/registry.py",
+      "line": 26,
+      "text": "FUNCTIONS = dict(BASE_FUNCTIONS)"
+    },
+    {
+      "file": "src/indicators/registry.py",
+      "line": 27,
+      "text": "FUNCTIONS.update(ADVANCED_FUNCTIONS)"
+    },
+    {
+      "file": "src/indicators/registry.py",
+      "line": 31,
+      "text": "FUNCTIONS.update(_stage02_batch1.FUNCTIONS)"
+    },
+    {
+      "file": "src/indicators/registry.py",
+      "line": 39,
+      "text": "FUNCTIONS.update(_stage02_volume.FUNCTIONS)"
+    },
+    {
+      "file": "src/indicators/registry.py",
+      "line": 41,
+      "text": "FUNCTIONS.update(_stage02_price_structure.FUNCTIONS)"
+    },
+    {
+      "file": "src/indicators/registry.py",
+      "line": 47,
+      "text": "FUNCTIONS.update(_stage02_iran_batch1.FUNCTIONS)"
+    },
+    {
+      "file": "src/indicators/registry.py",
+      "line": 53,
+      "text": "FUNCTIONS.update(_stage02_iran_batch2.FUNCTIONS)"
+    },
+    {
+      "file": "src/indicators/registry.py",
+      "line": 59,
+      "text": "FUNCTIONS.update(_stage02_iran_batch3.FUNCTIONS)"
+    },
+    {
+      "file": "src/indicators/registry.py",
+      "line": 65,
+      "text": "FUNCTIONS.update(_stage02_iran_batch5.FUNCTIONS)"
+    },
+    {
+      "file": "src/indicators/registry.py",
+      "line": 71,
+      "text": "FUNCTIONS.update(_stage02_iran_batch4.FUNCTIONS)"
+    },
+    {
+      "file": "src/indicators/registry.py",
+      "line": 77,
+      "text": "FUNCTIONS.update(_stage02_iran_batch5_code105.FUNCTIONS)"
+    },
+    {
+      "file": "src/indicators/registry.py",
+      "line": 79,
+      "text": "MISSING_FUNCTIONS = sorted(set(INDICATORS) - set(FUNCTIONS))"
+    },
+    {
+      "file": "src/indicators/registry.py",
+      "line": 80,
+      "text": "EXTRA_FUNCTIONS = sorted(set(FUNCTIONS) - set(INDICATORS))"
+    },
+    {
+      "file": "src/indicators/registry.py",
+      "line": 82,
+      "text": "if MISSING_FUNCTIONS or EXTRA_FUNCTIONS:"
+    },
+    {
+      "file": "src/indicators/registry.py",
+      "line": 84,
+      "text": "f\"Registry mismatch: missing={MISSING_FUNCTIONS}, \""
+    },
+    {
+      "file": "src/indicators/registry.py",
+      "line": 85,
+      "text": "f\"extra={EXTRA_FUNCTIONS}\""
+    },
+    {
+      "file": "src/indicators/registry.py",
+      "line": 104,
+      "text": "functions = set(FUNCTIONS)"
+    },
+    {
+      "file": "src/indicators/registry.py",
+      "line": 107,
+      "text": "if names != functions:"
+    },
+    {
+      "file": "src/indicators/registry.py",
+      "line": 117,
+      "text": "\"function_count\": len(FUNCTIONS),"
+    },
+    {
+      "file": "src/indicators/advanced.py",
+      "line": 101,
+      "text": "def rolling_std(values,period=20): return _rolling(values,period,_std)"
+    },
+    {
+      "file": "src/indicators/advanced.py",
+      "line": 242,
+      "text": "'ROLLING_STD':('statistical','values','period','Rolling population standard deviation'),"
+    },
+    {
+      "file": "src/indicators/advanced.py",
+      "line": 259,
+      "text": "FUNCTIONS = {"
+    },
+    {
+      "file": "src/indicators/advanced.py",
+      "line": 261,
+      "text": "'ZSCORE':zscore,'ROLLING_STD':rolling_std,'ROLLING_VARIANCE':rolling_variance,"
+    },
+    {
+      "file": "src/indicators/advanced.py",
+      "line": 272,
+      "text": "FUNCTIONS.update(_trend.FUNCTIONS)"
+    },
+    {
+      "file": "src/indicators/advanced.py",
+      "line": 277,
+      "text": "FUNCTIONS.update(_momentum.FUNCTIONS)"
+    },
+    {
+      "file": "src/indicators/advanced.py",
+      "line": 282,
+      "text": "FUNCTIONS.update(_volatility.FUNCTIONS)"
+    },
+    {
+      "file": "src/indicators/advanced.py",
+      "line": 287,
+      "text": "FUNCTIONS.update(_volume.FUNCTIONS)"
+    },
+    {
+      "file": "src/indicators/advanced.py",
+      "line": 294,
+      "text": "FUNCTIONS.update(_price_structure.FUNCTIONS)"
+    },
+    {
+      "file": "src/indicators/advanced.py",
+      "line": 301,
+      "text": "FUNCTIONS.update(_orderflow.FUNCTIONS)"
+    },
+    {
+      "file": "src/indicators/advanced.py",
+      "line": 308,
+      "text": "FUNCTIONS.update(_statistical.FUNCTIONS)"
+    },
+    {
+      "file": "src/indicators/advanced.py",
+      "line": 312,
+      "text": "FUNCTIONS.update(_cycles.FUNCTIONS)"
+    },
+    {
+      "file": "src/indicators/advanced.py",
+      "line": 316,
+      "text": "FUNCTIONS.update(_composite.FUNCTIONS)"
+    },
+    {
+      "file": "src/indicators/advanced.py",
+      "line": 320,
+      "text": "FUNCTIONS.update(_iran_market.FUNCTIONS)"
+    },
+    {
+      "file": "src/indicators/advanced_service.py",
+      "line": 95,
+      "text": "if key not in registry.FUNCTIONS:"
+    },
+    {
+      "file": "src/indicators/advanced_service.py",
+      "line": 101,
+      "text": "result = registry.FUNCTIONS[key](**inputs, **params)"
+    },
+    {
+      "file": "src/indicators/trend.py",
+      "line": 494,
+      "text": "FUNCTIONS = {"
+    },
+    {
+      "file": "src/indicators/momentum.py",
+      "line": 478,
+      "text": "FUNCTIONS = {"
+    },
+    {
+      "file": "src/indicators/volatility.py",
+      "line": 344,
+      "text": "FUNCTIONS = {"
+    },
+    {
+      "file": "src/indicators/volume.py",
+      "line": 299,
+      "text": "FUNCTIONS = {"
+    },
+    {
+      "file": "src/indicators/price_structure.py",
+      "line": 320,
+      "text": "FUNCTIONS = {"
+    },
+    {
+      "file": "src/indicators/orderflow.py",
+      "line": 247,
+      "text": "FUNCTIONS = {"
+    },
+    {
+      "file": "src/indicators/statistical.py",
+      "line": 292,
+      "text": "FUNCTIONS={k:globals()[k.lower()] for k in INDICATORS if k.lower() in globals()}"
+    },
+    {
+      "file": "src/indicators/statistical.py",
+      "line": 293,
+      "text": "FUNCTIONS.update({"
+    },
+    {
+      "file": "src/indicators/cycles.py",
+      "line": 180,
+      "text": "FUNCTIONS={"
+    },
+    {
+      "file": "src/indicators/cycles.py",
+      "line": 251,
+      "text": "FUNCTIONS[\"DOMINANT_CYCLE_ESTIMATE\"] = dominant_cycle_estimate"
+    },
+    {
+      "file": "src/indicators/composite.py",
+      "line": 287,
+      "text": "FUNCTIONS={"
+    },
+    {
+      "file": "src/indicators/iran_market.py",
+      "line": 91,
+      "text": "FUNCTIONS = {"
+    },
+    {
+      "file": "src/indicators/mother_catalog.py",
+      "line": 44,
+      "text": "\"STANDARD_DEVIATION\": \"ROLLING_STD\","
+    },
+    {
+      "file": "src/indicators/mother_execution.py",
+      "line": 112,
+      "text": "def _rolling_std(values, period):"
+    },
+    {
+      "file": "src/indicators/mother_execution.py",
+      "line": 183,
+      "text": "std = _rolling_std(close, period)"
+    },
+    {
+      "file": "src/indicators/mother_execution.py",
+      "line": 379,
+      "text": "std=_rolling_std(values,period)"
+    },
+    {
+      "file": "src/indicators/mother_execution.py",
+      "line": 530,
+      "text": "_function = _registry.FUNCTIONS.get(name)"
+    },
+    {
+      "file": "src/indicators/mother_execution.py",
+      "line": 736,
+      "text": "return _rolling_std(close,period)"
+    },
+    {
+      "file": "src/indicators/stage02_batch1.py",
+      "line": 129,
+      "text": "FUNCTIONS = {"
+    },
+    {
+      "file": "src/indicators/stage02_iran_batch1.py",
+      "line": 91,
+      "text": "FUNCTIONS = {"
+    },
+    {
+      "file": "src/indicators/stage02_iran_batch2.py",
+      "line": 81,
+      "text": "FUNCTIONS = {"
+    },
+    {
+      "file": "src/indicators/stage02_iran_batch3.py",
+      "line": 85,
+      "text": "FUNCTIONS = {"
+    },
+    {
+      "file": "src/indicators/stage02_iran_batch5.py",
+      "line": 69,
+      "text": "FUNCTIONS={\"IRAN_FREE_FLOAT_CHANGE\":free_float_change,\"IRAN_VOLUME_TO_FREE_FLOAT_RATIO\":volume_to_free_float_ratio,\"IRAN_DIVIDEND_ADJUSTED_RETURN\":dividend_adjusted_return,\"IRAN_EQUAL_WEIGHT_INDEX_RETURN\":equal_weight_index_return,\"IRAN_SYMBOL_INDEX_CORRELATION\":rolling_symbol_index_correlation}"
+    },
+    {
+      "file": "src/indicators/stage02_iran_batch4.py",
+      "line": 106,
+      "text": "FUNCTIONS={"
+    },
+    {
+      "file": "src/indicators/stage02_iran_batch5_code105.py",
+      "line": 149,
+      "text": "FUNCTIONS = {"
+    },
+    {
+      "file": "tests/test_indicators_advanced.py",
+      "line": 19,
+      "text": "self.assertAlmostEqual(a.rolling_std([1,2,3],3)[2],(2/3)**0.5)"
+    },
+    {
+      "file": "tests/test_indicators_advanced.py",
+      "line": 71,
+      "text": "if \"MACD\" not in registry.FUNCTIONS:"
+    },
+    {
+      "file": "tests/test_mother_execution.py",
+      "line": 2,
+      "text": "from src.indicators.mother_execution import calculate, IndicatorInputError"
+    },
+    {
+      "file": "tests/test_code97_stage02_first_five.py",
+      "line": 6,
+      "text": "def test_first_five_mother_references_map_to_existing_independent_functions():"
+    },
+    {
+      "file": "tests/test_code97_stage02_first_five.py",
+      "line": 19,
+      "text": "assert callable(registry.FUNCTIONS[key])"
+    },
+    {
+      "file": "tests/test_code98_stage02_batch1.py",
+      "line": 16,
+      "text": "assert callable(registry.FUNCTIONS[key])"
+    },
+    {
+      "file": "tests/test_code99_stage02_batch2.py",
+      "line": 5,
+      "text": "def test_five_mother_references_map_to_registered_functions():"
+    },
+    {
+      "file": "tests/test_code99_stage02_batch2.py",
+      "line": 12,
+      "text": "\"Standard Deviation\": \"ROLLING_STD\","
+    },
+    {
+      "file": "tests/test_code99_stage02_batch2.py",
+      "line": 18,
+      "text": "assert key in registry.FUNCTIONS"
+    },
+    {
+      "file": "tests/test_code99_stage02_batch2.py",
+      "line": 19,
+      "text": "assert callable(registry.FUNCTIONS[key])"
+    },
+    {
+      "file": "tests/test_code99_stage02_batch2.py",
+      "line": 26,
+      "text": "assert len(registry.FUNCTIONS[\"ELDER_RAY\"](high, low, close, period=3)[\"bull_power\"]) == len(close)"
+    },
+    {
+      "file": "tests/test_code99_stage02_batch2.py",
+      "line": 27,
+      "text": "assert len(registry.FUNCTIONS[\"RMI\"](close, period=3, momentum_period=1)) == len(close)"
+    },
+    {
+      "file": "tests/test_code99_stage02_batch2.py",
+      "line": 28,
+      "text": "assert set(registry.FUNCTIONS[\"KELTNER\"](high, low, close, close, [1.0]*len(close))) == {\"middle\", \"upper\", \"lower\"}"
+    },
+    {
+      "file": "tests/test_code99_stage02_batch2.py",
+      "line": 29,
+      "text": "assert len(registry.FUNCTIONS[\"DONCHIAN\"](high, low, period=3)[\"upper\"]) == len(close)"
+    },
+    {
+      "file": "tests/test_code99_stage02_batch2.py",
+      "line": 30,
+      "text": "assert len(registry.FUNCTIONS[\"ROLLING_STD\"](close, period=3)) == len(close)"
+    },
+    {
+      "file": "tests/test_code100_stage02_batch3.py",
+      "line": 17,
+      "text": "assert callable(registry.FUNCTIONS[key])"
+    },
+    {
+      "file": "tests/test_code100_stage02_batch3.py",
+      "line": 23,
+      "text": "nvi = registry.FUNCTIONS[\"NVI\"](close, volume)"
+    },
+    {
+      "file": "tests/test_code100_stage02_batch3.py",
+      "line": 24,
+      "text": "pvi = registry.FUNCTIONS[\"PVI\"](close, volume)"
+    },
+    {
+      "file": "tests/test_code100_stage02_batch3.py",
+      "line": 25,
+      "text": "roc = registry.FUNCTIONS[\"VOLUME_ROC\"](volume, period=2)"
+    },
+    {
+      "file": "tests/test_code100_stage02_batch3.py",
+      "line": 35,
+      "text": "zones = registry.FUNCTIONS[\"SUPPORT_RESISTANCE_ZONES\"]("
+    },
+    {
+      "file": "tests/test_code100_stage02_batch3.py",
+      "line": 38,
+      "text": "structure = registry.FUNCTIONS[\"MARKET_STRUCTURE\"](high, low, left=1, right=1)"
+    }
+  ],
+  "ast_registry_definitions": [
+    {
+      "file": "src/indicators/registry.py",
+      "line": 26,
+      "kind": "assignment",
+      "name": "FUNCTIONS"
+    },
+    {
+      "file": "src/indicators/registry.py",
+      "line": 102,
+      "kind": "FunctionDef",
+      "name": "validate_registry"
+    },
+    {
+      "file": "src/indicators/registry.py",
+      "line": 104,
+      "kind": "assignment",
+      "name": "functions"
+    },
+    {
+      "file": "src/indicators/advanced.py",
+      "line": 101,
+      "kind": "FunctionDef",
+      "name": "rolling_std"
+    },
+    {
+      "file": "src/indicators/advanced.py",
+      "line": 259,
+      "kind": "assignment",
+      "name": "FUNCTIONS"
+    },
+    {
+      "file": "src/indicators/trend.py",
+      "line": 494,
+      "kind": "assignment",
+      "name": "FUNCTIONS"
+    },
+    {
+      "file": "src/indicators/momentum.py",
+      "line": 478,
+      "kind": "assignment",
+      "name": "FUNCTIONS"
+    },
+    {
+      "file": "src/indicators/volatility.py",
+      "line": 344,
+      "kind": "assignment",
+      "name": "FUNCTIONS"
+    },
+    {
+      "file": "src/indicators/volume.py",
+      "line": 299,
+      "kind": "assignment",
+      "name": "FUNCTIONS"
+    },
+    {
+      "file": "src/indicators/price_structure.py",
+      "line": 320,
+      "kind": "assignment",
+      "name": "FUNCTIONS"
+    },
+    {
+      "file": "src/indicators/orderflow.py",
+      "line": 247,
+      "kind": "assignment",
+      "name": "FUNCTIONS"
+    },
+    {
+      "file": "src/indicators/statistical.py",
+      "line": 292,
+      "kind": "assignment",
+      "name": "FUNCTIONS"
+    },
+    {
+      "file": "src/indicators/cycles.py",
+      "line": 180,
+      "kind": "assignment",
+      "name": "FUNCTIONS"
+    },
+    {
+      "file": "src/indicators/composite.py",
+      "line": 287,
+      "kind": "assignment",
+      "name": "FUNCTIONS"
+    },
+    {
+      "file": "src/indicators/iran_market.py",
+      "line": 91,
+      "kind": "assignment",
+      "name": "FUNCTIONS"
+    },
+    {
+      "file": "src/indicators/mother_execution.py",
+      "line": 112,
+      "kind": "FunctionDef",
+      "name": "_rolling_std"
+    },
+    {
+      "file": "src/indicators/stage02_batch1.py",
+      "line": 129,
+      "kind": "assignment",
+      "name": "FUNCTIONS"
+    },
+    {
+      "file": "src/indicators/stage02_iran_batch1.py",
+      "line": 91,
+      "kind": "assignment",
+      "name": "FUNCTIONS"
+    },
+    {
+      "file": "src/indicators/stage02_iran_batch2.py",
+      "line": 81,
+      "kind": "assignment",
+      "name": "FUNCTIONS"
+    },
+    {
+      "file": "src/indicators/stage02_iran_batch3.py",
+      "line": 85,
+      "kind": "assignment",
+      "name": "FUNCTIONS"
+    },
+    {
+      "file": "src/indicators/stage02_iran_batch5.py",
+      "line": 69,
+      "kind": "assignment",
+      "name": "FUNCTIONS"
+    },
+    {
+      "file": "src/indicators/stage02_iran_batch4.py",
+      "line": 106,
+      "kind": "assignment",
+      "name": "FUNCTIONS"
+    },
+    {
+      "file": "src/indicators/stage02_iran_batch5_code105.py",
+      "line": 149,
+      "kind": "assignment",
+      "name": "FUNCTIONS"
+    },
+    {
+      "file": "src/quant_ai_sentiment/ml_pipeline.py",
+      "line": 222,
+      "kind": "ClassDef",
+      "name": "MLModelRegistry"
+    }
+  ],
+  "ast_parse_errors": [],
+  "database_modified": false,
+  "migration_added": false
+}

@@ -1,0 +1,128 @@
+STAGE02_CODE114_REGISTRY_FORENSICS: COMPLETE
+MODULES_INSPECTED: 4
+
+MODULE src.indicators.advanced: {"import_error": "ModuleNotFoundError(\"No module named 'src'\")"}
+
+MODULE src.indicators.mother_execution: {"import_error": "ModuleNotFoundError(\"No module named 'src'\")"}
+
+MODULE src.indicators.registry: {"import_error": "ModuleNotFoundError(\"No module named 'src'\")"}
+
+MODULE src.indicators: {"import_error": "ModuleNotFoundError(\"No module named 'src'\")"}
+
+SOURCE_HITS: 86
+src/indicators/registry.py:10: # The base engine defines functions individually rather than
+src/indicators/registry.py:11: # exposing a FUNCTIONS dictionary.
+src/indicators/registry.py:12: BASE_FUNCTIONS = {}
+src/indicators/registry.py:19: BASE_FUNCTIONS[name] = function
+src/indicators/registry.py:21: ADVANCED_FUNCTIONS = dict(advanced.FUNCTIONS)
+src/indicators/registry.py:26: FUNCTIONS = dict(BASE_FUNCTIONS)
+src/indicators/registry.py:27: FUNCTIONS.update(ADVANCED_FUNCTIONS)
+src/indicators/registry.py:31: FUNCTIONS.update(_stage02_batch1.FUNCTIONS)
+src/indicators/registry.py:39: FUNCTIONS.update(_stage02_volume.FUNCTIONS)
+src/indicators/registry.py:41: FUNCTIONS.update(_stage02_price_structure.FUNCTIONS)
+src/indicators/registry.py:47: FUNCTIONS.update(_stage02_iran_batch1.FUNCTIONS)
+src/indicators/registry.py:53: FUNCTIONS.update(_stage02_iran_batch2.FUNCTIONS)
+src/indicators/registry.py:59: FUNCTIONS.update(_stage02_iran_batch3.FUNCTIONS)
+src/indicators/registry.py:65: FUNCTIONS.update(_stage02_iran_batch5.FUNCTIONS)
+src/indicators/registry.py:71: FUNCTIONS.update(_stage02_iran_batch4.FUNCTIONS)
+src/indicators/registry.py:77: FUNCTIONS.update(_stage02_iran_batch5_code105.FUNCTIONS)
+src/indicators/registry.py:79: MISSING_FUNCTIONS = sorted(set(INDICATORS) - set(FUNCTIONS))
+src/indicators/registry.py:80: EXTRA_FUNCTIONS = sorted(set(FUNCTIONS) - set(INDICATORS))
+src/indicators/registry.py:82: if MISSING_FUNCTIONS or EXTRA_FUNCTIONS:
+src/indicators/registry.py:84: f"Registry mismatch: missing={MISSING_FUNCTIONS}, "
+src/indicators/registry.py:85: f"extra={EXTRA_FUNCTIONS}"
+src/indicators/registry.py:104: functions = set(FUNCTIONS)
+src/indicators/registry.py:107: if names != functions:
+src/indicators/registry.py:117: "function_count": len(FUNCTIONS),
+src/indicators/advanced.py:101: def rolling_std(values,period=20): return _rolling(values,period,_std)
+src/indicators/advanced.py:242: 'ROLLING_STD':('statistical','values','period','Rolling population standard deviation'),
+src/indicators/advanced.py:259: FUNCTIONS = {
+src/indicators/advanced.py:261: 'ZSCORE':zscore,'ROLLING_STD':rolling_std,'ROLLING_VARIANCE':rolling_variance,
+src/indicators/advanced.py:272: FUNCTIONS.update(_trend.FUNCTIONS)
+src/indicators/advanced.py:277: FUNCTIONS.update(_momentum.FUNCTIONS)
+src/indicators/advanced.py:282: FUNCTIONS.update(_volatility.FUNCTIONS)
+src/indicators/advanced.py:287: FUNCTIONS.update(_volume.FUNCTIONS)
+src/indicators/advanced.py:294: FUNCTIONS.update(_price_structure.FUNCTIONS)
+src/indicators/advanced.py:301: FUNCTIONS.update(_orderflow.FUNCTIONS)
+src/indicators/advanced.py:308: FUNCTIONS.update(_statistical.FUNCTIONS)
+src/indicators/advanced.py:312: FUNCTIONS.update(_cycles.FUNCTIONS)
+src/indicators/advanced.py:316: FUNCTIONS.update(_composite.FUNCTIONS)
+src/indicators/advanced.py:320: FUNCTIONS.update(_iran_market.FUNCTIONS)
+src/indicators/advanced_service.py:95: if key not in registry.FUNCTIONS:
+src/indicators/advanced_service.py:101: result = registry.FUNCTIONS[key](**inputs, **params)
+src/indicators/trend.py:494: FUNCTIONS = {
+src/indicators/momentum.py:478: FUNCTIONS = {
+src/indicators/volatility.py:344: FUNCTIONS = {
+src/indicators/volume.py:299: FUNCTIONS = {
+src/indicators/price_structure.py:320: FUNCTIONS = {
+src/indicators/orderflow.py:247: FUNCTIONS = {
+src/indicators/statistical.py:292: FUNCTIONS={k:globals()[k.lower()] for k in INDICATORS if k.lower() in globals()}
+src/indicators/statistical.py:293: FUNCTIONS.update({
+src/indicators/cycles.py:180: FUNCTIONS={
+src/indicators/cycles.py:251: FUNCTIONS["DOMINANT_CYCLE_ESTIMATE"] = dominant_cycle_estimate
+src/indicators/composite.py:287: FUNCTIONS={
+src/indicators/iran_market.py:91: FUNCTIONS = {
+src/indicators/mother_catalog.py:44: "STANDARD_DEVIATION": "ROLLING_STD",
+src/indicators/mother_execution.py:112: def _rolling_std(values, period):
+src/indicators/mother_execution.py:183: std = _rolling_std(close, period)
+src/indicators/mother_execution.py:379: std=_rolling_std(values,period)
+src/indicators/mother_execution.py:530: _function = _registry.FUNCTIONS.get(name)
+src/indicators/mother_execution.py:736: return _rolling_std(close,period)
+src/indicators/stage02_batch1.py:129: FUNCTIONS = {
+src/indicators/stage02_iran_batch1.py:91: FUNCTIONS = {
+src/indicators/stage02_iran_batch2.py:81: FUNCTIONS = {
+src/indicators/stage02_iran_batch3.py:85: FUNCTIONS = {
+src/indicators/stage02_iran_batch5.py:69: FUNCTIONS={"IRAN_FREE_FLOAT_CHANGE":free_float_change,"IRAN_VOLUME_TO_FREE_FLOAT_RATIO":volume_to_free_float_ratio,"IRAN_DIVIDEND_ADJUSTED_RETURN":dividend_adjusted_return,"IRAN_EQUAL_WEIGHT_INDEX_RETURN":equal_weight_index_return,"IRAN_SYMBOL_INDEX_CORRELATION":rolling_symbol_index_correlation}
+src/indicators/stage02_iran_batch4.py:106: FUNCTIONS={
+src/indicators/stage02_iran_batch5_code105.py:149: FUNCTIONS = {
+tests/test_indicators_advanced.py:19: self.assertAlmostEqual(a.rolling_std([1,2,3],3)[2],(2/3)**0.5)
+tests/test_indicators_advanced.py:71: if "MACD" not in registry.FUNCTIONS:
+tests/test_mother_execution.py:2: from src.indicators.mother_execution import calculate, IndicatorInputError
+tests/test_code97_stage02_first_five.py:6: def test_first_five_mother_references_map_to_existing_independent_functions():
+tests/test_code97_stage02_first_five.py:19: assert callable(registry.FUNCTIONS[key])
+tests/test_code98_stage02_batch1.py:16: assert callable(registry.FUNCTIONS[key])
+tests/test_code99_stage02_batch2.py:5: def test_five_mother_references_map_to_registered_functions():
+tests/test_code99_stage02_batch2.py:12: "Standard Deviation": "ROLLING_STD",
+tests/test_code99_stage02_batch2.py:18: assert key in registry.FUNCTIONS
+tests/test_code99_stage02_batch2.py:19: assert callable(registry.FUNCTIONS[key])
+tests/test_code99_stage02_batch2.py:26: assert len(registry.FUNCTIONS["ELDER_RAY"](high, low, close, period=3)["bull_power"]) == len(close)
+tests/test_code99_stage02_batch2.py:27: assert len(registry.FUNCTIONS["RMI"](close, period=3, momentum_period=1)) == len(close)
+tests/test_code99_stage02_batch2.py:28: assert set(registry.FUNCTIONS["KELTNER"](high, low, close, close, [1.0]*len(close))) == {"middle", "upper", "lower"}
+tests/test_code99_stage02_batch2.py:29: assert len(registry.FUNCTIONS["DONCHIAN"](high, low, period=3)["upper"]) == len(close)
+tests/test_code99_stage02_batch2.py:30: assert len(registry.FUNCTIONS["ROLLING_STD"](close, period=3)) == len(close)
+tests/test_code100_stage02_batch3.py:17: assert callable(registry.FUNCTIONS[key])
+tests/test_code100_stage02_batch3.py:23: nvi = registry.FUNCTIONS["NVI"](close, volume)
+tests/test_code100_stage02_batch3.py:24: pvi = registry.FUNCTIONS["PVI"](close, volume)
+tests/test_code100_stage02_batch3.py:25: roc = registry.FUNCTIONS["VOLUME_ROC"](volume, period=2)
+tests/test_code100_stage02_batch3.py:35: zones = registry.FUNCTIONS["SUPPORT_RESISTANCE_ZONES"](
+tests/test_code100_stage02_batch3.py:38: structure = registry.FUNCTIONS["MARKET_STRUCTURE"](high, low, left=1, right=1)
+
+AST_REGISTRY_DEFINITIONS: 24
+src/indicators/registry.py:26: assignment FUNCTIONS
+src/indicators/registry.py:102: FunctionDef validate_registry
+src/indicators/registry.py:104: assignment functions
+src/indicators/advanced.py:101: FunctionDef rolling_std
+src/indicators/advanced.py:259: assignment FUNCTIONS
+src/indicators/trend.py:494: assignment FUNCTIONS
+src/indicators/momentum.py:478: assignment FUNCTIONS
+src/indicators/volatility.py:344: assignment FUNCTIONS
+src/indicators/volume.py:299: assignment FUNCTIONS
+src/indicators/price_structure.py:320: assignment FUNCTIONS
+src/indicators/orderflow.py:247: assignment FUNCTIONS
+src/indicators/statistical.py:292: assignment FUNCTIONS
+src/indicators/cycles.py:180: assignment FUNCTIONS
+src/indicators/composite.py:287: assignment FUNCTIONS
+src/indicators/iran_market.py:91: assignment FUNCTIONS
+src/indicators/mother_execution.py:112: FunctionDef _rolling_std
+src/indicators/stage02_batch1.py:129: assignment FUNCTIONS
+src/indicators/stage02_iran_batch1.py:91: assignment FUNCTIONS
+src/indicators/stage02_iran_batch2.py:81: assignment FUNCTIONS
+src/indicators/stage02_iran_batch3.py:85: assignment FUNCTIONS
+src/indicators/stage02_iran_batch5.py:69: assignment FUNCTIONS
+src/indicators/stage02_iran_batch4.py:106: assignment FUNCTIONS
+src/indicators/stage02_iran_batch5_code105.py:149: assignment FUNCTIONS
+src/quant_ai_sentiment/ml_pipeline.py:222: ClassDef MLModelRegistry
+
+AST_PARSE_ERRORS: 0
+DATABASE_MODIFIED: NO
+MIGRATION_ADDED: NO

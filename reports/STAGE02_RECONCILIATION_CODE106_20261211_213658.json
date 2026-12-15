@@ -1,0 +1,110 @@
+{
+  "audit": "STAGE02_MOTHER_REGISTRY_RECONCILIATION_CODE106",
+  "generated_at": "2026-12-11T18:06:58.424218+00:00",
+  "project": "/storage/emulated/0/Download/BEHZAD_AI",
+  "database": "/storage/emulated/0/Download/BEHZAD_AI/database/behzad_ai.sqlite3",
+  "database_read_only": true,
+  "database_integrity": "ok",
+  "foreign_key_errors": 0,
+  "database_table_counts": {
+    "mother_indicator_references": 222,
+    "indicator_definitions": 204,
+    "mother_indicator_execution_registry": 32,
+    "mother_indicator_execution_results": null,
+    "indicator_values": 0,
+    "instruments": 0,
+    "market_observations": 0
+  },
+  "source_mother_catalog_count": 222,
+  "source_registry": {
+    "base_indicators": 12,
+    "advanced_indicators": 192,
+    "indicator_count": 230,
+    "function_count": 230,
+    "catalog_count": 230
+  },
+  "database_reference_count": 222,
+  "database_reference_status_counts": {
+    "implemented": 181,
+    "not_implemented": 41
+  },
+  "database_implemented_reference_count": 181,
+  "database_unique_implementation_keys": 179,
+  "database_implemented_keys_resolving_to_callable": 181,
+  "database_implemented_keys_not_resolving_to_callable": [],
+  "database_duplicate_implementation_keys": {
+    "VWMA": [
+      "01.2.1.004",
+      "01.2.4.013"
+    ],
+    "VOLUME_DELTA": [
+      "01.2.4.022",
+      "01.2.6.003"
+    ]
+  },
+  "database_missing_reference_ids": [],
+  "database_extra_reference_ids": [],
+  "live_source_catalog_mapped_count": 221,
+  "live_source_catalog_unmapped_count": 1,
+  "live_source_catalog_unmapped": [
+    {
+      "reference_id": "01.2.6.014",
+      "exact_name": "Iceberg Order Detection",
+      "subgroup": "2.6"
+    }
+  ],
+  "database_execution_registry_rows": 32,
+  "test_files_count": 37,
+  "lexical_test_reference_hits_count": 46,
+  "lexical_test_reference_hits": [
+    "01.2.1.001",
+    "01.2.1.002",
+    "01.2.1.003",
+    "01.2.1.006",
+    "01.2.1.008",
+    "01.2.1.016",
+    "01.2.1.017",
+    "01.2.1.020",
+    "01.2.1.022",
+    "01.2.2.001",
+    "01.2.2.005",
+    "01.2.2.006",
+    "01.2.2.007",
+    "01.2.2.017",
+    "01.2.2.018",
+    "01.2.2.020",
+    "01.2.2.022",
+    "01.2.3.001",
+    "01.2.3.003",
+    "01.2.3.005",
+    "01.2.3.006",
+    "01.2.3.013",
+    "01.2.4.001",
+    "01.2.4.003",
+    "01.2.4.004",
+    "01.2.4.005",
+    "01.2.4.008",
+    "01.2.4.011",
+    "01.2.4.018",
+    "01.2.4.019",
+    "01.2.4.020",
+    "01.2.4.024",
+    "01.2.5.011",
+    "01.2.5.013",
+    "01.2.5.015",
+    "01.2.5.018",
+    "01.2.5.020",
+    "01.2.6.007",
+    "01.2.6.010",
+    "01.2.6.018",
+    "01.2.7.004",
+    "01.2.7.007",
+    "01.2.7.009",
+    "01.2.7.013",
+    "01.2.7.018",
+    "01.2.7.019"
+  ],
+  "test_coverage_warning": "Lexical hits are not proof of independent numerical tests or acceptance coverage.",
+  "live_data_validation": "NOT_ESTABLISHED_BY_THIS_AUDIT",
+  "trading_signals": "NONE"
+}

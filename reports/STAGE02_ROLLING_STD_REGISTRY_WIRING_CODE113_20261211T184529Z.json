@@ -1,0 +1,98 @@
+{
+  "audit": "STAGE02_ROLLING_STD_REGISTRY_WIRING_CODE113",
+  "generated_at": "2026-12-11T18:45:29.550752+00:00",
+  "database_modified": false,
+  "migration_added": false,
+  "src.indicators.advanced": {
+    "module_file": "/storage/emulated/0/Download/BEHZAD_AI/src/indicators/advanced.py",
+    "matching_exports": [
+      {
+        "name": "_rolling",
+        "callable": true,
+        "type": "function",
+        "signature": "(xs, n, fn)",
+        "module": "src.indicators.advanced",
+        "source_file": "/storage/emulated/0/Download/BEHZAD_AI/src/indicators/advanced.py"
+      },
+      {
+        "name": "_std",
+        "callable": true,
+        "type": "function",
+        "signature": "(w)",
+        "module": "src.indicators.advanced",
+        "source_file": "/storage/emulated/0/Download/BEHZAD_AI/src/indicators/advanced.py"
+      },
+      {
+        "name": "rolling_vwap",
+        "callable": true,
+        "type": "function",
+        "signature": "(high, low, close, volume, period=20)",
+        "module": "src.indicators.advanced",
+        "source_file": "/storage/emulated/0/Download/BEHZAD_AI/src/indicators/advanced.py"
+      },
+      {
+        "name": "rolling_std",
+        "callable": true,
+        "type": "function",
+        "signature": "(values, period=20)",
+        "module": "src.indicators.advanced",
+        "source_file": "/storage/emulated/0/Download/BEHZAD_AI/src/indicators/advanced.py"
+      },
+      {
+        "name": "rolling_variance",
+        "callable": true,
+        "type": "function",
+        "signature": "(values, period=20)",
+        "module": "src.indicators.advanced",
+        "source_file": "/storage/emulated/0/Download/BEHZAD_AI/src/indicators/advanced.py"
+      },
+      {
+        "name": "rolling_correlation",
+        "callable": true,
+        "type": "function",
+        "signature": "(x, y, period=20)",
+        "module": "src.indicators.advanced",
+        "source_file": "/storage/emulated/0/Download/BEHZAD_AI/src/indicators/advanced.py"
+      },
+      {
+        "name": "rolling_beta",
+        "callable": true,
+        "type": "function",
+        "signature": "(asset, benchmark, period=60)",
+        "module": "src.indicators.advanced",
+        "source_file": "/storage/emulated/0/Download/BEHZAD_AI/src/indicators/advanced.py"
+      }
+    ]
+  },
+  "src.indicators.mother_execution": {
+    "module_file": "/storage/emulated/0/Download/BEHZAD_AI/src/indicators/mother_execution.py",
+    "matching_exports": [
+      {
+        "name": "_rolling_std",
+        "callable": true,
+        "type": "function",
+        "signature": "(values, period)",
+        "module": "src.indicators.mother_execution",
+        "source_file": "/storage/emulated/0/Download/BEHZAD_AI/src/indicators/mother_execution.py"
+      },
+      {
+        "name": "_rolling_sum",
+        "callable": true,
+        "type": "function",
+        "signature": "(values, period)",
+        "module": "src.indicators.mother_execution",
+        "source_file": "/storage/emulated/0/Download/BEHZAD_AI/src/indicators/mother_execution.py"
+      },
+      {
+        "name": "_rolling_corr",
+        "callable": true,
+        "type": "function",
+        "signature": "(a, b, period=20)",
+        "module": "src.indicators.mother_execution",
+        "source_file": "/storage/emulated/0/Download/BEHZAD_AI/src/indicators/mother_execution.py"
+      }
+    ]
+  },
+  "registry_found": false,
+  "registry_type": "NoneType"
+}

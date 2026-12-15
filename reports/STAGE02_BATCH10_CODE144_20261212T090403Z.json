@@ -1,0 +1,17 @@
+{
+  "code": "CODE144-CODE153",
+  "status": "FAIL",
+  "database_modified": false,
+  "migrations_added": false,
+  "steps": {
+    "01_backup": "PASS"
+  },
+  "errors": [
+    {
+      "error": "RuntimeError('registry final validation anchor missing/ambiguous')",
+      "traceback": "Traceback (most recent call last):\n  File \"/storage/emulated/0/Download/BEHZAD_AI/code144_pkg/INSTALL_CODE144.py\", line 67, in main\n    r['steps']['02_separate_orderflow_registry']=transform(TARGETS['registry'],registry_patch)\n                                                 ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/storage/emulated/0/Download/BEHZAD_AI/code144_pkg/INSTALL_CODE144.py\", line 19, in transform\n    s=path.read_text(encoding='utf-8'); n,d=fn(s)\n                                            ~~^^^\n  File \"/storage/emulated/0/Download/BEHZAD_AI/code144_pkg/INSTALL_CODE144.py\", line 31, in registry_patch\n    if s.count(anchor)!=1: raise RuntimeError('registry final validation anchor missing/ambiguous')\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: registry final validation anchor missing/ambiguous\n"
+    }
+  ],
+  "backup": "/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_code144_20261212T090403Z",
+  "rollback": "ORIGINAL_FILES_RESTORED"
+}

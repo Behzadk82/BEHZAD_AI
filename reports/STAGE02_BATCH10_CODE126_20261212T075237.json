@@ -1,0 +1,22 @@
+{
+  "code": 126,
+  "target": "src/quant_ai_sentiment/ml_api.py",
+  "database_modified": false,
+  "migration_added": false,
+  "steps": [
+    {
+      "name": "SOURCE_BACKUP",
+      "status": "PASS",
+      "details": "/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_code126_ml_api_20261212T075237.py"
+    },
+    {
+      "name": "EXECUTION",
+      "status": "FAIL",
+      "details": "name 'ClassificationRequest' is not defined"
+    }
+  ],
+  "errors": [
+    "NameError: name 'ClassificationRequest' is not defined"
+  ],
+  "status": "FAIL"
+}
