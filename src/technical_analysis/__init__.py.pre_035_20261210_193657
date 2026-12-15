@@ -1,0 +1,15 @@
+"""Phase 03: deterministic technical analysis and price-action descriptors."""
+from .engine import (analyze_price_action, TechnicalAnalysisInputError, chart_pattern_analysis, candlestick_analysis, elliott_wave_analysis, harmonic_pattern_analysis, support_resistance_analysis, breakout_analysis, false_breakout_analysis, pullback_analysis, fibonacci_analysis, gann_analysis, andrews_pitchfork_analysis, price_channel_analysis)
+__all__ = [
+    "phase_034_structure_events",
+    "phase_034_supply_demand_zones",
+    "phase_034_fair_value_gaps",
+    "phase_034_liquidity_analysis",
+    "phase_034_order_blocks","analyze_price_action", "TechnicalAnalysisInputError", "chart_pattern_analysis", "candlestick_analysis", "elliott_wave_analysis", "harmonic_pattern_analysis", "support_resistance_analysis", "breakout_analysis", "false_breakout_analysis", "pullback_analysis", "fibonacci_analysis", "gann_analysis", "andrews_pitchfork_analysis", "price_channel_analysis"]
+from .engine import (
+    phase_034_structure_events,
+    phase_034_supply_demand_zones,
+    phase_034_fair_value_gaps,
+    phase_034_liquidity_analysis,
+    phase_034_order_blocks,
+)

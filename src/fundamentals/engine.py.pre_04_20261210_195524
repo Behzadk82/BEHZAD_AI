@@ -1,0 +1,41 @@
+from __future__ import annotations
+import math
+class FundamentalInputError(ValueError): pass
+def _num(data,key):
+    v=data.get(key)
+    if v is None: return None
+    try: x=float(v)
+    except (TypeError,ValueError): raise FundamentalInputError(f"{key} must be numeric")
+    if not math.isfinite(x): raise FundamentalInputError(f"{key} must be finite")
+    return x
+def _ratio(a,b): return None if a is None or b is None or b==0 else a/b
+def calculate_financial_ratios(data):
+    d=dict(data)
+    revenue=_num(d,"revenue"); cogs=_num(d,"cost_of_goods_sold"); gross=_num(d,"gross_profit")
+    op=_num(d,"operating_income"); net=_num(d,"net_income"); assets=_num(d,"total_assets")
+    equity=_num(d,"total_equity"); liabilities=_num(d,"total_liabilities")
+    ca=_num(d,"current_assets"); cl=_num(d,"current_liabilities"); inv=_num(d,"inventory")
+    ar=_num(d,"accounts_receivable"); cash=_num(d,"cash_and_equivalents")
+    ebit=_num(d,"ebit"); interest=_num(d,"interest_expense")
+    ocf=_num(d,"operating_cash_flow"); capex=_num(d,"capital_expenditure")
+    shares=_num(d,"shares_outstanding"); dividends=_num(d,"dividends_paid")
+    if gross is None and revenue is not None and cogs is not None: gross=revenue-cogs
+    quick=(ca-inv) if ca is not None and inv is not None else (cash+ar if cash is not None and ar is not None else None)
+    fcf=ocf-capex if ocf is not None and capex is not None else None
+    ratios={"gross_margin":_ratio(gross,revenue),"operating_margin":_ratio(op,revenue),
+    "net_margin":_ratio(net,revenue),"return_on_assets":_ratio(net,assets),
+    "return_on_equity":_ratio(net,equity),"debt_to_equity":_ratio(liabilities,equity),
+    "current_ratio":_ratio(ca,cl),"quick_ratio":_ratio(quick,cl),
+    "interest_coverage":_ratio(ebit,interest),"asset_turnover":_ratio(revenue,assets),
+    "inventory_turnover":_ratio(cogs,inv),"receivables_turnover":_ratio(revenue,ar),
+    "free_cash_flow":fcf,"eps":_ratio(net,shares),"dps":_ratio(dividends,shares)}
+    return {"ratios":ratios,"available_inputs":sorted(k for k,v in d.items() if v is not None),
+    "missing_ratio_count":sum(v is None for v in ratios.values()),
+    "data_completeness":"partial" if any(v is None for v in ratios.values()) else "complete"}
+def analyze_financial_statements(data):
+    r=calculate_financial_ratios(data)["ratios"]; flags=[]
+    if r["current_ratio"] is not None and r["current_ratio"]<1: flags.append("current_ratio_below_1")
+    if r["debt_to_equity"] is not None and r["debt_to_equity"]>2: flags.append("high_debt_to_equity_screen")
+    if r["free_cash_flow"] is not None and r["free_cash_flow"]<0: flags.append("negative_free_cash_flow")
+    return {"ratios":r,"screening_flags":flags,"data_completeness":"partial" if any(v is None for v in r.values()) else "complete",
+    "disclaimer":"Screening descriptors only; accounting context and peer comparison are required."}

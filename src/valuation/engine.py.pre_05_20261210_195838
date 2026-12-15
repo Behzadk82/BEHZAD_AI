@@ -1,0 +1,49 @@
+from __future__ import annotations
+import math
+class ValuationInputError(ValueError): pass
+def _f(x,n):
+    try: v=float(x)
+    except (TypeError,ValueError): raise ValuationInputError(f"{n} must be numeric")
+    if not math.isfinite(v): raise ValuationInputError(f"{n} must be finite")
+    return v
+def dcf_value(cash_flows,discount_rate,terminal_growth=0.0,terminal_multiple=None):
+    if not isinstance(cash_flows,(list,tuple)) or not cash_flows: raise ValuationInputError("cash_flows must be non-empty")
+    cfs=[_f(x,"cash flow") for x in cash_flows]; r=_f(discount_rate,"discount_rate"); g=_f(terminal_growth,"terminal_growth")
+    if r<=-1: raise ValuationInputError("discount_rate must exceed -1")
+    if terminal_multiple is not None:
+        m=_f(terminal_multiple,"terminal_multiple")
+        if m<0: raise ValuationInputError("terminal_multiple cannot be negative")
+        tv=cfs[-1]*m; method="terminal_multiple"
+    else:
+        if r<=g: raise ValuationInputError("discount_rate must exceed terminal_growth")
+        tv=cfs[-1]*(1+g)/(r-g); method="gordon_growth"
+    pv=sum(cf/(1+r)**(i+1) for i,cf in enumerate(cfs)); pvt=tv/(1+r)**len(cfs)
+    return {"present_value_explicit":pv,"terminal_value":tv,"present_value_terminal":pvt,"intrinsic_value":pv+pvt,
+    "discount_rate":r,"terminal_growth":g,"method":method}
+def ddm_value(next_dividend,cost_of_equity,growth_rate):
+    d=_f(next_dividend,"next_dividend"); r=_f(cost_of_equity,"cost_of_equity"); g=_f(growth_rate,"growth_rate")
+    if r<=g: raise ValuationInputError("cost_of_equity must exceed growth_rate")
+    if d<0: raise ValuationInputError("dividend cannot be negative")
+    return d/(r-g)
+def relative_valuation(metric_value,peer_multiple,shares_outstanding=None,net_debt=None):
+    v=_f(metric_value,"metric_value"); m=_f(peer_multiple,"peer_multiple")
+    if m<0: raise ValuationInputError("peer_multiple cannot be negative")
+    value=v*m; out={"implied_metric_value":value,"peer_multiple":m}
+    if net_debt is not None: out["implied_equity_value"]=value-_f(net_debt,"net_debt")
+    if shares_outstanding is not None:
+        s=_f(shares_outstanding,"shares_outstanding")
+        if s<=0: raise ValuationInputError("shares_outstanding must be positive")
+        out["implied_value_per_share"]=out.get("implied_equity_value",value)/s
+    return out
+def nav_value(asset_values,liabilities,shares_outstanding=None):
+    if not isinstance(asset_values,(list,tuple)) or not asset_values: raise ValuationInputError("asset_values must be non-empty")
+    assets=sum(_f(x,"asset_value") for x in asset_values); liab=_f(liabilities,"liabilities"); nav=assets-liab
+    out={"total_assets":assets,"liabilities":liab,"net_asset_value":nav}
+    if shares_outstanding is not None:
+        s=_f(shares_outstanding,"shares_outstanding")
+        if s<=0: raise ValuationInputError("shares_outstanding must be positive")
+        out["nav_per_share"]=nav/s
+    return out
+def sensitivity_grid(cash_flows,discount_rates,growth_rates):
+    return {"growth_rates":[float(g) for g in growth_rates],
+    "rows":[{"discount_rate":float(r),"values":[dcf_value(cash_flows,r,g)["intrinsic_value"] for g in growth_rates]} for r in discount_rates]}

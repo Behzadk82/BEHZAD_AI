@@ -1,0 +1,830 @@
+
+"""Price-action analysis. Descriptive analytics only; never emits buy/sell signals."""
+from __future__ import annotations
+import math
+
+class TechnicalAnalysisInputError(ValueError):
+    pass
+
+def _series(values, name):
+    if not isinstance(values, (list, tuple)) or not values:
+        raise TechnicalAnalysisInputError(f"{name} must be a non-empty list")
+    out=[]
+    for i, value in enumerate(values):
+        try: x=float(value)
+        except (TypeError, ValueError): raise TechnicalAnalysisInputError(f"{name}[{i}] is not numeric")
+        if not math.isfinite(x): raise TechnicalAnalysisInputError(f"{name}[{i}] is not finite")
+        out.append(x)
+    return out
+
+def validate_ohlcv(open_, high, low, close, volume=None):
+    o,h,l,c=(_series(v,n) for v,n in ((open_,"open"),(high,"high"),(low,"low"),(close,"close")))
+    if not (len(o)==len(h)==len(l)==len(c)):
+        raise TechnicalAnalysisInputError("OHLC arrays must have equal length")
+    for i,(a,b,d,e) in enumerate(zip(o,h,l,c)):
+        if b < max(a,d,e) or d > min(a,b,e):
+            raise TechnicalAnalysisInputError(f"invalid OHLC candle at index {i}")
+    if volume is not None:
+        v=_series(volume,"volume")
+        if len(v)!=len(c): raise TechnicalAnalysisInputError("volume length must match OHLC")
+        if any(x<0 for x in v): raise TechnicalAnalysisInputError("volume cannot be negative")
+        return o,h,l,c,v
+    return o,h,l,c,None
+
+def _pivots(values, left=2, right=2, kind="high"):
+    if not isinstance(left,int) or not isinstance(right,int) or left<1 or right<1:
+        raise TechnicalAnalysisInputError("pivot left/right must be positive integers")
+    out=[]
+    for i in range(left,len(values)-right):
+        w=values[i-left:i+right+1]; x=values[i]
+        if kind=="high" and x==max(w) and w.count(x)==1: out.append({"index":i,"price":x})
+        if kind=="low" and x==min(w) and w.count(x)==1: out.append({"index":i,"price":x})
+    return out
+
+def swing_points(high, low, left=2, right=2):
+    h=_series(high,"high"); l=_series(low,"low")
+    if len(h)!=len(l): raise TechnicalAnalysisInputError("high and low lengths differ")
+    return {"swing_highs":_pivots(h,left,right,"high"),"swing_lows":_pivots(l,left,right,"low")}
+
+def market_structure(high, low, left=2, right=2):
+    piv=swing_points(high,low,left,right)
+    def label(points, direction):
+        out=[]
+        for j,p in enumerate(points):
+            if j==0: tag="initial"
+            else:
+                prev=points[j-1]["price"]
+                tag=("HH" if p["price"]>prev else "LH" if p["price"]<prev else "EH") if direction=="high" else ("HL" if p["price"]>prev else "LL" if p["price"]<prev else "EL")
+            out.append({**p,"label":tag})
+        return out
+    highs=label(piv["swing_highs"],"high"); lows=label(piv["swing_lows"],"low")
+    recent=(highs[-2:] if len(highs)>=2 else [])+(lows[-2:] if len(lows)>=2 else [])
+    recent.sort(key=lambda x:x["index"])
+    if len(highs)>=2 and len(lows)>=2:
+        up=highs[-1]["price"]>highs[-2]["price"] and lows[-1]["price"]>lows[-2]["price"]
+        down=highs[-1]["price"]<highs[-2]["price"] and lows[-1]["price"]<lows[-2]["price"]
+        bias="up_structure" if up else "down_structure" if down else "mixed_structure"
+    else: bias="insufficient_swings"
+    return {"swing_highs":highs,"swing_lows":lows,"recent_swings":recent,"structure":bias}
+
+def candlestick_patterns(open_, high, low, close):
+    o,h,l,c,_=validate_ohlcv(open_,high,low,close)
+    out=[]
+    for i,(a,b,d,e) in enumerate(zip(o,h,l,c)):
+        body=abs(e-a); rng=b-d
+        if rng==0: continue
+        upper=b-max(a,e); lower=min(a,e)-d
+        if body/rng<=0.1: out.append({"index":i,"pattern":"doji"})
+        if lower>=2*max(body,1e-15) and upper<=body*0.5 and e>=a:
+            out.append({"index":i,"pattern":"hammer_shape"})
+        if upper>=2*max(body,1e-15) and lower<=body*0.5 and e<=a:
+            out.append({"index":i,"pattern":"shooting_star_shape"})
+        if i:
+            po,pc=o[i-1],c[i-1]
+            if pc<po and e>a and a<=pc and e>=po:
+                out.append({"index":i,"pattern":"bullish_engulfing"})
+            elif pc>po and e<a and a>=pc and e<=po:
+                out.append({"index":i,"pattern":"bearish_engulfing"})
+    return out
+
+def break_of_structure(close, high, low, left=2, right=2):
+    c=_series(close,"close")
+    piv=swing_points(high,low,left,right)
+    events=[]
+    last_high=last_low=None
+    hi_by={p["index"]:p["price"] for p in piv["swing_highs"]}
+    lo_by={p["index"]:p["price"] for p in piv["swing_lows"]}
+    for i,x in enumerate(c):
+        if i in hi_by: last_high=hi_by[i]
+        if i in lo_by: last_low=lo_by[i]
+        if last_high is not None and x>last_high:
+            events.append({"index":i,"event":"upward_level_break","reference":last_high})
+            last_high=None
+        elif last_low is not None and x<last_low:
+            events.append({"index":i,"event":"downward_level_break","reference":last_low})
+            last_low=None
+    return events
+
+def fibonacci_levels(swing_low, swing_high, ratios=(0.236,0.382,0.5,0.618,0.786)):
+    lo=float(swing_low); hi=float(swing_high)
+    if not math.isfinite(lo) or not math.isfinite(hi) or hi<=lo:
+        raise TechnicalAnalysisInputError("swing_high must be finite and greater than swing_low")
+    rs=tuple(float(x) for x in ratios)
+    if any(not math.isfinite(x) or x<=0 or x>=1 for x in rs):
+        raise TechnicalAnalysisInputError("retracement ratios must be between 0 and 1")
+    return {f"{r:g}":hi-(hi-lo)*r for r in rs}
+
+def price_gaps(open_, high, low, close):
+    o,h,l,c,_=validate_ohlcv(open_,high,low,close)
+    out=[]
+    for i in range(1,len(c)):
+        if l[i]>h[i-1]:
+            out.append({"index":i,"type":"up_gap","lower":h[i-1],"upper":l[i],"size":l[i]-h[i-1]})
+        elif h[i]<l[i-1]:
+            out.append({"index":i,"type":"down_gap","lower":h[i],"upper":l[i-1],"size":l[i-1]-h[i]})
+    return out
+
+
+# BEHZAD_PHASE_03_1_TREND_PRICE_ACTION
+
+def _validate_trend_windows(short_window, medium_window, long_window):
+    values = (short_window, medium_window, long_window)
+    if any(not isinstance(x, int) or isinstance(x, bool) or x < 2
+           for x in values):
+        raise TechnicalAnalysisInputError(
+            "trend windows must be integers >= 2"
+        )
+    if not short_window < medium_window < long_window:
+        raise TechnicalAnalysisInputError(
+            "trend windows must satisfy short < medium < long"
+        )
+
+
+def _rolling_sma(values, period):
+    out = [None] * len(values)
+    running = 0.0
+
+    for i, value in enumerate(values):
+        running += value
+        if i >= period:
+            running -= values[i - period]
+        if i >= period - 1:
+            out[i] = running / period
+
+    return out
+
+
+def _trend_snapshot(close, period):
+    averages = _rolling_sma(close, period)
+    current_average = averages[-1]
+
+    if current_average is None:
+        return {
+            "period": period,
+            "status": "insufficient_history",
+            "last_close": close[-1],
+            "moving_average": None,
+            "slope": None,
+            "direction": "unknown",
+        }
+
+    previous_average = averages[-2] if len(averages) >= 2 else None
+    slope = (
+        current_average - previous_average
+        if previous_average is not None
+        else None
+    )
+
+    last_close = close[-1]
+
+    if slope is None:
+        direction = (
+            "bullish" if last_close > current_average
+            else "bearish" if last_close < current_average
+            else "neutral"
+        )
+    elif last_close > current_average and slope > 0:
+        direction = "bullish"
+    elif last_close < current_average and slope < 0:
+        direction = "bearish"
+    elif last_close == current_average or slope == 0:
+        direction = "neutral"
+    else:
+        direction = "mixed"
+
+    return {
+        "period": period,
+        "status": "calculated",
+        "last_close": last_close,
+        "moving_average": current_average,
+        "slope": slope,
+        "direction": direction,
+    }
+
+
+def trend_analysis(
+    close,
+    short_window=20,
+    medium_window=50,
+    long_window=200,
+):
+    """
+    Deterministic short-, medium- and long-term trend classification.
+
+    Direction is based on the last close relative to its SMA and,
+    when available, the change in that SMA versus the prior observation.
+    """
+    values = _series(close, "close")
+    _validate_trend_windows(
+        short_window, medium_window, long_window
+    )
+
+    horizons = {
+        "short_term": _trend_snapshot(values, short_window),
+        "medium_term": _trend_snapshot(values, medium_window),
+        "long_term": _trend_snapshot(values, long_window),
+    }
+
+    available = [
+        item["direction"]
+        for item in horizons.values()
+        if item["status"] == "calculated"
+    ]
+
+    if not available:
+        overall = "insufficient_history"
+    elif all(x == "bullish" for x in available):
+        overall = "bullish"
+    elif all(x == "bearish" for x in available):
+        overall = "bearish"
+    elif all(x == "neutral" for x in available):
+        overall = "neutral"
+    else:
+        overall = "mixed"
+
+    return {
+        "method": "SMA_position_and_slope",
+        "horizons": horizons,
+        "overall_direction": overall,
+        "data_points": len(values),
+    }
+
+
+def price_action_context(open_, high, low, close):
+    """
+    Descriptive OHLC candle context. It does not generate trade signals.
+    """
+    o, h, l, c, _ = validate_ohlcv(
+        open_, high, low, close
+    )
+
+    result = []
+
+    for i, (op, hi, lo, cl) in enumerate(zip(o, h, l, c)):
+        candle_range = hi - lo
+        body = abs(cl - op)
+        upper_wick = hi - max(op, cl)
+        lower_wick = min(op, cl) - lo
+
+        if candle_range == 0:
+            close_position = 0.5
+            body_ratio = 0.0
+            upper_ratio = 0.0
+            lower_ratio = 0.0
+        else:
+            close_position = (cl - lo) / candle_range
+            body_ratio = body / candle_range
+            upper_ratio = upper_wick / candle_range
+            lower_ratio = lower_wick / candle_range
+
+        if cl > op:
+            direction = "bullish"
+        elif cl < op:
+            direction = "bearish"
+        else:
+            direction = "unchanged"
+
+        previous_range = (
+            h[i - 1] - l[i - 1] if i > 0 else None
+        )
+
+        result.append({
+            "index": i,
+            "direction": direction,
+            "body": body,
+            "range": candle_range,
+            "body_ratio": body_ratio,
+            "upper_wick_ratio": upper_ratio,
+            "lower_wick_ratio": lower_ratio,
+            "close_position": close_position,
+            "range_vs_previous": (
+                candle_range / previous_range
+                if previous_range is not None and previous_range > 0
+                else None
+            ),
+        })
+
+    return result
+
+
+def multi_timeframe_analysis(
+    timeframes,
+    short_window=20,
+    medium_window=50,
+    long_window=200,
+):
+    """
+    Analyze explicitly supplied timeframe datasets.
+
+    Expected form:
+    {
+        "daily": {"close": [...], "high": [...], "low": [...]},
+        "weekly": {"close": [...], "high": [...], "low": [...]}
+    }
+
+    No resampling or synthetic timeframe construction is performed.
+    """
+    if not isinstance(timeframes, dict) or not timeframes:
+        raise TechnicalAnalysisInputError(
+            "timeframes must be a non-empty dictionary"
+        )
+
+    _validate_trend_windows(
+        short_window, medium_window, long_window
+    )
+
+    output = {}
+
+    for name, dataset in timeframes.items():
+        if not isinstance(name, str) or not name.strip():
+            raise TechnicalAnalysisInputError(
+                "timeframe names must be non-empty strings"
+            )
+        if not isinstance(dataset, dict) or "close" not in dataset:
+            raise TechnicalAnalysisInputError(
+                f"timeframe {name} must contain close"
+            )
+
+        close = _series(dataset["close"], f"{name}.close")
+        item = {
+            "data_points": len(close),
+            "trend": trend_analysis(
+                close,
+                short_window,
+                medium_window,
+                long_window,
+            ),
+        }
+
+        if "high" in dataset and "low" in dataset:
+            high = _series(dataset["high"], f"{name}.high")
+            low = _series(dataset["low"], f"{name}.low")
+            if len(high) != len(close) or len(low) != len(close):
+                raise TechnicalAnalysisInputError(
+                    f"timeframe {name}: high/low/close lengths differ"
+                )
+            item["market_structure"] = market_structure(
+                high, low
+            )
+
+        output[name] = item
+
+    directions = [
+        item["trend"]["overall_direction"]
+        for item in output.values()
+        if item["trend"]["overall_direction"] != "insufficient_history"
+    ]
+
+    if not directions:
+        alignment = "insufficient_history"
+    elif all(x == "bullish" for x in directions):
+        alignment = "bullish_alignment"
+    elif all(x == "bearish" for x in directions):
+        alignment = "bearish_alignment"
+    elif len(set(directions)) == 1:
+        alignment = "neutral_alignment"
+    else:
+        alignment = "timeframe_conflict"
+
+    return {
+        "timeframes": output,
+        "alignment": alignment,
+        "resampled": False,
+    }
+
+
+def relative_chart_strength(asset_close, benchmark_close):
+    """
+    Relative chart strength = asset close / benchmark close.
+
+    Both series must be supplied on the same aligned observation schedule.
+    """
+    asset = _series(asset_close, "asset_close")
+    benchmark = _series(benchmark_close, "benchmark_close")
+
+    if len(asset) != len(benchmark):
+        raise TechnicalAnalysisInputError(
+            "asset and benchmark lengths differ"
+        )
+
+    if any(x <= 0 for x in asset + benchmark):
+        raise TechnicalAnalysisInputError(
+            "relative strength prices must be positive"
+        )
+
+    ratios = [
+        a / b for a, b in zip(asset, benchmark)
+    ]
+
+    base = ratios[0]
+    indexed = [value / base * 100.0 for value in ratios]
+
+    relative_change = (
+        (ratios[-1] / ratios[0] - 1.0) * 100.0
+        if ratios[0] != 0 else None
+    )
+
+    return {
+        "method": "asset_close_divided_by_benchmark_close",
+        "ratio": ratios,
+        "indexed_to_100": indexed,
+        "relative_change_pct": relative_change,
+        "direction": (
+            "outperforming" if relative_change > 0
+            else "underperforming" if relative_change < 0
+            else "unchanged"
+        ),
+        "observations": len(ratios),
+        "alignment_assumed": "caller_supplied",
+    }
+
+
+def analyze_price_action(open_,high,low,close,volume=None,left=2,right=2,timeframes=None,benchmark_close=None,short_window=20,medium_window=50,long_window=200):
+    o,h,l,c,v=validate_ohlcv(open_,high,low,close,volume)
+    result={
+      "trend_analysis":trend_analysis(
+          c,short_window,medium_window,long_window
+      ),
+      "price_action_context":price_action_context(o,h,l,c),
+      "market_structure":market_structure(h,l,left,right),
+      "candlestick_patterns":candlestick_patterns(o,h,l,c),
+      "breaks":break_of_structure(c,h,l,left,right),
+      "gaps":price_gaps(o,h,l,c),
+      "data_points":len(c),
+      "volume_available":v is not None,
+      "trading_signal":False
+    }
+
+    if timeframes is not None:
+        result["multi_timeframe_analysis"] = multi_timeframe_analysis(
+            timeframes,short_window,medium_window,long_window
+        )
+
+    if benchmark_close is not None:
+        result["relative_chart_strength"] = relative_chart_strength(
+            c,benchmark_close
+        )
+
+    result["chart_patterns"] = chart_pattern_analysis(h, l, left, right)
+    result["candlestick_analysis"] = candlestick_analysis(o, h, l, c)
+    result["elliott_wave_analysis"] = elliott_wave_analysis(h, l, left, right)
+    result["harmonic_pattern_analysis"] = harmonic_pattern_analysis(h, l, left, right)
+    return result
+
+
+# BEHZAD_PHASE_03_2_PATTERNS_CANDLES_WAVES_HARMONICS
+
+def _safe_ratio(a, b):
+    return abs(a) / abs(b) if b else None
+
+
+def _pivot_sequence(high, low, left=2, right=2):
+    points = []
+    for p in swing_points(high, low, left, right)["swing_highs"]:
+        points.append({**p, "kind": "high"})
+    for p in swing_points(high, low, left, right)["swing_lows"]:
+        points.append({**p, "kind": "low"})
+    points.sort(key=lambda x: x["index"])
+
+    # Consecutive pivots of the same type are reduced to the more extreme one.
+    out = []
+    for p in points:
+        if out and out[-1]["kind"] == p["kind"]:
+            if ((p["kind"] == "high" and p["price"] > out[-1]["price"])
+                or (p["kind"] == "low" and p["price"] < out[-1]["price"])):
+                out[-1] = p
+        else:
+            out.append(p)
+    return out
+
+
+def chart_pattern_analysis(high, low, left=2, right=2, tolerance=0.03):
+    h = _series(high, "high")
+    l = _series(low, "low")
+    if len(h) != len(l):
+        raise TechnicalAnalysisInputError("high and low lengths differ")
+    if not isinstance(tolerance, (int, float)) or not 0 < tolerance < 0.25:
+        raise TechnicalAnalysisInputError("tolerance must be between 0 and 0.25")
+
+    piv = swing_points(h, l, left, right)
+    highs, lows = piv["swing_highs"], piv["swing_lows"]
+    found = []
+
+    def similar(a, b):
+        scale = max(abs(a), abs(b), 1e-12)
+        return abs(a - b) / scale <= tolerance
+
+    if len(highs) >= 2:
+        a, b = highs[-2:]
+        if similar(a["price"], b["price"]):
+            between = [x["price"] for x in lows if a["index"] < x["index"] < b["index"]]
+            if between:
+                found.append({
+                    "pattern": "double_top",
+                    "status": "candidate",
+                    "points": [a, b],
+                    "neckline": min(between),
+                    "tolerance": tolerance,
+                })
+
+    if len(lows) >= 2:
+        a, b = lows[-2:]
+        if similar(a["price"], b["price"]):
+            between = [x["price"] for x in highs if a["index"] < x["index"] < b["index"]]
+            if between:
+                found.append({
+                    "pattern": "double_bottom",
+                    "status": "candidate",
+                    "points": [a, b],
+                    "neckline": max(between),
+                    "tolerance": tolerance,
+                })
+
+    if len(highs) >= 3:
+        a, b, c = highs[-3:]
+        if (b["price"] > a["price"] and b["price"] > c["price"]
+            and similar(a["price"], c["price"])):
+            found.append({
+                "pattern": "head_and_shoulders",
+                "status": "candidate",
+                "points": [a, b, c],
+                "tolerance": tolerance,
+            })
+
+    if len(lows) >= 3:
+        a, b, c = lows[-3:]
+        if (b["price"] < a["price"] and b["price"] < c["price"]
+            and similar(a["price"], c["price"])):
+            found.append({
+                "pattern": "inverse_head_and_shoulders",
+                "status": "candidate",
+                "points": [a, b, c],
+                "tolerance": tolerance,
+            })
+
+    # Converging trend boundaries: a geometric candidate, not a confirmed breakout.
+    if len(highs) >= 3 and len(lows) >= 3:
+        hs, ls = highs[-3:], lows[-3:]
+        high_slope = (hs[-1]["price"] - hs[0]["price"]) / max(
+            hs[-1]["index"] - hs[0]["index"], 1
+        )
+        low_slope = (ls[-1]["price"] - ls[0]["price"]) / max(
+            ls[-1]["index"] - ls[0]["index"], 1
+        )
+        if high_slope < 0 < low_slope:
+            found.append({
+                "pattern": "symmetrical_triangle",
+                "status": "candidate",
+                "upper_slope": high_slope,
+                "lower_slope": low_slope,
+                "points": {"highs": hs, "lows": ls},
+            })
+        elif abs(high_slope) <= tolerance * max(abs(hs[-1]["price"]), 1e-12) / max(len(h), 1) and low_slope > 0:
+            found.append({
+                "pattern": "ascending_triangle",
+                "status": "candidate",
+                "upper_slope": high_slope,
+                "lower_slope": low_slope,
+                "points": {"highs": hs, "lows": ls},
+            })
+        elif abs(low_slope) <= tolerance * max(abs(ls[-1]["price"]), 1e-12) / max(len(l), 1) and high_slope < 0:
+            found.append({
+                "pattern": "descending_triangle",
+                "status": "candidate",
+                "upper_slope": high_slope,
+                "lower_slope": low_slope,
+                "points": {"highs": hs, "lows": ls},
+            })
+
+    return {
+        "patterns": found,
+        "swing_high_count": len(highs),
+        "swing_low_count": len(lows),
+        "status": "calculated" if found else (
+            "no_candidate_detected" if len(highs) + len(lows) >= 4
+            else "insufficient_data"
+        ),
+        "method": "pivot_geometry",
+        "trading_signal": False,
+    }
+
+
+def candlestick_analysis(open_, high, low, close):
+    o, h, l, c, _ = validate_ohlcv(open_, high, low, close)
+    patterns = []
+    candles = []
+
+    for i, (op, hi, lo, cl) in enumerate(zip(o, h, l, c)):
+        rng = hi - lo
+        body = abs(cl - op)
+        upper = hi - max(op, cl)
+        lower = min(op, cl) - lo
+        body_ratio = body / rng if rng else 0.0
+        upper_ratio = upper / rng if rng else 0.0
+        lower_ratio = lower / rng if rng else 0.0
+        direction = "bullish" if cl > op else "bearish" if cl < op else "neutral"
+
+        item = {
+            "index": i,
+            "direction": direction,
+            "body_ratio": body_ratio,
+            "upper_wick_ratio": upper_ratio,
+            "lower_wick_ratio": lower_ratio,
+        }
+        candles.append(item)
+
+        def add(name):
+            patterns.append({"index": i, "pattern": name, "scope": "single_candle"})
+
+        if rng > 0:
+            if body_ratio <= 0.10:
+                add("doji")
+            if body_ratio <= 0.30 and upper_ratio >= 0.30 and lower_ratio >= 0.30:
+                add("spinning_top")
+            if body_ratio >= 0.90 and upper_ratio <= 0.05 and lower_ratio <= 0.05:
+                add("marubozu")
+            if lower >= 2 * max(body, 1e-15) and upper <= max(body * 0.5, 1e-15):
+                add("hammer_shape" if i == 0 or c[i-1] >= c[i] else "hanging_man_shape")
+            if upper >= 2 * max(body, 1e-15) and lower <= max(body * 0.5, 1e-15):
+                add("shooting_star_shape" if i == 0 or c[i-1] <= c[i] else "inverted_hammer_shape")
+
+        if i >= 1:
+            po, pc = o[i-1], c[i-1]
+            if pc < po and cl > op and op <= pc and cl >= po:
+                patterns.append({"index": i, "pattern": "bullish_engulfing", "scope": "two_candles"})
+            elif pc > po and cl < op and op >= pc and cl <= po:
+                patterns.append({"index": i, "pattern": "bearish_engulfing", "scope": "two_candles"})
+
+            prev_mid = (po + pc) / 2
+            if pc < po and cl > op and op < pc and cl > prev_mid and cl < po:
+                patterns.append({"index": i, "pattern": "piercing_line", "scope": "two_candles"})
+            if pc > po and cl < op and op > pc and cl < prev_mid and cl > po:
+                patterns.append({"index": i, "pattern": "dark_cloud_cover", "scope": "two_candles"})
+
+        if i >= 2:
+            a_bear = c[i-2] < o[i-2]
+            b_small = abs(c[i-1] - o[i-1]) <= (h[i-1] - l[i-1]) * 0.30
+            c_bull = cl > op
+            if a_bear and b_small and c_bull and cl > (o[i-2] + c[i-2]) / 2:
+                patterns.append({"index": i, "pattern": "morning_star", "scope": "three_candles"})
+            a_bull = c[i-2] > o[i-2]
+            c_bear = cl < op
+            if a_bull and b_small and c_bear and cl < (o[i-2] + c[i-2]) / 2:
+                patterns.append({"index": i, "pattern": "evening_star", "scope": "three_candles"})
+
+            if c[i-2] > o[i-2] and c[i-1] > o[i-1] and cl > op:
+                if c[i-1] > c[i-2] and cl > c[i-1]:
+                    patterns.append({"index": i, "pattern": "three_white_soldiers_candidate", "scope": "three_candles"})
+            if c[i-2] < o[i-2] and c[i-1] < o[i-1] and cl < op:
+                if c[i-1] < c[i-2] and cl < c[i-1]:
+                    patterns.append({"index": i, "pattern": "three_black_crows_candidate", "scope": "three_candles"})
+
+    return {
+        "patterns": patterns,
+        "candles": candles,
+        "data_points": len(c),
+        "status": "calculated",
+        "trading_signal": False,
+    }
+
+
+def elliott_wave_analysis(high, low, left=2, right=2):
+    h = _series(high, "high")
+    l = _series(low, "low")
+    if len(h) != len(l):
+        raise TechnicalAnalysisInputError("high and low lengths differ")
+
+    pivots = _pivot_sequence(h, l, left, right)
+    if len(pivots) < 6:
+        return {
+            "status": "insufficient_data",
+            "candidate": None,
+            "pivot_count": len(pivots),
+            "limitations": ["six alternating pivots are required for a five-wave candidate"],
+        }
+
+    p = pivots[-6:]
+    kinds = [x["kind"] for x in p]
+    bullish = kinds == ["low", "high", "low", "high", "low", "high"]
+    bearish = kinds == ["high", "low", "high", "low", "high", "low"]
+
+    if not (bullish or bearish):
+        return {
+            "status": "no_valid_alternating_sequence",
+            "candidate": None,
+            "pivot_count": len(pivots),
+            "limitations": ["latest six pivots do not alternate in a directional impulse sequence"],
+        }
+
+    prices = [x["price"] for x in p]
+    if bullish:
+        w1 = prices[1] - prices[0]
+        w2 = prices[1] - prices[2]
+        w3 = prices[3] - prices[2]
+        w4 = prices[3] - prices[4]
+        w5 = prices[5] - prices[4]
+        rule2 = prices[2] > prices[0]
+        rule4 = prices[4] > prices[1]
+    else:
+        w1 = prices[0] - prices[1]
+        w2 = prices[2] - prices[1]
+        w3 = prices[2] - prices[3]
+        w4 = prices[4] - prices[3]
+        w5 = prices[4] - prices[5]
+        rule2 = prices[2] < prices[0]
+        rule4 = prices[4] < prices[1]
+
+    positive = min(w1, w2, w3, w4, w5) > 0
+    rule3 = positive and w3 >= min(w1, w5)
+    valid = positive and rule2 and rule3 and rule4
+
+    return {
+        "status": "candidate_valid" if valid else "candidate_invalid",
+        "candidate": {
+            "type": "five_wave_impulse",
+            "direction": "bullish" if bullish else "bearish",
+            "pivots": p,
+            "wave_lengths": {"wave_1": w1, "wave_2": w2, "wave_3": w3, "wave_4": w4, "wave_5": w5},
+            "rules": {
+                "wave_2_does_not_exceed_origin": rule2,
+                "wave_3_not_shortest": rule3,
+                "wave_4_does_not_overlap_wave_1": rule4,
+            },
+            "invalidation": "Re-evaluate the count if price violates the wave-1 origin or wave-1 territory constraints.",
+            "confidence": "heuristic_candidate_only",
+        },
+        "pivot_count": len(pivots),
+        "limitations": [
+            "automatic wave degree identification is not provided",
+            "alternate counts may exist",
+            "this is not a deterministic forecast",
+        ],
+        "trading_signal": False,
+    }
+
+
+def harmonic_pattern_analysis(high, low, left=2, right=2, tolerance=0.08):
+    h = _series(high, "high")
+    l = _series(low, "low")
+    if len(h) != len(l):
+        raise TechnicalAnalysisInputError("high and low lengths differ")
+    if not isinstance(tolerance, (int, float)) or not 0 < tolerance < 0.30:
+        raise TechnicalAnalysisInputError("tolerance must be between 0 and 0.30")
+
+    pivots = _pivot_sequence(h, l, left, right)
+    if len(pivots) < 5:
+        return {
+            "status": "insufficient_data",
+            "patterns": [],
+            "pivot_count": len(pivots),
+        }
+
+    x, a, b, c, d = pivots[-5:]
+    xa = abs(a["price"] - x["price"])
+    ab = abs(b["price"] - a["price"])
+    bc = abs(c["price"] - b["price"])
+    cd = abs(d["price"] - c["price"])
+    ad = abs(d["price"] - a["price"])
+
+    if min(xa, ab, bc, cd) <= 0:
+        return {"status": "invalid_pivot_geometry", "patterns": [], "pivot_count": len(pivots)}
+
+    ratios = {
+        "AB_XA": ab / xa,
+        "BC_AB": bc / ab,
+        "CD_BC": cd / bc,
+        "AD_XA": ad / xa,
+    }
+
+    specs = {
+        "gartley": {"AB_XA": (0.618, 0.08), "BC_AB": (0.382, 0.886), "CD_BC": (1.272, 1.618), "AD_XA": (0.786, 0.08)},
+        "bat": {"AB_XA": (0.382, 0.50), "BC_AB": (0.382, 0.886), "CD_BC": (1.618, 2.618), "AD_XA": (0.886, 0.08)},
+        "butterfly": {"AB_XA": (0.786, 0.08), "BC_AB": (0.382, 0.886), "CD_BC": (1.618, 2.618), "AD_XA": (1.272, 0.10)},
+        "crab": {"AB_XA": (0.382, 0.618), "BC_AB": (0.382, 0.886), "CD_BC": (2.24, 3.618), "AD_XA": (1.618, 0.10)},
+    }
+
+    matches = []
+    for name, spec in specs.items():
+        checks = {}
+        for key, (target, band) in spec.items():
+            allowed = max(band, tolerance) if band < 1 else band
+            checks[key] = abs(ratios[key] - target) <= allowed
+        if all(checks.values()):
+            matches.append({
+                "pattern": name,
+                "status": "candidate",
+                "direction": "bullish" if d["kind"] == "low" else "bearish",
+                "points": {"X": x, "A": a, "B": b, "C": c, "D": d},
+                "ratios": ratios,
+                "ratio_checks": checks,
+                "tolerance": tolerance,
+                "completion": "D pivot detected; confirmation is not implied",
+            })
+
+    return {
+        "status": "candidate_detected" if matches else "no_harmonic_candidate_detected",
+        "patterns": matches,
+        "ratios": ratios,
+        "pivot_count": len(pivots),
+        "trading_signal": False,
+    }

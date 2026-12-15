@@ -1,0 +1,120 @@
+"""Single-database SQLite gateway, migrations, health checks and backups."""
+from __future__ import annotations
+import hashlib
+from contextlib import closing
+import sqlite3
+from pathlib import Path
+from datetime import datetime, timezone
+from typing import Any
+
+class DatabaseError(RuntimeError):
+    pass
+
+class Database:
+    """The only supported database gateway for all BEHZAD_AI modules."""
+
+    def __init__(self, database_path: str | Path, busy_timeout_ms: int = 5000):
+        self.path = Path(database_path).expanduser().resolve()
+        self.busy_timeout_ms = int(busy_timeout_ms)
+        if self.busy_timeout_ms < 0:
+            raise ValueError("busy_timeout_ms cannot be negative.")
+
+    def connect(self) -> sqlite3.Connection:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(str(self.path), timeout=self.busy_timeout_ms / 1000)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA foreign_keys = ON")
+        conn.execute(f"PRAGMA busy_timeout = {self.busy_timeout_ms}")
+        return conn
+
+    def initialize(self, migrations_dir: str | Path) -> list[str]:
+        migration_dir = Path(migrations_dir).resolve()
+        if not migration_dir.is_dir():
+            raise DatabaseError(f"Migration directory not found: {migration_dir}")
+        applied_now: list[str] = []
+        with self.connect() as conn:
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS schema_migrations (
+                    version TEXT PRIMARY KEY,
+                    checksum TEXT NOT NULL,
+                    applied_at TEXT NOT NULL
+                )
+            """)
+            for migration in sorted(migration_dir.glob("*.sql")):
+                sql = migration.read_text(encoding="utf-8")
+                checksum = hashlib.sha256(sql.encode("utf-8")).hexdigest()
+                row = conn.execute(
+                    "SELECT checksum FROM schema_migrations WHERE version = ?",
+                    (migration.name,),
+                ).fetchone()
+                if row:
+                    if row["checksum"] != checksum:
+                        raise DatabaseError(
+                            f"Applied migration was modified: {migration.name}. "
+                            "Create a new migration instead."
+                        )
+                    continue
+                try:
+                    conn.executescript(sql)
+                    conn.execute(
+                        "INSERT INTO schema_migrations(version, checksum, applied_at) "
+                        "VALUES (?, ?, ?)",
+                        (migration.name, checksum, datetime.now(timezone.utc).isoformat()),
+                    )
+                    applied_now.append(migration.name)
+                except sqlite3.Error as exc:
+                    raise DatabaseError(f"Migration failed: {migration.name}: {exc}") from exc
+        return applied_now
+
+    def health_check(self) -> dict[str, Any]:
+        if not self.path.exists():
+            return {"ok": False, "database_exists": False, "path": str(self.path)}
+        try:
+            with self.connect() as conn:
+                integrity = conn.execute("PRAGMA quick_check").fetchone()[0]
+                version_count = conn.execute(
+                    "SELECT COUNT(*) FROM schema_migrations"
+                ).fetchone()[0] if self._table_exists(conn, "schema_migrations") else 0
+            return {
+                "ok": integrity == "ok",
+                "database_exists": True,
+                "integrity": integrity,
+                "migration_count": version_count,
+                "path": str(self.path),
+            }
+        except sqlite3.Error as exc:
+            return {"ok": False, "database_exists": True, "error": str(exc), "path": str(self.path)}
+
+    @staticmethod
+    def _table_exists(conn: sqlite3.Connection, name: str) -> bool:
+        return conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (name,)
+        ).fetchone() is not None
+
+    def backup(self, backup_dir: str | Path) -> Path:
+        if not self.path.exists():
+            raise DatabaseError("Cannot back up a database that has not been initialized.")
+        destination_dir = Path(backup_dir).resolve()
+        destination_dir.mkdir(parents=True, exist_ok=True)
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        destination = destination_dir / f"behzad_ai_{stamp}.sqlite3"
+        source_conn = self.connect()
+        target_conn = sqlite3.connect(str(destination))
+        try:
+            source_conn.backup(target_conn)
+            target_conn.commit()
+        except sqlite3.Error as exc:
+            destination.unlink(missing_ok=True)
+            raise DatabaseError(f"Backup failed: {exc}") from exc
+        finally:
+            target_conn.close()
+            source_conn.close()
+        return destination
+
+    def execute(self, sql: str, parameters: tuple = ()) -> list[dict[str, Any]]:
+        """Execute a parameterized read query; writes should use a controlled service."""
+        with closing(self.connect()) as conn, conn:
+            cursor = conn.execute(sql, parameters)
+            if cursor.description is None:
+                return []
+            return [dict(row) for row in cursor.fetchall()]

@@ -1,0 +1,507 @@
+from __future__ import annotations
+import math
+class ValuationInputError(ValueError): pass
+def _f(x,n):
+    try: v=float(x)
+    except (TypeError,ValueError): raise ValuationInputError(f"{n} must be numeric")
+    if not math.isfinite(v): raise ValuationInputError(f"{n} must be finite")
+    return v
+def dcf_value(cash_flows,discount_rate,terminal_growth=0.0,terminal_multiple=None):
+    if not isinstance(cash_flows,(list,tuple)) or not cash_flows: raise ValuationInputError("cash_flows must be non-empty")
+    cfs=[_f(x,"cash flow") for x in cash_flows]; r=_f(discount_rate,"discount_rate"); g=_f(terminal_growth,"terminal_growth")
+    if r<=-1: raise ValuationInputError("discount_rate must exceed -1")
+    if terminal_multiple is not None:
+        m=_f(terminal_multiple,"terminal_multiple")
+        if m<0: raise ValuationInputError("terminal_multiple cannot be negative")
+        tv=cfs[-1]*m; method="terminal_multiple"
+    else:
+        if r<=g: raise ValuationInputError("discount_rate must exceed terminal_growth")
+        tv=cfs[-1]*(1+g)/(r-g); method="gordon_growth"
+    pv=sum(cf/(1+r)**(i+1) for i,cf in enumerate(cfs)); pvt=tv/(1+r)**len(cfs)
+    return {"present_value_explicit":pv,"terminal_value":tv,"present_value_terminal":pvt,"intrinsic_value":pv+pvt,
+    "discount_rate":r,"terminal_growth":g,"method":method}
+def ddm_value(next_dividend,cost_of_equity,growth_rate):
+    d=_f(next_dividend,"next_dividend"); r=_f(cost_of_equity,"cost_of_equity"); g=_f(growth_rate,"growth_rate")
+    if r<=g: raise ValuationInputError("cost_of_equity must exceed growth_rate")
+    if d<0: raise ValuationInputError("dividend cannot be negative")
+    return d/(r-g)
+def relative_valuation(metric_value,peer_multiple,shares_outstanding=None,net_debt=None):
+    v=_f(metric_value,"metric_value"); m=_f(peer_multiple,"peer_multiple")
+    if m<0: raise ValuationInputError("peer_multiple cannot be negative")
+    value=v*m; out={"implied_metric_value":value,"peer_multiple":m}
+    if net_debt is not None: out["implied_equity_value"]=value-_f(net_debt,"net_debt")
+    if shares_outstanding is not None:
+        s=_f(shares_outstanding,"shares_outstanding")
+        if s<=0: raise ValuationInputError("shares_outstanding must be positive")
+        out["implied_value_per_share"]=out.get("implied_equity_value",value)/s
+    return out
+def nav_value(asset_values,liabilities,shares_outstanding=None):
+    if not isinstance(asset_values,(list,tuple)) or not asset_values: raise ValuationInputError("asset_values must be non-empty")
+    assets=sum(_f(x,"asset_value") for x in asset_values); liab=_f(liabilities,"liabilities"); nav=assets-liab
+    out={"total_assets":assets,"liabilities":liab,"net_asset_value":nav}
+    if shares_outstanding is not None:
+        s=_f(shares_outstanding,"shares_outstanding")
+        if s<=0: raise ValuationInputError("shares_outstanding must be positive")
+        out["nav_per_share"]=nav/s
+    return out
+def sensitivity_grid(cash_flows,discount_rates,growth_rates):
+    return {"growth_rates":[float(g) for g in growth_rates],
+    "rows":[{"discount_rate":float(r),"values":[dcf_value(cash_flows,r,g)["intrinsic_value"] for g in growth_rates]} for r in discount_rates]}
+
+
+
+# BEHZAD_PHASE_05_1_5_5_VALUATION_EXTENSION
+# Stage 05.1-05.5: transparent valuation methods.
+# Missing inputs remain unavailable; no market data or forecasts are fabricated.
+
+from math import isfinite
+from typing import Any, Mapping, Sequence
+
+
+class ValuationExtensionInputError(ValueError):
+    pass
+
+
+def _v_number(data, key, required=True, default=None):
+    value = data.get(key, default)
+    if value is None:
+        if required:
+            raise ValuationExtensionInputError(f"{key} is required")
+        return None
+    if isinstance(value, bool):
+        raise ValuationExtensionInputError(f"{key} must be numeric")
+    try:
+        value = float(value)
+    except (TypeError, ValueError):
+        raise ValuationExtensionInputError(f"{key} must be numeric")
+    if not isfinite(value):
+        raise ValuationExtensionInputError(f"{key} must be finite")
+    return value
+
+
+def _v_positive_rate(data, key, allow_zero=False):
+    value = _v_number(data, key)
+    if value < 0 or (not allow_zero and value == 0):
+        raise ValuationExtensionInputError(f"{key} is outside the permitted range")
+    return value
+
+
+def _v_result(method, value, unit="currency_per_share", details=None):
+    return {
+        "method": method,
+        "status": "calculated" if value is not None else "unavailable",
+        "value": value,
+        "unit": unit,
+        "details": details or {},
+        "limitations": [
+            "Result depends on the completeness and accuracy of supplied inputs.",
+            "This calculation is not a buy, sell, or hold signal."
+        ],
+    }
+
+
+# 5.1-01: Discounted Cash Flow using supplied FCFF forecasts.
+def valuation_dcf_fcff(data):
+    flows = data.get("fcff_forecast")
+    if not isinstance(flows, (list, tuple)) or not flows:
+        raise ValuationExtensionInputError("fcff_forecast must be a non-empty list")
+    rate = _v_positive_rate(data, "wacc")
+    if rate <= 0:
+        raise ValuationExtensionInputError("wacc must be greater than zero")
+    pv = 0.0
+    for i, flow in enumerate(flows, 1):
+        if flow is None:
+            raise ValuationExtensionInputError(f"fcff_forecast[{i-1}] is missing")
+        try:
+            flow = float(flow)
+        except (TypeError, ValueError):
+            raise ValuationExtensionInputError(f"fcff_forecast[{i-1}] must be numeric")
+        if not isfinite(flow):
+            raise ValuationExtensionInputError("FCFF forecast must be finite")
+        pv += flow / ((1 + rate) ** i)
+
+    terminal_value = data.get("terminal_value")
+    terminal_growth = data.get("terminal_growth")
+    if terminal_value is not None and terminal_growth is not None:
+        raise ValuationExtensionInputError(
+            "provide terminal_value or terminal_growth, not both"
+        )
+    if terminal_value is not None:
+        terminal_value = float(terminal_value)
+        if not isfinite(terminal_value):
+            raise ValuationExtensionInputError("terminal_value must be finite")
+        pv += terminal_value / ((1 + rate) ** len(flows))
+    elif terminal_growth is not None:
+        growth = float(terminal_growth)
+        if not isfinite(growth) or growth < 0 or growth >= rate:
+            raise ValuationExtensionInputError(
+                "terminal_growth must be non-negative and lower than wacc"
+            )
+        last_flow = float(flows[-1])
+        terminal = last_flow * (1 + growth) / (rate - growth)
+        pv += terminal / ((1 + rate) ** len(flows))
+
+    cash = _v_number(data, "cash", required=False, default=0.0)
+    debt = _v_number(data, "debt", required=False, default=0.0)
+    equity_value = pv + cash - debt
+    shares = _v_number(data, "shares_outstanding", required=False)
+    value = equity_value / shares if shares not in (None, 0) else equity_value
+    unit = "currency_per_share" if shares not in (None, 0) else "currency"
+    return _v_result("DCF_FCFF", value, unit, {
+        "enterprise_value": pv,
+        "cash": cash,
+        "debt": debt,
+        "equity_value": equity_value,
+        "shares_outstanding": shares,
+    })
+
+
+# 5.1-02: FCFE valuation.
+def valuation_dcf_fcfe(data):
+    flows = data.get("fcfe_forecast")
+    if not isinstance(flows, (list, tuple)) or not flows:
+        raise ValuationExtensionInputError("fcfe_forecast must be a non-empty list")
+    rate = _v_positive_rate(data, "cost_of_equity")
+    if rate <= 0:
+        raise ValuationExtensionInputError("cost_of_equity must be greater than zero")
+    pv = 0.0
+    for i, flow in enumerate(flows, 1):
+        try:
+            flow = float(flow)
+        except (TypeError, ValueError):
+            raise ValuationExtensionInputError(f"fcfe_forecast[{i-1}] must be numeric")
+        if not isfinite(flow):
+            raise ValuationExtensionInputError("FCFE forecast must be finite")
+        pv += flow / ((1 + rate) ** i)
+    terminal_value = data.get("terminal_value")
+    growth = data.get("terminal_growth")
+    if terminal_value is not None and growth is not None:
+        raise ValuationExtensionInputError("terminal inputs are mutually exclusive")
+    if terminal_value is not None:
+        terminal_value = float(terminal_value)
+        if not isfinite(terminal_value):
+            raise ValuationExtensionInputError("terminal_value must be finite")
+        pv += terminal_value / ((1 + rate) ** len(flows))
+    elif growth is not None:
+        growth = float(growth)
+        if not isfinite(growth) or growth < 0 or growth >= rate:
+            raise ValuationExtensionInputError("terminal_growth must be lower than cost_of_equity")
+        terminal = float(flows[-1]) * (1 + growth) / (rate - growth)
+        pv += terminal / ((1 + rate) ** len(flows))
+    shares = _v_number(data, "shares_outstanding", required=False)
+    value = pv / shares if shares not in (None, 0) else pv
+    return _v_result(
+        "DCF_FCFE", value,
+        "currency_per_share" if shares not in (None, 0) else "currency",
+        {"equity_value": pv, "shares_outstanding": shares}
+    )
+
+
+# 5.1-03: Gordon Growth Model / DDM.
+def valuation_gordon_growth(data):
+    dividend = _v_number(data, "dividend_next_year")
+    cost = _v_positive_rate(data, "cost_of_equity")
+    growth = _v_number(data, "growth_rate")
+    if growth < 0 or growth >= cost:
+        raise ValuationExtensionInputError("growth_rate must be non-negative and below cost_of_equity")
+    value = dividend / (cost - growth)
+    return _v_result("GORDON_GROWTH_DDM", value, details={
+        "dividend_next_year": dividend,
+        "cost_of_equity": cost,
+        "growth_rate": growth,
+    })
+
+
+# 5.1-04: Residual Income valuation.
+def valuation_residual_income(data):
+    book = _v_number(data, "book_value_per_share")
+    cost = _v_positive_rate(data, "cost_of_equity")
+    earnings = data.get("eps_forecast")
+    if not isinstance(earnings, (list, tuple)) or not earnings:
+        raise ValuationExtensionInputError("eps_forecast must be a non-empty list")
+    dividends = data.get("dividend_forecast")
+    if dividends is None:
+        dividends = [0.0] * len(earnings)
+    if not isinstance(dividends, (list, tuple)) or len(dividends) != len(earnings):
+        raise ValuationExtensionInputError("dividend_forecast length must match eps_forecast")
+    value = book
+    residuals = []
+    for i, (eps, dividend) in enumerate(zip(earnings, dividends), 1):
+        eps, dividend = float(eps), float(dividend)
+        if not isfinite(eps) or not isfinite(dividend):
+            raise ValuationExtensionInputError("earnings and dividends must be finite")
+        residual = eps - cost * book
+        residuals.append(residual)
+        value += residual / ((1 + cost) ** i)
+        book += eps - dividend
+    return _v_result("RESIDUAL_INCOME", value, details={
+        "residual_income_forecast": residuals,
+        "cost_of_equity": cost,
+    })
+
+
+# 5.2-01: Multiples-based valuation.
+def valuation_multiple(data):
+    metric = _v_number(data, "metric")
+    multiple = _v_positive_rate(data, "multiple", allow_zero=True)
+    enterprise_basis = bool(data.get("enterprise_value_basis", False))
+    implied = metric * multiple
+    if enterprise_basis:
+        debt = _v_number(data, "debt", required=False, default=0.0)
+        cash = _v_number(data, "cash", required=False, default=0.0)
+        implied = implied - debt + cash
+    shares = _v_number(data, "shares_outstanding", required=False)
+    value = implied / shares if shares not in (None, 0) else implied
+    return _v_result("RELATIVE_MULTIPLE", value,
+        "currency_per_share" if shares not in (None, 0) else "currency",
+        {"metric": metric, "multiple": multiple, "equity_or_implied_value": implied})
+
+
+# 5.2-02: Comparable Company Analysis using explicitly supplied peer multiples.
+def valuation_comparable_companies(data):
+    peers = data.get("comparables")
+    if not isinstance(peers, (list, tuple)) or not peers:
+        raise ValuationExtensionInputError("comparables must be a non-empty list")
+    values = []
+    for i, peer in enumerate(peers):
+        if not isinstance(peer, Mapping) or "multiple" not in peer:
+            raise ValuationExtensionInputError(f"comparables[{i}] requires a multiple")
+        m = float(peer["multiple"])
+        if not isfinite(m) or m < 0:
+            raise ValuationExtensionInputError(f"comparables[{i}] multiple is invalid")
+        values.append(m)
+    metric = _v_number(data, "target_metric")
+    selected = data.get("statistic", "median")
+    if selected == "mean":
+        benchmark = sum(values) / len(values)
+    elif selected == "median":
+        ordered = sorted(values)
+        n = len(ordered)
+        benchmark = ordered[n // 2] if n % 2 else (ordered[n // 2 - 1] + ordered[n // 2]) / 2
+    else:
+        raise ValuationExtensionInputError("statistic must be mean or median")
+    implied = metric * benchmark
+    shares = _v_number(data, "shares_outstanding", required=False)
+    result = implied / shares if shares not in (None, 0) else implied
+    return _v_result("COMPARABLE_COMPANY_ANALYSIS", result,
+        "currency_per_share" if shares not in (None, 0) else "currency",
+        {"peer_multiples": values, "benchmark_multiple": benchmark, "statistic": selected})
+
+
+# 5.2-03: Precedent transaction analysis.
+def valuation_precedent_transactions(data):
+    transactions = data.get("transactions")
+    if not isinstance(transactions, (list, tuple)) or not transactions:
+        raise ValuationExtensionInputError("transactions must be a non-empty list")
+    multiples = []
+    for i, transaction in enumerate(transactions):
+        if not isinstance(transaction, Mapping) or "multiple" not in transaction:
+            raise ValuationExtensionInputError(f"transactions[{i}] requires a multiple")
+        multiple = float(transaction["multiple"])
+        if not isfinite(multiple) or multiple < 0:
+            raise ValuationExtensionInputError(f"transactions[{i}] multiple is invalid")
+        multiples.append(multiple)
+    benchmark = sum(multiples) / len(multiples)
+    metric = _v_number(data, "target_metric")
+    implied = metric * benchmark
+    shares = _v_number(data, "shares_outstanding", required=False)
+    value = implied / shares if shares not in (None, 0) else implied
+    return _v_result("PRECEDENT_TRANSACTIONS", value,
+        "currency_per_share" if shares not in (None, 0) else "currency",
+        {"transaction_multiples": multiples, "mean_multiple": benchmark})
+
+
+# 5.3-01: Sum-of-the-Parts valuation.
+def valuation_sotp(data):
+    segments = data.get("segments")
+    if not isinstance(segments, (list, tuple)) or not segments:
+        raise ValuationExtensionInputError("segments must be a non-empty list")
+    total = 0.0
+    names = []
+    for i, segment in enumerate(segments):
+        if not isinstance(segment, Mapping) or "value" not in segment:
+            raise ValuationExtensionInputError(f"segments[{i}] requires an explicit value")
+        value = float(segment["value"])
+        if not isfinite(value):
+            raise ValuationExtensionInputError(f"segments[{i}] value must be finite")
+        total += value
+        names.append(segment.get("name", f"segment_{i+1}"))
+    debt = _v_number(data, "net_debt", required=False, default=0.0)
+    adjustments = _v_number(data, "other_adjustments", required=False, default=0.0)
+    equity = total - debt + adjustments
+    shares = _v_number(data, "shares_outstanding", required=False)
+    result = equity / shares if shares not in (None, 0) else equity
+    return _v_result("SUM_OF_THE_PARTS", result,
+        "currency_per_share" if shares not in (None, 0) else "currency",
+        {"segments": names, "segment_total": total, "net_debt": debt,
+         "other_adjustments": adjustments, "equity_value": equity})
+
+
+# 5.3-02: Asset-based valuation.
+def valuation_asset_based(data):
+    assets = _v_number(data, "total_assets")
+    liabilities = _v_number(data, "total_liabilities")
+    adjustments = _v_number(data, "asset_adjustments", required=False, default=0.0)
+    equity = assets + adjustments - liabilities
+    shares = _v_number(data, "shares_outstanding", required=False)
+    result = equity / shares if shares not in (None, 0) else equity
+    return _v_result("ASSET_BASED", result,
+        "currency_per_share" if shares not in (None, 0) else "currency",
+        {"adjusted_assets": assets + adjustments, "liabilities": liabilities,
+         "equity_value": equity})
+
+
+# 5.3-03: Liquidation value with explicitly supplied recovery assumptions.
+def valuation_liquidation(data):
+    assets = data.get("assets")
+    if not isinstance(assets, (list, tuple)) or not assets:
+        raise ValuationExtensionInputError("assets must be a non-empty list")
+    recovered = 0.0
+    for i, item in enumerate(assets):
+        if not isinstance(item, Mapping):
+            raise ValuationExtensionInputError(f"assets[{i}] must be an object")
+        amount = float(item["amount"])
+        recovery = float(item["recovery_rate"])
+        if not isfinite(amount) or not isfinite(recovery) or amount < 0 or not 0 <= recovery <= 1:
+            raise ValuationExtensionInputError(f"assets[{i}] has invalid amount or recovery_rate")
+        recovered += amount * recovery
+    liabilities = _v_number(data, "liabilities")
+    costs = _v_number(data, "liquidation_costs", required=False, default=0.0)
+    equity = recovered - liabilities - costs
+    shares = _v_number(data, "shares_outstanding", required=False)
+    value = equity / shares if shares not in (None, 0) else equity
+    return _v_result("LIQUIDATION_VALUE", value,
+        "currency_per_share" if shares not in (None, 0) else "currency",
+        {"recovered_assets": recovered, "liabilities": liabilities,
+         "liquidation_costs": costs, "equity_value": equity})
+
+
+# 5.3-04: Enterprise Value.
+def valuation_enterprise_value(data):
+    market_cap = _v_number(data, "market_cap")
+    debt = _v_number(data, "debt", required=False, default=0.0)
+    preferred = _v_number(data, "preferred_equity", required=False, default=0.0)
+    minority = _v_number(data, "minority_interest", required=False, default=0.0)
+    cash = _v_number(data, "cash", required=False, default=0.0)
+    value = market_cap + debt + preferred + minority - cash
+    return _v_result("ENTERPRISE_VALUE", value, "currency", {
+        "market_cap": market_cap, "debt": debt,
+        "preferred_equity": preferred, "minority_interest": minority, "cash": cash
+    })
+
+
+# 5.3-05: Economic Value Added.
+def valuation_eva(data):
+    nopat = _v_number(data, "nopat")
+    invested_capital = _v_number(data, "invested_capital")
+    wacc = _v_positive_rate(data, "wacc", allow_zero=True)
+    value = nopat - invested_capital * wacc
+    return _v_result("ECONOMIC_VALUE_ADDED", value, "currency", {
+        "nopat": nopat, "invested_capital": invested_capital, "wacc": wacc
+    })
+
+
+# 5.4-01: Transparent sensitivity grid for a supplied base valuation.
+def valuation_sensitivity(data):
+    base = _v_number(data, "base_value")
+    changes = data.get("changes")
+    if not isinstance(changes, (list, tuple)) or not changes:
+        raise ValuationExtensionInputError("changes must be a non-empty list")
+    rows = []
+    for change in changes:
+        pct = float(change)
+        if not isfinite(pct):
+            raise ValuationExtensionInputError("sensitivity changes must be finite")
+        rows.append({"change_percent": pct, "value": base * (1 + pct / 100)})
+    return {"method": "SENSITIVITY_ANALYSIS", "status": "calculated",
+            "base_value": base, "results": rows,
+            "limitations": ["Sensitivity is arithmetic on the supplied base value; it is not a forecast."]}
+
+
+# 5.4-02: Explicit scenario valuation with user-supplied probabilities.
+def valuation_scenarios(data):
+    scenarios = data.get("scenarios")
+    if not isinstance(scenarios, (list, tuple)) or not scenarios:
+        raise ValuationExtensionInputError("scenarios must be a non-empty list")
+    total_probability = 0.0
+    weighted_value = 0.0
+    details = []
+    for i, scenario in enumerate(scenarios):
+        if not isinstance(scenario, Mapping):
+            raise ValuationExtensionInputError(f"scenarios[{i}] must be an object")
+        value = float(scenario["value"])
+        probability = float(scenario["probability"])
+        if not isfinite(value) or not isfinite(probability) or probability < 0:
+            raise ValuationExtensionInputError(f"scenarios[{i}] is invalid")
+        total_probability += probability
+        weighted_value += value * probability
+        details.append({"name": scenario.get("name", f"scenario_{i+1}"),
+                        "value": value, "probability": probability})
+    if abs(total_probability - 1.0) > 1e-8:
+        raise ValuationExtensionInputError("scenario probabilities must sum to 1")
+    return _v_result("SCENARIO_BASED_VALUATION", weighted_value, details={
+        "scenarios": details, "probability_sum": total_probability
+    })
+
+
+# 5.5: Traceable valuation task orchestration.
+VALUATION_STAGE_05_TASKS = [
+    {"id": "VAL-5.1-01", "name": "DCF / FCFF"},
+    {"id": "VAL-5.1-02", "name": "DCF / FCFE"},
+    {"id": "VAL-5.1-03", "name": "DDM / Gordon Growth"},
+    {"id": "VAL-5.1-04", "name": "Residual Income"},
+    {"id": "VAL-5.2-01", "name": "Relative multiples"},
+    {"id": "VAL-5.2-02", "name": "Comparable Company Analysis"},
+    {"id": "VAL-5.2-03", "name": "Precedent Transactions"},
+    {"id": "VAL-5.3-01", "name": "Sum of the Parts"},
+    {"id": "VAL-5.3-02", "name": "Asset Based"},
+    {"id": "VAL-5.3-03", "name": "Liquidation Value"},
+    {"id": "VAL-5.3-04", "name": "Enterprise Value"},
+    {"id": "VAL-5.3-05", "name": "Economic Value Added"},
+    {"id": "VAL-5.4-01", "name": "Sensitivity Analysis"},
+    {"id": "VAL-5.4-02", "name": "Scenario Based Valuation"},
+]
+
+def valuation_stage_05_catalog():
+    return [dict(item) for item in VALUATION_STAGE_05_TASKS]
+
+
+def valuation_stage_05_execute(inputs):
+    """
+    inputs: mapping of task_id -> method input mapping.
+    Only explicitly supplied tasks are executed.
+    """
+    methods = {
+        "VAL-5.1-01": valuation_dcf_fcff,
+        "VAL-5.1-02": valuation_dcf_fcfe,
+        "VAL-5.1-03": valuation_gordon_growth,
+        "VAL-5.1-04": valuation_residual_income,
+        "VAL-5.2-01": valuation_multiple,
+        "VAL-5.2-02": valuation_comparable_companies,
+        "VAL-5.2-03": valuation_precedent_transactions,
+        "VAL-5.3-01": valuation_sotp,
+        "VAL-5.3-02": valuation_asset_based,
+        "VAL-5.3-03": valuation_liquidation,
+        "VAL-5.3-04": valuation_enterprise_value,
+        "VAL-5.3-05": valuation_eva,
+        "VAL-5.4-01": valuation_sensitivity,
+        "VAL-5.4-02": valuation_scenarios,
+    }
+    inputs = inputs or {}
+    output = []
+    for task in VALUATION_STAGE_05_TASKS:
+        task_id = task["id"]
+        if task_id not in inputs:
+            output.append({**task, "status": "unavailable",
+                           "reason": "Required input was not supplied"})
+            continue
+        try:
+            result = methods[task_id](inputs[task_id])
+            output.append({**task, **result})
+        except (ValueError, TypeError, KeyError, OverflowError) as exc:
+            output.append({**task, "status": "invalid_input", "reason": str(exc)})
+    return {"stage": "05", "status": "completed_with_gaps" if any(
+        x["status"] != "calculated" for x in output
+    ) else "completed", "results": output,
+            "limitations": ["No missing financial or market data is estimated.",
+                            "No investment signal is generated."]}
