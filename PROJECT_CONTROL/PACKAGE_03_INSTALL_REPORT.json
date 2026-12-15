@@ -1,0 +1,79 @@
+{
+  "package": "PACKAGE_03_TECHNICAL_ANALYSIS",
+  "status": "PASS",
+  "installed_at_utc": "2026-12-12T14:29:06.646885+00:00",
+  "project_root": "/storage/emulated/0/Download/BEHZAD_AI",
+  "database_path": "/storage/emulated/0/Download/BEHZAD_AI/database/behzad_ai.sqlite3",
+  "database_backup": "/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_package03_20261212T142747Z/behzad_ai.sqlite3",
+  "migration_count": 12,
+  "migrations_applied": [],
+  "tests": "........................................................................ [ 20%]\n........................................................................ [ 41%]\n........................................................................ [ 62%]\n...................................s.................................... [ 83%]\n........................................................                 [100%]\n343 passed, 1 skipped in 75.71s (0:01:15)",
+  "database_health": {
+    "database": {
+      "ok": true,
+      "database_exists": true,
+      "integrity": "ok",
+      "migration_count": 12,
+      "path": "/storage/emulated/0/Download/BEHZAD_AI/database/behzad_ai.sqlite3"
+    },
+    "analysis_table": true,
+    "provenance_storage": "embedded_in_technical_analysis_runs.result_json",
+    "capability_count": 30,
+    "acceptance": [
+      {
+        "id": "P03-034",
+        "name": "output_lineage",
+        "status": "implemented_unit_tested"
+      },
+      {
+        "id": "P03-035",
+        "name": "elliott_labeled_fixture_validation",
+        "status": "controlled_fixture_tested_real_data_pending"
+      },
+      {
+        "id": "P03-036",
+        "name": "harmonic_labeled_fixture_validation",
+        "status": "controlled_fixture_tested_real_data_pending"
+      },
+      {
+        "id": "P03-037",
+        "name": "gann_labeled_fixture_validation",
+        "status": "controlled_fixture_tested_real_data_pending"
+      },
+      {
+        "id": "P03-038",
+        "name": "andrews_pitchfork_labeled_fixture_validation",
+        "status": "controlled_fixture_tested_real_data_pending"
+      },
+      {
+        "id": "P03-039",
+        "name": "independent_capability_acceptance",
+        "status": "implemented_unit_tested"
+      },
+      {
+        "id": "P03-040",
+        "name": "real_database_operational_acceptance",
+        "status": "awaiting_source"
+      }
+    ]
+  },
+  "created_files": [
+    "PROJECT_CONTROL/PHASE03_ACCEPTANCE.json",
+    "src/technical_analysis/catalog.py",
+    "src/technical_analysis/provenance.py",
+    "tests/fixtures/stage03_labeled_fixture.json",
+    "tests/test_stage03_provenance.py",
+    "tests/test_stage03_registry.py"
+  ],
+  "replaced_files": [
+    "PROJECT_CONTROL/PHASE03_STATUS.md",
+    "PROJECT_CONTROL/SESSION_LOG/PHASE03.md",
+    "docs/PHASE03_TECHNICAL_ANALYSIS_CATALOG.md",
+    "src/technical_analysis/__init__.py",
+    "src/technical_analysis/cli.py",
+    "src/technical_analysis/engine.py",
+    "src/technical_analysis/service.py"
+  ],
+  "stage_status": "In_progress",
+  "real_market_data_acceptance": "Awaiting_source"
+}
