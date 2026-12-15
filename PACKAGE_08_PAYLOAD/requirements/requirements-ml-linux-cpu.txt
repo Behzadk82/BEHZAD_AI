@@ -1,0 +1,10 @@
+# Optional Linux CPU baseline; review Python version/wheels first.
+numpy
+pandas
+scipy
+scikit-learn
+statsmodels
+optuna
+mlflow
+fastapi
+uvicorn
