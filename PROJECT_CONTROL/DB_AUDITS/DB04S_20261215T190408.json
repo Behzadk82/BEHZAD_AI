@@ -1,0 +1,8309 @@
+{
+  "package": "DB-04S",
+  "mode": "read_only",
+  "batch_id": 3,
+  "created_at": "2026-12-15T19:04:08",
+  "records": 3929,
+  "global_statistics": {
+    "RECORDS": 3929,
+    "PCPC_RELATION_PASS": 3929,
+    "PC_RELATION_PASS": 3782,
+    "CLOSE_RANGE_PASS": 1978,
+    "OPEN_RANGE_PASS": 1992,
+    "TRADED_ALL_POSITIVE": 1993,
+    "VALUE_RATIO_TESTED": 1993,
+    "VALUE_RATIO_NEAR_1": 1268,
+    "NORMALIZED_CLOSING_PRICE_UNTESTABLE": 270,
+    "NORMALIZED_LAST_PRICE_UNTESTABLE": 270,
+    "NORMALIZED_HIGH_PRICE_PASS": 756,
+    "NORMALIZED_LOW_PRICE_FAIL": 2252,
+    "NORMALIZED_VOLUME_UNTESTABLE": 270,
+    "NORMALIZED_VALUE_UNTESTABLE": 270,
+    "NORMALIZED_TRADE_COUNT_UNTESTABLE": 270,
+    "NORMALIZED_PREVIOUS_CLOSE_UNTESTABLE": 3929,
+    "NORMALIZED_CLOSING_PRICE_FAIL": 2752,
+    "NORMALIZED_LAST_PRICE_FAIL": 2747,
+    "NORMALIZED_VOLUME_FAIL": 1887,
+    "NORMALIZED_VALUE_FAIL": 1920,
+    "NORMALIZED_TRADE_COUNT_FAIL": 1808,
+    "NORMALIZED_HIGH_PRICE_FAIL": 3173,
+    "NORMALIZED_LOW_PRICE_PASS": 1677,
+    "NO_TRADE_ALL_ZERO": 1936,
+    "NORMALIZED_VOLUME_PASS": 1772,
+    "NORMALIZED_VALUE_PASS": 1739,
+    "NORMALIZED_TRADE_COUNT_PASS": 1851,
+    "PC_RELATION_FAIL": 147,
+    "NORMALIZED_CLOSING_PRICE_PASS": 907,
+    "NORMALIZED_LAST_PRICE_PASS": 912,
+    "CLOSE_RANGE_FAIL": 15,
+    "VALUE_RATIO_NOT_NEAR_1": 725
+  },
+  "statistics_by_instrument_type": {
+    "UNKNOWN": {
+      "RECORDS": 3929,
+      "PCPC_RELATION_PASS": 3929,
+      "PC_RELATION_PASS": 3782,
+      "CLOSE_RANGE_PASS": 1978,
+      "OPEN_RANGE_PASS": 1992,
+      "TRADED_ALL_POSITIVE": 1993,
+      "VALUE_RATIO_TESTED": 1993,
+      "VALUE_RATIO_NEAR_1": 1268,
+      "NO_TRADE_ALL_ZERO": 1936,
+      "PC_RELATION_FAIL": 147,
+      "CLOSE_RANGE_FAIL": 15,
+      "VALUE_RATIO_NOT_NEAR_1": 725
+    }
+  },
+  "statistics_by_symbol_root_top100": {
+    "ضاطلس": {
+      "RECORDS": 78,
+      "VALUE_RATIO_TESTED": 13
+    },
+    "ضفزر": {
+      "RECORDS": 77,
+      "VALUE_RATIO_TESTED": 31
+    },
+    "طفزر": {
+      "RECORDS": 77,
+      "VALUE_RATIO_TESTED": 14
+    },
+    "طاطلس": {
+      "RECORDS": 71,
+      "VALUE_RATIO_TESTED": 1
+    },
+    "ضتوان": {
+      "RECORDS": 47,
+      "VALUE_RATIO_TESTED": 4
+    },
+    "طتوان": {
+      "RECORDS": 46,
+      "VALUE_RATIO_TESTED": 1
+    },
+    "ضدوايكس": {
+      "RECORDS": 44,
+      "VALUE_RATIO_TESTED": 16
+    },
+    "اراد": {
+      "RECORDS": 43,
+      "VALUE_RATIO_TESTED": 20
+    },
+    "ضهرم": {
+      "RECORDS": 43,
+      "VALUE_RATIO_TESTED": 43
+    },
+    "طهرم": {
+      "RECORDS": 43,
+      "VALUE_RATIO_TESTED": 35
+    },
+    "ضجار": {
+      "RECORDS": 39,
+      "VALUE_RATIO_TESTED": 21
+    },
+    "ضخود": {
+      "RECORDS": 39,
+      "VALUE_RATIO_TESTED": 39
+    },
+    "ضملت": {
+      "RECORDS": 39,
+      "VALUE_RATIO_TESTED": 35
+    },
+    "طخود": {
+      "RECORDS": 39,
+      "VALUE_RATIO_TESTED": 21
+    },
+    "طملت": {
+      "RECORDS": 39,
+      "VALUE_RATIO_TESTED": 15
+    },
+    "ضستا": {
+      "RECORDS": 38,
+      "VALUE_RATIO_TESTED": 24
+    },
+    "ضصاد": {
+      "RECORDS": 38,
+      "VALUE_RATIO_TESTED": 12
+    },
+    "ضمخا": {
+      "RECORDS": 38,
+      "VALUE_RATIO_TESTED": 14
+    },
+    "طستا": {
+      "RECORDS": 38,
+      "VALUE_RATIO_TESTED": 12
+    },
+    "ضراز": {
+      "RECORDS": 36,
+      "VALUE_RATIO_TESTED": 19
+    },
+    "ضسپا": {
+      "RECORDS": 36,
+      "VALUE_RATIO_TESTED": 35
+    },
+    "ضشنا": {
+      "RECORDS": 36,
+      "VALUE_RATIO_TESTED": 32
+    },
+    "ضتاص": {
+      "RECORDS": 35,
+      "VALUE_RATIO_TESTED": 24
+    },
+    "ضدرو": {
+      "RECORDS": 35,
+      "VALUE_RATIO_TESTED": 15
+    },
+    "ضفلا": {
+      "RECORDS": 35,
+      "VALUE_RATIO_TESTED": 16
+    },
+    "طدوايكس": {
+      "RECORDS": 35
+    },
+    "ضذوب": {
+      "RECORDS": 34,
+      "VALUE_RATIO_TESTED": 28
+    },
+    "ضملي": {
+      "RECORDS": 34,
+      "VALUE_RATIO_TESTED": 32
+    },
+    "طسپا": {
+      "RECORDS": 34,
+      "VALUE_RATIO_TESTED": 14
+    },
+    "طشنا": {
+      "RECORDS": 34,
+      "VALUE_RATIO_TESTED": 11
+    },
+    "ضبان": {
+      "RECORDS": 33,
+      "VALUE_RATIO_TESTED": 10
+    },
+    "طتاص": {
+      "RECORDS": 33,
+      "VALUE_RATIO_TESTED": 1
+    },
+    "طملي": {
+      "RECORDS": 33,
+      "VALUE_RATIO_TESTED": 9
+    },
+    "طذوب": {
+      "RECORDS": 32,
+      "VALUE_RATIO_TESTED": 11
+    },
+    "طراز": {
+      "RECORDS": 31,
+      "VALUE_RATIO_TESTED": 3
+    },
+    "طمخا": {
+      "RECORDS": 31
+    },
+    "ضهمن": {
+      "RECORDS": 30,
+      "VALUE_RATIO_TESTED": 15
+    },
+    "طجار": {
+      "RECORDS": 30,
+      "VALUE_RATIO_TESTED": 5
+    },
+    "ضبساما": {
+      "RECORDS": 29,
+      "VALUE_RATIO_TESTED": 10
+    },
+    "طدرو": {
+      "RECORDS": 29,
+      "VALUE_RATIO_TESTED": 7
+    },
+    "طهمن": {
+      "RECORDS": 28,
+      "VALUE_RATIO_TESTED": 2
+    },
+    "طبساما": {
+      "RECORDS": 27
+    },
+    "طفلا": {
+      "RECORDS": 27,
+      "VALUE_RATIO_TESTED": 3
+    },
+    "ضفرابورس": {
+      "RECORDS": 26,
+      "VALUE_RATIO_TESTED": 7
+    },
+    "طبان": {
+      "RECORDS": 26,
+      "VALUE_RATIO_TESTED": 1
+    },
+    "طفرابورس": {
+      "RECORDS": 25,
+      "VALUE_RATIO_TESTED": 1
+    },
+    "ضپيك": {
+      "RECORDS": 24,
+      "VALUE_RATIO_TESTED": 12
+    },
+    "صفارس": {
+      "RECORDS": 22
+    },
+    "ضدزاگرس": {
+      "RECORDS": 21,
+      "VALUE_RATIO_TESTED": 6
+    },
+    "ضموج": {
+      "RECORDS": 21,
+      "VALUE_RATIO_TESTED": 3
+    },
+    "طصاد": {
+      "RECORDS": 21
+    },
+    "طموج": {
+      "RECORDS": 20
+    },
+    "مشهد": {
+      "RECORDS": 20
+    },
+    "اخزا": {
+      "RECORDS": 16,
+      "VALUE_RATIO_TESTED": 14
+    },
+    "طپيك": {
+      "RECORDS": 16,
+      "VALUE_RATIO_TESTED": 1
+    },
+    "صفولا": {
+      "RECORDS": 15,
+      "VALUE_RATIO_TESTED": 3
+    },
+    "ضطعام": {
+      "RECORDS": 15,
+      "VALUE_RATIO_TESTED": 8
+    },
+    "تابان": {
+      "RECORDS": 14,
+      "VALUE_RATIO_TESTED": 1
+    },
+    "ضسامان": {
+      "RECORDS": 14,
+      "VALUE_RATIO_TESTED": 6
+    },
+    "طبيعت": {
+      "RECORDS": 14
+    },
+    "ططعام": {
+      "RECORDS": 13
+    },
+    "ضجوا": {
+      "RECORDS": 12,
+      "VALUE_RATIO_TESTED": 2
+    },
+    "صگل": {
+      "RECORDS": 11
+    },
+    "ضاتكاسا": {
+      "RECORDS": 11,
+      "VALUE_RATIO_TESTED": 5
+    },
+    "ضامتياز": {
+      "RECORDS": 11,
+      "VALUE_RATIO_TESTED": 3
+    },
+    "ضفنقره": {
+      "RECORDS": 11,
+      "VALUE_RATIO_TESTED": 6
+    },
+    "طدزاگرس": {
+      "RECORDS": 11
+    },
+    "طسامان": {
+      "RECORDS": 11
+    },
+    "طفنقره": {
+      "RECORDS": 11
+    },
+    "سبرق": {
+      "RECORDS": 10
+    },
+    "ضكاريس": {
+      "RECORDS": 9,
+      "VALUE_RATIO_TESTED": 3
+    },
+    "طامتياز": {
+      "RECORDS": 9
+    },
+    "طجوا": {
+      "RECORDS": 9
+    },
+    "كرمان": {
+      "RECORDS": 9,
+      "VALUE_RATIO_TESTED": 1
+    },
+    "مصفها": {
+      "RECORDS": 9
+    },
+    "مكرج": {
+      "RECORDS": 9
+    },
+    "زعف0510پ": {
+      "RECORDS": 8,
+      "VALUE_RATIO_TESTED": 3
+    },
+    "صعبيد": {
+      "RECORDS": 8
+    },
+    "طكاريس": {
+      "RECORDS": 8
+    },
+    "سهيدرو": {
+      "RECORDS": 7
+    },
+    "زعف0610پ": {
+      "RECORDS": 6,
+      "VALUE_RATIO_TESTED": 5
+    },
+    "سنفت": {
+      "RECORDS": 6
+    },
+    "طاتكاسا": {
+      "RECORDS": 6,
+      "VALUE_RATIO_TESTED": 1
+    },
+    "كاله": {
+      "RECORDS": 6
+    },
+    "مشير": {
+      "RECORDS": 6
+    },
+    "اكتوور": {
+      "RECORDS": 5
+    },
+    "انتخاب": {
+      "RECORDS": 5,
+      "VALUE_RATIO_TESTED": 1
+    },
+    "اهداف": {
+      "RECORDS": 5
+    },
+    "سمتا": {
+      "RECORDS": 5
+    },
+    "صدارو": {
+      "RECORDS": 5
+    },
+    "صكشو": {
+      "RECORDS": 5
+    },
+    "صمپنا": {
+      "RECORDS": 5
+    },
+    "عاليفرد": {
+      "RECORDS": 5
+    },
+    "عغدير": {
+      "RECORDS": 5
+    },
+    "فجهان": {
+      "RECORDS": 5,
+      "VALUE_RATIO_TESTED": 1
+    },
+    "كارون": {
+      "RECORDS": 5
+    },
+    "جهرم": {
+      "RECORDS": 4,
+      "VALUE_RATIO_TESTED": 3
+    },
+    "حيان": {
+      "RECORDS": 4
+    },
+    "صاميا": {
+      "RECORDS": 4
+    },
+    "صخابر": {
+      "RECORDS": 4
+    }
+  },
+  "value_ratio_factor_analysis": {
+    "ROOT:آ س پ": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آب": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آباد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آبادا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آبنوس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آبي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آبين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آتش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آتيمس": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:آتيه ملت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آذرين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آرام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آرامش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آرتان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آردينه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آرمان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آروشا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آريا": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:آرژان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آسا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آساس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آسال": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آسام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آسان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آسود": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آسيا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آفاق": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آفرين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آكام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آكو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آكورد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آلا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آلتون": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آلكان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آلومينا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آلياژ": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:آميتيس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آوا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آواك": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آوان": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:آواپارس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آوند": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آويد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آپ": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:آگاس": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:ابتكار": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اتكاسا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اتكام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اتكاي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اتوآگاه": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:اتوداريوش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اتوكار": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:احيا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اخابر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اخزا": {
+      "counts": {
+        "1": 14
+      },
+      "samples": {}
+    },
+    "ROOT:اخشان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اراد": {
+      "counts": {
+        "1": 20
+      },
+      "samples": {}
+    },
+    "ROOT:اردستان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ارزش": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:ارزش مسكن": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ارفع": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اركيده": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ارمغان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اروند": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:استقلال": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:استيل": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اسياتك": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اصيل": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اطلس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اطمينان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اعتبار": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اعتبارسهام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اعتلا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اعتماد": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:افرا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:افران": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:افق": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:افق ملت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اكتان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اكستريم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:الكتروماد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:الماس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:امتياز": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:امرالد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اميد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:امين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:امين شهر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:امين يكم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:امگا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:انار": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:انتخاب": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اندوخته": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اندوخته داريوش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:انرژي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اهرم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اوان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اوج": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:اوصتا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اونيكس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اپال": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:اپرداز": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:باران": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بازبيمه": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:بازده": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:بالاس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بالبر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بانكا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بانكدار": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بانكو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بانكيا": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:بانكپاد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بانيان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بايكا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بترانس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بتك": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بتهران": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بتيس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بجهرم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بخاور": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بذر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بركت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:برليان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بزاگرس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بزرگ": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بزندگي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بزندگيح": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بساما": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بسويچ": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بشهاب": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بفجر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بكاب": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بكابل": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بكام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بكهنوج": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بلد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بلوط": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بمان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بموتو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بمولد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بميلا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بمپنا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بنزين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بنكر": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:بنكوداريوش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بنو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بنيرو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بهامرز": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بهير": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بهين رو": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:بهپاك": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بورس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بوعلي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بيدار": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بيوتيك": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بپاس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بپرديس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بپويا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بپيوند": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:بگيلان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تابا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تابان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تابش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تاتمس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تاج": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تاديكو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تاراز": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:تاصيكو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تايرا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تاپكيش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تاپيكو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تبرك": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تجلي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تجليح": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تخاور": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تخت گاز": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تداوم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تراست": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ترمه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ترنج ثابت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تسه": {
+      "counts": {
+        "1": 3
+      },
+      "samples": {}
+    },
+    "ROOT:تشتاد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تصميم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تعاون": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تفارس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تفيرو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تكاردان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تكشا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تكمبا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تكنار": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تكنو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تكيميا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تكپاد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تليسه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تماوند": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تمحركه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تمشك": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تملت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تملي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تنوين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:توان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:توانا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:توريل": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:توسكا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:توسن": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تيام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تيپيكو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تپسي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تپكو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تپمپي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:تپولا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثاخت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثاصفا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثامان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثاميد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثبات": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثباغ": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثبهساز": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثتران": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثتوسا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثجنوب": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثجوان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثروت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثروت ساز": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:ثروتم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثروين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثشاهد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثعمرا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثغرب": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثفارس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثقزوي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثمر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثمسكن": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثمين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثنا": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:ثنام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثنظام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثنور": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثنوسا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثهام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثپرديس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ثپهران": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:جام سهند": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:جام طلا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:جاودان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:جخود": {
+      "counts": {
+        "1000": 1
+      },
+      "samples": {}
+    },
+    "ROOT:جذوب": {
+      "counts": {
+        "1000": 1
+      },
+      "samples": {}
+    },
+    "ROOT:جسپا": {
+      "counts": {
+        "1000": 1
+      },
+      "samples": {}
+    },
+    "ROOT:جم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:جم پيلن": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:جهرم": {
+      "counts": {
+        "1": 1,
+        "1000": 2
+      },
+      "samples": {}
+    },
+    "ROOT:جهش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:جوانه كوچك": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:جواهر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:جوين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:حآسا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:حآفرين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:حبندر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:حتايد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:حتوكا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:حخزر": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:حديد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:حرهشا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:حريل": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:حسير": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:حسينا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:حشكوه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:حفارس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:حفاري": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:حكشتي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:حيات": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:حپترو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:حپرتو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:حگردش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:حگهر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خاتم": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:خاذين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خاور": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خاورميانه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خبازرس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خبرنا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خبرگان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خبنيان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خبهمن": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ختراك": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ختور": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ختوسعه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ختوقا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خديزل": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خراسان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خريخت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خرينگ": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خزاميا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خزانه ملت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خزر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خساپا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خشرق": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خصدرا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خعمرا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خفناور": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خفنر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خفولا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خكار": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خكاوه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خكمك": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خلنت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خليبل": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خليج": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خمحركه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خمهر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خموتور": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خنصير": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خنور": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خودران": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خودرو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خودكفا": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:خورشيد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خوساز": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خوشه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خيمن": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خچرخش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خگستر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:خگلپا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دابور": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:داتام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:داترا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دارا": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:دارا يكم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:داراب": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دارو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:داروند": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دارونو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:داريك": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:داريوش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:داسوه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دالبر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دامون": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دامين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دانيك": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:داوه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دبالك": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دتماد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دتوزيع": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دتوليد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دجابر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دحاوي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ددام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ددانا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:درازك": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:درازي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:درخشان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:درسا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:درنا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:درهآور": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دروز": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دريا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:درين": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:درپاد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:درپادح": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دزاگرس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دزهراوي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دسانكو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دسبحا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دسبحان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دشيري": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دشيمي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دفارا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دفرا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دفينه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دقاضي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دكوثر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دكيمي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دكپسول": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دلتا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دلر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دلقما": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دماوند": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دهدشت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دوام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دوايكس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دي سهام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ديار": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:ديبا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ديران": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دينا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:دپارس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ذرت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ذوب": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:رابين": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:رادان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:رافزا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:رانفور": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:رانيز": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:راهكار": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:رايا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:راياح": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:رايبد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:رايكا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:رتاپ": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:رتكو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:رخش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:رز ترنج": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:رزگلد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:رسانا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:رشد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:رشدي كيان": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:رفاه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ركيش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:رنيك": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:رهنو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:رهياب": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:رواج": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:روال": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:رونق": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:رويش همراه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:رويين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ريتون": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:رپويا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:زاگرس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:زبينا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:زدشت": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:زر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:زرفام": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:زروان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:زريران": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:زرين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:زرگر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:زشريف": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:زشك": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:زشگزا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:زعف0510پ": {
+      "counts": {
+        "1": 3
+      },
+      "samples": {}
+    },
+    "ROOT:زعف0610پ": {
+      "counts": {
+        "1": 5
+      },
+      "samples": {}
+    },
+    "ROOT:زفارس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:زفجر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:زفكا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:زقيام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:زكشت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:زكوثر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:زماهان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:زمرد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:زمرد كوروش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:زملارد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:زمگسا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:زنجان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:زنگان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:زهلال": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:زيتون": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:زپارس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:زگلدشت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سآبيك": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ساحل": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ساذري": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ساراب": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ساربيل": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ساروج": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ساروم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سافرون": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سامان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ساوه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ساينا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سايناح": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سباقر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سبجنو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سبزآبنوس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سبزوا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سبهان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ستاره": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ستران": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سجام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سخاش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سخزر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سخند": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سخوز": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سدبير": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سدشت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سدور": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سرو": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:سرود": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سرچشمه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سشرق": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سشمال": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سصفها": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سصوفي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سغدير": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سغرب": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سفار": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سفارس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سفاسي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سفانو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سقاين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سكارون": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سكرد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سكرما": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سلار": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سلام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سليم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سمازن": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سمان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سمايه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سمنتوداريوش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سمهريز": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سمگا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سنوين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سنير": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سها": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سهامدار": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سهرمز": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سهگمت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سودبان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سورنافود": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سولار": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سيان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سيتا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سيدكو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سيستم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سيسكو": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:سيلام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سيلوا": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:سيلور": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سيمان": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:سيمانا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سيمانو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سيمانيا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سيمرغ": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سيمكات": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سيمين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سيناد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سينرژي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سيگلو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سپ": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سپا ه ": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سپابهمن": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سپادي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سپاها": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سپر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سپنتارود": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سپيد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سپيدار": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سپيدما": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:سپينود": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شاراك": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شاروم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شارپيلن": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شاملا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شاوان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شبريز": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شبصير": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شبندر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شبهرن": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شتاب": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شتران": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شتوكا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شجم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شخارك": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شدوص": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شراز": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شرانل": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شرنگي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شساخت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شستا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شستان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شسينا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شسپا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شصدف": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شصفها": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شغدير": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شفا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شفارا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شفارس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شفام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شفق": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شفن": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شكام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شكبير": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شكربن": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شكلر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شكيميا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شلرد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شلعاب": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شليا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شمس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شملي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شمواد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شميم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شنفت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شهر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شيراز": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شيران": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شيفته": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شيلد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شپارس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شپاس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شپاكسا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شپترو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شپلي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شپنا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شگامرن": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شگستر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شگل": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:شگويا": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:صايند": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:صبا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:صدف": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:صفولا": {
+      "counts": {
+        "1": 3
+      },
+      "samples": {}
+    },
+    "ROOT:صنم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:صنهال": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:صنوين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ضاتكاسا": {
+      "counts": {
+        "1675": 5
+      },
+      "samples": {}
+    },
+    "ROOT:ضاطلس": {
+      "counts": {
+        "1000": 13
+      },
+      "samples": {}
+    },
+    "ROOT:ضامتياز": {
+      "counts": {
+        "1000": 3
+      },
+      "samples": {}
+    },
+    "ROOT:ضبان": {
+      "counts": {
+        "1000": 10
+      },
+      "samples": {}
+    },
+    "ROOT:ضبساما": {
+      "counts": {
+        "1000": 9,
+        "OTHER": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ضتاص": {
+      "counts": {
+        "1000": 24
+      },
+      "samples": {}
+    },
+    "ROOT:ضتوان": {
+      "counts": {
+        "1000": 4
+      },
+      "samples": {}
+    },
+    "ROOT:ضجار": {
+      "counts": {
+        "1000": 21
+      },
+      "samples": {}
+    },
+    "ROOT:ضجوا": {
+      "counts": {
+        "1000": 2
+      },
+      "samples": {}
+    },
+    "ROOT:ضخود": {
+      "counts": {
+        "1000": 39
+      },
+      "samples": {}
+    },
+    "ROOT:ضدرو": {
+      "counts": {
+        "1000": 15
+      },
+      "samples": {}
+    },
+    "ROOT:ضدزاگرس": {
+      "counts": {
+        "1000": 6
+      },
+      "samples": {}
+    },
+    "ROOT:ضدوايكس": {
+      "counts": {
+        "1000": 16
+      },
+      "samples": {}
+    },
+    "ROOT:ضذوب": {
+      "counts": {
+        "1000": 28
+      },
+      "samples": {}
+    },
+    "ROOT:ضراز": {
+      "counts": {
+        "1000": 19
+      },
+      "samples": {}
+    },
+    "ROOT:ضسامان": {
+      "counts": {
+        "1000": 6
+      },
+      "samples": {}
+    },
+    "ROOT:ضستا": {
+      "counts": {
+        "1000": 24
+      },
+      "samples": {}
+    },
+    "ROOT:ضسپا": {
+      "counts": {
+        "1000": 34,
+        "OTHER": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ضشنا": {
+      "counts": {
+        "1000": 30,
+        "OTHER": 2
+      },
+      "samples": {}
+    },
+    "ROOT:ضصاد": {
+      "counts": {
+        "1000": 12
+      },
+      "samples": {}
+    },
+    "ROOT:ضطعام": {
+      "counts": {
+        "1000": 8
+      },
+      "samples": {}
+    },
+    "ROOT:ضفرابورس": {
+      "counts": {
+        "OTHER": 7
+      },
+      "samples": {}
+    },
+    "ROOT:ضفزر": {
+      "counts": {
+        "1000": 31
+      },
+      "samples": {}
+    },
+    "ROOT:ضفلا": {
+      "counts": {
+        "1000": 16
+      },
+      "samples": {}
+    },
+    "ROOT:ضفنقره": {
+      "counts": {
+        "1000": 6
+      },
+      "samples": {}
+    },
+    "ROOT:ضكاريس": {
+      "counts": {
+        "1000": 3
+      },
+      "samples": {}
+    },
+    "ROOT:ضمان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ضمخا": {
+      "counts": {
+        "1000": 14
+      },
+      "samples": {}
+    },
+    "ROOT:ضملت": {
+      "counts": {
+        "1000": 35
+      },
+      "samples": {}
+    },
+    "ROOT:ضملي": {
+      "counts": {
+        "1000": 32
+      },
+      "samples": {}
+    },
+    "ROOT:ضموج": {
+      "counts": {
+        "1000": 3
+      },
+      "samples": {}
+    },
+    "ROOT:ضهرم": {
+      "counts": {
+        "1000": 42,
+        "OTHER": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ضهمن": {
+      "counts": {
+        "1000": 15
+      },
+      "samples": {}
+    },
+    "ROOT:ضپيك": {
+      "counts": {
+        "1000": 12
+      },
+      "samples": {}
+    },
+    "ROOT:طاتكاسا": {
+      "counts": {
+        "1675": 1
+      },
+      "samples": {}
+    },
+    "ROOT:طاطلس": {
+      "counts": {
+        "1000": 1
+      },
+      "samples": {}
+    },
+    "ROOT:طبان": {
+      "counts": {
+        "1000": 1
+      },
+      "samples": {}
+    },
+    "ROOT:طتاص": {
+      "counts": {
+        "1000": 1
+      },
+      "samples": {}
+    },
+    "ROOT:طتوان": {
+      "counts": {
+        "1000": 1
+      },
+      "samples": {}
+    },
+    "ROOT:طجار": {
+      "counts": {
+        "1000": 5
+      },
+      "samples": {}
+    },
+    "ROOT:طخود": {
+      "counts": {
+        "1000": 15,
+        "OTHER": 6
+      },
+      "samples": {}
+    },
+    "ROOT:طدرو": {
+      "counts": {
+        "1000": 7
+      },
+      "samples": {}
+    },
+    "ROOT:طذوب": {
+      "counts": {
+        "OTHER": 4,
+        "1000": 7
+      },
+      "samples": {}
+    },
+    "ROOT:طراز": {
+      "counts": {
+        "1000": 3
+      },
+      "samples": {}
+    },
+    "ROOT:طستا": {
+      "counts": {
+        "1000": 12
+      },
+      "samples": {}
+    },
+    "ROOT:طسپا": {
+      "counts": {
+        "1000": 13,
+        "OTHER": 1
+      },
+      "samples": {}
+    },
+    "ROOT:طشنا": {
+      "counts": {
+        "1000": 8,
+        "OTHER": 3
+      },
+      "samples": {}
+    },
+    "ROOT:طعام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:طفرابورس": {
+      "counts": {
+        "OTHER": 1
+      },
+      "samples": {}
+    },
+    "ROOT:طفزر": {
+      "counts": {
+        "1000": 14
+      },
+      "samples": {}
+    },
+    "ROOT:طفلا": {
+      "counts": {
+        "1000": 3
+      },
+      "samples": {}
+    },
+    "ROOT:طلا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:طلوع": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:طملت": {
+      "counts": {
+        "1000": 15
+      },
+      "samples": {}
+    },
+    "ROOT:طملي": {
+      "counts": {
+        "1000": 9
+      },
+      "samples": {}
+    },
+    "ROOT:طهرم": {
+      "counts": {
+        "1000": 34,
+        "OTHER": 1
+      },
+      "samples": {}
+    },
+    "ROOT:طهمن": {
+      "counts": {
+        "1000": 2
+      },
+      "samples": {}
+    },
+    "ROOT:طپيك": {
+      "counts": {
+        "1000": 1
+      },
+      "samples": {}
+    },
+    "ROOT:عاليس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:عرش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:عفراب": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:عقيق": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:عكاتد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:عكاله": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:عمارت دي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:عملارد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:عيار": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غاذر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غالبر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غانيزان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غبشهر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غبهار": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غبهنوش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غدام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غدانه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غدشت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غديس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غزر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غزنجان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غسالم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غشاذر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غشان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غشصفا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غشهد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غشهداب": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غشوكو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غصينو": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:غفارس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غكورش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غمارگ": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غمايه": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:غمهرا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غمينو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غناب": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غنوش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غنيلي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غويتا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غپآذر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غپاك": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غپونه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غپينو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غچين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غگرجي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غگز": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غگل": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غگلستا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غگلپا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:غگيلا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فاخر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فاذر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فاراك": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فارس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فارس متال": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فارما كيان": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:فارماني": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فافزا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فافق": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فالوم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فاما": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فايرا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فباهنر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فبيرا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فتوسا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فجام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فجر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فجهان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فجوش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فخاس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فخوز": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فرآور": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فرا الگوريتم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فرابورس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فراز": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فردا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فرصت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فرود": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فروداريوش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فروس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فروسيل": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فروي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فروژ": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فزر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فزرين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فسا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فسازان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فسديد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فسرب": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فسوژ": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فسپا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فصبا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فطلوع": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فغدير": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فكمند": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فكور": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فلات": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فلامي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فلزا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فلزفارابي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فلوله": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فماك": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فمراد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فملي": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:فن آوا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فن افزار": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فنر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فنفت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فنقره": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فنوال": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فنورد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فهامون": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فوكا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فولاد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فولاي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فولاژ": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فيروزا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فيروزه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فپنتا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:فگستر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:قاروم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:قاسم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:قتربت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:قثابت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:قجام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:قرن": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:قزوين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:قشرين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:قشكر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:قشهد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:قشير": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:قصفها": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:قلرست": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:قلك گلد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:قمرو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:قنقش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:قنيشا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:قهكمت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:قيراط": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:قيستو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:قپيرا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:قچار": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كابگن": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كاج": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:كاخ": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كاذر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كارآمد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كارا": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:كارام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كاردان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كارما": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كاريز": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:كاريس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كارين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كازرو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كاسپين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كاشانه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كالا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كاما": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كامياب": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كانسار": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كاوان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كاوه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كايتا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كايزد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كباده": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كبافق": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كترام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كتوسعه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كتوكا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كحافظ": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كدما": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كرازي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كربن": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كرماشا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كرمان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كروميت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كروي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كزغال": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كساوه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كساپا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كسرا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كسرام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كسعدي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كشرق": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كصدف": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كطبس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كفرآور": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كفرا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كقزوي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كلر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كلوند": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كليد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كماسه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كمان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كمدي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كمرجان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كمند": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:كمنگنز": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كمينا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كنور": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كهرام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كهربا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كهمدا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كوانتوم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كوثر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كورز": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كولان": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:كوير": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كوچين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كي بي سي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كيا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كيان": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:كيانا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كيسون": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كيمازي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كيميا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كيمياتك": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كپارس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كپرسپوليس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كپرور": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كپشير": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كچاد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كگاز": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كگل": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:كگهر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:لابسا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:لازما": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:لبخند": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:لبن": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:لبوتان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:لخانه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:لخزر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:لذيذ": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:لسرما": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:لطيف": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:لكما": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:لوتوس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ليان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:لپارس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:لپيام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ما": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ماديرا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:مارون": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ماكان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:مالك آتيه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:مانا": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:ماني": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ماه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ماهور": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:مايكت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:مبين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:متال": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:مثقال": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:محتشم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:مختلط": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:مداران": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:مدال": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:مدير": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:مديريت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:مرقام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:مرواريد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:مزه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:مسگون": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:معدن": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:معيار": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:معين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:مفاخر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ملت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ممسني": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:منجيل": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:مهر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:مهرمام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:مهرگان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:مهرگلد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:موج": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ميدكو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ميراث": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ميهن": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ناب": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نارنج اهرم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نارين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ناما": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ناوگان": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:نبابك": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نبات": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نتوس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نخريس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نخل": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نشان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نطرين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نفتوداريوش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نفيس": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:نقرآمد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نقرا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نقرابي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نقراتي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نقراط": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نقران": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نقرسا": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:نقرفام": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نقرين": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:نماد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نمرينو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نمك": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نهال": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نور": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نورا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نوري": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نويد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نوين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نيان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نيرو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نيروانا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نيروترانسفو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نيشكر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نيك گستر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نيلي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:نگين فارس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:هامرز": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:هامون": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:هانيكو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:هاي وب": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:هجرت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:هدف": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:هرمز": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:هم ارز": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:هم تراز": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:هم وزن": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:هماي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:همتا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:همراه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:همسنگ": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:هميان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:همگام": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:هورسان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:هوشمند": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:هوشيار": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:هومان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:هيبريد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:هيرا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:هيوا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وآتوس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وآذر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وآرين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وآفر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وآفري": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وآوا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:واتي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:واحصا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:واحيا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وارس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:واعتبار": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:والبر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:والماس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:واميد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وامير": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وامين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وايرا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وايران": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وبازار": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وبانك": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وبرق": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وبشهر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وبصادر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وبملت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وبهمن": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وبوعلي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وبيمه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وتجارت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وتعاون": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وتوس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وتوسكا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وتوسم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وتوشه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وتوصا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وتوكا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وثخوز": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وثنو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وجامي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وحافظ": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وحكمت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وخارزم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وخاور": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ودانا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ودي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ورنا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وساخت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وسالت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وساپا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وسبحان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وسديد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وسرمايه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وسكاب": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وسنا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وسينا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وسپه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وسپهر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وشمال": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وشهر": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:وصنا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وصندوق": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وصنعت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وطوبي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وغدير": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:وفتخار": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وفردا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وفيروزه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وكادو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وكبهمن": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وكغدير": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ولاعتماد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ولانا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ولبهمن": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ولتاژ": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ولتجار": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ولراز": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ولساپا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ولصنم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ولغدر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ولكار": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ولملت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ولنوين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وليز": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وليوبانك": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:ولپارس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ومدير": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ومشان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ومعادن": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وملت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وملي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ومهان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ونفت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ونوين": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:ونيرو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ونيكي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ونگين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وهامون": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وهنر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وهور": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ويسا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ويستا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وپارس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وپايا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وپترو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وپخش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وپسا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وپست": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وپويا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:وگستر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:يارا": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:ياس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:ياقوت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:يكان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:يكم": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:يلدا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:يوتيليتي": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:پا ر ": {
+      "counts": {
+        "1": 3
+      },
+      "samples": {}
+    },
+    "ROOT:پابهمن": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پادا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پاداش": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:پادي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پارتا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پارس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پارسان": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:پارسيان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پارند": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پاريز": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پازمستا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پاسا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پاسارگاد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پاكشو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پالايش": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:پايا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پايدار": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:پتاير": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پتروآبان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پتروآگاه": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:پتروداريوش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پتروسورين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پتروصبا": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:پتروفارس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پترول": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پتروما": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پتروپاداش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پتوسعه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پخش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پدرخش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پر ر ": {
+      "counts": {
+        "1": 3
+      },
+      "samples": {}
+    },
+    "ROOT:پرتو": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پرتوسا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پرداخت": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پردي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پرديس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پرسپوليس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پسهند": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پشاهن": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پكرمان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پكوير": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پلاتا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پلاست": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پلاسك": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پلوله": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پناه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پولاد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پي پاد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پيروز": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پيزد": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:پيشران": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:چاشني": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:چافست": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:چاپ": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:چتر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:چخزر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:چدن": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:چكارن": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:چكاوه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:چكاپا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:چنوپا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:کپا ه ": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:کپادي": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:گارانتي": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:گام": {
+      "counts": {
+        "1": 4
+      },
+      "samples": {}
+    },
+    "ROOT:گدنا": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:گشان": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:گكوثر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:گكيش": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:گلدا": {
+      "counts": {
+        "1": 2
+      },
+      "samples": {}
+    },
+    "ROOT:گلديس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:گنج": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:گنجين": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:گنجينه": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:گوهر": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:گوهران": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "ROOT:گپارس": {
+      "counts": {
+        "1": 1
+      },
+      "samples": {}
+    },
+    "UNKNOWN": {
+      "counts": {
+        "1": 1270,
+        "1000": 689,
+        "1675": 6,
+        "OTHER": 28
+      },
+      "samples": {
+        "1": [
+          {
+            "symbol": "آ س پ",
+            "ratio": 1.0,
+            "nearest_factor": 1,
+            "relative_distance": 0.0,
+            "pcl": 21520.0,
+            "qtj": 2679307.0,
+            "qtc": 57658686640.0
+          },
+          {
+            "symbol": "آب",
+            "ratio": 1.0,
+            "nearest_factor": 1,
+            "relative_distance": 0.0,
+            "pcl": 11980.0,
+            "qtj": 45970345.0,
+            "qtc": 550724733100.0
+          },
+          {
+            "symbol": "آباد",
+            "ratio": 0.999929,
+            "nearest_factor": 1,
+            "relative_distance": 7.1e-05,
+            "pcl": 2143.0,
+            "qtj": 341760025.0,
+            "qtc": 732340060414.0
+          },
+          {
+            "symbol": "آبادا",
+            "ratio": 1.0,
+            "nearest_factor": 1,
+            "relative_distance": 0.0,
+            "pcl": 20190.0,
+            "qtj": 183161.0,
+            "qtc": 3698020590.0
+          },
+          {
+            "symbol": "آبنوس",
+            "ratio": 0.999997,
+            "nearest_factor": 1,
+            "relative_distance": 3e-06,
+            "pcl": 48701.0,
+            "qtj": 364979.0,
+            "qtc": 17774794585.0
+          }
+        ],
+        "1000": [
+          {
+            "symbol": "جخود0511",
+            "ratio": 1000.0,
+            "nearest_factor": 1000,
+            "relative_distance": 0.0,
+            "pcl": 1200.0,
+            "qtj": 1000.0,
+            "qtc": 1200000000.0
+          },
+          {
+            "symbol": "جذوب0510",
+            "ratio": 1000.583431,
+            "nearest_factor": 1000,
+            "relative_distance": 0.000583,
+            "pcl": 857.0,
+            "qtj": 2000.0,
+            "qtc": 1715000000.0
+          },
+          {
+            "symbol": "جسپا0509",
+            "ratio": 1000.0,
+            "nearest_factor": 1000,
+            "relative_distance": 0.0,
+            "pcl": 850.0,
+            "qtj": 500.0,
+            "qtc": 425000000.0
+          },
+          {
+            "symbol": "جهرم0510",
+            "ratio": 1000.002036,
+            "nearest_factor": 1000,
+            "relative_distance": 2e-06,
+            "pcl": 133971.0,
+            "qtj": 22.0,
+            "qtc": 2947368000.0
+          },
+          {
+            "symbol": "جهرم0511",
+            "ratio": 999.997926,
+            "nearest_factor": 1000,
+            "relative_distance": 2e-06,
+            "pcl": 141789.0,
+            "qtj": 17.0,
+            "qtc": 2410408000.0
+          }
+        ],
+        "1675": [
+          {
+            "symbol": "ضاتكاسا1100",
+            "ratio": 1674.741334,
+            "nearest_factor": 1675,
+            "relative_distance": 0.000154,
+            "pcl": 3157.0,
+            "qtj": 441.0,
+            "qtc": 2331636850.0
+          },
+          {
+            "symbol": "ضاتكاسا1101",
+            "ratio": 1675.0,
+            "nearest_factor": 1675,
+            "relative_distance": 0.0,
+            "pcl": 3000.0,
+            "qtj": 200.0,
+            "qtc": 1005000000.0
+          },
+          {
+            "symbol": "ضاتكاسا1102",
+            "ratio": 1675.0,
+            "nearest_factor": 1675,
+            "relative_distance": 0.0,
+            "pcl": 2700.0,
+            "qtj": 100.0,
+            "qtc": 452250000.0
+          },
+          {
+            "symbol": "ضاتكاسا1103",
+            "ratio": 1675.0,
+            "nearest_factor": 1675,
+            "relative_distance": 0.0,
+            "pcl": 2360.0,
+            "qtj": 6.0,
+            "qtc": 23718000.0
+          },
+          {
+            "symbol": "ضاتكاسا1106",
+            "ratio": 1675.0,
+            "nearest_factor": 1675,
+            "relative_distance": 0.0,
+            "pcl": 1600.0,
+            "qtj": 94.0,
+            "qtc": 251920000.0
+          }
+        ],
+        "OTHER": [
+          {
+            "symbol": "ضبساما932",
+            "ratio": 1083.333333,
+            "nearest_factor": 1000,
+            "relative_distance": 0.083333,
+            "pcl": 3.0,
+            "qtj": 200.0,
+            "qtc": 650000.0
+          },
+          {
+            "symbol": "ضسپا9029",
+            "ratio": 1092.570887,
+            "nearest_factor": 1000,
+            "relative_distance": 0.092571,
+            "pcl": 4.0,
+            "qtj": 30243199.0,
+            "qtc": 132171355000.0
+          },
+          {
+            "symbol": "ضشنا9009",
+            "ratio": 1055.367956,
+            "nearest_factor": 1000,
+            "relative_distance": 0.055368,
+            "pcl": 5.0,
+            "qtj": 14037.0,
+            "qtc": 74071000.0
+          },
+          {
+            "symbol": "ضشنا9011",
+            "ratio": 1120.454997,
+            "nearest_factor": 1000,
+            "relative_distance": 0.120455,
+            "pcl": 4.0,
+            "qtj": 5033.0,
+            "qtc": 22557000.0
+          },
+          {
+            "symbol": "ضفرابورس925",
+            "ratio": 1254.0,
+            "nearest_factor": 1675,
+            "relative_distance": 0.251343,
+            "pcl": 5500.0,
+            "qtj": 50.0,
+            "qtc": 344850000.0
+          }
+        ]
+      }
+    }
+  },
+  "anomaly_samples": {
+    "NORMALIZED_MISMATCH": {
+      "low_price": [
+        {
+          "symbol": "آ س پ",
+          "normalized": 20280.0,
+          "raw_expected": 21520.0
+        },
+        {
+          "symbol": "آب",
+          "normalized": 11300.0,
+          "raw_expected": 11980.0
+        },
+        {
+          "symbol": "آبادا",
+          "normalized": 19030.0,
+          "raw_expected": 20190.0
+        },
+        {
+          "symbol": "آبارا07",
+          "normalized": 970000.0,
+          "raw_expected": 0.0
+        },
+        {
+          "symbol": "آبنوس",
+          "normalized": 47110.0,
+          "raw_expected": 48414.0
+        }
+      ],
+      "closing_price": [
+        {
+          "symbol": "آب",
+          "normalized": 0.0,
+          "raw_expected": 11980.0
+        },
+        {
+          "symbol": "آباد",
+          "normalized": 0.0,
+          "raw_expected": 2143.0
+        },
+        {
+          "symbol": "آبادا",
+          "normalized": 0.0,
+          "raw_expected": 20190.0
+        },
+        {
+          "symbol": "آبارا07",
+          "normalized": 0.0,
+          "raw_expected": 1000000.0
+        },
+        {
+          "symbol": "آبنوس",
+          "normalized": 0.0,
+          "raw_expected": 48701.0
+        }
+      ],
+      "last_price": [
+        {
+          "symbol": "آب",
+          "normalized": 0.0,
+          "raw_expected": 11980.0
+        },
+        {
+          "symbol": "آباد",
+          "normalized": 0.0,
+          "raw_expected": 2146.0
+        },
+        {
+          "symbol": "آبادا",
+          "normalized": 0.0,
+          "raw_expected": 20190.0
+        },
+        {
+          "symbol": "آبارا07",
+          "normalized": 0.0,
+          "raw_expected": 1000000.0
+        },
+        {
+          "symbol": "آبنوس",
+          "normalized": 0.0,
+          "raw_expected": 49010.0
+        }
+      ],
+      "volume": [
+        {
+          "symbol": "آب",
+          "normalized": 0.0,
+          "raw_expected": 45970345.0
+        },
+        {
+          "symbol": "آباد",
+          "normalized": 0.0,
+          "raw_expected": 341760025.0
+        },
+        {
+          "symbol": "آبادا",
+          "normalized": 0.0,
+          "raw_expected": 183161.0
+        },
+        {
+          "symbol": "آبنوس",
+          "normalized": 0.0,
+          "raw_expected": 364979.0
+        },
+        {
+          "symbol": "آبي",
+          "normalized": 0.0,
+          "raw_expected": 111615095.0
+        }
+      ],
+      "value": [
+        {
+          "symbol": "آب",
+          "normalized": 0.0,
+          "raw_expected": 550724733100.0
+        },
+        {
+          "symbol": "آباد",
+          "normalized": 0.0,
+          "raw_expected": 732340060414.0
+        },
+        {
+          "symbol": "آبادا",
+          "normalized": 0.0,
+          "raw_expected": 3698020590.0
+        },
+        {
+          "symbol": "آبنوس",
+          "normalized": 0.0,
+          "raw_expected": 17774794585.0
+        },
+        {
+          "symbol": "آبي",
+          "normalized": 0.0,
+          "raw_expected": 1248761232285.0
+        }
+      ],
+      "trade_count": [
+        {
+          "symbol": "آب",
+          "normalized": 0.0,
+          "raw_expected": 6454.0
+        },
+        {
+          "symbol": "آباد",
+          "normalized": 0.0,
+          "raw_expected": 3088.0
+        },
+        {
+          "symbol": "آبادا",
+          "normalized": 0.0,
+          "raw_expected": 586.0
+        },
+        {
+          "symbol": "آبنوس",
+          "normalized": 0.0,
+          "raw_expected": 28.0
+        },
+        {
+          "symbol": "آبي",
+          "normalized": 0.0,
+          "raw_expected": 408.0
+        }
+      ],
+      "high_price": [
+        {
+          "symbol": "آباد",
+          "normalized": 2272.0,
+          "raw_expected": 2198.0
+        },
+        {
+          "symbol": "آبارا07",
+          "normalized": 1030000.0,
+          "raw_expected": 0.0
+        },
+        {
+          "symbol": "آبنوس",
+          "normalized": 50024.0,
+          "raw_expected": 49010.0
+        },
+        {
+          "symbol": "آبي",
+          "normalized": 11509.0,
+          "raw_expected": 11189.0
+        },
+        {
+          "symbol": "آبين",
+          "normalized": 19780.0,
+          "raw_expected": 18640.0
+        }
+      ]
+    },
+    "PC_RELATION_FAIL": {
+      "UNKNOWN": [
+        {
+          "symbol": "آرين سلامت06",
+          "pdv": 1000000.0,
+          "py": 1011910.0,
+          "pc": 0.0,
+          "calculated": -11910.0
+        },
+        {
+          "symbol": "اراد300",
+          "pdv": 745000.0,
+          "py": 759990.0,
+          "pc": 0.0,
+          "calculated": -14990.0
+        },
+        {
+          "symbol": "اراد303",
+          "pdv": 754300.0,
+          "py": 754620.0,
+          "pc": 0.0,
+          "calculated": -320.0
+        },
+        {
+          "symbol": "اطلس ريس07",
+          "pdv": 1000000.0,
+          "py": 1026220.0,
+          "pc": 0.0,
+          "calculated": -26220.0
+        },
+        {
+          "symbol": "ججار0510",
+          "pdv": 1060.0,
+          "py": 1190.0,
+          "pc": 0.0,
+          "calculated": -130.0
+        }
+      ]
+    },
+    "CLOSE_RANGE_FAIL": {
+      "UNKNOWN": [
+        {
+          "symbol": "تفيرو",
+          "pcl": 392200.0,
+          "pmn": 400000.0,
+          "pmx": 400000.0
+        },
+        {
+          "symbol": "ثنام",
+          "pcl": 3520.0,
+          "pmn": 3590.0,
+          "pmx": 3590.0
+        },
+        {
+          "symbol": "جوين",
+          "pcl": 2876.0,
+          "pmn": 2914.0,
+          "pmx": 2914.0
+        },
+        {
+          "symbol": "حيات",
+          "pcl": 16350.0,
+          "pmn": 16560.0,
+          "pmx": 16560.0
+        },
+        {
+          "symbol": "خودكفا",
+          "pcl": 25940.0,
+          "pmn": 26030.0,
+          "pmx": 26030.0
+        }
+      ]
+    }
+  },
+  "raw_field_types": {
+    "blDs": {
+      "list": 3929
+    },
+    "buyOP": {
+      "int": 3929
+    },
+    "bv": {
+      "float": 3929
+    },
+    "cGrValCot": {
+      "str": 3929
+    },
+    "csv": {
+      "str": 3929
+    },
+    "dEven": {
+      "int": 3929
+    },
+    "eps": {
+      "float": 3929
+    },
+    "flow": {
+      "int": 3929
+    },
+    "hEven": {
+      "int": 3929
+    },
+    "iClose": {
+      "bool": 3929
+    },
+    "id": {
+      "int": 3929
+    },
+    "insCode": {
+      "str": 3929
+    },
+    "insID": {
+      "str": 3929
+    },
+    "lva": {
+      "str": 3929
+    },
+    "lvc": {
+      "str": 3929
+    },
+    "pClosing": {
+      "float": 3929
+    },
+    "pDrCotVal": {
+      "float": 3929
+    },
+    "pMax": {
+      "float": 3929
+    },
+    "pMin": {
+      "int": 3929
+    },
+    "pRedTran": {
+      "float": 3929
+    },
+    "pc": {
+      "float": 3929
+    },
+    "pcl": {
+      "float": 3929
+    },
+    "pcpc": {
+      "float": 3929
+    },
+    "pdv": {
+      "float": 3929
+    },
+    "pe": {
+      "str": 775,
+      "NoneType": 3154
+    },
+    "pf": {
+      "float": 3929
+    },
+    "pmd": {
+      "float": 3929
+    },
+    "pmn": {
+      "float": 3929
+    },
+    "pmo": {
+      "float": 3929
+    },
+    "pmx": {
+      "float": 3929
+    },
+    "py": {
+      "float": 3929
+    },
+    "qTotCap": {
+      "float": 3929
+    },
+    "qTotTran5J": {
+      "float": 3929
+    },
+    "qtc": {
+      "float": 3929
+    },
+    "qtj": {
+      "float": 3929
+    },
+    "vc": {
+      "int": 3929
+    },
+    "yClose": {
+      "bool": 3929
+    },
+    "yMarNSC": {
+      "str": 3929
+    },
+    "yVal": {
+      "int": 3929
+    },
+    "zTotTran": {
+      "float": 3929
+    },
+    "ztd": {
+      "float": 3929
+    },
+    "ztt": {
+      "float": 3929
+    }
+  },
+  "normalized_field_types": {
+    "_source_metadata": {
+      "dict": 270
+    },
+    "_unmapped_source_fields": {
+      "dict": 270
+    },
+    "high_price": {
+      "float": 3929
+    },
+    "instrument_id": {
+      "str": 3929
+    },
+    "low_price": {
+      "int": 3929
+    },
+    "previous_close": {
+      "bool": 3929
+    },
+    "source_date": {
+      "int": 3929
+    },
+    "symbol": {
+      "str": 3929
+    },
+    "adjustment_status": {
+      "str": 3659
+    },
+    "closing_price": {
+      "float": 3659
+    },
+    "last_price": {
+      "float": 3659
+    },
+    "normalization_version": {
+      "str": 3659
+    },
+    "open_price": {
+      "NoneType": 3659
+    },
+    "price_unit": {
+      "NoneType": 3659
+    },
+    "source_time": {
+      "str": 3659
+    },
+    "trade_count": {
+      "float": 3659
+    },
+    "value": {
+      "float": 3659
+    },
+    "volume": {
+      "float": 3659
+    },
+    "volume_unit": {
+      "NoneType": 3659
+    }
+  },
+  "missing_required_raw_fields": {},
+  "integrity_check": "ok",
+  "foreign_key_violation_count": 0,
+  "database_changed": false
+}

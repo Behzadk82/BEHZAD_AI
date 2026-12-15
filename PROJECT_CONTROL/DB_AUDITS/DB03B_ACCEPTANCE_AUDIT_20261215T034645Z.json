@@ -1,0 +1,73 @@
+{
+  "status": "PASS_READ_ONLY_AUDIT",
+  "database": "/storage/emulated/0/Download/BEHZAD_AI/database/behzad_ai.sqlite3",
+  "instruments_count": 4385,
+  "market_data_records_total": 7327,
+  "batches": [
+    {
+      "batch_id": 1,
+      "source_id": "tsetmc_cdn_unofficial",
+      "dataset_type": "market_watch",
+      "started_at": "2026-12-14T18:33:44.647196+00:00",
+      "completed_at": "2026-12-14T18:33:52.266512+00:00",
+      "record_count": 4361,
+      "inserted_count": 4348,
+      "duplicate_count": 0,
+      "rejected_count": 13,
+      "status": "partial"
+    },
+    {
+      "batch_id": 2,
+      "source_id": "tsetmc_cdn_unofficial",
+      "dataset_type": "market_watch",
+      "started_at": "2026-12-15T03:42:32.946907+00:00",
+      "completed_at": "2026-12-15T03:42:36.578544+00:00",
+      "record_count": 2979,
+      "inserted_count": 2979,
+      "duplicate_count": 0,
+      "rejected_count": 0,
+      "status": "completed"
+    }
+  ],
+  "records_by_batch": [
+    {
+      "batch_id": 1,
+      "dataset_type": "market_watch",
+      "rows_count": 4348,
+      "distinct_instruments": 4348,
+      "missing_observation_time": 4348
+    },
+    {
+      "batch_id": 2,
+      "dataset_type": "market_watch",
+      "rows_count": 2979,
+      "distinct_instruments": 2979,
+      "missing_observation_time": 2979
+    }
+  ],
+  "quality_issue_groups": [
+    {
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "issue_count": 13
+    },
+    {
+      "issue_code": "SOURCE_TIME_NOT_CANONICALIZED",
+      "severity": "warning",
+      "issue_count": 7327
+    }
+  ],
+  "unresolved_source_time_warnings": 7327,
+  "records_without_registered_instrument": 0,
+  "integrity_check": [
+    "ok"
+  ],
+  "foreign_key_violations": 0,
+  "database_sha256_before": "2bf4f0da9daa4e2490b6de508a4a9637290eb56eae070f58aadb00c742f932bd",
+  "database_sha256_after": "2bf4f0da9daa4e2490b6de508a4a9637290eb56eae070f58aadb00c742f932bd",
+  "database_file_unchanged": true,
+  "read_only": true,
+  "network_requests": 0,
+  "schema_changes": false,
+  "database_changes": 0
+}

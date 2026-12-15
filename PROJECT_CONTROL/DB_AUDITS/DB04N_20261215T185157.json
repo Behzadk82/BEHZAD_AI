@@ -1,0 +1,994 @@
+{
+  "package": "DB-04N",
+  "mode": "read_only",
+  "batch_id": 3,
+  "records": 3929,
+  "raw_empty": 0,
+  "normalized_empty": 0,
+  "invalid_json_records": 0,
+  "null_observation_time": 0,
+  "quality_status_counts": {
+    "incomplete": 3929
+  },
+  "raw_key_coverage": {
+    "blDs": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "list": 3929
+      },
+      "samples": [
+        [
+          {
+            "n": 0,
+            "pmd": 0.0,
+            "pmo": 0.0,
+            "qmd": 0,
+            "qmo": 0,
+            "rid": 0,
+            "zmd": 0,
+            "zmo": 0
+          }
+        ],
+        [
+          {
+            "n": 0,
+            "pmd": 0.0,
+            "pmo": 0.0,
+            "qmd": 0,
+            "qmo": 0,
+            "rid": 0,
+            "zmd": 0,
+            "zmo": 0
+          }
+        ],
+        [
+          {
+            "n": 0,
+            "pmd": 0.0,
+            "pmo": 0.0,
+            "qmd": 0,
+            "qmo": 0,
+            "rid": 0,
+            "zmd": 0,
+            "zmo": 0
+          }
+        ]
+      ]
+    },
+    "buyOP": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "int": 3929
+      },
+      "samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    "bv": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "float": 3929
+      },
+      "samples": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "cGrValCot": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "str": 3929
+      },
+      "samples": [
+        "Z1",
+        "71",
+        "N1"
+      ]
+    },
+    "csv": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "str": 3929
+      },
+      "samples": [
+        "70 ",
+        "41 ",
+        "55 "
+      ]
+    },
+    "dEven": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "int": 3929
+      },
+      "samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    "eps": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "float": 3929
+      },
+      "samples": [
+        2148.0,
+        606.0,
+        6.0
+      ]
+    },
+    "flow": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "int": 3929
+      },
+      "samples": [
+        2,
+        2,
+        1
+      ]
+    },
+    "hEven": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "int": 3929
+      },
+      "samples": [
+        122921,
+        90307,
+        123000
+      ]
+    },
+    "iClose": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "bool": 3929
+      },
+      "samples": [
+        false,
+        false,
+        false
+      ]
+    },
+    "id": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "int": 3929
+      },
+      "samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    "insCode": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "str": 3929
+      },
+      "samples": [
+        "17617474823279712",
+        "52795010156899113",
+        "59612098290740355"
+      ]
+    },
+    "insID": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "str": 3929
+      },
+      "samples": [
+        "IRO3ASPZ0001",
+        "IRO3AWRZ0001",
+        "IRO1ABAD0001"
+      ]
+    },
+    "lva": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "str": 3929
+      },
+      "samples": [
+        "آ س پ",
+        "آب",
+        "آباد"
+      ]
+    },
+    "lvc": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "str": 3929
+      },
+      "samples": [
+        "آ.س.پ",
+        "مهندسي توسعه آب آسيا",
+        "توريستي ورفاهي آبادگران ايران"
+      ]
+    },
+    "pClosing": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "float": 3929
+      },
+      "samples": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pDrCotVal": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "float": 3929
+      },
+      "samples": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pMax": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "float": 3929
+      },
+      "samples": [
+        21520.0,
+        11980.0,
+        2272.0
+      ]
+    },
+    "pMin": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "int": 3929
+      },
+      "samples": [
+        20280,
+        11300,
+        2140
+      ]
+    },
+    "pRedTran": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "float": 3929
+      },
+      "samples": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pc": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "float": 3929
+      },
+      "samples": [
+        620.0,
+        340.0,
+        -60.0
+      ]
+    },
+    "pcl": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "float": 3929
+      },
+      "samples": [
+        21520.0,
+        11980.0,
+        2143.0
+      ]
+    },
+    "pcpc": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "float": 3929
+      },
+      "samples": [
+        620.0,
+        340.0,
+        -63.0
+      ]
+    },
+    "pdv": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "float": 3929
+      },
+      "samples": [
+        21520.0,
+        11980.0,
+        2146.0
+      ]
+    },
+    "pe": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "str": 775,
+        "NoneType": 3154
+      },
+      "samples": [
+        "10.0",
+        "19.8",
+        "357.2"
+      ]
+    },
+    "pf": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "float": 3929
+      },
+      "samples": [
+        21520.0,
+        11980.0,
+        2140.0
+      ]
+    },
+    "pmd": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "float": 3929
+      },
+      "samples": [
+        21520.0,
+        11980.0,
+        2146.0
+      ]
+    },
+    "pmn": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "float": 3929
+      },
+      "samples": [
+        21520.0,
+        11980.0,
+        2140.0
+      ]
+    },
+    "pmo": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "float": 3929
+      },
+      "samples": [
+        0.0,
+        0.0,
+        2147.0
+      ]
+    },
+    "pmx": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "float": 3929
+      },
+      "samples": [
+        21520.0,
+        11980.0,
+        2198.0
+      ]
+    },
+    "py": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "float": 3929
+      },
+      "samples": [
+        20900.0,
+        11640.0,
+        2206.0
+      ]
+    },
+    "qTotCap": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "float": 3929
+      },
+      "samples": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "qTotTran5J": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "float": 3929
+      },
+      "samples": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "qtc": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "float": 3929
+      },
+      "samples": [
+        57658686640.0,
+        550724733100.0,
+        732340060414.0
+      ]
+    },
+    "qtj": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "float": 3929
+      },
+      "samples": [
+        2679307.0,
+        45970345.0,
+        341760025.0
+      ]
+    },
+    "vc": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "int": 3929
+      },
+      "samples": [
+        17186,
+        51660,
+        7294
+      ]
+    },
+    "yClose": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "bool": 3929
+      },
+      "samples": [
+        false,
+        false,
+        false
+      ]
+    },
+    "yMarNSC": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "str": 3929
+      },
+      "samples": [
+        "NO",
+        "NO",
+        "NO"
+      ]
+    },
+    "yVal": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "int": 3929
+      },
+      "samples": [
+        303,
+        303,
+        300
+      ]
+    },
+    "zTotTran": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "float": 3929
+      },
+      "samples": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ztd": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "float": 3929
+      },
+      "samples": [
+        1000000000.0,
+        75000000000.0,
+        11862388000.0
+      ]
+    },
+    "ztt": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "float": 3929
+      },
+      "samples": [
+        195.0,
+        6454.0,
+        3088.0
+      ]
+    }
+  },
+  "normalized_key_coverage": {
+    "high_price": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "float": 3929
+      },
+      "samples": [
+        21520.0,
+        11980.0,
+        2272.0
+      ]
+    },
+    "instrument_id": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "str": 3929
+      },
+      "samples": [
+        "17617474823279712",
+        "52795010156899113",
+        "59612098290740355"
+      ]
+    },
+    "low_price": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "int": 3929
+      },
+      "samples": [
+        20280,
+        11300,
+        2140
+      ]
+    },
+    "previous_close": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "bool": 3929
+      },
+      "samples": [
+        false,
+        false,
+        false
+      ]
+    },
+    "source_date": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "int": 3929
+      },
+      "samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    "symbol": {
+      "records": 3929,
+      "coverage_percent": 100.0,
+      "types": {
+        "str": 3929
+      },
+      "samples": [
+        "آ س پ",
+        "آب",
+        "آباد"
+      ]
+    },
+    "adjustment_status": {
+      "records": 3659,
+      "coverage_percent": 93.13,
+      "types": {
+        "str": 3659
+      },
+      "samples": [
+        "unknown",
+        "unknown",
+        "unknown"
+      ]
+    },
+    "closing_price": {
+      "records": 3659,
+      "coverage_percent": 93.13,
+      "types": {
+        "float": 3659
+      },
+      "samples": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "last_price": {
+      "records": 3659,
+      "coverage_percent": 93.13,
+      "types": {
+        "float": 3659
+      },
+      "samples": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "normalization_version": {
+      "records": 3659,
+      "coverage_percent": 93.13,
+      "types": {
+        "str": 3659
+      },
+      "samples": [
+        "db04_market_watch_current_v1",
+        "db04_market_watch_current_v1",
+        "db04_market_watch_current_v1"
+      ]
+    },
+    "open_price": {
+      "records": 3659,
+      "coverage_percent": 93.13,
+      "types": {
+        "NoneType": 3659
+      },
+      "samples": [
+        null,
+        null,
+        null
+      ]
+    },
+    "price_unit": {
+      "records": 3659,
+      "coverage_percent": 93.13,
+      "types": {
+        "NoneType": 3659
+      },
+      "samples": [
+        null,
+        null,
+        null
+      ]
+    },
+    "source_time": {
+      "records": 3659,
+      "coverage_percent": 93.13,
+      "types": {
+        "str": 3659
+      },
+      "samples": [
+        "09:03:07",
+        "12:30:00",
+        "12:28:28"
+      ]
+    },
+    "trade_count": {
+      "records": 3659,
+      "coverage_percent": 93.13,
+      "types": {
+        "float": 3659
+      },
+      "samples": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "value": {
+      "records": 3659,
+      "coverage_percent": 93.13,
+      "types": {
+        "float": 3659
+      },
+      "samples": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "volume": {
+      "records": 3659,
+      "coverage_percent": 93.13,
+      "types": {
+        "float": 3659
+      },
+      "samples": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "volume_unit": {
+      "records": 3659,
+      "coverage_percent": 93.13,
+      "types": {
+        "NoneType": 3659
+      },
+      "samples": [
+        null,
+        null,
+        null
+      ]
+    },
+    "_source_metadata": {
+      "records": 270,
+      "coverage_percent": 6.87,
+      "types": {
+        "dict": 270
+      },
+      "samples": [
+        {
+          "dataset_type": "market_watch_current",
+          "instrument_id": "17617474823279712",
+          "mapping_method": "exact_value_match_against_existing_normalized_records",
+          "normalization_version": "db04h_evidence_mapped_v1",
+          "observation_time_inferred": false,
+          "source_date_inferred": false,
+          "source_id": "tsetmc_cdn_unofficial",
+          "symbol": "آ س پ",
+          "timezone_inferred": false,
+          "unmapped_source_fields_preserved": true
+        },
+        {
+          "dataset_type": "market_watch_current",
+          "instrument_id": "17930416873144701",
+          "mapping_method": "exact_value_match_against_existing_normalized_records",
+          "normalization_version": "db04h_evidence_mapped_v1",
+          "observation_time_inferred": false,
+          "source_date_inferred": false,
+          "source_id": "tsetmc_cdn_unofficial",
+          "symbol": "آتيمس4",
+          "timezone_inferred": false,
+          "unmapped_source_fields_preserved": true
+        },
+        {
+          "dataset_type": "market_watch_current",
+          "instrument_id": "26686542701077256",
+          "mapping_method": "exact_value_match_against_existing_normalized_records",
+          "normalization_version": "db04h_evidence_mapped_v1",
+          "observation_time_inferred": false,
+          "source_date_inferred": false,
+          "source_id": "tsetmc_cdn_unofficial",
+          "symbol": "آريا2",
+          "timezone_inferred": false,
+          "unmapped_source_fields_preserved": true
+        }
+      ]
+    },
+    "_unmapped_source_fields": {
+      "records": 270,
+      "coverage_percent": 6.87,
+      "types": {
+        "dict": 270
+      },
+      "samples": [
+        {
+          "blDs": [
+            {
+              "n": 0,
+              "pmd": 0.0,
+              "pmo": 0.0,
+              "qmd": 0,
+              "qmo": 0,
+              "rid": 0,
+              "zmd": 0,
+              "zmo": 0
+            }
+          ],
+          "cGrValCot": "Z1",
+          "csv": "70 ",
+          "eps": 2148.0,
+          "hEven": 122921,
+          "insID": "IRO3ASPZ0001",
+          "lvc": "آ.س.پ",
+          "pClosing": 0.0,
+          "pDrCotVal": 0.0,
+          "pRedTran": 0.0,
+          "pc": 620.0,
+          "pcpc": 620.0,
+          "pe": "10.0",
+          "pf": 21520.0,
+          "pmn": 21520.0,
+          "pmo": 0.0,
+          "pmx": 21520.0,
+          "py": 20900.0,
+          "qTotCap": 0.0,
+          "qTotTran5J": 0.0,
+          "qtc": 57658686640.0,
+          "qtj": 2679307.0,
+          "vc": 17186,
+          "yMarNSC": "NO",
+          "yVal": 303,
+          "zTotTran": 0.0,
+          "ztd": 1000000000.0,
+          "ztt": 195.0
+        },
+        {
+          "blDs": [
+            {
+              "n": 0,
+              "pmd": 0.0,
+              "pmo": 0.0,
+              "qmd": 0,
+              "qmo": 0,
+              "rid": 0,
+              "zmd": 0,
+              "zmo": 0
+            }
+          ],
+          "cGrValCot": "T4",
+          "csv": "68 ",
+          "eps": 0.0,
+          "hEven": 104007,
+          "insID": "IRT3SMIF0004",
+          "lvc": "صندوق س.آرمان آتيه درخشان مس-س",
+          "pClosing": 0.0,
+          "pDrCotVal": 0.0,
+          "pRedTran": 0.0,
+          "pc": 3488.0,
+          "pcpc": 3488.0,
+          "pf": 1464781.0,
+          "pmn": 1464781.0,
+          "pmo": 0.0,
+          "pmx": 1464781.0,
+          "py": 1461293.0,
+          "qTotCap": 0.0,
+          "qTotTran5J": 0.0,
+          "qtc": 1000000129576.0,
+          "qtj": 682696.0,
+          "vc": 29,
+          "yMarNSC": "BK",
+          "yVal": 305,
+          "zTotTran": 0.0,
+          "ztd": 50000000.0,
+          "ztt": 1.0
+        },
+        {
+          "blDs": [
+            {
+              "n": 0,
+              "pmd": 0.0,
+              "pmo": 0.0,
+              "qmd": 0,
+              "qmo": 0,
+              "rid": 0,
+              "zmd": 0,
+              "zmo": 0
+            }
+          ],
+          "cGrValCot": "K2",
+          "csv": "44 ",
+          "eps": 6067.0,
+          "hEven": 120248,
+          "insID": "IRO3APOZ0002",
+          "lvc": "پليمر آريا ساسول",
+          "pClosing": 0.0,
+          "pDrCotVal": 0.0,
+          "pRedTran": 0.0,
+          "pc": -1590.0,
+          "pcpc": -1490.0,
+          "pe": "13.7",
+          "pf": 83550.0,
+          "pmn": 83200.0,
+          "pmo": 0.0,
+          "pmx": 83550.0,
+          "py": 84790.0,
+          "qTotCap": 0.0,
+          "qTotTran5J": 0.0,
+          "qtc": 419428147200.0,
+          "qtj": 5035146.0,
+          "vc": 53,
+          "yMarNSC": "OL",
+          "yVal": 303,
+          "zTotTran": 0.0,
+          "ztd": 34378800000.0,
+          "ztt": 3.0
+        }
+      ]
+    }
+  },
+  "zero_value_counts": {
+    "RAW:buyOP": 2914,
+    "RAW:dEven": 3929,
+    "RAW:iClose": 3929,
+    "RAW:id": 3929,
+    "RAW:pClosing": 3929,
+    "RAW:pDrCotVal": 3929,
+    "RAW:pRedTran": 3582,
+    "RAW:pmo": 1785,
+    "RAW:qTotCap": 3929,
+    "RAW:qTotTran5J": 3929,
+    "RAW:yClose": 3929,
+    "RAW:zTotTran": 3929,
+    "NORMALIZED:previous_close": 3929,
+    "NORMALIZED:source_date": 3929,
+    "NORMALIZED:closing_price": 3659,
+    "NORMALIZED:last_price": 3659,
+    "NORMALIZED:trade_count": 3659,
+    "NORMALIZED:value": 3659,
+    "NORMALIZED:volume": 3659,
+    "RAW:eps": 3155,
+    "RAW:pc": 1982,
+    "RAW:pcpc": 1979,
+    "RAW:pf": 1937,
+    "RAW:pmn": 1936,
+    "RAW:pmx": 1936,
+    "RAW:qtc": 1936,
+    "RAW:qtj": 1936,
+    "RAW:ztt": 1936,
+    "RAW:pmd": 205,
+    "NORMALIZED:high_price": 74
+  },
+  "quality_issue_groups": [
+    {
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "field_name": "instrument_id",
+      "issue_count": 270,
+      "unresolved": 0
+    },
+    {
+      "issue_code": "SOURCE_DATE_UNAVAILABLE",
+      "severity": "warning",
+      "field_name": "observation_time",
+      "issue_count": 3929,
+      "unresolved": 0
+    }
+  ],
+  "observation_time": {
+    "total": 3929,
+    "with_time": 3929,
+    "distinct_times": 879,
+    "min_time": "2026-12-15 06:10:23",
+    "max_time": "2026-12-15 12:31:25"
+  },
+  "unique_symbols": 3929,
+  "integrity_check": "ok",
+  "foreign_key_violations": 0,
+  "database_changed": false
+}

@@ -1,0 +1,704 @@
+{
+  "package": "DB-03F",
+  "timestamp_utc": "2026-12-15T08:24:21.580610+00:00",
+  "status": "PASS_READ_ONLY_PREFLIGHT",
+  "database": "/storage/emulated/0/Download/BEHZAD_AI/database/behzad_ai.sqlite3",
+  "read_only": true,
+  "database_sha256_before": "915bd29e66d2b85471b09471e67526edfce40465b0dd0df2425fbdd843354c2b",
+  "tables": {
+    "market_data_records": {
+      "exists": true,
+      "row_count": 7327,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "record_id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "instrument_id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "symbol",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "dataset_type",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "observation_time",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "received_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "source_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "source_record_id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "raw_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "normalized_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "content_hash",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 11,
+          "name": "quality_status",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 12,
+          "name": "adjustment_status",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 13,
+          "name": "unit_metadata_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "'{}'",
+          "pk": 0
+        },
+        {
+          "cid": 14,
+          "name": "batch_id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "idx_market_data_symbol_time",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        },
+        {
+          "seq": 1,
+          "name": "idx_market_data_instrument_time",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        },
+        {
+          "seq": 2,
+          "name": "sqlite_autoindex_market_data_records_1",
+          "unique": 1,
+          "origin": "u",
+          "partial": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "market_data_batches",
+          "from": "batch_id",
+          "to": "batch_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "create_sql": "CREATE TABLE market_data_records (\n record_id INTEGER PRIMARY KEY AUTOINCREMENT,\n instrument_id TEXT,symbol TEXT,dataset_type TEXT NOT NULL,\n observation_time TEXT,received_at TEXT NOT NULL,\n source_id TEXT NOT NULL,source_record_id TEXT,\n raw_json TEXT NOT NULL,normalized_json TEXT NOT NULL,\n content_hash TEXT NOT NULL UNIQUE,quality_status TEXT NOT NULL,\n adjustment_status TEXT,unit_metadata_json TEXT NOT NULL DEFAULT '{}',\n batch_id INTEGER REFERENCES market_data_batches(batch_id)\n)"
+    },
+    "market_data_batches": {
+      "exists": true,
+      "row_count": 2,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "batch_id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "source_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "dataset_type",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "started_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "completed_at",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "record_count",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "inserted_count",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "duplicate_count",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "rejected_count",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "metadata_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "'{}'",
+          "pk": 0
+        }
+      ],
+      "indexes": [],
+      "foreign_keys": [],
+      "create_sql": "CREATE TABLE market_data_batches (\n batch_id INTEGER PRIMARY KEY AUTOINCREMENT,\n source_id TEXT NOT NULL,dataset_type TEXT NOT NULL,\n started_at TEXT NOT NULL,completed_at TEXT,\n record_count INTEGER NOT NULL DEFAULT 0,\n inserted_count INTEGER NOT NULL DEFAULT 0,\n duplicate_count INTEGER NOT NULL DEFAULT 0,\n rejected_count INTEGER NOT NULL DEFAULT 0,\n status TEXT NOT NULL,metadata_json TEXT NOT NULL DEFAULT '{}'\n)"
+    },
+    "instruments": {
+      "exists": true,
+      "row_count": 4385,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "instrument_id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "symbol",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "name",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "''",
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "isin",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "market",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "instrument_type",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "'unknown'",
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "active",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "source_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "source_updated_at",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "fetched_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 11,
+          "name": "raw_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "idx_instruments_active",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        },
+        {
+          "seq": 1,
+          "name": "idx_instruments_symbol",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0
+        },
+        {
+          "seq": 2,
+          "name": "sqlite_autoindex_instruments_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "data_sources",
+          "from": "source_id",
+          "to": "source_id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "create_sql": "CREATE TABLE instruments (\n    instrument_id TEXT PRIMARY KEY,\n    symbol TEXT NOT NULL,\n    name TEXT NOT NULL DEFAULT '',\n    isin TEXT,\n    market TEXT,\n    instrument_type TEXT,\n    status TEXT NOT NULL DEFAULT 'unknown',\n    active INTEGER,\n    source_id TEXT NOT NULL,\n    source_updated_at TEXT,\n    fetched_at TEXT NOT NULL,\n    raw_json TEXT NOT NULL,\n    FOREIGN KEY(source_id) REFERENCES data_sources(source_id)\n)"
+    },
+    "instrument_identity_registry": {
+      "exists": true,
+      "row_count": 4372,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "instrument_id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "instrument_type",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "canonical_symbol",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "canonical_name",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "exchange_code",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "country_code",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "currency_code",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "identity_status",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "evidence_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "updated_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "sqlite_autoindex_instrument_identity_registry_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0
+        }
+      ],
+      "foreign_keys": [],
+      "create_sql": "CREATE TABLE instrument_identity_registry (\n                instrument_id TEXT PRIMARY KEY,\n                instrument_type TEXT,\n                canonical_symbol TEXT,\n                canonical_name TEXT,\n                exchange_code TEXT,\n                country_code TEXT,\n                currency_code TEXT,\n                identity_status TEXT NOT NULL\n                    CHECK(identity_status IN ('verified','provisional','inactive')),\n                evidence_json TEXT NOT NULL,\n                created_at TEXT NOT NULL,\n                updated_at TEXT NOT NULL\n            )"
+    },
+    "market_data_quality_issues": {
+      "exists": true,
+      "row_count": 7340,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "issue_id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "record_id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "batch_id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "instrument_id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "issue_code",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "severity",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "field_name",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "details_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "'{}'",
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "detected_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "resolved_at",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "indexes": [],
+      "foreign_keys": [],
+      "create_sql": "CREATE TABLE market_data_quality_issues (\n issue_id INTEGER PRIMARY KEY AUTOINCREMENT,\n record_id INTEGER,batch_id INTEGER,instrument_id TEXT,\n issue_code TEXT NOT NULL,severity TEXT NOT NULL,\n field_name TEXT,details_json TEXT NOT NULL DEFAULT '{}',\n detected_at TEXT NOT NULL,resolved_at TEXT\n)"
+    }
+  },
+  "batch_1": {
+    "columns": [
+      "batch_id",
+      "source_id",
+      "dataset_type",
+      "started_at",
+      "completed_at",
+      "record_count",
+      "inserted_count",
+      "duplicate_count",
+      "rejected_count",
+      "status",
+      "metadata_json"
+    ],
+    "batch_id": 1,
+    "source_id": "tsetmc_cdn_unofficial",
+    "dataset_type": "market_watch",
+    "started_at": "2026-12-14T18:33:44.647196+00:00",
+    "completed_at": "2026-12-14T18:33:52.266512+00:00",
+    "record_count": 4361,
+    "inserted_count": 4348,
+    "duplicate_count": 0,
+    "rejected_count": 13,
+    "status": "partial",
+    "metadata_json": "{\"provider\":\"TSETMC\",\"raw_response_json\":{\"marketwatch\":[{\"blDs\":[{\"n\":0,\"pmd\":0.0,\"pmo\":0.0,\"qmd\":0,\"qmo\":0,\"rid\":0,\"zmd\":0,\"zmo\":0}],\"buyOP\":9389,\"bv\":1.0,\"cGrValCot\":\"3A\",\"csv\":\"68 \",\"dEven\":0,\"eps\":0.0,\"flow\":3,\"hEven\":122953,\"iClose\":false,\"id\":0,\"insCode\":\"70160331666811226\",\"insID\":\"IRO9AHRM0G51\",\"lva\":\"ضهرم9024\",\"lvc\":\"اختيارخ اهرم-46000-1405/09/25\",\"pClosing\":0.0,\"pDrCotVal\":0.0,\"pMax\":500000.0,\"pMin\":1,\"pRedTran\":0.0,\"pc\":-652.0,\"pcl\":76260.0,\"pcpc\":-42.0,\"pdv\":75650.0,\"pe\":null,\"pf\":78000.0,\"pmd\":74751.0,\"pmn\":74555.0,\"pmo\":76450.0,\"pmx\":78511.0,\"py\":76302.0,\"qTotCap\":0.0,\"qTotTran5J\":0.0,\"qtc\":36833711000.0,\"qtj\":483.0,\"vc\":1137,\"yClose\":false,\"yMarNSC\":\"NO\",\"yVal\":311,\"zTotTran\":0.0,\"ztd\":1000.0,\"ztt\":115.0},{\"blDs\":[{\"n\":0,\"pmd\":0.0,\"pmo\":0.0,\"qmd\":0,\"qmo\":0,\"rid\":0,\"zmd\":0,\"zmo\":0}],\"buyOP\":16989,\"bv\":1.0,\"cGrValCot\":\"3A\",\"csv\":\"68 \",\"dEven\":0,\"eps\":0.0,\"flow\":3,\"hEven\":124959,\"iClose\":false,\"id\":0,\"insCode\":\"59046324684454732\",\"insID\":\"IRO9AHRM0G61\",\"lva\":\"ضهرم9025\",\"lvc\":\"اختيارخ اهرم-50000-1405/09/25\",\"pClosing\":0.0,\"pDrCotVal\":0.0,\"pMax\":500000.0,\"pMin\":1,\"pRedTran\":0.0,\"pc\":-988.0,\"pcl\":72177.0,\"pcpc\":89.0,\"pdv\":71100.0,\"pe\":null,\"pf\":73500.0,\"pmd\":70200.0,\"pmn\":70011.0,\"pmo\":73000.0,\"pmx\":74400.0,\"py\":72088.0,\"qTotCap\":0.0,\"qTotTran5J\":0.0,\"qtc\":44100428000.0,\"qtj\":611.0,\"vc\":1380,\"yClose\":false,\"yMarNSC\":\"NO\",\"yVal\":311,\"zTotTran\":0.0,\"ztd\":1000.0,\"ztt\":136.0},{\"blDs\":[{\"n\":0,\"pmd\":0.0,\"pmo\":0.0,\"qmd\":0,\"qmo\":0,\"rid\":0,\"zmd\":0,\"zmo\":0}],\"buyOP\":19882,\"bv\":1.0,\"cGrValCot\":\"3A\",\"csv\":\"68 \",\"dEven\":0,\"eps\":0.0,\"flow\":3,\"hEven\":122915,\"iClose\":false,\"id\":0,\"insCode\":\"35875049744666675\",\"insID\":\"IRO9AHRM0G71\",\"lva\":\"ضهرم9026\",\"lvc\":\"اختيارخ اهرم-56000-1405/09/25\",\"pClosing\":0.0,\"pDrCotVal\":0.0,\"pMax\":500000.0,\"pMin\":1,\"pRedTran\":0.0,\"pc\":-1479.0,\"pcl\":65941.0,\"pcpc\":-188.0,\"pdv\":64650.0,\"pe\":null,\"pf\":66500.0,\"pmd\":64600.0,\"pmn\":59500.0,\"pmo\":66000.0,\"pmx\":68699.0,\"py\":66129.0,\"qTotCap\":0.0,\"qTotTran5J\":0.0,\"qtc\":58093890000.0,\"qtj\":881.0,\"vc\":1960,...[TRUNCATED]"
+  },
+  "payload_inspection": {
+    "metadata_valid_json": true,
+    "metadata_keys": [
+      "provider",
+      "raw_response_json",
+      "raw_response_sha256",
+      "response_keys",
+      "response_type",
+      "run_id"
+    ],
+    "raw_response_keys": [
+      "marketwatch"
+    ],
+    "marketwatch_type": "list",
+    "marketwatch_count": 4361,
+    "sample_record": {
+      "blDs": [
+        {
+          "n": 0,
+          "pmd": 0.0,
+          "pmo": 0.0,
+          "qmd": 0,
+          "qmo": 0,
+          "rid": 0,
+          "zmd": 0,
+          "zmo": 0
+        }
+      ],
+      "buyOP": 9389,
+      "bv": 1.0,
+      "cGrValCot": "3A",
+      "csv": "68 ",
+      "dEven": 0,
+      "eps": 0.0,
+      "flow": 3,
+      "hEven": 122953,
+      "iClose": false,
+      "id": 0,
+      "insCode": "70160331666811226",
+      "insID": "IRO9AHRM0G51",
+      "lva": "ضهرم9024",
+      "lvc": "اختيارخ اهرم-46000-1405/09/25",
+      "pClosing": 0.0,
+      "pDrCotVal": 0.0,
+      "pMax": 500000.0,
+      "pMin": 1,
+      "pRedTran": 0.0,
+      "pc": -652.0,
+      "pcl": 76260.0,
+      "pcpc": -42.0,
+      "pdv": 75650.0,
+      "pe": null,
+      "pf": 78000.0,
+      "pmd": 74751.0,
+      "pmn": 74555.0,
+      "pmo": 76450.0,
+      "pmx": 78511.0,
+      "py": 76302.0,
+      "qTotCap": 0.0,
+      "qTotTran5J": 0.0,
+      "qtc": 36833711000.0,
+      "qtj": 483.0,
+      "vc": 1137,
+      "yClose": false,
+      "yMarNSC": "NO",
+      "yVal": 311,
+      "zTotTran": 0.0,
+      "ztd": 1000.0,
+      "ztt": 115.0
+    }
+  },
+  "replay_readiness": {
+    "instrument_id": []
+  },
+  "triggers": [],
+  "database_sha256_after_read": "915bd29e66d2b85471b09471e67526edfce40465b0dd0df2425fbdd843354c2b",
+  "database_file_unchanged": true
+}

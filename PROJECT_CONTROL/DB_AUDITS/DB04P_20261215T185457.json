@@ -1,0 +1,42 @@
+{
+  "package": "DB-04P",
+  "mode": "read_only",
+  "batch_id": 3,
+  "records": 3929,
+  "checks": {
+    "LAST_MINUS_YESTERDAY_EQUALS_PC:PASS": 3782,
+    "CLOSE_MINUS_YESTERDAY_EQUALS_PCPC:PASS": 3929,
+    "CLOSE_WITHIN_DAILY_RANGE:PASS": 1978,
+    "OPEN_WITHIN_DAILY_RANGE:PASS": 1992,
+    "VALUE_APPROX_CLOSE_TIMES_VOLUME:FAIL": 725,
+    "TRADED_ALL_POSITIVE": 1993,
+    "NO_TRADE_ALL_ZERO": 1936,
+    "LAST_MINUS_YESTERDAY_EQUALS_PC:FAIL": 147,
+    "VALUE_APPROX_CLOSE_TIMES_VOLUME:PASS": 1268,
+    "CLOSE_WITHIN_DAILY_RANGE:FAIL": 15
+  },
+  "failure_examples": {
+    "VALUE_APPROX_CLOSE_TIMES_VOLUME": {
+      "symbol": "ضهرم9024",
+      "qtc": 32177856000.0,
+      "pcl_times_qtj": 32177805.0,
+      "relative_error": 999.001585
+    },
+    "LAST_MINUS_YESTERDAY_EQUALS_PC": {
+      "symbol": "ضملت1214",
+      "pdv": 710.0,
+      "py": 734.0,
+      "pc": 0.0
+    },
+    "CLOSE_WITHIN_DAILY_RANGE": {
+      "symbol": "جوين",
+      "pcl": 2876.0,
+      "pmn": 2914.0,
+      "pmx": 2914.0
+    }
+  },
+  "missing_fields": [],
+  "missing_field_count": 0,
+  "integrity_check": "ok",
+  "database_changed": false
+}

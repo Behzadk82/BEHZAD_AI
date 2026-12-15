@@ -1,0 +1,21 @@
+{
+  "package": "DB-04E",
+  "status": "PASS",
+  "mode": "apply",
+  "batch_id": 3,
+  "registered_instruments": 270,
+  "inserted_market_records": 270,
+  "resolved_rejection_issues": 270,
+  "remaining_rejections": 0,
+  "batch_status": "completed",
+  "records_in_batch": 3929,
+  "normalization_status": "incomplete_raw_preserved",
+  "observation_time_inferred": false,
+  "timezone_inferred": false,
+  "schema_changes": false,
+  "backup_path": "PROJECT_CONTROL/backups/pre_db04e_20261215T145815.sqlite3",
+  "backup_sha256": "df9b684ada33fbcc5c11c576cdcc93ed3399dcd9d1f0403595a5760a39c5e209",
+  "database_sha256_after": "1dbdd040a372c64414c9f0e3ab01374f772ed272077d0ed7d001e543ecfdbaee",
+  "integrity_check": "ok",
+  "foreign_key_violations": 0
+}

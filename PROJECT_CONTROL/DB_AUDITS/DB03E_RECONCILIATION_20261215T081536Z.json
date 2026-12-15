@@ -1,0 +1,380 @@
+{
+  "package": "DB-03E",
+  "status": "PASS_READ_ONLY_DIAGNOSTIC",
+  "database": "/storage/emulated/0/Download/BEHZAD_AI/database/behzad_ai.sqlite3",
+  "database_sha256_before": "915bd29e66d2b85471b09471e67526edfce40465b0dd0df2425fbdd843354c2b",
+  "targets": [
+    {
+      "instrument_id": "36416491029266571",
+      "symbol": "زمرد2"
+    },
+    {
+      "instrument_id": "17880257387458062",
+      "symbol": "كامياب2"
+    },
+    {
+      "instrument_id": "29823003612377000",
+      "symbol": "بمان2"
+    },
+    {
+      "instrument_id": "29884261753438378",
+      "symbol": "ياقوت2"
+    },
+    {
+      "instrument_id": "66220730726109607",
+      "symbol": "طلوع2"
+    },
+    {
+      "instrument_id": "44215112373339904",
+      "symbol": "كهربا2"
+    },
+    {
+      "instrument_id": "36952679871949516",
+      "symbol": "ريتون2"
+    },
+    {
+      "instrument_id": "32182002841162942",
+      "symbol": "بازده2"
+    },
+    {
+      "instrument_id": "6669895329401799",
+      "symbol": "دينا2"
+    },
+    {
+      "instrument_id": "45928267225042656",
+      "symbol": "هماي2"
+    },
+    {
+      "instrument_id": "15519769256883158",
+      "symbol": "اعتبار2"
+    },
+    {
+      "instrument_id": "27849713918268133",
+      "symbol": "آكام2"
+    },
+    {
+      "instrument_id": "45333947259496713",
+      "symbol": "صايند2"
+    }
+  ],
+  "target_count": 13,
+  "quality_issues": [
+    {
+      "issue_id": 1109,
+      "batch_id": 1,
+      "instrument_id": "36416491029266571",
+      "symbol": "زمرد2",
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "details": {
+        "symbol": "زمرد2"
+      }
+    },
+    {
+      "issue_id": 1403,
+      "batch_id": 1,
+      "instrument_id": "17880257387458062",
+      "symbol": "كامياب2",
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "details": {
+        "symbol": "كامياب2"
+      }
+    },
+    {
+      "issue_id": 1531,
+      "batch_id": 1,
+      "instrument_id": "29823003612377000",
+      "symbol": "بمان2",
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "details": {
+        "symbol": "بمان2"
+      }
+    },
+    {
+      "issue_id": 1621,
+      "batch_id": 1,
+      "instrument_id": "29884261753438378",
+      "symbol": "ياقوت2",
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "details": {
+        "symbol": "ياقوت2"
+      }
+    },
+    {
+      "issue_id": 1976,
+      "batch_id": 1,
+      "instrument_id": "66220730726109607",
+      "symbol": "طلوع2",
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "details": {
+        "symbol": "طلوع2"
+      }
+    },
+    {
+      "issue_id": 2008,
+      "batch_id": 1,
+      "instrument_id": "44215112373339904",
+      "symbol": "كهربا2",
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "details": {
+        "symbol": "كهربا2"
+      }
+    },
+    {
+      "issue_id": 2110,
+      "batch_id": 1,
+      "instrument_id": "36952679871949516",
+      "symbol": "ريتون2",
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "details": {
+        "symbol": "ريتون2"
+      }
+    },
+    {
+      "issue_id": 2136,
+      "batch_id": 1,
+      "instrument_id": "32182002841162942",
+      "symbol": "بازده2",
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "details": {
+        "symbol": "بازده2"
+      }
+    },
+    {
+      "issue_id": 2163,
+      "batch_id": 1,
+      "instrument_id": "6669895329401799",
+      "symbol": "دينا2",
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "details": {
+        "symbol": "دينا2"
+      }
+    },
+    {
+      "issue_id": 2499,
+      "batch_id": 1,
+      "instrument_id": "45928267225042656",
+      "symbol": "هماي2",
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "details": {
+        "symbol": "هماي2"
+      }
+    },
+    {
+      "issue_id": 2643,
+      "batch_id": 1,
+      "instrument_id": "15519769256883158",
+      "symbol": "اعتبار2",
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "details": {
+        "symbol": "اعتبار2"
+      }
+    },
+    {
+      "issue_id": 2963,
+      "batch_id": 1,
+      "instrument_id": "27849713918268133",
+      "symbol": "آكام2",
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "details": {
+        "symbol": "آكام2"
+      }
+    },
+    {
+      "issue_id": 3639,
+      "batch_id": 1,
+      "instrument_id": "45333947259496713",
+      "symbol": "صايند2",
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "details": {
+        "symbol": "صايند2"
+      }
+    }
+  ],
+  "batch_1": {
+    "batch_id": 1,
+    "source_id": "tsetmc_cdn_unofficial",
+    "dataset_type": "market_watch",
+    "record_count": 4361,
+    "inserted_count": 4348,
+    "duplicate_count": 0,
+    "rejected_count": 13,
+    "status": "partial"
+  },
+  "envelope_search": {
+    "columns_inspected": [
+      {
+        "column": "metadata_json",
+        "valid_json": true,
+        "matched_target_count": 13
+      }
+    ],
+    "results": {
+      "metadata_json": {
+        "matched_ids": [
+          "15519769256883158",
+          "17880257387458062",
+          "27849713918268133",
+          "29823003612377000",
+          "29884261753438378",
+          "32182002841162942",
+          "36416491029266571",
+          "36952679871949516",
+          "44215112373339904",
+          "45333947259496713",
+          "45928267225042656",
+          "66220730726109607",
+          "6669895329401799"
+        ],
+        "match_count": {
+          "36416491029266571": 2,
+          "17880257387458062": 2,
+          "29823003612377000": 2,
+          "29884261753438378": 2,
+          "66220730726109607": 2,
+          "44215112373339904": 2,
+          "36952679871949516": 2,
+          "32182002841162942": 2,
+          "6669895329401799": 2,
+          "45928267225042656": 2,
+          "15519769256883158": 2,
+          "27849713918268133": 2,
+          "45333947259496713": 2
+        },
+        "sample_paths": {
+          "36416491029266571": [
+            "$.raw_response_json.marketwatch[1108]",
+            "$.raw_response_json.marketwatch[1108].insCode"
+          ],
+          "17880257387458062": [
+            "$.raw_response_json.marketwatch[1402]",
+            "$.raw_response_json.marketwatch[1402].insCode"
+          ],
+          "29823003612377000": [
+            "$.raw_response_json.marketwatch[1530]",
+            "$.raw_response_json.marketwatch[1530].insCode"
+          ],
+          "29884261753438378": [
+            "$.raw_response_json.marketwatch[1620]",
+            "$.raw_response_json.marketwatch[1620].insCode"
+          ],
+          "66220730726109607": [
+            "$.raw_response_json.marketwatch[1975]",
+            "$.raw_response_json.marketwatch[1975].insCode"
+          ],
+          "44215112373339904": [
+            "$.raw_response_json.marketwatch[2007]",
+            "$.raw_response_json.marketwatch[2007].insCode"
+          ],
+          "36952679871949516": [
+            "$.raw_response_json.marketwatch[2109]",
+            "$.raw_response_json.marketwatch[2109].insCode"
+          ],
+          "32182002841162942": [
+            "$.raw_response_json.marketwatch[2135]",
+            "$.raw_response_json.marketwatch[2135].insCode"
+          ],
+          "6669895329401799": [
+            "$.raw_response_json.marketwatch[2162]",
+            "$.raw_response_json.marketwatch[2162].insCode"
+          ],
+          "45928267225042656": [
+            "$.raw_response_json.marketwatch[2498]",
+            "$.raw_response_json.marketwatch[2498].insCode"
+          ],
+          "15519769256883158": [
+            "$.raw_response_json.marketwatch[2642]",
+            "$.raw_response_json.marketwatch[2642].insCode"
+          ],
+          "27849713918268133": [
+            "$.raw_response_json.marketwatch[2962]",
+            "$.raw_response_json.marketwatch[2962].insCode"
+          ],
+          "45333947259496713": [
+            "$.raw_response_json.marketwatch[3638]",
+            "$.raw_response_json.marketwatch[3638].insCode"
+          ]
+        }
+      }
+    }
+  },
+  "registration": {
+    "id_column": "instrument_id",
+    "registered_count": 13,
+    "registered_ids": [
+      "15519769256883158",
+      "17880257387458062",
+      "27849713918268133",
+      "29823003612377000",
+      "29884261753438378",
+      "32182002841162942",
+      "36416491029266571",
+      "36952679871949516",
+      "44215112373339904",
+      "45333947259496713",
+      "45928267225042656",
+      "66220730726109607",
+      "6669895329401799"
+    ],
+    "missing_ids": []
+  },
+  "existing_market_records": {
+    "instrument_count_with_records": 0,
+    "records_by_instrument": {},
+    "target_ids_without_records": [
+      "15519769256883158",
+      "17880257387458062",
+      "27849713918268133",
+      "29823003612377000",
+      "29884261753438378",
+      "32182002841162942",
+      "36416491029266571",
+      "36952679871949516",
+      "44215112373339904",
+      "45333947259496713",
+      "45928267225042656",
+      "66220730726109607",
+      "6669895329401799"
+    ]
+  },
+  "decision": "ALL_13_FOUND_IN_BATCH_1_PAYLOAD. A controlled replay can be designed.",
+  "network_requests": 0,
+  "database_changes": 0,
+  "schema_changes": false,
+  "reconciliation": {
+    "quality_issue_rows": 13,
+    "distinct_rejected_ids": 13,
+    "found_in_batch_payload": 13,
+    "not_found_in_batch_payload": 0,
+    "found_ids": [
+      "15519769256883158",
+      "17880257387458062",
+      "27849713918268133",
+      "29823003612377000",
+      "29884261753438378",
+      "32182002841162942",
+      "36416491029266571",
+      "36952679871949516",
+      "44215112373339904",
+      "45333947259496713",
+      "45928267225042656",
+      "66220730726109607",
+      "6669895329401799"
+    ],
+    "not_found_ids": []
+  },
+  "database_sha256_after": "915bd29e66d2b85471b09471e67526edfce40465b0dd0df2425fbdd843354c2b",
+  "database_file_unchanged": true
+}

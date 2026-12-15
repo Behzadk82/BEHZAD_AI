@@ -1,0 +1,400 @@
+{
+  "status": "PASS_READ_ONLY_DIAGNOSTIC",
+  "records_inspected": 5000,
+  "malformed_json_rows": 0,
+  "raw_json_key_frequency": {
+    "blDs": 5000,
+    "buyOP": 5000,
+    "bv": 5000,
+    "cGrValCot": 5000,
+    "csv": 5000,
+    "dEven": 5000,
+    "eps": 5000,
+    "flow": 5000,
+    "hEven": 5000,
+    "iClose": 5000,
+    "id": 5000,
+    "insCode": 5000,
+    "insID": 5000,
+    "lva": 5000,
+    "lvc": 5000,
+    "pClosing": 5000,
+    "pDrCotVal": 5000,
+    "pMax": 5000,
+    "pMin": 5000,
+    "pRedTran": 5000,
+    "pc": 5000,
+    "pcl": 5000,
+    "pcpc": 5000,
+    "pdv": 5000,
+    "pe": 5000,
+    "pf": 5000,
+    "pmd": 5000,
+    "pmn": 5000,
+    "pmo": 5000,
+    "pmx": 5000,
+    "py": 5000,
+    "qTotCap": 5000,
+    "qTotTran5J": 5000,
+    "qtc": 5000,
+    "qtj": 5000,
+    "vc": 5000,
+    "yClose": 5000,
+    "yMarNSC": 5000,
+    "yVal": 5000,
+    "zTotTran": 5000,
+    "ztd": 5000,
+    "ztt": 5000
+  },
+  "normalized_json_key_frequency": {
+    "adjustment_status": 5000,
+    "closing_price": 5000,
+    "high_price": 5000,
+    "instrument_id": 5000,
+    "last_price": 5000,
+    "low_price": 5000,
+    "normalization_version": 5000,
+    "open_price": 5000,
+    "previous_close": 5000,
+    "price_unit": 5000,
+    "source_date": 5000,
+    "source_time": 5000,
+    "symbol": 5000,
+    "trade_count": 5000,
+    "value": 5000,
+    "volume": 5000,
+    "volume_unit": 5000
+  },
+  "time_related_raw_keys": {
+    "dEven": 5000,
+    "hEven": 5000
+  },
+  "quality_issue_groups": [
+    {
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "issue_count": 13
+    },
+    {
+      "issue_code": "SOURCE_TIME_NOT_CANONICALIZED",
+      "severity": "warning",
+      "issue_count": 7327
+    }
+  ],
+  "unregistered_rejection_issue_rows": [
+    {
+      "issue_id": 1109,
+      "batch_id": 1,
+      "instrument_id": "36416491029266571",
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "details_json": "{\"symbol\":\"زمرد2\"}"
+    },
+    {
+      "issue_id": 1403,
+      "batch_id": 1,
+      "instrument_id": "17880257387458062",
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "details_json": "{\"symbol\":\"كامياب2\"}"
+    },
+    {
+      "issue_id": 1531,
+      "batch_id": 1,
+      "instrument_id": "29823003612377000",
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "details_json": "{\"symbol\":\"بمان2\"}"
+    },
+    {
+      "issue_id": 1621,
+      "batch_id": 1,
+      "instrument_id": "29884261753438378",
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "details_json": "{\"symbol\":\"ياقوت2\"}"
+    },
+    {
+      "issue_id": 1976,
+      "batch_id": 1,
+      "instrument_id": "66220730726109607",
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "details_json": "{\"symbol\":\"طلوع2\"}"
+    },
+    {
+      "issue_id": 2008,
+      "batch_id": 1,
+      "instrument_id": "44215112373339904",
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "details_json": "{\"symbol\":\"كهربا2\"}"
+    },
+    {
+      "issue_id": 2110,
+      "batch_id": 1,
+      "instrument_id": "36952679871949516",
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "details_json": "{\"symbol\":\"ريتون2\"}"
+    },
+    {
+      "issue_id": 2136,
+      "batch_id": 1,
+      "instrument_id": "32182002841162942",
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "details_json": "{\"symbol\":\"بازده2\"}"
+    },
+    {
+      "issue_id": 2163,
+      "batch_id": 1,
+      "instrument_id": "6669895329401799",
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "details_json": "{\"symbol\":\"دينا2\"}"
+    },
+    {
+      "issue_id": 2499,
+      "batch_id": 1,
+      "instrument_id": "45928267225042656",
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "details_json": "{\"symbol\":\"هماي2\"}"
+    },
+    {
+      "issue_id": 2643,
+      "batch_id": 1,
+      "instrument_id": "15519769256883158",
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "details_json": "{\"symbol\":\"اعتبار2\"}"
+    },
+    {
+      "issue_id": 2963,
+      "batch_id": 1,
+      "instrument_id": "27849713918268133",
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "details_json": "{\"symbol\":\"آكام2\"}"
+    },
+    {
+      "issue_id": 3639,
+      "batch_id": 1,
+      "instrument_id": "45333947259496713",
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "details_json": "{\"symbol\":\"صايند2\"}"
+    }
+  ],
+  "batches": [
+    {
+      "batch_id": 1,
+      "dataset_type": "market_watch",
+      "record_count": 4361,
+      "inserted_count": 4348,
+      "duplicate_count": 0,
+      "rejected_count": 13,
+      "status": "partial"
+    },
+    {
+      "batch_id": 2,
+      "dataset_type": "market_watch",
+      "record_count": 2979,
+      "inserted_count": 2979,
+      "duplicate_count": 0,
+      "rejected_count": 0,
+      "status": "completed"
+    }
+  ],
+  "sample_records": [
+    {
+      "record_id": 1,
+      "batch_id": 1,
+      "instrument_id": "70160331666811226",
+      "symbol": "ضهرم9024",
+      "observation_time": null,
+      "raw_time_candidates": {
+        "dEven": 0,
+        "hEven": 122953
+      },
+      "normalized_time_candidates": {
+        "source_date": 0,
+        "source_time": 122953
+      }
+    },
+    {
+      "record_id": 2,
+      "batch_id": 1,
+      "instrument_id": "59046324684454732",
+      "symbol": "ضهرم9025",
+      "observation_time": null,
+      "raw_time_candidates": {
+        "dEven": 0,
+        "hEven": 124959
+      },
+      "normalized_time_candidates": {
+        "source_date": 0,
+        "source_time": 124959
+      }
+    },
+    {
+      "record_id": 3,
+      "batch_id": 1,
+      "instrument_id": "35875049744666675",
+      "symbol": "ضهرم9026",
+      "observation_time": null,
+      "raw_time_candidates": {
+        "dEven": 0,
+        "hEven": 122915
+      },
+      "normalized_time_candidates": {
+        "source_date": 0,
+        "source_time": 122915
+      }
+    },
+    {
+      "record_id": 4,
+      "batch_id": 1,
+      "instrument_id": "30478780967033891",
+      "symbol": "ضهرم9027",
+      "observation_time": null,
+      "raw_time_candidates": {
+        "dEven": 0,
+        "hEven": 122927
+      },
+      "normalized_time_candidates": {
+        "source_date": 0,
+        "source_time": 122927
+      }
+    },
+    {
+      "record_id": 5,
+      "batch_id": 1,
+      "instrument_id": "11786546204100821",
+      "symbol": "ضهرم9028",
+      "observation_time": null,
+      "raw_time_candidates": {
+        "dEven": 0,
+        "hEven": 123000
+      },
+      "normalized_time_candidates": {
+        "source_date": 0,
+        "source_time": 123000
+      }
+    },
+    {
+      "record_id": 6,
+      "batch_id": 1,
+      "instrument_id": "52093506777318573",
+      "symbol": "ضهرم9032",
+      "observation_time": null,
+      "raw_time_candidates": {
+        "dEven": 0,
+        "hEven": 123000
+      },
+      "normalized_time_candidates": {
+        "source_date": 0,
+        "source_time": 123000
+      }
+    },
+    {
+      "record_id": 7,
+      "batch_id": 1,
+      "instrument_id": "42511156565416187",
+      "symbol": "ضهرم1034",
+      "observation_time": null,
+      "raw_time_candidates": {
+        "dEven": 0,
+        "hEven": 122940
+      },
+      "normalized_time_candidates": {
+        "source_date": 0,
+        "source_time": 122940
+      }
+    },
+    {
+      "record_id": 8,
+      "batch_id": 1,
+      "instrument_id": "24131497443766732",
+      "symbol": "ضهرم1035",
+      "observation_time": null,
+      "raw_time_candidates": {
+        "dEven": 0,
+        "hEven": 122949
+      },
+      "normalized_time_candidates": {
+        "source_date": 0,
+        "source_time": 122949
+      }
+    },
+    {
+      "record_id": 9,
+      "batch_id": 1,
+      "instrument_id": "21385303564311864",
+      "symbol": "ضهرم1038",
+      "observation_time": null,
+      "raw_time_candidates": {
+        "dEven": 0,
+        "hEven": 122936
+      },
+      "normalized_time_candidates": {
+        "source_date": 0,
+        "source_time": 122936
+      }
+    },
+    {
+      "record_id": 10,
+      "batch_id": 1,
+      "instrument_id": "29424233513003823",
+      "symbol": "ضهرم1040",
+      "observation_time": null,
+      "raw_time_candidates": {
+        "dEven": 0,
+        "hEven": 124938
+      },
+      "normalized_time_candidates": {
+        "source_date": 0,
+        "source_time": 124938
+      }
+    },
+    {
+      "record_id": 11,
+      "batch_id": 1,
+      "instrument_id": "57597726475581654",
+      "symbol": "ضهرم1042",
+      "observation_time": null,
+      "raw_time_candidates": {
+        "dEven": 0,
+        "hEven": 124952
+      },
+      "normalized_time_candidates": {
+        "source_date": 0,
+        "source_time": 124952
+      }
+    },
+    {
+      "record_id": 12,
+      "batch_id": 1,
+      "instrument_id": "51982480932287669",
+      "symbol": "ضهرم1132",
+      "observation_time": null,
+      "raw_time_candidates": {
+        "dEven": 0,
+        "hEven": 121013
+      },
+      "normalized_time_candidates": {
+        "source_date": 0,
+        "source_time": 121013
+      }
+    }
+  ],
+  "interpretation": "No timestamp format or timezone is inferred. Use observed source field names and values to design a verified canonicalization rule.",
+  "database_sha256_before": "2bf4f0da9daa4e2490b6de508a4a9637290eb56eae070f58aadb00c742f932bd",
+  "database_sha256_after": "2bf4f0da9daa4e2490b6de508a4a9637290eb56eae070f58aadb00c742f932bd",
+  "database_file_unchanged": true,
+  "read_only": true,
+  "network_requests": 0,
+  "schema_changes": false,
+  "database_changes": 0
+}

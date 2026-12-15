@@ -1,0 +1,182 @@
+{
+  "package": "DB-04F",
+  "generated_at": "2026-12-15T14:59:17.987745+03:30",
+  "mode": "read_only_acceptance",
+  "database": "database/behzad_ai.sqlite3",
+  "database_sha256_before": "1dbdd040a372c64414c9f0e3ab01374f772ed272077d0ed7d001e543ecfdbaee",
+  "batch_3": {
+    "batch_id": 3,
+    "source_id": "tsetmc_cdn_unofficial",
+    "dataset_type": "market_watch_current",
+    "started_at": "2026-12-15T09:01:42.534776+00:00",
+    "completed_at": "2026-12-15T11:28:16.349345+00:00",
+    "record_count": 3929,
+    "inserted_count": 3929,
+    "duplicate_count": 0,
+    "rejected_count": 0,
+    "status": "completed",
+    "metadata_json": {
+      "stored": true,
+      "length": 3001544
+    }
+  },
+  "batch_3_record_count_actual": 3929,
+  "instruments_total": 4655,
+  "records_without_registered_instrument": 0,
+  "duplicate_content_hash_groups": 0,
+  "raw_json_empty_records": 0,
+  "normalized_json_empty_records": 270,
+  "observation_time_null_records": 3929,
+  "missing_symbol_records": 0,
+  "quality_status_counts": {
+    "incomplete": 3929
+  },
+  "open_quality_issues": [
+    {
+      "issue_code": "SOURCE_DATE_UNAVAILABLE",
+      "severity": "warning",
+      "count": 3929
+    }
+  ],
+  "all_quality_issues": [
+    {
+      "issue_code": "INSTRUMENT_NOT_REGISTERED",
+      "severity": "error",
+      "count": 270,
+      "open_count": 0
+    },
+    {
+      "issue_code": "SOURCE_DATE_UNAVAILABLE",
+      "severity": "warning",
+      "count": 3929,
+      "open_count": 3929
+    }
+  ],
+  "raw_field_coverage": {
+    "blDs": 3929,
+    "buyOP": 3929,
+    "bv": 3929,
+    "cGrValCot": 3929,
+    "csv": 3929,
+    "dEven": 3929,
+    "eps": 3929,
+    "flow": 3929,
+    "hEven": 3929,
+    "iClose": 3929,
+    "id": 3929,
+    "insCode": 3929,
+    "insID": 3929,
+    "lva": 3929,
+    "lvc": 3929,
+    "pClosing": 3929,
+    "pDrCotVal": 3929,
+    "pMax": 3929,
+    "pMin": 3929,
+    "pRedTran": 3929,
+    "pc": 3929,
+    "pcl": 3929,
+    "pcpc": 3929,
+    "pdv": 3929,
+    "pe": 3929,
+    "pf": 3929,
+    "pmd": 3929,
+    "pmn": 3929,
+    "pmo": 3929,
+    "pmx": 3929,
+    "py": 3929,
+    "qTotCap": 3929,
+    "qTotTran5J": 3929,
+    "qtc": 3929,
+    "qtj": 3929,
+    "vc": 3929,
+    "yClose": 3929,
+    "yMarNSC": 3929,
+    "yVal": 3929,
+    "zTotTran": 3929,
+    "ztd": 3929,
+    "ztt": 3929
+  },
+  "normalized_field_coverage": {
+    "adjustment_status": 3659,
+    "closing_price": 3659,
+    "high_price": 3659,
+    "instrument_id": 3659,
+    "last_price": 3659,
+    "low_price": 3659,
+    "normalization_version": 3659,
+    "open_price": 3659,
+    "previous_close": 3659,
+    "price_unit": 3659,
+    "source_date": 3659,
+    "source_time": 3659,
+    "symbol": 3659,
+    "trade_count": 3659,
+    "value": 3659,
+    "volume": 3659,
+    "volume_unit": 3659
+  },
+  "raw_date_value_samples": {
+    "0": 3929
+  },
+  "raw_time_value_samples": {
+    "122904": 7,
+    "122959": 225,
+    "122947": 39,
+    "122913": 10,
+    "122954": 48,
+    "122955": 28,
+    "122923": 14,
+    "122850": 8,
+    "122724": 3,
+    "122458": 2,
+    "122803": 4,
+    "122942": 22,
+    "122857": 14,
+    "121235": 1,
+    "110127": 1,
+    "122603": 3,
+    "122655": 5,
+    "122934": 5,
+    "122326": 1,
+    "122841": 3,
+    "122929": 16,
+    "122346": 2,
+    "122606": 3,
+    "122255": 1,
+    "122408": 1,
+    "122301": 1,
+    "122952": 17,
+    "122950": 31,
+    "122641": 2,
+    "61038": 410
+  },
+  "dataset_counts": [
+    {
+      "dataset_type": "market_watch",
+      "count": 7340
+    },
+    {
+      "dataset_type": "market_watch_current",
+      "count": 3929
+    }
+  ],
+  "integrity_check": "ok",
+  "foreign_key_violations": 0,
+  "database_sha256_after": "1dbdd040a372c64414c9f0e3ab01374f772ed272077d0ed7d001e543ecfdbaee",
+  "database_unchanged": true,
+  "database_writes": 0,
+  "schema_changes": 0,
+  "network_requests": 0,
+  "acceptance_checks": {
+    "batch_status_completed": true,
+    "batch_record_count_matches": true,
+    "all_records_have_instrument": true,
+    "no_duplicate_hash_groups": true,
+    "raw_payload_present": true,
+    "all_symbols_present": true,
+    "integrity_ok": true,
+    "foreign_keys_ok": true,
+    "database_unchanged": true
+  },
+  "acceptance_passed": true
+}

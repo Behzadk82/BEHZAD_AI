@@ -1,0 +1,122 @@
+{
+  "package": "DB-04H",
+  "generated_at": "2026-12-15T15:02:55.655757+03:30",
+  "mode": "dry_run",
+  "batch_id": 3,
+  "batch_records": 3929,
+  "existing_normalized_examples": 3659,
+  "empty_normalized_targets": 270,
+  "inferred_field_mappings": {
+    "dEven": {
+      "normalized_key": "source_date",
+      "matched_examples": 3659,
+      "second_candidate_count": 0
+    },
+    "iClose": {
+      "normalized_key": "previous_close",
+      "matched_examples": 3659,
+      "second_candidate_count": 0
+    },
+    "id": {
+      "normalized_key": "source_date",
+      "matched_examples": 3659,
+      "second_candidate_count": 0
+    },
+    "insCode": {
+      "normalized_key": "instrument_id",
+      "matched_examples": 3659,
+      "second_candidate_count": 0
+    },
+    "lva": {
+      "normalized_key": "symbol",
+      "matched_examples": 3659,
+      "second_candidate_count": 0
+    },
+    "pMax": {
+      "normalized_key": "high_price",
+      "matched_examples": 3659,
+      "second_candidate_count": 0
+    },
+    "pMin": {
+      "normalized_key": "low_price",
+      "matched_examples": 3659,
+      "second_candidate_count": 0
+    },
+    "yClose": {
+      "normalized_key": "previous_close",
+      "matched_examples": 3659,
+      "second_candidate_count": 0
+    },
+    "buyOP": {
+      "normalized_key": "source_date",
+      "matched_examples": 2680,
+      "second_candidate_count": 27
+    },
+    "pmd": {
+      "normalized_key": "high_price",
+      "matched_examples": 459,
+      "second_candidate_count": 131
+    },
+    "pcl": {
+      "normalized_key": "high_price",
+      "matched_examples": 318,
+      "second_candidate_count": 0
+    },
+    "pdv": {
+      "normalized_key": "high_price",
+      "matched_examples": 536,
+      "second_candidate_count": 0
+    },
+    "bv": {
+      "normalized_key": "high_price",
+      "matched_examples": 36,
+      "second_candidate_count": 0
+    },
+    "flow": {
+      "normalized_key": "low_price",
+      "matched_examples": 15,
+      "second_candidate_count": 0
+    }
+  },
+  "mapping_count": 14,
+  "planned_updates": 270,
+  "skipped_records": 0,
+  "unmapped_source_field_frequency": {
+    "blDs": 270,
+    "cGrValCot": 270,
+    "csv": 270,
+    "eps": 270,
+    "hEven": 270,
+    "insID": 270,
+    "lvc": 270,
+    "pClosing": 270,
+    "pDrCotVal": 270,
+    "pRedTran": 270,
+    "pc": 270,
+    "pcpc": 270,
+    "pf": 270,
+    "pmn": 270,
+    "pmo": 270,
+    "pmx": 270,
+    "py": 270,
+    "qTotCap": 270,
+    "qTotTran5J": 270,
+    "qtc": 270,
+    "qtj": 270,
+    "vc": 270,
+    "yMarNSC": 270,
+    "yVal": 270,
+    "zTotTran": 270,
+    "ztd": 270,
+    "ztt": 270,
+    "pe": 26
+  },
+  "date_inference": false,
+  "observation_time_inference": false,
+  "timezone_inference": false,
+  "raw_json_modified": false,
+  "schema_changes": false,
+  "database_sha256_before": "1dbdd040a372c64414c9f0e3ab01374f772ed272077d0ed7d001e543ecfdbaee",
+  "status": "READY_FOR_APPLY",
+  "database_changed": false
+}

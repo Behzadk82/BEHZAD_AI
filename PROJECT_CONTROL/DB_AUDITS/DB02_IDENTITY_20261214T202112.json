@@ -1,0 +1,32 @@
+{
+  "report_type": "BEHZAD_AI_DB02_IDENTITY_BACKFILL",
+  "generated_at": "2026-12-14T16:51:12.082768+00:00",
+  "database_path": "/storage/emulated/0/Download/BEHZAD_AI/database/behzad_ai.sqlite3",
+  "mode": "dry_run",
+  "database_sha256_before": "a46e2d24c4f139db48111358b3c81a16172ef5e04fe17d8a7a6cd49a526f77a6",
+  "database_sha256_after": "a46e2d24c4f139db48111358b3c81a16172ef5e04fe17d8a7a6cd49a526f77a6",
+  "database_unchanged": true,
+  "integrity_before": "ok",
+  "plan": {
+    "source_instruments": 4372,
+    "new_registry_rows": 4372,
+    "already_registered": 0,
+    "new_tsetmc_id_aliases": 4372,
+    "new_isin_aliases": 0,
+    "new_unique_symbol_aliases": 4372,
+    "ambiguous_symbols": 0,
+    "ambiguous_isins": 0,
+    "alias_conflicts": 0,
+    "company_rows_created": 0,
+    "company_link_rows_created": 0,
+    "notes": [
+      "All imported identities remain provisional; no instrument is promoted to verified.",
+      "Company identities and issuer links are not fabricated. They require a verified company identifier."
+    ],
+    "ambiguous_symbol_values": 0,
+    "actions_count": 4372
+  },
+  "execution": null,
+  "company_identity_status": "AWAITING_VERIFIED_COMPANY_IDENTIFIER",
+  "acceptance": "DRY_RUN_ONLY"
+}

@@ -1,0 +1,17 @@
+{
+  "package": "DB-04M",
+  "status": "PASS",
+  "batch_id": 3,
+  "batch_date": "20261215",
+  "source_valid_instruments": 3716,
+  "date_match_instruments": 3716,
+  "date_mismatch_instruments": 0,
+  "eligible_records": 3716,
+  "records_with_observation_time": 3716,
+  "remaining_null_observation_time": 213,
+  "invalid_source_times": 0,
+  "integrity_check": "ok",
+  "schema_changed": false,
+  "raw_json_changed": false,
+  "backup_path": "PROJECT_CONTROL/backups/pre_db04m_20261215T183157.sqlite3"
+}

@@ -1,0 +1,131 @@
+{
+  "status": "PASS",
+  "mode": "dry_run",
+  "database": "/storage/emulated/0/Download/BEHZAD_AI/database/behzad_ai.sqlite3",
+  "normalization_version": "db03d_hEven_time_only_v1",
+  "stats": {
+    "inspected": 7327,
+    "valid_time": 7327,
+    "already_canonical": 0,
+    "missing_or_zero_time": 0,
+    "invalid_time": 0,
+    "date_missing": 7327,
+    "observation_time_kept_null": 7327
+  },
+  "planned_updates": 7327,
+  "applied_updates": 0,
+  "observation_time_policy": "NOT_SET: hEven is time-of-day only; dEven/source_date is zero or missing in inspected examples. observation_time remains NULL.",
+  "raw_json_preserved": true,
+  "timezone_inferred": false,
+  "date_inferred": false,
+  "backup_path": null,
+  "database_sha256_before": "2bf4f0da9daa4e2490b6de508a4a9637290eb56eae070f58aadb00c742f932bd",
+  "database_sha256_after": "2bf4f0da9daa4e2490b6de508a4a9637290eb56eae070f58aadb00c742f932bd",
+  "sample_records": [
+    {
+      "record_id": 1,
+      "raw_dEven": 0,
+      "raw_hEven": 122953,
+      "canonical_source_time": "12:29:53",
+      "observation_time": null
+    },
+    {
+      "record_id": 2,
+      "raw_dEven": 0,
+      "raw_hEven": 124959,
+      "canonical_source_time": "12:49:59",
+      "observation_time": null
+    },
+    {
+      "record_id": 3,
+      "raw_dEven": 0,
+      "raw_hEven": 122915,
+      "canonical_source_time": "12:29:15",
+      "observation_time": null
+    },
+    {
+      "record_id": 4,
+      "raw_dEven": 0,
+      "raw_hEven": 122927,
+      "canonical_source_time": "12:29:27",
+      "observation_time": null
+    },
+    {
+      "record_id": 5,
+      "raw_dEven": 0,
+      "raw_hEven": 123000,
+      "canonical_source_time": "12:30:00",
+      "observation_time": null
+    },
+    {
+      "record_id": 6,
+      "raw_dEven": 0,
+      "raw_hEven": 123000,
+      "canonical_source_time": "12:30:00",
+      "observation_time": null
+    },
+    {
+      "record_id": 7,
+      "raw_dEven": 0,
+      "raw_hEven": 122940,
+      "canonical_source_time": "12:29:40",
+      "observation_time": null
+    },
+    {
+      "record_id": 8,
+      "raw_dEven": 0,
+      "raw_hEven": 122949,
+      "canonical_source_time": "12:29:49",
+      "observation_time": null
+    },
+    {
+      "record_id": 9,
+      "raw_dEven": 0,
+      "raw_hEven": 122936,
+      "canonical_source_time": "12:29:36",
+      "observation_time": null
+    },
+    {
+      "record_id": 10,
+      "raw_dEven": 0,
+      "raw_hEven": 124938,
+      "canonical_source_time": "12:49:38",
+      "observation_time": null
+    },
+    {
+      "record_id": 11,
+      "raw_dEven": 0,
+      "raw_hEven": 124952,
+      "canonical_source_time": "12:49:52",
+      "observation_time": null
+    },
+    {
+      "record_id": 12,
+      "raw_dEven": 0,
+      "raw_hEven": 121013,
+      "canonical_source_time": "12:10:13",
+      "observation_time": null
+    },
+    {
+      "record_id": 13,
+      "raw_dEven": 0,
+      "raw_hEven": 112740,
+      "canonical_source_time": "11:27:40",
+      "observation_time": null
+    },
+    {
+      "record_id": 14,
+      "raw_dEven": 0,
+      "raw_hEven": 121550,
+      "canonical_source_time": "12:15:50",
+      "observation_time": null
+    },
+    {
+      "record_id": 15,
+      "raw_dEven": 0,
+      "raw_hEven": 122812,
+      "canonical_source_time": "12:28:12",
+      "observation_time": null
+    }
+  ]
+}
