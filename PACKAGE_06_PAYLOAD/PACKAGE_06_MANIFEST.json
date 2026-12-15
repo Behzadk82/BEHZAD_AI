@@ -1,0 +1,53 @@
+{
+  "package": "PACKAGE_06_MACROECONOMICS",
+  "stage": "06",
+  "scope_items": "51-62",
+  "migration": "0013_macro_economic_data.sql",
+  "files": [
+    {
+      "path": "database/schema/0013_macro_economic_data.sql",
+      "sha256": "2c69785a8ebab9bfe2cd67051cb17c75878094ce4473c55cef0b81dbbdb40e39",
+      "size": 3616
+    },
+    {
+      "path": "src/macro/engine.py",
+      "sha256": "af0bfd810fdaec8a677909bfb8764145a4ef9515b453616aa82d274f8f30bb7c",
+      "size": 12998
+    },
+    {
+      "path": "src/macro/__init__.py",
+      "sha256": "66e5d37fdd3511b6b4d5981b67701ceb12965a9342ac69827a8fc1f5dd1f0ab2",
+      "size": 580
+    },
+    {
+      "path": "src/macro/catalog.py",
+      "sha256": "5883aa4a2ff551d90275f739466b21ce7032761799423523ad0eacfa0e79e966",
+      "size": 6386
+    },
+    {
+      "path": "src/macro/repository.py",
+      "sha256": "4900f5c3c331f640910502eb33f94403220a49d54ee0bdc3b93c2d2d5c1cca03",
+      "size": 18943
+    },
+    {
+      "path": "tests/test_stage06_macro.py",
+      "sha256": "51c6fe0526355f705ceb226fd723ceab1c58dfd4305e32effd2a90c1c18e7358",
+      "size": 10121
+    },
+    {
+      "path": "docs/PHASE06_MACROECONOMIC_CATALOG.md",
+      "sha256": "b0d3d74d88c40e2ede0779c334d248bbf77677f8f796c10fb79df837a1ac6e4b",
+      "size": 4034
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE06_STATUS.md",
+      "sha256": "1fa767247100115f571dcf02a5cd63078e886690561def7e03b5116a3eb28322",
+      "size": 826
+    },
+    {
+      "path": "PROJECT_CONTROL/SESSION_LOG/PHASE06.md",
+      "sha256": "b8684b0f43e8b99f4a460dc008870d57c79155fb0bdb4571630d63223e96fa1a",
+      "size": 674
+    }
+  ]
+}
