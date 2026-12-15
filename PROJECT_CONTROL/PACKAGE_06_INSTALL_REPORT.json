@@ -1,0 +1,18 @@
+{
+  "package": "PACKAGE_06_MACROECONOMICS",
+  "started_at": "2026-12-13T01:47:24.960000+00:00",
+  "status": "PASS",
+  "stage_status": "In_progress",
+  "source_acceptance": "Awaiting_source",
+  "database_backup": "/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_package06_20261213T014725Z/behzad_ai_before_package06.sqlite3",
+  "pre_migration_count": 13,
+  "pytest_exit_code": 0,
+  "pytest_output": "........................................................................ [ 18%]\n........................................................................ [ 37%]\n........................................................................ [ 55%]\n..........................................................s............. [ 74%]\n........................................................................ [ 92%]\n.............................                                            [100%]\n388 passed, 1 skipped in 123.11s (0:02:03)\n\n",
+  "installer_result": "PACKAGE_06_INSTALL: PASS",
+  "migrations_applied": [],
+  "migration_count": 13,
+  "database_integrity": "ok",
+  "foreign_key_violations": 0,
+  "pytest_summary": "388 passed, 1 skipped in 123.11s (0:02:03)",
+  "finished_at": "2026-12-13T01:49:31.223622+00:00"
+}
