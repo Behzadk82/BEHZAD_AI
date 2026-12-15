@@ -1,0 +1,52 @@
+{
+  "package": "PACKAGE_08_UNIFIED",
+  "stage": 8,
+  "catalog_components": 211,
+  "categories": 18,
+  "roadmap_items": "74-95",
+  "successful_termux_components": [
+    {
+      "id": "AI08-02-009",
+      "name": "NetworkX",
+      "version": "3.7",
+      "tests": [
+        "import",
+        "shortest_path"
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "AI08-08-001",
+      "name": "Gymnasium",
+      "version": "1.4.0",
+      "tests": [
+        "import",
+        "CartPole-v1 reset_step"
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "AI08-14-003",
+      "name": "Plotly",
+      "version": "6.5.0",
+      "tests": [
+        "import",
+        "scatter_json_serialization"
+      ],
+      "result": "PASS"
+    }
+  ],
+  "awaiting_source": [
+    {
+      "id": "AI08-06-003",
+      "name": "NLTK",
+      "distribution_version": "3.9.2",
+      "functional_import": "FAIL",
+      "reason": "missing regex; python-regex absent from configured Termux repositories"
+    }
+  ],
+  "central_database_changes": false,
+  "bulk_dependency_install": false,
+  "source_database_integration": "DEFERRED_TO_POST_IMPLEMENTATION_ACCEPTANCE",
+  "stage_status": "IN_PROGRESS"
+}
