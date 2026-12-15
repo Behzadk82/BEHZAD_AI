@@ -1,0 +1,15 @@
+[
+  "test_stage14_portfolio.py::test_active_share",
+  "test_stage14_portfolio.py::test_black_litterman_posterior",
+  "test_stage14_portfolio.py::test_capm_beta",
+  "test_stage14_portfolio.py::test_covariance_shape",
+  "test_stage14_portfolio.py::test_equal_weight",
+  "test_stage14_portfolio.py::test_factor_style_allocation",
+  "test_stage14_portfolio.py::test_ff3_ols",
+  "test_stage14_portfolio.py::test_invalid_return_lengths",
+  "test_stage14_portfolio.py::test_max_sharpe_simplex",
+  "test_stage14_portfolio.py::test_min_variance_simplex",
+  "test_stage14_portfolio.py::test_portfolio_metrics",
+  "test_stage14_portfolio.py::test_risk_parity_simplex",
+  "test_stage14_portfolio.py::test_tracking_error_zero"
+]
