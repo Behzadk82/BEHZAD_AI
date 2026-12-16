@@ -114,6 +114,21 @@ class DataTests(unittest.TestCase):
         self.assertEqual(state["source_date_min"], "14050101")
         self.assertEqual(state["source_date_max"], "14050101")
 
+    def test_incomplete_daily_bars_are_counted_and_batch_is_partial(self):
+        self.svc.collect_market_watch()
+        result = self.svc._persist_daily_history_records("1001", [
+            {"dEven": 14050101, "pClosing": 1200, "last": 1180}
+        ])
+        self.assertEqual(result["inserted"], 1)
+        self.assertEqual(result["rejected"], 0)
+        self.assertEqual(result["incomplete"], 1)
+        self.assertEqual(result["status"], "partial")
+        batch = self.db.execute(
+            "SELECT status FROM market_data_batches WHERE batch_id=?",
+            (result["batch_id"],)
+        )[0]
+        self.assertEqual(batch["status"], "partial")
+
     def test_unknown_active_state_is_not_falsely_marked_inactive(self):
         self.svc.collect_market_watch()
         row=self.db.execute("SELECT active FROM instruments WHERE instrument_id='1001'")[0]

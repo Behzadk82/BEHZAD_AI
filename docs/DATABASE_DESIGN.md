@@ -47,3 +47,8 @@ checkpoint فقط وقتی `completed` می‌شود که پاسخ غیرخال�
 ## رجیستری هویت ابزار و ناشر — Migration 0033
 
 جداول `instrument_identity_registry`، `instrument_identity_aliases`، `company_identity_registry`، `instrument_company_links` و `identity_resolution_audit` اکنون تحت مالکیت migration مرکزی 0033 هستند. ساخت مستقیم جدول از داخل سرویس هویت حذف شده است؛ `InstrumentIdentityService` فقط از `Database` مرکزی اتصال می‌گیرد و در صورت اعمال‌نشدن migration، خطای صریح می‌دهد. دستور `CREATE TABLE IF NOT EXISTS` داده‌های رجیستری موجود را حفظ می‌کند.
+
+
+## سخت‌گیری پذیرش کیفیت تاریخچه
+
+پاسخ غیرخالی و تاریخ ۸ رقمی به‌تنهایی برای تکمیل دریافت کافی نیست. هر bar دارای OHLCV ناقص یا فیلد عددی نامعتبر با `quality_status=incomplete` باقی می‌ماند؛ batch آن `partial` است و checkpoint ابزار تکمیل نمی‌شود. گزارش عملیاتی شمارنده `incomplete` را جدا از `rejected` ثبت می‌کند. بنابراین وجود داده ذخیره‌شده با پذیرش کیفیت اشتباه گرفته نمی‌شود.

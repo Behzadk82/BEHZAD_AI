@@ -209,7 +209,7 @@ def main() -> int:
         "migrations_applied": [],
         "identity_reconciliation": None,
         "history": {"eligible": 0, "attempted": 0, "inserted": 0, "duplicates": 0,
-                    "rejected": 0, "empty_responses": 0, "retry_attempts": 0,
+                    "rejected": 0, "incomplete": 0, "empty_responses": 0, "retry_attempts": 0,
                     "completed_instruments": 0, "errors": []},
         "database_health": None,
     }
@@ -310,9 +310,11 @@ def main() -> int:
                         ]
                         valid_dates = [v for v in source_dates if len(v) == 8 and v.isdigit()]
                         result = service._persist_daily_history_records(instrument_id, bars)
-                        for key in ("inserted", "duplicates", "rejected"):
+                        for key in ("inserted", "duplicates", "rejected", "incomplete"):
                             report["history"][key] += int(result.get(key, 0))
-                        if int(result.get("rejected", 0)) == 0 and len(valid_dates) == len(bars):
+                        if (int(result.get("rejected", 0)) == 0
+                                and int(result.get("incomplete", 0)) == 0
+                                and len(valid_dates) == len(bars)):
                             completed = True
                             report["history"]["completed_instruments"] += 1
                             last_error = None
@@ -326,6 +328,7 @@ def main() -> int:
                             break
                         last_error = {"status": "source_rows_rejected_or_invalid_date",
                                       "rejected": int(result.get("rejected", 0)),
+                                      "incomplete": int(result.get("incomplete", 0)),
                                       "invalid_date_rows": len(bars)-len(valid_dates)}
                         finish_history_checkpoint(
                             db, instrument_id, fetch_profile=fetch_profile,
@@ -388,6 +391,7 @@ def main() -> int:
             and report["history"]["completed_instruments"] == report["history"]["eligible"]
             and not report["history"]["errors"]
             and report["history"]["rejected"] == 0
+            and report["history"]["incomplete"] == 0
             and report["history_checkpoint_coverage"]["completed_instruments"] == instrument_count
             else "PARTIAL_REQUIRES_REMEDIATION"
         )

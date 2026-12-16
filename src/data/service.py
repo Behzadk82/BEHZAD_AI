@@ -449,7 +449,7 @@ class DataService:
                 (source_id, started, canonical(metadata)),
             )
             batch_id = batch_cursor.lastrowid
-            inserted = duplicates = rejected = 0
+            inserted = duplicates = rejected = incomplete = 0
 
             field_map = {
                 "open_price": ("priceFirst", "pFirst", "open"),
@@ -520,6 +520,8 @@ class DataService:
                     if date_valid and not missing_fields and not invalid_fields
                     else "incomplete"
                 )
+                if quality_status != "valid":
+                    incomplete += 1
                 normalized = {
                     "instrument_id": str(instrument_id),
                     "symbol": instrument["symbol"],
@@ -591,7 +593,7 @@ class DataService:
                          field, canonical(details), now_iso()),
                     )
 
-            status = "partial" if rejected else "completed"
+            status = "partial" if rejected or incomplete else "completed"
             conn.execute(
                 """UPDATE market_data_batches
                    SET completed_at=?,record_count=?,inserted_count=?,
@@ -606,6 +608,7 @@ class DataService:
             "inserted": inserted,
             "duplicates": duplicates,
             "rejected": rejected,
+            "incomplete": incomplete,
             "status": status,
             "source_calendar_inferred": False,
             "timezone_inferred": False,
