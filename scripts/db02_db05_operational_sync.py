@@ -278,7 +278,8 @@ def history_ingestion_acceptance(health_ok: bool, foreign_key_violations: int,
         and int(history_coverage.get("target_instruments", -1)) == int(instrument_count)
         and int(history_coverage.get("instruments_with_history", 0)) == int(instrument_count)
         and int(history_coverage.get("instruments_without_history", instrument_count)) == 0
-        and int(history_coverage.get("records", 0)) > 0
+        and int(history_coverage.get("records", 0))
+            >= int(history_coverage.get("instruments_with_history", 0))
         and int(history_coverage.get("invalid_source_date_rows", 0)) == 0
         and int(history_coverage.get("duplicate_instrument_date_groups", 0)) == 0
     )

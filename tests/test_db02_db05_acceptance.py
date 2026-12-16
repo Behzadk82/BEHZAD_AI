@@ -20,7 +20,7 @@ class HistoryIngestionAcceptanceTests(unittest.TestCase):
             "target_instruments": self.INSTRUMENTS,
             "instruments_with_history": self.INSTRUMENTS,
             "instruments_without_history": 0,
-            "records": 3133,
+            "records": 4655,
             "invalid_source_date_rows": 0,
             "duplicate_instrument_date_groups": 0,
         }
@@ -90,6 +90,12 @@ class HistoryIngestionAcceptanceTests(unittest.TestCase):
             self.INSTRUMENTS, coverage,
         ))
         coverage["duplicate_instrument_date_groups"] = 0
+        coverage["records"] = self.INSTRUMENTS - 1
+        self.assertFalse(history_ingestion_acceptance(
+            True, 0, history, self.complete_checkpoint_coverage(),
+            self.INSTRUMENTS, coverage,
+        ))
+        coverage["records"] = self.INSTRUMENTS
         self.assertFalse(history_ingestion_acceptance(
             True, 1, history, self.complete_checkpoint_coverage(),
             self.INSTRUMENTS, coverage,
