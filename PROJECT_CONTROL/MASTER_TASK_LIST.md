@@ -22,7 +22,7 @@
 | DB-03 | دریافت خام، ذخیره، provenance و replay | IN_PROGRESS؛ market-watch و quote اکنون مسیر ذخیره canonical در market_data_records دارند؛ اجرای نسخه جدید روی SQLite اصلی در انتظار sync است |
 | DB-04 | داده جاری بازار و صحت‌سنجی | IN_PROGRESS؛ نگاشت محافظه‌کارانه quote/market-watch اضافه شد؛ واحد، ارز و زمان مشاهده عمداً تأییدنشده می‌مانند |
 | DB-05 | تاریخچه بازار | IN_PROGRESS؛ پایلوت 5 ابزار/3,133 رکورد؛ migration 0032 checkpoint پایدار و دریافت قابل‌ادامه برای نمادهای دارای تاریخچه جزئی؛ اجرای کامل روی SQLite اصلی هنوز تأیید نشده است |
-| DB-06 | حقیقی/حقوقی و سهامداران | AWAITING_SOURCE برای بخش‌های فاقد feed معتبر |
+| DB-06 | حقیقی/حقوقی و سهامداران | CODE_IN_PROGRESS؛ دریافت خام client_type/shareholders و projection محدود client_type اضافه شد؛ واحدها و canonical ownership هنوز نیازمند شواهد منبع هستند |
 | DB-07 | اسناد کدال | IN_PROGRESS |
 | DB-08 | صورت‌های مالی ساختاریافته | IN_PROGRESS |
 | DB-09 | رویدادها، شاخص‌ها و مرجع | IN_PROGRESS |
@@ -60,3 +60,11 @@
 ## نتیجه نهایی CI برای اصلاحات داده جاری — 2026-12-16
 
 Commit `a5cc72e1edfcebd33e7d434206ceaebf60e62e60`: Python 3.11/3.12/3.13 هرکدام 549 passed و 3 skipped؛ API image، dashboard image، Compose validation و container smoke test همگی PASS. دریافت تاریخچه DB-05 فقط ابزارهای منبع TSETMC را هدف می‌گیرد.
+
+
+## DB-06 — پیشرفت کد در GitHub
+- `src/data/service.py`: دریافت client_type و shareholders اکنون نتیجه persistence مستقل دارد؛ payload خام در market_observations حفظ می‌شود.
+- کلیدهای خرید/فروش حقیقی و حقوقی با normalization نسخه‌دار استخراج می‌شوند؛ واحد حجم/ارزش و ارز unknown باقی می‌ماند.
+- shareholder payload فعلاً raw_only است؛ canonical owner identity، تعداد/درصد و تاریخ اعتبار تا بررسی کلیدهای واقعی منبع ساخته نمی‌شود.
+- پاسخ خالی یا خطای feed باعث وضعیت partial می‌شود، نه success کاذب.
+- آزمون‌های regression برای provenance، projection و empty-feed اضافه شدند؛ پذیرش CI این commit هنوز باید ثبت شود.
