@@ -141,7 +141,7 @@ def ensure_identity():
                 raise RuntimeError("Local private identity does not match the repository recipient. Preserve both keys; do not generate a replacement.")
         else:
             RECIPIENT_FILE.parent.mkdir(parents=True, exist_ok=True)
-            RECIPIENT_FILE.write_text(public + "\\n", encoding="utf-8")
+            RECIPIENT_FILE.write_text(public + "\n", encoding="utf-8")
             git("add", ".sync/age-recipient.txt")
             git("commit", "-m", "Configure device public key for encrypted project snapshots")
             git("push", REMOTE, "HEAD:main")
@@ -166,7 +166,7 @@ def ensure_identity():
         temp_public.unlink(missing_ok=True)
         Path(str(IDENTITY) + ".pub").unlink(missing_ok=True)
         RECIPIENT_FILE.parent.mkdir(parents=True, exist_ok=True)
-        RECIPIENT_FILE.write_text(public + "\\n", encoding="utf-8")
+        RECIPIENT_FILE.write_text(public + "\n", encoding="utf-8")
         git("add", ".sync/age-recipient.txt")
         git("commit", "-m", "Configure SSH recipient for encrypted project snapshots")
         git("push", REMOTE, "HEAD:main")
