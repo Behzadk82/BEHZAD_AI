@@ -1,0 +1,219 @@
+{
+  "package": "BEHZAD_AI_PACKAGE_08_IMPLEMENTATION_V2",
+  "stage": 8,
+  "installed_at_utc": "2026-12-13T05:06:53.989679+00:00",
+  "project_root": "/storage/emulated/0/Download/BEHZAD_AI",
+  "catalog_components": 211,
+  "categories": 18,
+  "files_copied": 40,
+  "files_backed_up": 13,
+  "backup_directory": "/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_package08_v2_20261213T050651Z",
+  "database_modified": false,
+  "network_used": false,
+  "dependencies_installed": false,
+  "tests_run": false,
+  "deployment_run": false,
+  "next_phase": "project integration, central storage connection, tests and runtime acceptance",
+  "files": [
+    {
+      "path": "src/ai_ecosystem/__init__.py",
+      "sha256": "ed60cb78b2599eeeb51964bc0d0685d863cd2816de1adca88147e921ec093e24",
+      "bytes": 965
+    },
+    {
+      "path": "src/ai_ecosystem/capabilities.py",
+      "sha256": "c8f24aa5882231df99e92c06c656aa960fdb418bd835f39f9abb511620994e2f",
+      "bytes": 392
+    },
+    {
+      "path": "src/ai_ecosystem/catalog.json",
+      "sha256": "3b96708d11abd04122fa7679aa7dd9220dee447d40ef524ceb5a9a316b0c3bf9",
+      "bytes": 421015
+    },
+    {
+      "path": "src/ai_ecosystem/catalog.py",
+      "sha256": "77b0ff42606f92bf59a59f21b8782bc090ca5968cac7281b03dd25fa0962a06f",
+      "bytes": 2915
+    },
+    {
+      "path": "src/ai_ecosystem/installation.py",
+      "sha256": "4b75ccbbf6c5e662889d1bf0932ba6572be5ffd8f9d3af1ca2c1317dadf91e14",
+      "bytes": 1377
+    },
+    {
+      "path": "src/ai_ecosystem/modeling.py",
+      "sha256": "51cd002e58ada697ac4b7ae0155f0aa62ca2a016514f73e6078a6c2073f4457e",
+      "bytes": 2439
+    },
+    {
+      "path": "src/ai_ecosystem/workflows.py",
+      "sha256": "324bf8faccc35d6e6692d8fff1c12190446874da28452d2a326996bc7337d9d9",
+      "bytes": 2674
+    },
+    {
+      "path": "src/ai_ecosystem/evaluation/__init__.py",
+      "sha256": "45aaed025db9a8ae1855ac2e641e5a90cf61817c23a3890cbaddbbd5799ccc7a",
+      "bytes": 526
+    },
+    {
+      "path": "src/ai_ecosystem/evaluation/drift.py",
+      "sha256": "ff2e798dcb30a235db07a8d95b56cfd000af4ec100e50cbbd36c4e3bc432669b",
+      "bytes": 2108
+    },
+    {
+      "path": "src/ai_ecosystem/evaluation/metrics.py",
+      "sha256": "2283839c68ee4979f64f0ed556a5a54676af2f62c6376cfcbaab6d29ff860488",
+      "bytes": 1647
+    },
+    {
+      "path": "src/ai_ecosystem/evaluation/monitoring.py",
+      "sha256": "d46cd0d0732361d07b1b40d39424499d365cb1cb9cddd8dc34f22fecc6868461",
+      "bytes": 1430
+    },
+    {
+      "path": "src/ai_ecosystem/evaluation/regimes.py",
+      "sha256": "13b39ec61785a32855395b8a39163e27b2b62951d493fd18530a32e642704605",
+      "bytes": 1574
+    },
+    {
+      "path": "src/ai_ecosystem/evaluation/splits.py",
+      "sha256": "0ac938d6b2ac721dd08713fb3d3b9370560c06acc0d2df221c351a80675c6864",
+      "bytes": 2076
+    },
+    {
+      "path": "src/ai_ecosystem/features/__init__.py",
+      "sha256": "9b21c170e461600a37bd2daad7fcc2da7b6f0035043f1597857ebfb587089cdc",
+      "bytes": 194
+    },
+    {
+      "path": "src/ai_ecosystem/features/selection.py",
+      "sha256": "581e32cdef6e69be83247b9b2ec95022e969b3598308175f3d72520343efcf53",
+      "bytes": 2922
+    },
+    {
+      "path": "src/ai_ecosystem/integrations/__init__.py",
+      "sha256": "ca02c9568499ae11e755b6be4ac91263e1b88e234c6cece06eaac09746aa91d9",
+      "bytes": 322
+    },
+    {
+      "path": "src/ai_ecosystem/integrations/automl.py",
+      "sha256": "57af6c1584a9480c832057fb3710c809ed7766fb31ba7d42a7de2bef9951ee73",
+      "bytes": 778
+    },
+    {
+      "path": "src/ai_ecosystem/integrations/explainability.py",
+      "sha256": "a2a28a6e2130edfffcb7542d4677741f74ca83c014fd6981de25bd54ec3e4add",
+      "bytes": 1243
+    },
+    {
+      "path": "src/ai_ecosystem/integrations/optuna_tuning.py",
+      "sha256": "2bd6eb3201e87ada4d9412c7c0f150ff2f3abfb887d6f154a5b68f3e2382e2a5",
+      "bytes": 959
+    },
+    {
+      "path": "src/ai_ecosystem/models/__init__.py",
+      "sha256": "a4dda15fd11dcd226ea02f2c9b5c3b5be0114666cd7cf2bb03e2a4d5db3fadd6",
+      "bytes": 237
+    },
+    {
+      "path": "src/ai_ecosystem/models/classical.py",
+      "sha256": "817d425a42e55a23d897f79bd6ba2cf7a51d5331a65a3386ca13a38bce7ef525",
+      "bytes": 2655
+    },
+    {
+      "path": "src/ai_ecosystem/models/deep_learning.py",
+      "sha256": "75c147e1ad96bdeb8c535b07324074d6336dac3da9afa17b9fb276a13e16b857",
+      "bytes": 6273
+    },
+    {
+      "path": "src/ai_ecosystem/models/reinforcement.py",
+      "sha256": "58c2cc8ad7a94378aa9531f8ff74a84e2a38b1449b01dd654c364db172a67807",
+      "bytes": 684
+    },
+    {
+      "path": "src/ai_ecosystem/serving/README.md",
+      "sha256": "352f16c13426ee4636da038a14d082345f6cc59601969329f2832e7de925b501",
+      "bytes": 468
+    },
+    {
+      "path": "src/ai_ecosystem/serving/__init__.py",
+      "sha256": "110af281d1bc9d1bc7ee9e52604baff4657ff2e1694ad3ecfce331ac67261c44",
+      "bytes": 99
+    },
+    {
+      "path": "src/ai_ecosystem/serving/app.py",
+      "sha256": "8275f6f6574441ce03cd4b589c7e1e6d4b3d5e3a94eab6489021931f5e7b1bce",
+      "bytes": 1174
+    },
+    {
+      "path": "src/ai_ecosystem/serving/registry.py",
+      "sha256": "dadab87f1e8b213d73b11b80ab2607ce30cd88cff2e0514161518b943209dfc3",
+      "bytes": 1129
+    },
+    {
+      "path": "docs/PHASE08_AI_ML_ECOSYSTEM_CATALOG.md",
+      "sha256": "ee2bb4b68012aa3021fdaed3a8db9f9c165a34c78a48a2412d6cf26eddef9ca1",
+      "bytes": 4693
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE08_STATUS.md",
+      "sha256": "fac89d4eca0c652b6f5d06bd21da0aa69a8841ba31fe4a2df91da861bc47d456",
+      "bytes": 1596
+    },
+    {
+      "path": "PROJECT_CONTROL/SESSION_LOG/PHASE08.md",
+      "sha256": "7fa994507b155c07b03ea291a793e638eeeb98318d89d13237d9cb94c81ff5b7",
+      "bytes": 433
+    },
+    {
+      "path": "requirements/requirements-ml-termux-core.txt",
+      "sha256": "ffe3579e6288ddda585a0f2e5f84a5bef657a6fb71118b2a5e405c5135edd2a0",
+      "bytes": 155
+    },
+    {
+      "path": "requirements/requirements-ml-linux-cpu.txt",
+      "sha256": "2ba95b1ab7ceaeb80b15fdeb40ee94f3cbc33f6ef7bfd53d99f2bd2225ff4fb6",
+      "bytes": 84
+    },
+    {
+      "path": "requirements/requirements-ml-linux-nlp.txt",
+      "sha256": "8afc71d240ed65ba3c2728ac481ee2e4d84cba90089b434a4428694ad9d6c4b1",
+      "bytes": 96
+    },
+    {
+      "path": "requirements/requirements-ml-linux-vision.txt",
+      "sha256": "986011fd62bbdc9876b91da235cb2ba029b22a8ae6cf092be9be753797f6f152",
+      "bytes": 119
+    },
+    {
+      "path": "requirements/requirements-ml-linux-gpu.NOTES.txt",
+      "sha256": "2c5d72464cbf40d0f5d7c8956dac62bad43f7eaed19387d31a71f17ab95faaea",
+      "bytes": 250
+    },
+    {
+      "path": "requirements/requirements-ml-server.txt",
+      "sha256": "ec33664e4c409989ffbe55b4eb29a798c9b9e654b2e7bbf5a0ce857659358499",
+      "bytes": 53
+    },
+    {
+      "path": "frontend_stage08/src/ModelHealthDashboard.tsx",
+      "sha256": "dd0f0a18b013a31466b2a6d5d86ff22c98f7e208ad88f8837dabc569888b5b99",
+      "bytes": 1786
+    },
+    {
+      "path": "frontend_stage08/src/model-health.css",
+      "sha256": "db73cdd325ea999ca742d724e88200da6e4d66bcb0349a098661924b3b683203",
+      "bytes": 1123
+    },
+    {
+      "path": "deployment/docker-compose.ml.yml",
+      "sha256": "1c44d9d17f2a5579846b7f0c12aa41c0ea1cf0c47f41d6cfecde9a4312549f0c",
+      "bytes": 455
+    },
+    {
+      "path": "Dockerfile.ml",
+      "sha256": "de3c6c0b41dcb1760e4eeedacb23cf720daddfab08cb8c8f4146e6529461fd6a",
+      "bytes": 416
+    }
+  ]
+}
