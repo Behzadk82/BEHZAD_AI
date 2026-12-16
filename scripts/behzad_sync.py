@@ -321,7 +321,7 @@ def push_all():
     git("push", REMOTE, "HEAD:main")
 
 
-def sync_once():
+def _sync_once_unlocked():
     ensure_repo()
     recipient = ensure_identity()
     changed = commit_local_source()
@@ -345,6 +345,23 @@ def sync_once():
         "database_included_encrypted": True, "plaintext_database_committed": False
     }, ensure_ascii=False, indent=2))
 
+
+def sync_once():
+    """Run at most one sync process per device; overlapping pollers exit safely."""
+    import fcntl
+
+    STATE.mkdir(parents=True, exist_ok=True)
+    lock_path = STATE / "sync.lock"
+    with lock_path.open("a+", encoding="utf-8") as lock_file:
+        try:
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print("SYNC_SKIPPED: another BEHZAD_AI sync is already running.", flush=True)
+            return
+        try:
+            _sync_once_unlocked()
+        finally:
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
 
 
 def restore_to_staging():
