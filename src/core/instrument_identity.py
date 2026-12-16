@@ -295,7 +295,26 @@ class InstrumentIdentityService:
             """, (namespace, alias_value)).fetchall()
 
             ids = sorted({row["instrument_id"] for row in rows})
-            if len(ids) == 1:
+            source_symbol_candidates = []
+            if namespace == "tsetmc_symbol":
+                table_exists = conn.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='instruments'"
+                ).fetchone()
+                if table_exists:
+                    source_symbol_candidates = sorted({
+                        row["instrument_id"] for row in conn.execute(
+                            """SELECT instrument_id FROM instruments
+                               WHERE source_id='tsetmc_cdn_unofficial' AND symbol=?""",
+                            (alias_value,),
+                        )
+                    })
+            source_ambiguity = len(source_symbol_candidates) > 1
+            if source_ambiguity:
+                ids = source_symbol_candidates
+                result = None
+                status = "ambiguous"
+                resolved_id = None
+            elif len(ids) == 1:
                 result = dict(rows[0])
                 status = "resolved"
                 resolved_id = ids[0]
@@ -316,7 +335,10 @@ class InstrumentIdentityService:
                 ) VALUES ('instrument', ?, ?, ?, ?, ?, ?, ?)
             """, (
                 namespace, alias_value, status, resolved_id,
-                _json(ids), _json({"candidate_count": len(ids)}), _now()
+                _json(ids), _json({
+                    "candidate_count": len(ids),
+                    "source_registry_ambiguity": source_ambiguity,
+                }), _now()
             ))
 
             return {
