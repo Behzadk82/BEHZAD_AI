@@ -10,12 +10,16 @@
 | Python 3.13 | PASS |
 | آخرین مجموعه آزمون تأییدشده | 531 passed، 3 skipped در هر نسخه |
 | کامپایل src و tests | PASS |
+| ساخت React dashboard | PASS |
+| ساخت Docker image برای API پایدار | PASS |
+| ساخت Docker image برای dashboard/Nginx و nginx -t | PASS |
+| اعتبارسنجی Docker Compose | PASS |
 | آزمون اتمیک‌بودن migration و rollback | PASS |
 | آزمون حفظ هویت تأییدشده در refresh موقت | اضافه و در CI تأییدشده |
 | آزمون ذخیره خام market-watch و idempotency | PASS در CI
 | آزمون اتصال درست quality issue و تفکیک duplicate از constraint error | PASS در CI |
 
-CI فقط آزمون‌های محیط runner را ثابت می‌کند؛ جایگزین آزمون SQLite واقعی Termux، دریافت زنده بازار یا پذیرش عملیاتی نیست.
+CI فقط آزمون‌های محیط runner و ساخت image/config را ثابت می‌کند؛ استقرار واقعی روی سرور، اتصال به SQLite اصلی، دریافت زنده بازار و پذیرش عملیاتی هنوز جداگانه لازم است.
 
 ## پایگاه داده
 

@@ -23,3 +23,8 @@
 - تفکیک duplicate واقعی از سایر خطاهای constraint دیتابیس؛ خطای constraint اکنون rejected/error ثبت می‌شود، نه duplicate.
 - افزودن آزمون‌های رگرسیون برای هر دو مورد.
 - CI نهایی commit 9942b1c007ad6e87a4229bdad72afc76d2489b31: Python 3.11، 3.12 و 3.13 همگی PASS؛ هر نسخه 531 passed و 3 skipped.
+- اتصال dashboard اصلی React به endpoint پایدار `/models` و `/health`؛ نمایش هشدارهای آخرین رکوردهای ml_monitoring از SQLite مرکزی.
+- جایگزینی Docker entrypoint حافظه‌ای با API پایدار مبتنی بر SQLite مرکزی؛ mount مجزای database و model artifacts، بدون بسته‌بندی DB خصوصی در image.
+- افزودن Nginx dashboard container و proxy هم‌مبدأ به API؛ حل DNS سرویس Docker در runtime و اعتبارسنجی پیکربندی Nginx هنگام build.
+- CI نهایی commit fa4e707862093daa7b917dd8a5f8b832d7bc94b2: Python 3.11/3.12/3.13 هرکدام 533 passed و 3 skipped؛ React build، API image، dashboard image، nginx -t و Docker Compose config همگی PASS.
+- استقرار روی سرور واقعی و آزمون با فایل SQLite اصلی هنوز AWAITING_INFRASTRUCTURE است؛ دریافت داده واقعی و آموزش مدل Stage 08 همچنان AWAITING_SOURCE است.
