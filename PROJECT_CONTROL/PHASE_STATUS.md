@@ -11,7 +11,8 @@
 | DB-01 | PARTIALLY_ACCEPTED | integrity ok، FK violations=0؛ تکمیل عملیاتی هنوز اثبات نشده |
 | DB-02 | IN_PROGRESS | reconciliation فقط TSETMC، backup-gated و محافظ هویت verified؛ اجرای apply روی SQLite اصلی AWAITING_DEVICE؛ اختلاف snapshot 4,655 در برابر 4,372 |
 | DB-03 | IN_PROGRESS | دریافت خام و provenance نیازمند تکمیل و آزمون منبع واقعی |
-| DB-04 | IN_PROGRESS | 11,269 market_data_records در snapshot؛ 7,340 observation_time خالی در snapshot اولیه |\n| DB-05 | IN_PROGRESS | migration 0030 و ذخیره ساخت‌یافته تاریخچه روزانه اضافه؛ اجرای واقعی روی SQLite گوشی و پوشش تاریخی AWAITING_DEVICE |
+| DB-04 | IN_PROGRESS | 11,269 market_data_records در snapshot؛ 7,340 observation_time خالی در snapshot اولیه |
+| DB-05 | IN_PROGRESS | migration 0030 و ذخیره ساخت‌یافته تاریخچه روزانه اضافه؛ اجرای واقعی روی SQLite گوشی و پوشش تاریخی AWAITING_DEVICE |
 | Stage 8 AI/ML | IN_PROGRESS | بسته‌ها و آزمون کد موفق؛ SOURCE_ACCEPTANCE و INFRASTRUCTURE_ACCEPTANCE هنوز AWAITING |
 | Stage 2–7 و 9–12، 14–19 | طبق وابستگی‌های سند مادر | هیچ‌کدام صرفاً بر اساس وجود فایل Completed نمی‌شوند |
 | Stage 13 مدیریت ریسک | RESERVED_FOR_FINAL_PHASE | مطابق تصمیم مالک پروژه |
