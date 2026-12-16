@@ -22,8 +22,8 @@
 | DB-03 | دریافت خام، ذخیره، provenance و replay | IN_PROGRESS؛ market-watch و quote اکنون مسیر ذخیره canonical در market_data_records دارند؛ اجرای نسخه جدید روی SQLite اصلی در انتظار sync است |
 | DB-04 | داده جاری بازار و صحت‌سنجی | IN_PROGRESS؛ نگاشت محافظه‌کارانه quote/market-watch اضافه شد؛ واحد، ارز و زمان مشاهده عمداً تأییدنشده می‌مانند |
 | DB-05 | تاریخچه بازار | IN_PROGRESS؛ پایلوت 5 ابزار/3,133 رکورد؛ migration 0032 checkpoint پایدار و دریافت قابل‌ادامه برای نمادهای دارای تاریخچه جزئی؛ اجرای کامل روی SQLite اصلی هنوز تأیید نشده است |
-| DB-06 | حقیقی/حقوقی و سهامداران | CODE_IN_PROGRESS؛ دریافت خام client_type/shareholders و projection محدود client_type اضافه شد؛ واحدها و canonical ownership هنوز نیازمند شواهد منبع هستند |
-| DB-07 | اسناد کدال | IN_PROGRESS |
+| DB-06 | حقیقی/حقوقی و سهامداران | CODE_TESTED؛ دریافت خام و projection محدود client_type؛ CI سه نسخه و کانتینرها PASS؛ پذیرش منبع زنده، واحدها و canonical ownership باز است |
+| DB-07 | اسناد کدال | CODE_IN_PROGRESS؛ جستجو/استخراج HTML و پیوند پیوست PDF/XLS/XLSX به ingestion متصل شد؛ CI این تغییر در انتظار است؛ اجرای منبع واقعی باز است |
 | DB-08 | صورت‌های مالی ساختاریافته | IN_PROGRESS |
 | DB-09 | رویدادها، شاخص‌ها و مرجع | IN_PROGRESS |
 | DB-10 | اخبار، مشتقات و داده تخصصی | AWAITING_SOURCE برحسب feed |
@@ -68,3 +68,11 @@ Commit `a5cc72e1edfcebd33e7d434206ceaebf60e62e60`: Python 3.11/3.12/3.13 هرک�
 - shareholder payload فعلاً raw_only است؛ canonical owner identity، تعداد/درصد و تاریخ اعتبار تا بررسی کلیدهای واقعی منبع ساخته نمی‌شود.
 - پاسخ خالی یا خطای feed باعث وضعیت partial می‌شود، نه success کاذب.
 - آزمون‌های regression برای provenance، projection و empty-feed اضافه شدند؛ پذیرش CI این commit هنوز باید ثبت شود.
+
+
+## DB-06/DB-07 — تغییرات اخیر GitHub
+- DB-06 commit `53524743`: دریافت client_type/shareholders و کنترل پاسخ خالی در کد. GitHub Actions run 125 با موفقیت کامل در Python 3.11/3.12/3.13، ساخت API/dashboard و smoke test کانتینرها PASS شد.
+- DB-07 commit `11c21fa2`: مسیر جستجوی Codal اکنون از همان fetch/extraction pipeline سند استفاده می‌کند؛ پیوندهای PDF/XLS/XLSX قابل دریافت، hash و extraction هستند و نتیجه/خطای پیوست در raw_json همان سند ذخیره می‌شود.
+- شناسه استخراج سند از TracingNo/letter_code استفاده می‌کند؛ CompanyCode به‌تنهایی دیگر به‌عنوان شناسه یک نامه استفاده نمی‌شود.
+- آزمون regression برای نگهداری metadata پیوست اضافه شده است؛ CI این تغییر هنوز در حال اجراست.
+- هیچ‌یک از این موارد جایگزین پذیرش عملیاتی با اسناد واقعی کدال نیست.
