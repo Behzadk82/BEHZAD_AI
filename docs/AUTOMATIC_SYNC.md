@@ -6,7 +6,7 @@
 - Source changes pushed to GitHub are fetched and rebased onto the phone's local branch.
 - SQLite databases and every database backup are excluded from plaintext Git commits. They are packed into a complete project snapshot and encrypted locally with age before upload.
 - The private age identity stays under `~/.config/behzad-ai-sync/` on the device (mode 0600). Only the public recipient is committed.
-- Snapshot restore is never automatic over the active project. It must first be decrypted to staging, checked, and then deliberately promoted after SQLite integrity and foreign-key checks.
+- Snapshot restore is available with `python scripts/behzad_sync.py restore`. It decrypts into a separate staging folder and validates every SQLite file with `integrity_check` and `foreign_key_check`; it never overwrites the active project.
 - Conflicts stop without reset/force-push/data deletion. Resolve the conflict, then the next cycle resumes.
 
 ## One-time device setup
@@ -15,8 +15,11 @@ Install Termux:Boot from the same trusted distribution as Termux, open it once, 
 cd /storage/emulated/0/Download/BEHZAD_AI
 python scripts/behzad_sync.py install
 ```
-Then the boot service polls GitHub every five minutes. Run `python scripts/behzad_sync.py sync` once for the initial transfer and verify the JSON summary.
+The installer performs an initial sync and then installs a Termux:Boot poller that checks GitHub every five minutes. Verify the JSON summary in `~/.config/behzad-ai-sync/sync.log`. To recover a snapshot from GitHub, run `python scripts/behzad_sync.py restore`; the restored copy is placed in a new staging folder under `$HOME`.
 
 ## Important boundaries
 GitHub cannot wake an Android device that is offline or whose background process is stopped. Termux:Boot starts the poller after reboot; Android battery/background restrictions can still delay it. Sync is eventual, not instantaneous.
 SQLite is a single-writer database, not a mergeable text file. This design transfers encrypted point-in-time snapshots; it never merges two divergent SQLite files. The phone's active database remains untouched by a GitHub pull. To restore a snapshot on a device, decrypt it to a staging directory and validate it before replacement.
+
+## Encryption-key recovery
+The private age identity is device-only and is not uploaded. Keep an offline copy in a password manager or other secure offline storage. If the phone and its private identity are both lost, GitHub's encrypted database snapshots cannot be decrypted. Never paste the private identity into chat or commit it to GitHub.
