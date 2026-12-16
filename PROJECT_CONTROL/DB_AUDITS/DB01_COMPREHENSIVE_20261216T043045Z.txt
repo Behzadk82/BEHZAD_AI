@@ -1,0 +1,1271 @@
+BEHZAD_AI DATABASE AUDIT — DB-01
+=================================================================
+STATUS: PASS_READ_ONLY
+DATABASE: /storage/emulated/0/Download/BEHZAD_AI/database/behzad_ai.sqlite3
+SIZE: 45,133,824 bytes
+SHA256 BEFORE: 69e9cf358377b22b11d7c6dbba1690ae7533fda0e41f67e449a7d8b543f3425c
+SHA256 AFTER:  69e9cf358377b22b11d7c6dbba1690ae7533fda0e41f67e449a7d8b543f3425c
+UNCHANGED: True
+SQLITE VERSION: 3.53.2
+SCHEMA VERSION: 0
+JOURNAL MODE: delete
+
+TABLES: 71
+VIEWS: 0
+TRIGGERS: 0
+INDEXES: 67
+EMPTY TABLES: 53
+TOTAL ROWS: 45,541
+
+INTEGRITY CHECK:
+['ok']
+FOREIGN KEY VIOLATIONS: 0
+
+TABLE INVENTORY
+-----------------------------------------------------------------
+
+[analyst_competency_evidence] rows=0 columns=12
+  evidence_id | TEXT | NOT NULL=0 | PK=1
+  competency_ref | TEXT | NOT NULL=1 | PK=0
+  competency_name | TEXT | NOT NULL=1 | PK=0
+  assessment_type | TEXT | NOT NULL=1 | PK=0
+  score | REAL | NOT NULL=1 | PK=0
+  confidence | REAL | NOT NULL=0 | PK=0
+  evidence_text | TEXT | NOT NULL=1 | PK=0
+  source_id | TEXT | NOT NULL=1 | PK=0
+  assessed_at | TEXT | NOT NULL=1 | PK=0
+  assessor | TEXT | NOT NULL=1 | PK=0
+  metadata_json | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: idx_competency_ref_date unique=0 columns=competency_ref,assessed_at
+  INDEX: sqlite_autoindex_analyst_competency_evidence_1 unique=1 columns=evidence_id
+
+[analytical_reports] rows=0 columns=8
+  report_id | TEXT | NOT NULL=0 | PK=1
+  reference_id | TEXT | NOT NULL=1 | PK=0
+  title | TEXT | NOT NULL=1 | PK=0
+  report_version | INTEGER | NOT NULL=1 | PK=0
+  report_json | TEXT | NOT NULL=1 | PK=0
+  provenance_json | TEXT | NOT NULL=1 | PK=0
+  validation_status | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: sqlite_autoindex_analytical_reports_2 unique=1 columns=reference_id,title,report_version
+  INDEX: sqlite_autoindex_analytical_reports_1 unique=1 columns=report_id
+
+[app_metadata] rows=1 columns=3
+  key | TEXT | NOT NULL=0 | PK=1
+  value | TEXT | NOT NULL=1 | PK=0
+  updated_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: sqlite_autoindex_app_metadata_1 unique=1 columns=key
+
+[audit_log] rows=0 columns=5
+  id | INTEGER | NOT NULL=0 | PK=1
+  event_type | TEXT | NOT NULL=1 | PK=0
+  component | TEXT | NOT NULL=1 | PK=0
+  details_json | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: idx_audit_log_created_at unique=0 columns=created_at
+
+[backtest_runs] rows=0 columns=12
+  run_id | TEXT | NOT NULL=0 | PK=1
+  strategy_id | TEXT | NOT NULL=1 | PK=0
+  data_source_id | TEXT | NOT NULL=1 | PK=0
+  data_start | TEXT | NOT NULL=1 | PK=0
+  data_end | TEXT | NOT NULL=1 | PK=0
+  frequency | TEXT | NOT NULL=1 | PK=0
+  adjustment_policy | TEXT | NOT NULL=1 | PK=0
+  fee_bps | REAL | NOT NULL=1 | PK=0
+  slippage_bps | REAL | NOT NULL=1 | PK=0
+  metrics_json | TEXT | NOT NULL=1 | PK=0
+  validation_json | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: idx_backtest_runs_strategy unique=0 columns=strategy_id,created_at
+  INDEX: sqlite_autoindex_backtest_runs_1 unique=1 columns=run_id
+
+[behavioral_evidence] rows=0 columns=10
+  evidence_id | TEXT | NOT NULL=0 | PK=1
+  reference_id | TEXT | NOT NULL=1 | PK=0
+  bias_key | TEXT | NOT NULL=1 | PK=0
+  score | REAL | NOT NULL=0 | PK=0
+  evidence_text | TEXT | NOT NULL=1 | PK=0
+  source_id | TEXT | NOT NULL=1 | PK=0
+  observed_at | TEXT | NOT NULL=1 | PK=0
+  confidence | REAL | NOT NULL=0 | PK=0
+  metadata_json | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: idx_behavioral_evidence_ref_time unique=0 columns=reference_id,observed_at
+  INDEX: sqlite_autoindex_behavioral_evidence_1 unique=1 columns=evidence_id
+
+[canonical_financial_concepts] rows=0 columns=7
+  concept_id | TEXT | NOT NULL=0 | PK=1
+  canonical_name | TEXT | NOT NULL=1 | PK=0
+  statement_type | TEXT | NOT NULL=1 | PK=0
+  definition | TEXT | NOT NULL=1 | PK=0
+  reference | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  updated_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: sqlite_autoindex_canonical_financial_concepts_1 unique=1 columns=concept_id
+
+[codal_extracted_statement_rows] rows=0 columns=10
+  id | INTEGER | NOT NULL=0 | PK=1
+  statement_id | INTEGER | NOT NULL=1 | PK=0
+  row_index | INTEGER | NOT NULL=1 | PK=0
+  item_label | TEXT | NOT NULL=0 | PK=0
+  item_code | TEXT | NOT NULL=0 | PK=0
+  values_json | TEXT | NOT NULL=1 | PK=0
+  source_label_normalized | TEXT | NOT NULL=0 | PK=0
+  canonical_concept_id | TEXT | NOT NULL=0 | PK=0
+  canonical_mapping_status | TEXT | NOT NULL=1 | PK=0
+  canonical_mapping_id | INTEGER | NOT NULL=0 | PK=0
+  FK: statement_id -> codal_extracted_statements.id
+  INDEX: idx_codal_rows_canonical_concept unique=0 columns=canonical_concept_id
+  INDEX: idx_codal_statement_rows_parent unique=0 columns=statement_id
+
+[codal_extracted_statements] rows=0 columns=14
+  id | INTEGER | NOT NULL=0 | PK=1
+  document_id | TEXT | NOT NULL=1 | PK=0
+  source_hash | TEXT | NOT NULL=1 | PK=0
+  company_id | TEXT | NOT NULL=0 | PK=0
+  instrument_id | TEXT | NOT NULL=0 | PK=0
+  statement_type | TEXT | NOT NULL=1 | PK=0
+  table_index | INTEGER | NOT NULL=1 | PK=0
+  table_title | TEXT | NOT NULL=0 | PK=0
+  period_label | TEXT | NOT NULL=0 | PK=0
+  reporting_date | TEXT | NOT NULL=0 | PK=0
+  unit_label | TEXT | NOT NULL=0 | PK=0
+  extraction_status | TEXT | NOT NULL=1 | PK=0
+  raw_table_json | TEXT | NOT NULL=1 | PK=0
+  extracted_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: idx_codal_statement_type unique=0 columns=statement_type
+  INDEX: idx_codal_statement_instrument unique=0 columns=instrument_id
+  INDEX: idx_codal_statement_company unique=0 columns=company_id
+  INDEX: idx_codal_statement_document unique=0 columns=document_id
+  INDEX: sqlite_autoindex_codal_extracted_statements_1 unique=1 columns=document_id,source_hash,table_index
+
+[codal_financial_concept_map] rows=0 columns=10
+  map_id | INTEGER | NOT NULL=0 | PK=1
+  source_label_raw | TEXT | NOT NULL=1 | PK=0
+  source_label_normalized | TEXT | NOT NULL=1 | PK=0
+  concept_id | TEXT | NOT NULL=1 | PK=0
+  source_name | TEXT | NOT NULL=1 | PK=0
+  mapping_status | TEXT | NOT NULL=1 | PK=0
+  evidence_reference | TEXT | NOT NULL=1 | PK=0
+  reviewed_by | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  updated_at | TEXT | NOT NULL=1 | PK=0
+  FK: concept_id -> canonical_financial_concepts.concept_id
+  INDEX: idx_codal_concept_map_concept unique=0 columns=concept_id
+  INDEX: sqlite_autoindex_codal_financial_concept_map_1 unique=1 columns=source_label_normalized
+
+[company_documents] rows=0 columns=14
+  document_id | TEXT | NOT NULL=0 | PK=1
+  instrument_id | TEXT | NOT NULL=0 | PK=0
+  symbol | TEXT | NOT NULL=0 | PK=0
+  document_type | TEXT | NOT NULL=1 | PK=0
+  title | TEXT | NOT NULL=1 | PK=0
+  published_at | TEXT | NOT NULL=0 | PK=0
+  url | TEXT | NOT NULL=0 | PK=0
+  source_id | TEXT | NOT NULL=1 | PK=0
+  fetched_at | TEXT | NOT NULL=1 | PK=0
+  raw_json | TEXT | NOT NULL=1 | PK=0
+  content_hash | TEXT | NOT NULL=1 | PK=0
+  company_id | TEXT | NOT NULL=0 | PK=0
+  identity_resolution_status | TEXT | NOT NULL=1 | PK=0
+  identity_evidence_json | TEXT | NOT NULL=1 | PK=0
+  FK: source_id -> data_sources.source_id
+  FK: instrument_id -> instruments.instrument_id
+  INDEX: idx_company_documents_identity_status unique=0 columns=identity_resolution_status
+  INDEX: idx_company_documents_company_id unique=0 columns=company_id
+  INDEX: idx_documents_symbol_date unique=0 columns=symbol,published_at
+  INDEX: sqlite_autoindex_company_documents_2 unique=1 columns=source_id,content_hash
+  INDEX: sqlite_autoindex_company_documents_1 unique=1 columns=document_id
+
+[company_identity_registry] rows=0 columns=9
+  company_id | TEXT | NOT NULL=0 | PK=1
+  canonical_name | TEXT | NOT NULL=0 | PK=0
+  national_id | TEXT | NOT NULL=0 | PK=0
+  registration_id | TEXT | NOT NULL=0 | PK=0
+  country_code | TEXT | NOT NULL=0 | PK=0
+  identity_status | TEXT | NOT NULL=1 | PK=0
+  evidence_json | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  updated_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: sqlite_autoindex_company_identity_registry_1 unique=1 columns=company_id
+
+[data_contract_audits] rows=0 columns=8
+  audit_id | TEXT | NOT NULL=0 | PK=1
+  source_id | TEXT | NOT NULL=0 | PK=0
+  instrument_id | TEXT | NOT NULL=0 | PK=0
+  observation_type | TEXT | NOT NULL=1 | PK=0
+  payload_hash | TEXT | NOT NULL=0 | PK=0
+  valid | INTEGER | NOT NULL=1 | PK=0
+  issues_json | TEXT | NOT NULL=1 | PK=0
+  audited_at | TEXT | NOT NULL=1 | PK=0
+  FK: instrument_id -> instruments.instrument_id
+  FK: source_id -> data_sources.source_id
+  INDEX: idx_data_contract_audits_instrument unique=0 columns=instrument_id,audited_at
+  INDEX: idx_data_contract_audits_source unique=0 columns=source_id,audited_at
+  INDEX: sqlite_autoindex_data_contract_audits_1 unique=1 columns=audit_id
+
+[data_quality_issues] rows=4372 columns=9
+  issue_id | TEXT | NOT NULL=0 | PK=1
+  source_id | TEXT | NOT NULL=0 | PK=0
+  entity_type | TEXT | NOT NULL=1 | PK=0
+  entity_key | TEXT | NOT NULL=1 | PK=0
+  issue_code | TEXT | NOT NULL=1 | PK=0
+  severity | TEXT | NOT NULL=1 | PK=0
+  details_json | TEXT | NOT NULL=1 | PK=0
+  detected_at | TEXT | NOT NULL=1 | PK=0
+  resolved_at | TEXT | NOT NULL=0 | PK=0
+  DATA_GAP source_id: NULL=4372 EMPTY=0
+  DATA_GAP resolved_at: NULL=4372 EMPTY=0
+  FK: source_id -> data_sources.source_id
+  INDEX: idx_quality_unresolved unique=0 columns=resolved_at,severity
+  INDEX: sqlite_autoindex_data_quality_issues_1 unique=1 columns=issue_id
+
+[data_sources] rows=2 columns=9
+  source_id | TEXT | NOT NULL=0 | PK=1
+  display_name | TEXT | NOT NULL=1 | PK=0
+  source_type | TEXT | NOT NULL=1 | PK=0
+  base_url | TEXT | NOT NULL=1 | PK=0
+  trust_level | TEXT | NOT NULL=1 | PK=0
+  enabled | INTEGER | NOT NULL=1 | PK=0
+  notes | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  updated_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: sqlite_autoindex_data_sources_1 unique=1 columns=source_id
+
+[derivative_contracts] rows=0 columns=11
+  contract_code | TEXT | NOT NULL=0 | PK=1
+  underlying_code | TEXT | NOT NULL=1 | PK=0
+  instrument_type | TEXT | NOT NULL=1 | PK=0
+  option_type | TEXT | NOT NULL=0 | PK=0
+  expiry_date | TEXT | NOT NULL=1 | PK=0
+  strike | REAL | NOT NULL=0 | PK=0
+  multiplier | REAL | NOT NULL=1 | PK=0
+  currency | TEXT | NOT NULL=1 | PK=0
+  source_id | TEXT | NOT NULL=1 | PK=0
+  observed_at | TEXT | NOT NULL=1 | PK=0
+  source_status | TEXT | NOT NULL=1 | PK=0
+  INDEX: sqlite_autoindex_derivative_contracts_1 unique=1 columns=contract_code
+
+[derivative_quotes] rows=0 columns=9
+  id | INTEGER | NOT NULL=0 | PK=1
+  contract_code | TEXT | NOT NULL=1 | PK=0
+  observed_at | TEXT | NOT NULL=1 | PK=0
+  bid | REAL | NOT NULL=0 | PK=0
+  ask | REAL | NOT NULL=0 | PK=0
+  last_price | REAL | NOT NULL=0 | PK=0
+  volume | REAL | NOT NULL=0 | PK=0
+  open_interest | REAL | NOT NULL=0 | PK=0
+  source_id | TEXT | NOT NULL=1 | PK=0
+  FK: contract_code -> derivative_contracts.contract_code
+  INDEX: idx_derivative_quotes_contract_time unique=0 columns=contract_code,observed_at
+  INDEX: sqlite_autoindex_derivative_quotes_1 unique=1 columns=contract_code,observed_at
+
+[event_reactions] rows=0 columns=10
+  reaction_id | TEXT | NOT NULL=0 | PK=1
+  event_id | TEXT | NOT NULL=1 | PK=0
+  instrument_id | TEXT | NOT NULL=1 | PK=0
+  observation_ref | TEXT | NOT NULL=1 | PK=0
+  measured_at | TEXT | NOT NULL=1 | PK=0
+  prior_price | REAL | NOT NULL=1 | PK=0
+  event_price | REAL | NOT NULL=1 | PK=0
+  absolute_change | REAL | NOT NULL=1 | PK=0
+  return_value | REAL | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  FK: event_id -> market_events.event_id
+  INDEX: sqlite_autoindex_event_reactions_1 unique=1 columns=reaction_id
+
+[financial_research_artifacts] rows=0 columns=7
+  artifact_id | TEXT | NOT NULL=0 | PK=1
+  domain | TEXT | NOT NULL=1 | PK=0
+  subject_key | TEXT | NOT NULL=1 | PK=0
+  period | TEXT | NOT NULL=1 | PK=0
+  data_hash | TEXT | NOT NULL=1 | PK=0
+  payload_json | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: idx_financial_artifacts_lookup unique=0 columns=domain,subject_key,created_at
+  INDEX: sqlite_autoindex_financial_research_artifacts_2 unique=1 columns=domain,subject_key,period,data_hash
+  INDEX: sqlite_autoindex_financial_research_artifacts_1 unique=1 columns=artifact_id
+
+[identity_resolution_audit] rows=0 columns=9
+  audit_id | INTEGER | NOT NULL=0 | PK=1
+  entity_type | TEXT | NOT NULL=1 | PK=0
+  supplied_namespace | TEXT | NOT NULL=0 | PK=0
+  supplied_value | TEXT | NOT NULL=0 | PK=0
+  resolution_status | TEXT | NOT NULL=1 | PK=0
+  resolved_id | TEXT | NOT NULL=0 | PK=0
+  candidates_json | TEXT | NOT NULL=1 | PK=0
+  details_json | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+
+[indicator_calculation_runs] rows=0 columns=10
+  run_id | INTEGER | NOT NULL=0 | PK=1
+  instrument_id | TEXT | NOT NULL=0 | PK=0
+  symbol | TEXT | NOT NULL=0 | PK=0
+  reference_id | TEXT | NOT NULL=1 | PK=0
+  calculation_key | TEXT | NOT NULL=1 | PK=0
+  parameters_json | TEXT | NOT NULL=1 | PK=0
+  input_hash | TEXT | NOT NULL=1 | PK=0
+  result_json | TEXT | NOT NULL=1 | PK=0
+  calculated_at | TEXT | NOT NULL=1 | PK=0
+  quality_status | TEXT | NOT NULL=1 | PK=0
+  INDEX: idx_indicator_runs_symbol unique=0 columns=symbol,reference_id,calculated_at
+
+[indicator_definitions] rows=204 columns=8
+  indicator_id | TEXT | NOT NULL=0 | PK=1
+  name | TEXT | NOT NULL=1 | PK=0
+  category | TEXT | NOT NULL=1 | PK=0
+  inputs_json | TEXT | NOT NULL=1 | PK=0
+  parameters_json | TEXT | NOT NULL=1 | PK=0
+  description | TEXT | NOT NULL=1 | PK=0
+  version | TEXT | NOT NULL=1 | PK=0
+  updated_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: sqlite_autoindex_indicator_definitions_1 unique=1 columns=indicator_id
+
+[indicator_value_outputs] rows=0 columns=9
+  output_value_id | TEXT | NOT NULL=0 | PK=1
+  indicator_id | TEXT | NOT NULL=1 | PK=0
+  instrument_id | TEXT | NOT NULL=1 | PK=0
+  timeframe | TEXT | NOT NULL=1 | PK=0
+  output_name | TEXT | NOT NULL=1 | PK=0
+  point_index | INTEGER | NOT NULL=1 | PK=0
+  value | REAL | NOT NULL=1 | PK=0
+  parameters_json | TEXT | NOT NULL=1 | PK=0
+  calculated_at | TEXT | NOT NULL=1 | PK=0
+  FK: instrument_id -> instruments.instrument_id
+  FK: indicator_id -> indicator_definitions.indicator_id
+  INDEX: idx_indicator_outputs_lookup unique=0 columns=instrument_id,indicator_id,timeframe,output_name,point_index
+  INDEX: sqlite_autoindex_indicator_value_outputs_2 unique=1 columns=indicator_id,instrument_id,timeframe,output_name,point_index,parameters_json
+  INDEX: sqlite_autoindex_indicator_value_outputs_1 unique=1 columns=output_value_id
+
+[indicator_values] rows=0 columns=8
+  value_id | TEXT | NOT NULL=0 | PK=1
+  indicator_id | TEXT | NOT NULL=1 | PK=0
+  instrument_id | TEXT | NOT NULL=1 | PK=0
+  timeframe | TEXT | NOT NULL=1 | PK=0
+  point_index | INTEGER | NOT NULL=1 | PK=0
+  value | REAL | NOT NULL=1 | PK=0
+  parameters_json | TEXT | NOT NULL=1 | PK=0
+  calculated_at | TEXT | NOT NULL=1 | PK=0
+  FK: instrument_id -> instruments.instrument_id
+  FK: indicator_id -> indicator_definitions.indicator_id
+  INDEX: idx_indicator_values_lookup unique=0 columns=instrument_id,indicator_id,timeframe,point_index
+  INDEX: sqlite_autoindex_indicator_values_2 unique=1 columns=indicator_id,instrument_id,timeframe,point_index,parameters_json
+  INDEX: sqlite_autoindex_indicator_values_1 unique=1 columns=value_id
+
+[industry_analysis_runs] rows=0 columns=10
+  analysis_id | TEXT | NOT NULL=0 | PK=1
+  subject_entity_id | TEXT | NOT NULL=1 | PK=0
+  analysis_type | TEXT | NOT NULL=1 | PK=0
+  as_of | TEXT | NOT NULL=1 | PK=0
+  input_observation_ids_json | TEXT | NOT NULL=1 | PK=0
+  parameters_json | TEXT | NOT NULL=1 | PK=0
+  result_json | TEXT | NOT NULL=1 | PK=0
+  evidence_json | TEXT | NOT NULL=1 | PK=0
+  result_hash | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: idx_industry_runs_subject_time unique=0 columns=subject_entity_id,as_of
+  INDEX: sqlite_autoindex_industry_analysis_runs_1 unique=1 columns=analysis_id
+
+[industry_company_observations] rows=0 columns=13
+  observation_id | TEXT | NOT NULL=0 | PK=1
+  entity_id | TEXT | NOT NULL=1 | PK=0
+  entity_type | TEXT | NOT NULL=1 | PK=0
+  period | TEXT | NOT NULL=1 | PK=0
+  source_id | TEXT | NOT NULL=1 | PK=0
+  unit | TEXT | NOT NULL=1 | PK=0
+  currency | TEXT | NOT NULL=0 | PK=0
+  frequency | TEXT | NOT NULL=1 | PK=0
+  quality_status | TEXT | NOT NULL=1 | PK=0
+  metrics_json | TEXT | NOT NULL=1 | PK=0
+  evidence_json | TEXT | NOT NULL=1 | PK=0
+  payload_hash | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: idx_industry_observations_source unique=0 columns=source_id,created_at
+  INDEX: idx_industry_observations_entity_period unique=0 columns=entity_id,period
+  INDEX: sqlite_autoindex_industry_company_observations_2 unique=1 columns=entity_id,entity_type,period,source_id,payload_hash
+  INDEX: sqlite_autoindex_industry_company_observations_1 unique=1 columns=observation_id
+
+[ingestion_runs] rows=5 columns=10
+  run_id | TEXT | NOT NULL=0 | PK=1
+  source_id | TEXT | NOT NULL=1 | PK=0
+  task | TEXT | NOT NULL=1 | PK=0
+  started_at | TEXT | NOT NULL=1 | PK=0
+  finished_at | TEXT | NOT NULL=0 | PK=0
+  status | TEXT | NOT NULL=1 | PK=0
+  records_seen | INTEGER | NOT NULL=1 | PK=0
+  records_saved | INTEGER | NOT NULL=1 | PK=0
+  duplicates | INTEGER | NOT NULL=1 | PK=0
+  errors_json | TEXT | NOT NULL=1 | PK=0
+  FK: source_id -> data_sources.source_id
+  INDEX: sqlite_autoindex_ingestion_runs_1 unique=1 columns=run_id
+
+[instrument_company_links] rows=0 columns=8
+  link_id | INTEGER | NOT NULL=0 | PK=1
+  instrument_id | TEXT | NOT NULL=1 | PK=0
+  company_id | TEXT | NOT NULL=1 | PK=0
+  relationship_type | TEXT | NOT NULL=1 | PK=0
+  valid_from | TEXT | NOT NULL=0 | PK=0
+  valid_to | TEXT | NOT NULL=0 | PK=0
+  evidence_json | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  FK: company_id -> company_identity_registry.company_id
+  FK: instrument_id -> instrument_identity_registry.instrument_id
+  INDEX: sqlite_autoindex_instrument_company_links_1 unique=1 columns=instrument_id,company_id,relationship_type,valid_from
+
+[instrument_identity_aliases] rows=8744 columns=6
+  alias_id | INTEGER | NOT NULL=0 | PK=1
+  instrument_id | TEXT | NOT NULL=1 | PK=0
+  namespace | TEXT | NOT NULL=1 | PK=0
+  alias_value | TEXT | NOT NULL=1 | PK=0
+  evidence_json | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  FK: instrument_id -> instrument_identity_registry.instrument_id
+  INDEX: idx_identity_alias_lookup unique=0 columns=namespace,alias_value
+  INDEX: sqlite_autoindex_instrument_identity_aliases_1 unique=1 columns=namespace,alias_value
+
+[instrument_identity_registry] rows=4372 columns=11
+  instrument_id | TEXT | NOT NULL=0 | PK=1
+  instrument_type | TEXT | NOT NULL=0 | PK=0
+  canonical_symbol | TEXT | NOT NULL=0 | PK=0
+  canonical_name | TEXT | NOT NULL=0 | PK=0
+  exchange_code | TEXT | NOT NULL=0 | PK=0
+  country_code | TEXT | NOT NULL=0 | PK=0
+  currency_code | TEXT | NOT NULL=0 | PK=0
+  identity_status | TEXT | NOT NULL=1 | PK=0
+  evidence_json | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  updated_at | TEXT | NOT NULL=1 | PK=0
+  DATA_GAP instrument_type: NULL=4372 EMPTY=0
+  DATA_GAP exchange_code: NULL=4372 EMPTY=0
+  DATA_GAP country_code: NULL=4372 EMPTY=0
+  DATA_GAP currency_code: NULL=4372 EMPTY=0
+  INDEX: sqlite_autoindex_instrument_identity_registry_1 unique=1 columns=instrument_id
+
+[instruments] rows=4655 columns=12
+  instrument_id | TEXT | NOT NULL=0 | PK=1
+  symbol | TEXT | NOT NULL=1 | PK=0
+  name | TEXT | NOT NULL=1 | PK=0
+  isin | TEXT | NOT NULL=0 | PK=0
+  market | TEXT | NOT NULL=0 | PK=0
+  instrument_type | TEXT | NOT NULL=0 | PK=0
+  status | TEXT | NOT NULL=1 | PK=0
+  active | INTEGER | NOT NULL=0 | PK=0
+  source_id | TEXT | NOT NULL=1 | PK=0
+  source_updated_at | TEXT | NOT NULL=0 | PK=0
+  fetched_at | TEXT | NOT NULL=1 | PK=0
+  raw_json | TEXT | NOT NULL=1 | PK=0
+  DATA_GAP name: NULL=0 EMPTY=270
+  DATA_GAP isin: NULL=4655 EMPTY=0
+  DATA_GAP market: NULL=4633 EMPTY=0
+  DATA_GAP instrument_type: NULL=4655 EMPTY=0
+  DATA_GAP active: NULL=4655 EMPTY=None
+  DATA_GAP source_updated_at: NULL=4633 EMPTY=0
+  FK: source_id -> data_sources.source_id
+  INDEX: idx_instruments_active unique=0 columns=active
+  INDEX: idx_instruments_symbol unique=0 columns=symbol
+  INDEX: sqlite_autoindex_instruments_1 unique=1 columns=instrument_id
+
+[macro_observations] rows=0 columns=16
+  observation_id | TEXT | NOT NULL=0 | PK=1
+  series_id | TEXT | NOT NULL=1 | PK=0
+  period_start | TEXT | NOT NULL=1 | PK=0
+  period_end | TEXT | NOT NULL=1 | PK=0
+  value | REAL | NOT NULL=1 | PK=0
+  frequency | TEXT | NOT NULL=1 | PK=0
+  unit | TEXT | NOT NULL=1 | PK=0
+  currency_code | TEXT | NOT NULL=0 | PK=0
+  source_reference | TEXT | NOT NULL=1 | PK=0
+  source_published_at | TEXT | NOT NULL=0 | PK=0
+  retrieved_at | TEXT | NOT NULL=1 | PK=0
+  source_timezone | TEXT | NOT NULL=1 | PK=0
+  revision_label | TEXT | NOT NULL=0 | PK=0
+  raw_payload_json | TEXT | NOT NULL=1 | PK=0
+  data_hash | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  FK: series_id -> macro_series.series_id
+  INDEX: idx_macro_obs_retrieved unique=0 columns=retrieved_at
+  INDEX: idx_macro_obs_series_period unique=0 columns=series_id,period_end
+  INDEX: sqlite_autoindex_macro_observations_2 unique=1 columns=series_id,period_start,period_end,data_hash
+  INDEX: sqlite_autoindex_macro_observations_1 unique=1 columns=observation_id
+
+[macro_release_calendar] rows=0 columns=12
+  release_id | TEXT | NOT NULL=0 | PK=1
+  series_id | TEXT | NOT NULL=0 | PK=0
+  release_code | TEXT | NOT NULL=1 | PK=0
+  release_name | TEXT | NOT NULL=1 | PK=0
+  scheduled_at | TEXT | NOT NULL=1 | PK=0
+  actual_published_at | TEXT | NOT NULL=0 | PK=0
+  retrieved_at | TEXT | NOT NULL=1 | PK=0
+  source_timezone | TEXT | NOT NULL=1 | PK=0
+  status | TEXT | NOT NULL=1 | PK=0
+  source_reference | TEXT | NOT NULL=1 | PK=0
+  raw_payload_json | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  FK: series_id -> macro_series.series_id
+  INDEX: idx_macro_release_series unique=0 columns=series_id,scheduled_at
+  INDEX: idx_macro_release_schedule unique=0 columns=scheduled_at,status
+  INDEX: sqlite_autoindex_macro_release_calendar_1 unique=1 columns=release_id
+
+[macro_series] rows=0 columns=17
+  series_id | TEXT | NOT NULL=0 | PK=1
+  indicator_code | TEXT | NOT NULL=1 | PK=0
+  display_name | TEXT | NOT NULL=1 | PK=0
+  category | TEXT | NOT NULL=1 | PK=0
+  country_code | TEXT | NOT NULL=1 | PK=0
+  frequency | TEXT | NOT NULL=1 | PK=0
+  unit | TEXT | NOT NULL=1 | PK=0
+  currency_code | TEXT | NOT NULL=0 | PK=0
+  seasonal_adjustment | TEXT | NOT NULL=1 | PK=0
+  source_id | TEXT | NOT NULL=0 | PK=0
+  source_name | TEXT | NOT NULL=0 | PK=0
+  source_url | TEXT | NOT NULL=0 | PK=0
+  source_status | TEXT | NOT NULL=1 | PK=0
+  source_timezone | TEXT | NOT NULL=1 | PK=0
+  publication_lag_days | INTEGER | NOT NULL=0 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  updated_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: idx_macro_series_source_status unique=0 columns=source_status
+  INDEX: idx_macro_series_category unique=0 columns=category,country_code
+  INDEX: sqlite_autoindex_macro_series_2 unique=1 columns=indicator_code,country_code,frequency
+  INDEX: sqlite_autoindex_macro_series_1 unique=1 columns=series_id
+
+[macro_transmission_analyses] rows=0 columns=12
+  analysis_id | TEXT | NOT NULL=0 | PK=1
+  shock_series_code | TEXT | NOT NULL=1 | PK=0
+  target_series_code | TEXT | NOT NULL=1 | PK=0
+  capital_flow_series_code | TEXT | NOT NULL=0 | PK=0
+  frequency | TEXT | NOT NULL=1 | PK=0
+  max_lag | INTEGER | NOT NULL=1 | PK=0
+  sample_count | INTEGER | NOT NULL=1 | PK=0
+  method | TEXT | NOT NULL=1 | PK=0
+  result_json | TEXT | NOT NULL=1 | PK=0
+  provenance_json | TEXT | NOT NULL=1 | PK=0
+  causality_claimed | INTEGER | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: idx_macro_transmission_pair unique=0 columns=shock_series_code,target_series_code,created_at
+  INDEX: sqlite_autoindex_macro_transmission_analyses_1 unique=1 columns=analysis_id
+
+[market_data_batches] rows=3 columns=11
+  batch_id | INTEGER | NOT NULL=0 | PK=1
+  source_id | TEXT | NOT NULL=1 | PK=0
+  dataset_type | TEXT | NOT NULL=1 | PK=0
+  started_at | TEXT | NOT NULL=1 | PK=0
+  completed_at | TEXT | NOT NULL=0 | PK=0
+  record_count | INTEGER | NOT NULL=1 | PK=0
+  inserted_count | INTEGER | NOT NULL=1 | PK=0
+  duplicate_count | INTEGER | NOT NULL=1 | PK=0
+  rejected_count | INTEGER | NOT NULL=1 | PK=0
+  status | TEXT | NOT NULL=1 | PK=0
+  metadata_json | TEXT | NOT NULL=1 | PK=0
+
+[market_data_contract_audit_log] rows=0 columns=8
+  audit_id | INTEGER | NOT NULL=0 | PK=1
+  event_type | TEXT | NOT NULL=1 | PK=0
+  source_id | TEXT | NOT NULL=0 | PK=0
+  instrument_id | TEXT | NOT NULL=0 | PK=0
+  record_hash | TEXT | NOT NULL=0 | PK=0
+  status | TEXT | NOT NULL=1 | PK=0
+  details_json | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+
+[market_data_contract_records] rows=0 columns=21
+  record_id | INTEGER | NOT NULL=0 | PK=1
+  record_hash | TEXT | NOT NULL=1 | PK=0
+  source_id | TEXT | NOT NULL=1 | PK=0
+  instrument_id | TEXT | NOT NULL=1 | PK=0
+  observed_at | TEXT | NOT NULL=1 | PK=0
+  interval_code | TEXT | NOT NULL=0 | PK=0
+  open_value | REAL | NOT NULL=0 | PK=0
+  high_value | REAL | NOT NULL=0 | PK=0
+  low_value | REAL | NOT NULL=0 | PK=0
+  close_value | REAL | NOT NULL=0 | PK=0
+  volume_value | REAL | NOT NULL=0 | PK=0
+  value_value | REAL | NOT NULL=0 | PK=0
+  price_unit | TEXT | NOT NULL=0 | PK=0
+  volume_unit | TEXT | NOT NULL=0 | PK=0
+  adjustment_status | TEXT | NOT NULL=0 | PK=0
+  currency | TEXT | NOT NULL=0 | PK=0
+  raw_payload | TEXT | NOT NULL=1 | PK=0
+  normalized_payload | TEXT | NOT NULL=1 | PK=0
+  quality_status | TEXT | NOT NULL=1 | PK=0
+  quality_issues | TEXT | NOT NULL=1 | PK=0
+  received_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: idx_md_contract_source_time unique=0 columns=source_id,observed_at
+  INDEX: idx_md_contract_instrument_time unique=0 columns=instrument_id,observed_at
+  INDEX: sqlite_autoindex_market_data_contract_records_1 unique=1 columns=record_hash
+
+[market_data_quality_issues] rows=11552 columns=10
+  issue_id | INTEGER | NOT NULL=0 | PK=1
+  record_id | INTEGER | NOT NULL=0 | PK=0
+  batch_id | INTEGER | NOT NULL=0 | PK=0
+  instrument_id | TEXT | NOT NULL=0 | PK=0
+  issue_code | TEXT | NOT NULL=1 | PK=0
+  severity | TEXT | NOT NULL=1 | PK=0
+  field_name | TEXT | NOT NULL=0 | PK=0
+  details_json | TEXT | NOT NULL=1 | PK=0
+  detected_at | TEXT | NOT NULL=1 | PK=0
+  resolved_at | TEXT | NOT NULL=0 | PK=0
+  DATA_GAP record_id: NULL=283 EMPTY=None
+  DATA_GAP resolved_at: NULL=7340 EMPTY=0
+
+[market_data_records] rows=11269 columns=15
+  record_id | INTEGER | NOT NULL=0 | PK=1
+  instrument_id | TEXT | NOT NULL=0 | PK=0
+  symbol | TEXT | NOT NULL=0 | PK=0
+  dataset_type | TEXT | NOT NULL=1 | PK=0
+  observation_time | TEXT | NOT NULL=0 | PK=0
+  received_at | TEXT | NOT NULL=1 | PK=0
+  source_id | TEXT | NOT NULL=1 | PK=0
+  source_record_id | TEXT | NOT NULL=0 | PK=0
+  raw_json | TEXT | NOT NULL=1 | PK=0
+  normalized_json | TEXT | NOT NULL=1 | PK=0
+  content_hash | TEXT | NOT NULL=1 | PK=0
+  quality_status | TEXT | NOT NULL=1 | PK=0
+  adjustment_status | TEXT | NOT NULL=0 | PK=0
+  unit_metadata_json | TEXT | NOT NULL=1 | PK=0
+  batch_id | INTEGER | NOT NULL=0 | PK=0
+  DATA_GAP observation_time: NULL=7340 EMPTY=0
+  DATA_GAP adjustment_status: NULL=270 EMPTY=0
+  FK: batch_id -> market_data_batches.batch_id
+  INDEX: idx_market_data_symbol_time unique=0 columns=symbol,observation_time
+  INDEX: idx_market_data_instrument_time unique=0 columns=instrument_id,observation_time
+  INDEX: sqlite_autoindex_market_data_records_1 unique=1 columns=content_hash
+
+[market_data_source_registry] rows=0 columns=11
+  source_id | TEXT | NOT NULL=0 | PK=1
+  source_name | TEXT | NOT NULL=1 | PK=0
+  source_type | TEXT | NOT NULL=0 | PK=0
+  endpoint | TEXT | NOT NULL=0 | PK=0
+  declared_timezone | TEXT | NOT NULL=0 | PK=0
+  declared_price_unit | TEXT | NOT NULL=0 | PK=0
+  declared_volume_unit | TEXT | NOT NULL=0 | PK=0
+  is_active | INTEGER | NOT NULL=0 | PK=0
+  metadata_json | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  updated_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: sqlite_autoindex_market_data_source_registry_1 unique=1 columns=source_id
+
+[market_data_source_status] rows=1 columns=9
+  source_id | TEXT | NOT NULL=0 | PK=1
+  source_name | TEXT | NOT NULL=1 | PK=0
+  source_type | TEXT | NOT NULL=1 | PK=0
+  enabled | INTEGER | NOT NULL=1 | PK=0
+  last_attempt_at | TEXT | NOT NULL=0 | PK=0
+  last_success_at | TEXT | NOT NULL=0 | PK=0
+  last_status | TEXT | NOT NULL=0 | PK=0
+  last_error | TEXT | NOT NULL=0 | PK=0
+  metadata_json | TEXT | NOT NULL=1 | PK=0
+  INDEX: sqlite_autoindex_market_data_source_status_1 unique=1 columns=source_id
+
+[market_events] rows=0 columns=12
+  event_id | TEXT | NOT NULL=0 | PK=1
+  subject_key | TEXT | NOT NULL=1 | PK=0
+  event_type | TEXT | NOT NULL=1 | PK=0
+  event_timestamp | TEXT | NOT NULL=1 | PK=0
+  title | TEXT | NOT NULL=1 | PK=0
+  source | TEXT | NOT NULL=1 | PK=0
+  source_quality | TEXT | NOT NULL=1 | PK=0
+  expected_value | REAL | NOT NULL=0 | PK=0
+  actual_value | REAL | NOT NULL=0 | PK=0
+  payload_json | TEXT | NOT NULL=1 | PK=0
+  payload_hash | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: idx_market_events_subject_time unique=0 columns=subject_key,event_timestamp
+  INDEX: sqlite_autoindex_market_events_1 unique=1 columns=event_id
+
+[market_intelligence_artifacts] rows=0 columns=7
+  artifact_id | TEXT | NOT NULL=0 | PK=1
+  domain | TEXT | NOT NULL=1 | PK=0
+  subject_key | TEXT | NOT NULL=1 | PK=0
+  artifact_type | TEXT | NOT NULL=1 | PK=0
+  data_hash | TEXT | NOT NULL=1 | PK=0
+  payload_json | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: idx_mi_created unique=0 columns=created_at
+  INDEX: idx_mi_domain_subject unique=0 columns=domain,subject_key
+  INDEX: sqlite_autoindex_market_intelligence_artifacts_2 unique=1 columns=domain,subject_key,artifact_type,data_hash
+  INDEX: sqlite_autoindex_market_intelligence_artifacts_1 unique=1 columns=artifact_id
+
+[market_observations] rows=68 columns=9
+  observation_id | TEXT | NOT NULL=0 | PK=1
+  instrument_id | TEXT | NOT NULL=1 | PK=0
+  observation_type | TEXT | NOT NULL=1 | PK=0
+  observed_at | TEXT | NOT NULL=0 | PK=0
+  fetched_at | TEXT | NOT NULL=1 | PK=0
+  source_id | TEXT | NOT NULL=1 | PK=0
+  currency_unit | TEXT | NOT NULL=0 | PK=0
+  payload_json | TEXT | NOT NULL=1 | PK=0
+  payload_hash | TEXT | NOT NULL=1 | PK=0
+  DATA_GAP observed_at: NULL=4 EMPTY=0
+  DATA_GAP currency_unit: NULL=68 EMPTY=0
+  FK: source_id -> data_sources.source_id
+  FK: instrument_id -> instruments.instrument_id
+  INDEX: idx_observations_instrument_time unique=0 columns=instrument_id,observed_at
+  INDEX: sqlite_autoindex_market_observations_2 unique=1 columns=instrument_id,observation_type,source_id,payload_hash
+  INDEX: sqlite_autoindex_market_observations_1 unique=1 columns=observation_id
+
+[market_sentiment_calibrations] rows=0 columns=7
+  calibration_id | TEXT | NOT NULL=0 | PK=1
+  model_name | TEXT | NOT NULL=1 | PK=0
+  sample_count | INTEGER | NOT NULL=1 | PK=0
+  brier_score | REAL | NOT NULL=1 | PK=0
+  ece | REAL | NOT NULL=1 | PK=0
+  metrics_json | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: sqlite_autoindex_market_sentiment_calibrations_1 unique=1 columns=calibration_id
+
+[market_sentiment_entities] rows=0 columns=8
+  mention_id | TEXT | NOT NULL=0 | PK=1
+  item_id | TEXT | NOT NULL=1 | PK=0
+  entity_type | TEXT | NOT NULL=1 | PK=0
+  entity_text | TEXT | NOT NULL=1 | PK=0
+  canonical | TEXT | NOT NULL=1 | PK=0
+  start_offset | INTEGER | NOT NULL=1 | PK=0
+  end_offset | INTEGER | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  FK: item_id -> market_sentiment_items.item_id
+  INDEX: idx_ms_entity_canonical unique=0 columns=canonical,entity_type
+  INDEX: sqlite_autoindex_market_sentiment_entities_1 unique=1 columns=mention_id
+
+[market_sentiment_items] rows=0 columns=13
+  item_id | TEXT | NOT NULL=0 | PK=1
+  source_id | TEXT | NOT NULL=1 | PK=0
+  source_type | TEXT | NOT NULL=1 | PK=0
+  external_id | TEXT | NOT NULL=0 | PK=0
+  title | TEXT | NOT NULL=1 | PK=0
+  body | TEXT | NOT NULL=1 | PK=0
+  url | TEXT | NOT NULL=0 | PK=0
+  published_at | TEXT | NOT NULL=0 | PK=0
+  collected_at | TEXT | NOT NULL=1 | PK=0
+  content_hash | TEXT | NOT NULL=1 | PK=0
+  raw_json | TEXT | NOT NULL=1 | PK=0
+  source_credibility | REAL | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  FK: source_id -> market_sentiment_sources.source_id
+  INDEX: idx_ms_items_collected unique=0 columns=collected_at
+  INDEX: idx_ms_items_published unique=0 columns=published_at
+  INDEX: sqlite_autoindex_market_sentiment_items_2 unique=1 columns=source_id,content_hash
+  INDEX: sqlite_autoindex_market_sentiment_items_1 unique=1 columns=item_id
+
+[market_sentiment_llm_execution_runs] rows=0 columns=11
+  run_id | TEXT | NOT NULL=0 | PK=1
+  provider | TEXT | NOT NULL=1 | PK=0
+  model | TEXT | NOT NULL=1 | PK=0
+  task | TEXT | NOT NULL=1 | PK=0
+  input_hash | TEXT | NOT NULL=1 | PK=0
+  output_hash | TEXT | NOT NULL=0 | PK=0
+  status | TEXT | NOT NULL=1 | PK=0
+  metadata_json | TEXT | NOT NULL=1 | PK=0
+  error_code | TEXT | NOT NULL=0 | PK=0
+  started_at | TEXT | NOT NULL=1 | PK=0
+  finished_at | TEXT | NOT NULL=0 | PK=0
+  INDEX: idx_ms_llm_provider_model unique=0 columns=provider,model
+  INDEX: idx_ms_llm_task_time unique=0 columns=task,started_at
+  INDEX: sqlite_autoindex_market_sentiment_llm_execution_runs_1 unique=1 columns=run_id
+
+[market_sentiment_llm_runs] rows=0 columns=11
+  run_id | TEXT | NOT NULL=0 | PK=1
+  provider | TEXT | NOT NULL=1 | PK=0
+  model | TEXT | NOT NULL=1 | PK=0
+  prompt_version | TEXT | NOT NULL=1 | PK=0
+  request_hash | TEXT | NOT NULL=1 | PK=0
+  response_hash | TEXT | NOT NULL=1 | PK=0
+  sentiment_label | TEXT | NOT NULL=1 | PK=0
+  confidence | REAL | NOT NULL=1 | PK=0
+  result_json | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  data_processing_approved | INTEGER | NOT NULL=1 | PK=0
+  INDEX: idx_market_sentiment_llm_runs_created unique=0 columns=created_at
+  INDEX: sqlite_autoindex_market_sentiment_llm_runs_1 unique=1 columns=run_id
+
+[market_sentiment_observations] rows=0 columns=12
+  observation_id | TEXT | NOT NULL=0 | PK=1
+  item_id | TEXT | NOT NULL=0 | PK=0
+  source_id | TEXT | NOT NULL=0 | PK=0
+  observation_type | TEXT | NOT NULL=0 | PK=0
+  sentiment_score | REAL | NOT NULL=0 | PK=0
+  sentiment_label | TEXT | NOT NULL=0 | PK=0
+  confidence | REAL | NOT NULL=0 | PK=0
+  method | TEXT | NOT NULL=0 | PK=0
+  evidence_json | TEXT | NOT NULL=0 | PK=0
+  payload_hash | TEXT | NOT NULL=0 | PK=0
+  payload_json | TEXT | NOT NULL=0 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  FK: source_id -> market_sentiment_sources.source_id
+  FK: item_id -> market_sentiment_items.item_id
+  INDEX: idx_ms_obs_item unique=0 columns=item_id,created_at
+  INDEX: sqlite_autoindex_market_sentiment_observations_2 unique=1 columns=source_id,observation_type,payload_hash
+  INDEX: sqlite_autoindex_market_sentiment_observations_1 unique=1 columns=observation_id
+
+[market_sentiment_quality_assessments] rows=0 columns=9
+  assessment_id | TEXT | NOT NULL=0 | PK=1
+  source_id | TEXT | NOT NULL=1 | PK=0
+  observation_type | TEXT | NOT NULL=1 | PK=0
+  assessed_at | TEXT | NOT NULL=1 | PK=0
+  status | TEXT | NOT NULL=1 | PK=0
+  accepted | INTEGER | NOT NULL=1 | PK=0
+  missing_fields_json | TEXT | NOT NULL=1 | PK=0
+  errors_json | TEXT | NOT NULL=1 | PK=0
+  payload_hash | TEXT | NOT NULL=1 | PK=0
+  FK: source_id -> market_sentiment_sources.source_id
+  INDEX: idx_ms_quality_status_time unique=0 columns=status,assessed_at
+  INDEX: idx_ms_quality_source_time unique=0 columns=source_id,assessed_at
+  INDEX: sqlite_autoindex_market_sentiment_quality_assessments_1 unique=1 columns=assessment_id
+
+[market_sentiment_source_checks] rows=0 columns=13
+  check_id | TEXT | NOT NULL=0 | PK=1
+  source_id | TEXT | NOT NULL=1 | PK=0
+  checked_at | TEXT | NOT NULL=1 | PK=0
+  status | TEXT | NOT NULL=1 | PK=0
+  http_status | INTEGER | NOT NULL=0 | PK=0
+  latency_ms | INTEGER | NOT NULL=0 | PK=0
+  bytes_received | INTEGER | NOT NULL=0 | PK=0
+  records_seen | INTEGER | NOT NULL=1 | PK=0
+  records_inserted | INTEGER | NOT NULL=1 | PK=0
+  error_code | TEXT | NOT NULL=0 | PK=0
+  error_message | TEXT | NOT NULL=0 | PK=0
+  response_content_type | TEXT | NOT NULL=0 | PK=0
+  response_hash | TEXT | NOT NULL=0 | PK=0
+  FK: source_id -> market_sentiment_sources.source_id
+  INDEX: idx_ms_source_checks_status_time unique=0 columns=status,checked_at
+  INDEX: idx_ms_source_checks_source_time unique=0 columns=source_id,checked_at
+  INDEX: sqlite_autoindex_market_sentiment_source_checks_1 unique=1 columns=check_id
+
+[market_sentiment_sources] rows=1 columns=15
+  source_id | TEXT | NOT NULL=0 | PK=1
+  name | TEXT | NOT NULL=1 | PK=0
+  source_type | TEXT | NOT NULL=1 | PK=0
+  url | TEXT | NOT NULL=0 | PK=0
+  owner | TEXT | NOT NULL=0 | PK=0
+  credibility_score | REAL | NOT NULL=1 | PK=0
+  credibility_json | TEXT | NOT NULL=1 | PK=0
+  enabled | INTEGER | NOT NULL=1 | PK=0
+  limitations_json | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  terms_url | TEXT | NOT NULL=0 | PK=0
+  access_basis | TEXT | NOT NULL=0 | PK=0
+  credential_env | TEXT | NOT NULL=0 | PK=0
+  retention_policy | TEXT | NOT NULL=0 | PK=0
+  last_rights_reviewed_at | TEXT | NOT NULL=0 | PK=0
+  DATA_GAP terms_url: NULL=1 EMPTY=0
+  DATA_GAP access_basis: NULL=1 EMPTY=0
+  DATA_GAP credential_env: NULL=1 EMPTY=0
+  DATA_GAP retention_policy: NULL=1 EMPTY=0
+  DATA_GAP last_rights_reviewed_at: NULL=1 EMPTY=0
+  INDEX: idx_ms_sources_type unique=0 columns=source_type,enabled
+  INDEX: sqlite_autoindex_market_sentiment_sources_1 unique=1 columns=source_id
+
+[microstructure_calculation_runs] rows=0 columns=10
+  run_id | TEXT | NOT NULL=0 | PK=1
+  instrument_id | TEXT | NOT NULL=1 | PK=0
+  calculation_type | TEXT | NOT NULL=1 | PK=0
+  input_snapshot_id | TEXT | NOT NULL=0 | PK=0
+  input_trade_batch_id | TEXT | NOT NULL=0 | PK=0
+  parameters_json | TEXT | NOT NULL=1 | PK=0
+  result_json | TEXT | NOT NULL=1 | PK=0
+  provenance_json | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  result_hash | TEXT | NOT NULL=1 | PK=0
+  FK: input_trade_batch_id -> microstructure_trade_batches.batch_id
+  FK: input_snapshot_id -> microstructure_order_book_snapshots.snapshot_id
+  INDEX: idx_micro_runs_instrument_type_time unique=0 columns=instrument_id,calculation_type,created_at
+  INDEX: sqlite_autoindex_microstructure_calculation_runs_1 unique=1 columns=run_id
+
+[microstructure_order_book_snapshots] rows=0 columns=10
+  snapshot_id | TEXT | NOT NULL=0 | PK=1
+  instrument_id | TEXT | NOT NULL=1 | PK=0
+  source_id | TEXT | NOT NULL=1 | PK=0
+  observed_at | TEXT | NOT NULL=1 | PK=0
+  received_at | TEXT | NOT NULL=1 | PK=0
+  bids_json | TEXT | NOT NULL=1 | PK=0
+  asks_json | TEXT | NOT NULL=1 | PK=0
+  validation_json | TEXT | NOT NULL=1 | PK=0
+  provenance_json | TEXT | NOT NULL=1 | PK=0
+  data_hash | TEXT | NOT NULL=1 | PK=0
+  INDEX: idx_micro_book_instrument_time unique=0 columns=instrument_id,observed_at
+  INDEX: sqlite_autoindex_microstructure_order_book_snapshots_2 unique=1 columns=instrument_id,source_id,observed_at,data_hash
+  INDEX: sqlite_autoindex_microstructure_order_book_snapshots_1 unique=1 columns=snapshot_id
+
+[microstructure_trade_batches] rows=0 columns=9
+  batch_id | TEXT | NOT NULL=0 | PK=1
+  instrument_id | TEXT | NOT NULL=1 | PK=0
+  source_id | TEXT | NOT NULL=1 | PK=0
+  window_start | TEXT | NOT NULL=1 | PK=0
+  window_end | TEXT | NOT NULL=1 | PK=0
+  received_at | TEXT | NOT NULL=1 | PK=0
+  trades_json | TEXT | NOT NULL=1 | PK=0
+  provenance_json | TEXT | NOT NULL=1 | PK=0
+  data_hash | TEXT | NOT NULL=1 | PK=0
+  INDEX: idx_micro_trades_instrument_window unique=0 columns=instrument_id,window_start,window_end
+  INDEX: sqlite_autoindex_microstructure_trade_batches_2 unique=1 columns=instrument_id,source_id,window_start,window_end,data_hash
+  INDEX: sqlite_autoindex_microstructure_trade_batches_1 unique=1 columns=batch_id
+
+[mother_indicator_execution_registry] rows=32 columns=7
+  indicator_name | TEXT | NOT NULL=0 | PK=1
+  implementation_module | TEXT | NOT NULL=1 | PK=0
+  implementation_status | TEXT | NOT NULL=1 | PK=0
+  input_contract | TEXT | NOT NULL=1 | PK=0
+  output_contract | TEXT | NOT NULL=1 | PK=0
+  limitations | TEXT | NOT NULL=1 | PK=0
+  updated_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: sqlite_autoindex_mother_indicator_execution_registry_1 unique=1 columns=indicator_name
+
+[mother_indicator_references] rows=222 columns=11
+  reference_id | TEXT | NOT NULL=0 | PK=1
+  subgroup | TEXT | NOT NULL=1 | PK=0
+  ordinal | INTEGER | NOT NULL=1 | PK=0
+  exact_name | TEXT | NOT NULL=1 | PK=0
+  normalized_name | TEXT | NOT NULL=1 | PK=0
+  implementation_key | TEXT | NOT NULL=0 | PK=0
+  implementation_status | TEXT | NOT NULL=1 | PK=0
+  inputs_json | TEXT | NOT NULL=0 | PK=0
+  parameters_json | TEXT | NOT NULL=0 | PK=0
+  limitations_json | TEXT | NOT NULL=1 | PK=0
+  updated_at | TEXT | NOT NULL=1 | PK=0
+  DATA_GAP implementation_key: NULL=1 EMPTY=0
+  INDEX: idx_mother_indicator_status unique=0 columns=implementation_status
+  INDEX: idx_mother_indicator_name unique=0 columns=normalized_name
+  INDEX: sqlite_autoindex_mother_indicator_references_2 unique=1 columns=subgroup,ordinal
+  INDEX: sqlite_autoindex_mother_indicator_references_1 unique=1 columns=reference_id
+
+[mother_indicator_specs] rows=9 columns=12
+  reference_id | TEXT | NOT NULL=0 | PK=1
+  name | TEXT | NOT NULL=1 | PK=0
+  category | TEXT | NOT NULL=1 | PK=0
+  input_fields_json | TEXT | NOT NULL=1 | PK=0
+  parameters_json | TEXT | NOT NULL=1 | PK=0
+  formula_description | TEXT | NOT NULL=1 | PK=0
+  dependency | TEXT | NOT NULL=0 | PK=0
+  output_description | TEXT | NOT NULL=1 | PK=0
+  limitations | TEXT | NOT NULL=0 | PK=0
+  implementation_key | TEXT | NOT NULL=0 | PK=0
+  implementation_status | TEXT | NOT NULL=1 | PK=0
+  updated_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: sqlite_autoindex_mother_indicator_specs_1 unique=1 columns=reference_id
+
+[paper_trading_fills] rows=0 columns=9
+  fill_id | TEXT | NOT NULL=0 | PK=1
+  strategy_id | TEXT | NOT NULL=1 | PK=0
+  instrument_id | TEXT | NOT NULL=1 | PK=0
+  side | TEXT | NOT NULL=1 | PK=0
+  quantity | REAL | NOT NULL=1 | PK=0
+  price | REAL | NOT NULL=1 | PK=0
+  fee | REAL | NOT NULL=1 | PK=0
+  source_id | TEXT | NOT NULL=1 | PK=0
+  executed_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: sqlite_autoindex_paper_trading_fills_1 unique=1 columns=fill_id
+
+[portfolio_asset_returns] rows=0 columns=7
+  id | INTEGER | NOT NULL=0 | PK=1
+  portfolio_code | TEXT | NOT NULL=1 | PK=0
+  asset_code | TEXT | NOT NULL=1 | PK=0
+  observation_date | TEXT | NOT NULL=1 | PK=0
+  total_return | REAL | NOT NULL=1 | PK=0
+  source_id | TEXT | NOT NULL=0 | PK=0
+  adjusted | INTEGER | NOT NULL=1 | PK=0
+  INDEX: sqlite_autoindex_portfolio_asset_returns_1 unique=1 columns=portfolio_code,asset_code,observation_date
+
+[portfolio_runs] rows=0 columns=10
+  id | INTEGER | NOT NULL=0 | PK=1
+  portfolio_code | TEXT | NOT NULL=1 | PK=0
+  method | TEXT | NOT NULL=1 | PK=0
+  benchmark_code | TEXT | NOT NULL=0 | PK=0
+  input_snapshot_id | TEXT | NOT NULL=0 | PK=0
+  source_status | TEXT | NOT NULL=1 | PK=0
+  parameters_json | TEXT | NOT NULL=1 | PK=0
+  weights_json | TEXT | NOT NULL=1 | PK=0
+  metrics_json | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: idx_portfolio_runs_code_created unique=0 columns=portfolio_code,created_at
+
+[quant_ai_sentiment_artifacts] rows=0 columns=7
+  artifact_id | TEXT | NOT NULL=0 | PK=1
+  domain | TEXT | NOT NULL=1 | PK=0
+  subject_key | TEXT | NOT NULL=1 | PK=0
+  artifact_type | TEXT | NOT NULL=1 | PK=0
+  data_hash | TEXT | NOT NULL=1 | PK=0
+  payload_json | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: idx_qas_subject_created unique=0 columns=domain,subject_key,created_at
+  INDEX: sqlite_autoindex_quant_ai_sentiment_artifacts_2 unique=1 columns=domain,subject_key,artifact_type,data_hash
+  INDEX: sqlite_autoindex_quant_ai_sentiment_artifacts_1 unique=1 columns=artifact_id
+
+[quantitative_model_runs] rows=0 columns=7
+  run_id | INTEGER | NOT NULL=0 | PK=1
+  model_id | TEXT | NOT NULL=1 | PK=0
+  model_name | TEXT | NOT NULL=1 | PK=0
+  input_reference | TEXT | NOT NULL=0 | PK=0
+  result_json | TEXT | NOT NULL=1 | PK=0
+  status | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: idx_quant_model_runs_model_created unique=0 columns=model_id,created_at
+
+[report_schedules] rows=0 columns=8
+  schedule_id | TEXT | NOT NULL=0 | PK=1
+  reference_id | TEXT | NOT NULL=1 | PK=0
+  cadence | TEXT | NOT NULL=1 | PK=0
+  enabled | INTEGER | NOT NULL=1 | PK=0
+  timezone | TEXT | NOT NULL=1 | PK=0
+  next_run_at | TEXT | NOT NULL=0 | PK=0
+  last_run_at | TEXT | NOT NULL=0 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: idx_report_schedule_due unique=0 columns=enabled,next_run_at
+  INDEX: sqlite_autoindex_report_schedules_1 unique=1 columns=schedule_id
+
+[risk_assessments] rows=0 columns=8
+  assessment_id | TEXT | NOT NULL=0 | PK=1
+  subject_id | TEXT | NOT NULL=1 | PK=0
+  risk_type | TEXT | NOT NULL=1 | PK=0
+  as_of | TEXT | NOT NULL=1 | PK=0
+  inputs_json | TEXT | NOT NULL=1 | PK=0
+  result_json | TEXT | NOT NULL=1 | PK=0
+  evidence_refs_json | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: idx_risk_assessments_subject_time unique=0 columns=subject_id,as_of
+  INDEX: sqlite_autoindex_risk_assessments_1 unique=1 columns=assessment_id
+
+[schema_migrations] rows=29 columns=3
+  version | TEXT | NOT NULL=0 | PK=1
+  checksum | TEXT | NOT NULL=1 | PK=0
+  applied_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: sqlite_autoindex_schema_migrations_1 unique=1 columns=version
+
+[source_checkpoints] rows=0 columns=4
+  source_id | TEXT | NOT NULL=1 | PK=1
+  task | TEXT | NOT NULL=1 | PK=2
+  checkpoint | TEXT | NOT NULL=1 | PK=0
+  updated_at | TEXT | NOT NULL=1 | PK=0
+  FK: source_id -> data_sources.source_id
+  INDEX: sqlite_autoindex_source_checkpoints_1 unique=1 columns=source_id,task
+
+[technical_analysis_runs] rows=0 columns=7
+  analysis_id | TEXT | NOT NULL=0 | PK=1
+  instrument_id | TEXT | NOT NULL=1 | PK=0
+  timeframe | TEXT | NOT NULL=1 | PK=0
+  analysis_type | TEXT | NOT NULL=1 | PK=0
+  data_hash | TEXT | NOT NULL=1 | PK=0
+  result_json | TEXT | NOT NULL=1 | PK=0
+  created_at | TEXT | NOT NULL=1 | PK=0
+  FK: instrument_id -> instruments.instrument_id
+  INDEX: idx_technical_analysis_lookup unique=0 columns=instrument_id,timeframe,created_at
+  INDEX: sqlite_autoindex_technical_analysis_runs_2 unique=1 columns=instrument_id,timeframe,analysis_type,data_hash
+  INDEX: sqlite_autoindex_technical_analysis_runs_1 unique=1 columns=analysis_id
+
+[volatility_surface_points] rows=0 columns=8
+  id | INTEGER | NOT NULL=0 | PK=1
+  underlying_code | TEXT | NOT NULL=1 | PK=0
+  expiry_date | TEXT | NOT NULL=1 | PK=0
+  strike | REAL | NOT NULL=1 | PK=0
+  implied_volatility | REAL | NOT NULL=1 | PK=0
+  option_type | TEXT | NOT NULL=1 | PK=0
+  source_id | TEXT | NOT NULL=1 | PK=0
+  observed_at | TEXT | NOT NULL=1 | PK=0
+  INDEX: idx_vol_surface_underlying_expiry unique=0 columns=underlying_code,expiry_date
+  INDEX: sqlite_autoindex_volatility_surface_points_1 unique=1 columns=underlying_code,expiry_date,strike,option_type,observed_at
+
+EMPTY TABLES
+-----------------------------------------------------------------
+analyst_competency_evidence
+analytical_reports
+audit_log
+backtest_runs
+behavioral_evidence
+canonical_financial_concepts
+codal_extracted_statement_rows
+codal_extracted_statements
+codal_financial_concept_map
+company_documents
+company_identity_registry
+data_contract_audits
+derivative_contracts
+derivative_quotes
+event_reactions
+financial_research_artifacts
+identity_resolution_audit
+indicator_calculation_runs
+indicator_value_outputs
+indicator_values
+industry_analysis_runs
+industry_company_observations
+instrument_company_links
+macro_observations
+macro_release_calendar
+macro_series
+macro_transmission_analyses
+market_data_contract_audit_log
+market_data_contract_records
+market_data_source_registry
+market_events
+market_intelligence_artifacts
+market_sentiment_calibrations
+market_sentiment_entities
+market_sentiment_items
+market_sentiment_llm_execution_runs
+market_sentiment_llm_runs
+market_sentiment_observations
+market_sentiment_quality_assessments
+market_sentiment_source_checks
+microstructure_calculation_runs
+microstructure_order_book_snapshots
+microstructure_trade_batches
+paper_trading_fills
+portfolio_asset_returns
+portfolio_runs
+quant_ai_sentiment_artifacts
+quantitative_model_runs
+report_schedules
+risk_assessments
+source_checkpoints
+technical_analysis_runs
+volatility_surface_points
+
+DATABASE OBJECTS
+-----------------------------------------------------------------
+index | idx_audit_log_created_at | table=audit_log
+index | idx_backtest_runs_strategy | table=backtest_runs
+index | idx_behavioral_evidence_ref_time | table=behavioral_evidence
+index | idx_codal_concept_map_concept | table=codal_financial_concept_map
+index | idx_codal_rows_canonical_concept | table=codal_extracted_statement_rows
+index | idx_codal_statement_company | table=codal_extracted_statements
+index | idx_codal_statement_document | table=codal_extracted_statements
+index | idx_codal_statement_instrument | table=codal_extracted_statements
+index | idx_codal_statement_rows_parent | table=codal_extracted_statement_rows
+index | idx_codal_statement_type | table=codal_extracted_statements
+index | idx_company_documents_company_id | table=company_documents
+index | idx_company_documents_identity_status | table=company_documents
+index | idx_competency_ref_date | table=analyst_competency_evidence
+index | idx_data_contract_audits_instrument | table=data_contract_audits
+index | idx_data_contract_audits_source | table=data_contract_audits
+index | idx_derivative_quotes_contract_time | table=derivative_quotes
+index | idx_documents_symbol_date | table=company_documents
+index | idx_financial_artifacts_lookup | table=financial_research_artifacts
+index | idx_identity_alias_lookup | table=instrument_identity_aliases
+index | idx_indicator_outputs_lookup | table=indicator_value_outputs
+index | idx_indicator_runs_symbol | table=indicator_calculation_runs
+index | idx_indicator_values_lookup | table=indicator_values
+index | idx_industry_observations_entity_period | table=industry_company_observations
+index | idx_industry_observations_source | table=industry_company_observations
+index | idx_industry_runs_subject_time | table=industry_analysis_runs
+index | idx_instruments_active | table=instruments
+index | idx_instruments_symbol | table=instruments
+index | idx_macro_obs_retrieved | table=macro_observations
+index | idx_macro_obs_series_period | table=macro_observations
+index | idx_macro_release_schedule | table=macro_release_calendar
+index | idx_macro_release_series | table=macro_release_calendar
+index | idx_macro_series_category | table=macro_series
+index | idx_macro_series_source_status | table=macro_series
+index | idx_macro_transmission_pair | table=macro_transmission_analyses
+index | idx_market_data_instrument_time | table=market_data_records
+index | idx_market_data_symbol_time | table=market_data_records
+index | idx_market_events_subject_time | table=market_events
+index | idx_market_sentiment_llm_runs_created | table=market_sentiment_llm_runs
+index | idx_md_contract_instrument_time | table=market_data_contract_records
+index | idx_md_contract_source_time | table=market_data_contract_records
+index | idx_mi_created | table=market_intelligence_artifacts
+index | idx_mi_domain_subject | table=market_intelligence_artifacts
+index | idx_micro_book_instrument_time | table=microstructure_order_book_snapshots
+index | idx_micro_runs_instrument_type_time | table=microstructure_calculation_runs
+index | idx_micro_trades_instrument_window | table=microstructure_trade_batches
+index | idx_mother_indicator_name | table=mother_indicator_references
+index | idx_mother_indicator_status | table=mother_indicator_references
+index | idx_ms_entity_canonical | table=market_sentiment_entities
+index | idx_ms_items_collected | table=market_sentiment_items
+index | idx_ms_items_published | table=market_sentiment_items
+index | idx_ms_llm_provider_model | table=market_sentiment_llm_execution_runs
+index | idx_ms_llm_task_time | table=market_sentiment_llm_execution_runs
+index | idx_ms_obs_item | table=market_sentiment_observations
+index | idx_ms_quality_source_time | table=market_sentiment_quality_assessments
+index | idx_ms_quality_status_time | table=market_sentiment_quality_assessments
+index | idx_ms_source_checks_source_time | table=market_sentiment_source_checks
+index | idx_ms_source_checks_status_time | table=market_sentiment_source_checks
+index | idx_ms_sources_type | table=market_sentiment_sources
+index | idx_observations_instrument_time | table=market_observations
+index | idx_portfolio_runs_code_created | table=portfolio_runs
+index | idx_qas_subject_created | table=quant_ai_sentiment_artifacts
+index | idx_quality_unresolved | table=data_quality_issues
+index | idx_quant_model_runs_model_created | table=quantitative_model_runs
+index | idx_report_schedule_due | table=report_schedules
+index | idx_risk_assessments_subject_time | table=risk_assessments
+index | idx_technical_analysis_lookup | table=technical_analysis_runs
+index | idx_vol_surface_underlying_expiry | table=volatility_surface_points
+table | analyst_competency_evidence | table=analyst_competency_evidence
+table | analytical_reports | table=analytical_reports
+table | app_metadata | table=app_metadata
+table | audit_log | table=audit_log
+table | backtest_runs | table=backtest_runs
+table | behavioral_evidence | table=behavioral_evidence
+table | canonical_financial_concepts | table=canonical_financial_concepts
+table | codal_extracted_statement_rows | table=codal_extracted_statement_rows
+table | codal_extracted_statements | table=codal_extracted_statements
+table | codal_financial_concept_map | table=codal_financial_concept_map
+table | company_documents | table=company_documents
+table | company_identity_registry | table=company_identity_registry
+table | data_contract_audits | table=data_contract_audits
+table | data_quality_issues | table=data_quality_issues
+table | data_sources | table=data_sources
+table | derivative_contracts | table=derivative_contracts
+table | derivative_quotes | table=derivative_quotes
+table | event_reactions | table=event_reactions
+table | financial_research_artifacts | table=financial_research_artifacts
+table | identity_resolution_audit | table=identity_resolution_audit
+table | indicator_calculation_runs | table=indicator_calculation_runs
+table | indicator_definitions | table=indicator_definitions
+table | indicator_value_outputs | table=indicator_value_outputs
+table | indicator_values | table=indicator_values
+table | industry_analysis_runs | table=industry_analysis_runs
+table | industry_company_observations | table=industry_company_observations
+table | ingestion_runs | table=ingestion_runs
+table | instrument_company_links | table=instrument_company_links
+table | instrument_identity_aliases | table=instrument_identity_aliases
+table | instrument_identity_registry | table=instrument_identity_registry
+table | instruments | table=instruments
+table | macro_observations | table=macro_observations
+table | macro_release_calendar | table=macro_release_calendar
+table | macro_series | table=macro_series
+table | macro_transmission_analyses | table=macro_transmission_analyses
+table | market_data_batches | table=market_data_batches
+table | market_data_contract_audit_log | table=market_data_contract_audit_log
+table | market_data_contract_records | table=market_data_contract_records
+table | market_data_quality_issues | table=market_data_quality_issues
+table | market_data_records | table=market_data_records
+table | market_data_source_registry | table=market_data_source_registry
+table | market_data_source_status | table=market_data_source_status
+table | market_events | table=market_events
+table | market_intelligence_artifacts | table=market_intelligence_artifacts
+table | market_observations | table=market_observations
+table | market_sentiment_calibrations | table=market_sentiment_calibrations
+table | market_sentiment_entities | table=market_sentiment_entities
+table | market_sentiment_items | table=market_sentiment_items
+table | market_sentiment_llm_execution_runs | table=market_sentiment_llm_execution_runs
+table | market_sentiment_llm_runs | table=market_sentiment_llm_runs
+table | market_sentiment_observations | table=market_sentiment_observations
+table | market_sentiment_quality_assessments | table=market_sentiment_quality_assessments
+table | market_sentiment_source_checks | table=market_sentiment_source_checks
+table | market_sentiment_sources | table=market_sentiment_sources
+table | microstructure_calculation_runs | table=microstructure_calculation_runs
+table | microstructure_order_book_snapshots | table=microstructure_order_book_snapshots
+table | microstructure_trade_batches | table=microstructure_trade_batches
+table | mother_indicator_execution_registry | table=mother_indicator_execution_registry
+table | mother_indicator_references | table=mother_indicator_references
+table | mother_indicator_specs | table=mother_indicator_specs
+table | paper_trading_fills | table=paper_trading_fills
+table | portfolio_asset_returns | table=portfolio_asset_returns
+table | portfolio_runs | table=portfolio_runs
+table | quant_ai_sentiment_artifacts | table=quant_ai_sentiment_artifacts
+table | quantitative_model_runs | table=quantitative_model_runs
+table | report_schedules | table=report_schedules
+table | risk_assessments | table=risk_assessments
+table | schema_migrations | table=schema_migrations
+table | source_checkpoints | table=source_checkpoints
+table | technical_analysis_runs | table=technical_analysis_runs
+table | volatility_surface_points | table=volatility_surface_points
+
+ERRORS
+-----------------------------------------------------------------
+[]
+
+JSON REPORT: /storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/DB_AUDITS/DB01_COMPREHENSIVE_20261216T043045Z.json
+TEXT REPORT: /storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/DB_AUDITS/DB01_COMPREHENSIVE_20261216T043045Z.txt
