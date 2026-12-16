@@ -491,6 +491,14 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
         except Exception as exc:
             counts["errors"] += 1
             failures.append({"instrument_id": instrument_id, "error": str(exc)[:500]})
+        if (index + 1) % 100 == 0 or index + 1 == len(targets):
+            print(
+                f"[DB-02] processed={index + 1}/{len(targets)} "
+                f"fetched={counts['fetched']} persisted={counts['persisted']} "
+                f"errors={counts['errors']}",
+                file=sys.stderr,
+                flush=True,
+            )
         if delay_seconds and index + 1 < len(targets):
             time.sleep(delay_seconds)
 
