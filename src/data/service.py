@@ -1744,8 +1744,8 @@ class DataService:
             if "instrument_identity_registry" in names:
                 row = conn.execute("""
                     SELECT COUNT(*) AS total,
-                           SUM(CASE WHEN verified=1 THEN 1 ELSE 0 END) AS verified,
-                           SUM(CASE WHEN verified=0 OR verified IS NULL THEN 1 ELSE 0 END) AS provisional
+                           SUM(CASE WHEN identity_status='verified' THEN 1 ELSE 0 END) AS verified,
+                           SUM(CASE WHEN identity_status IS NULL OR identity_status<>'verified' THEN 1 ELSE 0 END) AS provisional
                     FROM instrument_identity_registry
                 """).fetchone()
                 snapshot["identity"] = {
