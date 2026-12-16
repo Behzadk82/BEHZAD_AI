@@ -23,7 +23,7 @@
 | Python 3.11 | PASS |
 | Python 3.12 | PASS |
 | Python 3.13 | PASS |
-| آخرین مجموعه آزمون تأییدشده | 536 passed، 3 skipped در هر نسخه |
+| آخرین مجموعه آزمون تأییدشده | 548 passed، 3 skipped در هر نسخه |
 | کامپایل src و tests | PASS |
 | ساخت React dashboard | PASS |
 | ساخت Docker image برای API پایدار | PASS |
@@ -46,10 +46,10 @@
 | Foreign-key violations | صفر در گزارش دستگاه |
 | Migration history | 31 migration ثبت‌شده |
 | DB-01 | PARTIALLY_ACCEPTED؛ سلامت فیزیکی PASS، تکمیل عملیاتی هنوز اثبات نشده |
-| DB-02 | IN_PROGRESS؛ تطبیق 4,655 ابزار عملیاتی با 4,372 رکورد رجیستری هویت لازم است |
-| DB-03 | IN_PROGRESS؛ دریافت خام و پوشش منبع باید با شواهد عملیاتی تکمیل شود |
-| DB-04 | IN_PROGRESS؛ داده جاری 11,269 رکورد در snapshot؛ 7,340 زمان مشاهده خالی در snapshot اولیه؛ نیازمند پذیرش عملیاتی تازه |
-| DB-05 | IN_PROGRESS؛ migrationهای 0030/0031، تفکیک last_price و API بازیابی در CI تأیید شده؛ اسکریپت یکپارچه اجرای محلی DB-02/DB-05 افزوده شد؛ اجرای SQLite گوشی و پوشش تاریخی واقعی باز است |
+| DB-02 | IN_PROGRESS؛ reconciliation محلی 4,655 ابزار و رجیستری 4,655 ردیفی اجرا شده؛ migration 0033 در GitHub آزمون شده اما هنوز روی گوشی اعمال نشده؛ هویت‌ها provisional و issuer/company باز است |
+| DB-03 | IN_PROGRESS؛ market-watch و quote مسیر ذخیره canonical در market_data_records دارند؛ sync و اجرای عملیاتی روی SQLite اصلی باز است |
+| DB-04 | IN_PROGRESS؛ نگاشت محافظه‌کارانه quote/market-watch اضافه شده؛ زمان مشاهده و واحد/ارز بدون قرارداد معتبر تأیید نمی‌شوند؛ اجرای محلی نسخه جدید باز است |
+| DB-05 | IN_PROGRESS؛ migrationهای 0030–0032، checkpoint قابل‌ادامه و دریافت قابل retry در GitHub؛ پایلوت گوشی 5 ابزار/3,133 رکورد؛ دانلود کامل تاریخچه هنوز شواهد پایان ندارد |
 
 تطبیق DB-02 اکنون فقط رکوردهای منبع TSETMC را وارد رجیستری می‌کند و منابع دیگر را رد می‌کند. هیچ شناسه شرکت، ISIN، نوع ابزار، واحد قیمت/حجم، تقویم یا زمان مشاهده‌ای بدون سند معتبر ساخته نمی‌شود. فقدان منبع واقعی با AWAITING_SOURCE ثبت می‌شود.
 
@@ -66,3 +66,11 @@
 
 
 اسکریپت عملیاتی یکپارچه: `scripts/db02_db05_operational_sync.py`؛ اجرای پیش‌فرض فقط dry-run است. برای اعمال، ابتدا نسخه محلی را با مخزن همگام کنید و سپس `--apply` را اجرا کنید. این اسکریپت پیش از migration پشتیبان می‌گیرد و تاریخچه را فقط از منبع TSETMC دریافت می‌کند؛ پذیرش منبع واقعی منوط به گزارش اجرای گوشی است.
+
+
+## به‌روزرسانی کد در GitHub — 2026-12-16
+
+- `ef71637c`: ذخیره canonical داده market-watch و quote در جدول مرکزی `market_data_records`؛ payload خام حفظ می‌شود، زمان مشاهده و واحد/ارز حدس زده نمی‌شوند.
+- CI commit فوق: Python 3.11/3.12/3.13 هرکدام 548 passed و 3 skipped؛ dashboard build، API image و smoke test کانتینر PASS.
+- `a5cc72e1`: دریافت DB-05 فقط برای instrumentهای متعلق به source_id مربوط به TSETMC؛ آزمون CI این commit در انتظار نتیجه است.
+- SQLite گوشی هنوز تغییر نکرده و باید پس از تثبیت کد با backup و migration کنترل‌شده همگام شود.

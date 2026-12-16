@@ -15,12 +15,12 @@
 | DB-001 | پایگاه داده واحد SQLite | CODE_VERIFIED؛ پذیرش محلی مستقل لازم است |
 | DB-002 | migration و checksum | CODE_VERIFIED |
 | DB-003 | پشتیبان‌گیری و health check | CODE_VERIFIED؛ restore عملیاتی باید جداگانه اثبات شود |
-| TEST-001 | آزمون‌های CI | PASS؛ Python 3.11/3.12/3.13؛ 546 passed، 3 skipped در هر نسخه |
+| TEST-001 | آزمون‌های CI | PASS؛ Python 3.11/3.12/3.13؛ 548 passed، 3 skipped در هر نسخه |
 | TERMUX-001 | اجرای نهایی روی Termux و SQLite واقعی | AWAITING_DEVICE |
 | DB-01 | پذیرش جامع زیرساخت و حفاظت | PARTIALLY_ACCEPTED |
 | DB-02 | تطبیق هویت 4,655 ابزار | IN_PROGRESS؛ reconciliation محلی PASS؛ migration 0033 و اتصال سرویس به Database مرکزی در GitHub؛ هویت‌ها provisional و لینک issuer/company و راستی‌آزمایی مستقل باز است |
-| DB-03 | دریافت خام، ذخیره، provenance و replay | IN_PROGRESS |
-| DB-04 | داده جاری بازار و صحت‌سنجی | IN_PROGRESS |
+| DB-03 | دریافت خام، ذخیره، provenance و replay | IN_PROGRESS؛ market-watch و quote اکنون مسیر ذخیره canonical در market_data_records دارند؛ اجرای نسخه جدید روی SQLite اصلی در انتظار sync است |
+| DB-04 | داده جاری بازار و صحت‌سنجی | IN_PROGRESS؛ نگاشت محافظه‌کارانه quote/market-watch اضافه شد؛ واحد، ارز و زمان مشاهده عمداً تأییدنشده می‌مانند |
 | DB-05 | تاریخچه بازار | IN_PROGRESS؛ پایلوت 5 ابزار/3,133 رکورد؛ migration 0032 checkpoint پایدار و دریافت قابل‌ادامه برای نمادهای دارای تاریخچه جزئی؛ اجرای کامل روی SQLite اصلی هنوز تأیید نشده است |
 | DB-06 | حقیقی/حقوقی و سهامداران | AWAITING_SOURCE برای بخش‌های فاقد feed معتبر |
 | DB-07 | اسناد کدال | IN_PROGRESS |
@@ -28,7 +28,7 @@
 | DB-09 | رویدادها، شاخص‌ها و مرجع | IN_PROGRESS |
 | DB-10 | اخبار، مشتقات و داده تخصصی | AWAITING_SOURCE برحسب feed |
 | DB-11 | کیفیت و آزمون جامع | IN_PROGRESS |
-| STAGE-08 | AI/ML | IN_PROGRESS؛ 546 آزمون، dashboard/API build و container smoke PASS؛ پذیرش منبع و استقرار واقعی باز |
+| STAGE-08 | AI/ML | IN_PROGRESS؛ 548 آزمون، dashboard/API build و container smoke PASS؛ پذیرش منبع و استقرار واقعی باز |
 | STAGE-13 | مدیریت ریسک | RESERVED_FOR_FINAL_PHASE |
 | CRYPTO-001 | فاز رمزارز مبتنی بر CMC | NOT_STARTED؛ پس از پذیرش بازار ایران |
 
@@ -47,3 +47,11 @@
 - DB-02: migration 0033 مالکیت جداول هویت را به زنجیره migration مرکزی منتقل کرد؛ سرویس هویت از درگاه Database استفاده می‌کند و schema ad hoc نمی‌سازد.
 - GitHub Actions روی Python 3.11/3.12/3.13: در هر نسخه 546 passed و 3 skipped؛ build داشبورد و API، اعتبارسنجی Compose و smoke test کانتینرها PASS.
 - این تغییرات هنوز روی SQLite گوشی اعمال نشده‌اند؛ وضعیت اجرای محلی AWAITING_DEVICE است. داده گوشی دست‌نخورده باقی می‌ماند تا پس از تثبیت کد، همگام‌سازی کنترل‌شده انجام شود.
+
+
+## پیشرفت کد داده جاری — 2026-12-16
+
+- Commit `ef71637c6ce7d3ef2e8b6dc9810761cbc8f23c7a`: ذخیره payload خام و نگاشت canonical داده market-watch و quote در `market_data_records`؛ زمان مشاهده و واحد/ارز بدون شواهد حدس زده نمی‌شوند؛ hash محتوا از درج تکراری جلوگیری می‌کند.
+- آزمون CI این commit: Python 3.11/3.12/3.13 هرکدام 548 passed و 3 skipped؛ build داشبورد و API و smoke test کانتینرها PASS.
+- Commit بعدی `a5cc72e1` دریافت تاریخچه را به ابزارهای متعلق به منبع TSETMC محدود کرد؛ اجرای CI این commit در زمان ثبت این وضعیت در انتظار نتیجه است.
+- تغییرات GitHub هنوز روی SQLite گوشی اجرا نشده‌اند؛ داده محلی دست‌نخورده است.
