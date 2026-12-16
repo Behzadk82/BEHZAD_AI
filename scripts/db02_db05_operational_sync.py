@@ -44,7 +44,7 @@ def main() -> int:
     if not database_path.is_file():
         parser.error(f"Existing central SQLite database not found: {database_path}")
 
-    backup_dir = project_root / "PROJECT_CONTROL" / "backups" / "DB02_DB05_OPERATIONAL_SYNC"
+    backup_dir = project_root / "PROJECT_CONTROL" / "backups" / f"DB02_DB05_OPERATIONAL_SYNC_{utc_stamp()}"
     report_dir = project_root / "PROJECT_CONTROL" / "DB_AUDITS"
     report_dir.mkdir(parents=True, exist_ok=True)
     report_path = report_dir / f"DB02_DB05_OPERATIONAL_SYNC_{utc_stamp()}.json"
@@ -99,7 +99,7 @@ def main() -> int:
         identity = InstrumentIdentityService(database_path)
         report["identity_reconciliation"] = identity.reconcile_from_instruments(
             apply=True,
-            backup_dir=backup_dir,
+            backup_dir=backup_dir / "identity_reconciliation",
             tsetmc_source_ids=("tsetmc_cdn_unofficial",),
         )
 
