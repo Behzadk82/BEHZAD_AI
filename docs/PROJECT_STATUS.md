@@ -77,3 +77,11 @@
 
 
 CI commit `a5cc72e1` با 549 passed و 3 skipped در Python 3.11/3.12/3.13 و PASS کامل API/dashboard/Compose/container smoke تأیید شد. مسیر DB-03/DB-04 و فیلتر منبع DB-05 در GitHub آزمون شده‌اند؛ اعمال آن‌ها روی SQLite گوشی و پذیرش داده زنده هنوز باز است.
+
+
+## DB-06 — توسعه کد در GitHub
+- مسیر ذخیره خام client_type و shareholders به market_observations متصل شد.
+- کلیدهای شناخته‌شده خرید/فروش حقیقی و حقوقی projection نسخه‌دار دارند؛ واحدها و ارز نامشخص باقی می‌مانند.
+- داده سهامداران تا اعتبارسنجی معنای کلیدها raw_only است.
+- پاسخ خالی یا خطای هر feed در source_outcomes ثبت می‌شود و کل عملیات نماد success کاذب نمی‌گیرد.
+- آزمون‌های fixture/regression اضافه شده‌اند؛ این به‌معنای پذیرش داده زنده یا تکمیل DB-06 نیست.
