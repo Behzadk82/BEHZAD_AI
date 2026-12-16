@@ -123,6 +123,27 @@ class InstrumentIdentityReconciliationTests(unittest.TestCase):
         self.assertIsNone(resolved["instrument_id"])
         self.assertEqual(resolved["candidates"], ["INS-B"])
 
+    def test_reconciliation_does_not_erase_provisional_identity_with_blank_source_fields(self):
+        self.identity.register_instrument(
+            "INS-B", instrument_type="common_stock",
+            canonical_symbol="BBB", canonical_name="Company B",
+            identity_status="provisional",
+            evidence={"source": "previous-nonblank-source"},
+        )
+        with self.db.connect() as conn, conn:
+            conn.execute(
+                "UPDATE instruments SET symbol='', name='', instrument_type='' "
+                "WHERE instrument_id='INS-B'"
+            )
+        result = self.identity.reconcile_from_instruments(
+            apply=True, backup_dir=self.backup_dir
+        )
+        self.assertEqual(result["status"], "APPLIED")
+        preserved = self.identity.get_instrument("INS-B")
+        self.assertEqual(preserved["canonical_symbol"], "BBB")
+        self.assertEqual(preserved["canonical_name"], "Company B")
+        self.assertEqual(preserved["instrument_type"], "common_stock")
+
     def test_apply_requires_backup_and_is_idempotent(self):
         with self.assertRaises(IdentityError):
             self.identity.reconcile_from_instruments(apply=True)
