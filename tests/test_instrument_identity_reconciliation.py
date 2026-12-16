@@ -103,6 +103,26 @@ class InstrumentIdentityReconciliationTests(unittest.TestCase):
         self.assertIsNone(resolved["instrument_id"])
         self.assertEqual(resolved["candidates"], ["INS-A", "INS-C"])
 
+    def test_existing_isin_alias_becomes_ambiguous_when_source_is_ambiguous(self):
+        self.identity.add_instrument_alias(
+            "INS-A", "tsetmc_isin", "IR-SHARED",
+            evidence={"source": "prior-verified-mapping"},
+        )
+        resolved = self.identity.resolve_instrument("tsetmc_isin", "IR-SHARED")
+        self.assertEqual(resolved["status"], "ambiguous")
+        self.assertIsNone(resolved["instrument_id"])
+        self.assertEqual(resolved["candidates"], ["INS-A", "INS-C"])
+
+    def test_stale_isin_alias_cannot_override_current_source_identity(self):
+        self.identity.add_instrument_alias(
+            "INS-A", "tsetmc_isin", "IR-UNIQUE-B",
+            evidence={"source": "stale-mapping"},
+        )
+        resolved = self.identity.resolve_instrument("tsetmc_isin", "IR-UNIQUE-B")
+        self.assertEqual(resolved["status"], "unresolved")
+        self.assertIsNone(resolved["instrument_id"])
+        self.assertEqual(resolved["candidates"], ["INS-B"])
+
     def test_apply_requires_backup_and_is_idempotent(self):
         with self.assertRaises(IdentityError):
             self.identity.reconcile_from_instruments(apply=True)

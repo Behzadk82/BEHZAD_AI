@@ -241,24 +241,48 @@ class InstrumentIdentityService:
             """, (namespace, alias_value)).fetchall()
 
             ids = sorted({row["instrument_id"] for row in rows})
-            source_symbol_candidates = []
-            if namespace == "tsetmc_symbol":
+            source_candidates = []
+            source_column = {
+                "tsetmc_symbol": "symbol",
+                "tsetmc_isin": "isin",
+                "tsetmc_ins_code": "instrument_id",
+            }.get(namespace)
+            if source_column:
                 table_exists = conn.execute(
                     "SELECT 1 FROM sqlite_master WHERE type='table' AND name='instruments'"
                 ).fetchone()
                 if table_exists:
-                    source_symbol_candidates = sorted({
-                        row["instrument_id"] for row in conn.execute(
-                            """SELECT instrument_id FROM instruments
-                               WHERE source_id='tsetmc_cdn_unofficial' AND symbol=?""",
-                            (alias_value,),
-                        )
-                    })
-            source_ambiguity = len(source_symbol_candidates) > 1
+                    if source_column == "isin":
+                        source_candidates = sorted({
+                            row["instrument_id"] for row in conn.execute(
+                                """SELECT instrument_id FROM instruments
+                                   WHERE source_id='tsetmc_cdn_unofficial'
+                                     AND upper(trim(isin))=upper(trim(?))""",
+                                (alias_value,),
+                            )
+                        })
+                    else:
+                        source_candidates = sorted({
+                            row["instrument_id"] for row in conn.execute(
+                                f"""SELECT instrument_id FROM instruments
+                                    WHERE source_id='tsetmc_cdn_unofficial'
+                                      AND {source_column}=?""",
+                                (alias_value,),
+                            )
+                        })
+            source_ambiguity = len(source_candidates) > 1
+            source_mismatch = bool(source_candidates) and len(source_candidates) == 1 and (
+                len(ids) == 1 and ids[0] != source_candidates[0]
+            )
             if source_ambiguity:
-                ids = source_symbol_candidates
+                ids = source_candidates
                 result = None
                 status = "ambiguous"
+                resolved_id = None
+            elif source_mismatch:
+                ids = source_candidates
+                result = None
+                status = "unresolved"
                 resolved_id = None
             elif len(ids) == 1:
                 result = dict(rows[0])
@@ -284,6 +308,7 @@ class InstrumentIdentityService:
                 _json(ids), _json({
                     "candidate_count": len(ids),
                     "source_registry_ambiguity": source_ambiguity,
+                    "source_registry_mismatch": source_mismatch,
                 }), _now()
             ))
 
