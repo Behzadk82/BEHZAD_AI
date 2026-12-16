@@ -387,15 +387,31 @@ class DataService:
         symbol = str(pick(row,"lva","lVa","LVA","lVal18AFC","symbol","ticker","Symbol","shortName","shortname","instrumentName", default="")).strip()
         name = str(pick(row,"lvc","lVc","LVC","lVal30","name","companyName","longName", default=symbol)).strip()
         if not code or not symbol: return False, "missing_identity"
-        isin = pick(row,"cIsin","isin","ISIN")
-        market = pick(row,"flowTitle","market","marketName")
-        status = str(pick(row,"status","statusTitle","instrumentState","state", default="unknown"))
+        isin_value = pick(row,"cIsin","isin","ISIN")
+        market_value = pick(row,"flowTitle","market","marketName")
+        instrument_type_value = pick(row,"instrumentType","type")
+        isin = str(isin_value).strip() if isin_value not in (None, "") else None
+        market = str(market_value).strip() if market_value not in (None, "") else None
+        instrument_type = str(instrument_type_value).strip() if instrument_type_value not in (None, "") else None
+        status_value = pick(row,"status","statusTitle","instrumentState","state")
+        status = str(status_value).strip() if status_value not in (None, "") else "unknown"
         active_value = pick(row,"active","isActive","traded")
         active = int(active_value.strip().lower() in {"1", "true", "yes", "y", "active", "on"}) if isinstance(active_value, str) else int(bool(active_value)) if active_value is not None else (0 if any(x in status.lower() for x in ("وقف","متوقف","غیرفعال","suspend","inactive")) else None)
         with closing(self.db.connect()) as c, c:
             c.execute("""INSERT INTO instruments(instrument_id,symbol,name,isin,market,instrument_type,status,active,source_id,source_updated_at,fetched_at,raw_json)
-            VALUES(?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(instrument_id) DO UPDATE SET symbol=excluded.symbol,name=excluded.name,isin=excluded.isin,market=excluded.market,status=excluded.status,active=COALESCE(excluded.active,instruments.active),source_id=excluded.source_id,source_updated_at=excluded.source_updated_at,fetched_at=excluded.fetched_at,raw_json=excluded.raw_json""",
-            (code,symbol,name,isin,market,pick(row,"instrumentType","type"),status,active,source_id,pick(row,"lastDate","updatedAt"),now_iso(),canonical(row)))
+            VALUES(?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(instrument_id) DO UPDATE SET
+            symbol=excluded.symbol,
+            name=excluded.name,
+            isin=COALESCE(excluded.isin,instruments.isin),
+            market=COALESCE(excluded.market,instruments.market),
+            instrument_type=COALESCE(excluded.instrument_type,instruments.instrument_type),
+            status=CASE WHEN lower(trim(excluded.status))='unknown' THEN instruments.status ELSE excluded.status END,
+            active=COALESCE(excluded.active,instruments.active),
+            source_id=excluded.source_id,
+            source_updated_at=COALESCE(excluded.source_updated_at,instruments.source_updated_at),
+            fetched_at=excluded.fetched_at,
+            raw_json=excluded.raw_json""",
+            (code,symbol,name,isin,market,instrument_type,status,active,source_id,pick(row,"lastDate","updatedAt"),now_iso(),canonical(row)))
         return True, code
 
     def _persist_market_watch_observation(self, instrument_id: str, row: dict) -> bool:
