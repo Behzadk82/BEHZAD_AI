@@ -414,6 +414,124 @@ class DataService:
             return cursor.rowcount == 1
 
 
+    def _persist_market_data_records(self, dataset_type: str, records: list[tuple[str, dict]]) -> dict:
+        """Store source-backed quote/market-watch payloads with conservative normalization."""
+        import math
+        if dataset_type not in {"market_watch", "quote"}:
+            raise ValueError("Only market_watch and quote datasets are supported")
+        source_id = TsetmcProvider.SOURCE_ID
+        field_map = {
+            "open_price": ("pf", "priceFirst", "pFirst", "open"),
+            "high_price": ("pmx", "priceMax", "pMax", "high"),
+            "low_price": ("pmn", "priceMin", "pMin", "low"),
+            "close_price": ("pcl", "pClosing", "closingPrice", "close"),
+            "last_price": ("pdv", "pDrCotVal", "last", "lastPrice"),
+            "previous_close": ("py", "priceYesterday", "yClose", "pYesterday"),
+            "volume": ("qtj", "qTotTran5J", "volume"),
+            "value": ("qtc", "qTotCap", "value"),
+            "trade_count": ("ztt", "zTotTran", "tradeCount"),
+        }
+        started = now_iso()
+        inserted = duplicates = rejected = 0
+        with closing(self.db.connect()) as conn, conn:
+            batch = conn.execute(
+                """INSERT INTO market_data_batches
+                   (source_id,dataset_type,started_at,status,metadata_json)
+                   VALUES(?,?,?,'running',?)""",
+                (source_id, dataset_type, started,
+                 canonical({"normalization_version": "tsetmc_quote_alias_v1",
+                            "observation_time_inferred": False, "units_verified": False})),
+            ).lastrowid
+            for index, pair in enumerate(records):
+                try:
+                    instrument_id, raw = pair
+                    if not isinstance(raw, dict):
+                        raise TypeError("source payload is not an object")
+                    instrument = conn.execute(
+                        "SELECT symbol FROM instruments WHERE instrument_id=?", (str(instrument_id),)
+                    ).fetchone()
+                    if instrument is None:
+                        raise ValueError("instrument is not registered")
+                    normalized_values = {}
+                    invalid_fields = []
+                    for field, aliases in field_map.items():
+                        value = pick(raw, *aliases)
+                        if value is None:
+                            normalized_values[field] = None
+                            continue
+                        if isinstance(value, bool):
+                            normalized_values[field] = None
+                            invalid_fields.append(field)
+                            continue
+                        try:
+                            number = float(value)
+                            if not math.isfinite(number) or number < 0:
+                                raise ValueError
+                            normalized_values[field] = int(number) if number.is_integer() else number
+                        except (TypeError, ValueError, OverflowError):
+                            normalized_values[field] = None
+                            invalid_fields.append(field)
+                    recognized = sum(value is not None for value in normalized_values.values())
+                    normalized = {
+                        "instrument_id": str(instrument_id), "dataset_type": dataset_type,
+                        "source_time_raw": pick(raw, "hEven", "time", "timestamp"),
+                        **normalized_values, "price_unit": None, "volume_unit": None,
+                        "currency": None, "adjustment_status": "unknown",
+                        "normalization_version": "tsetmc_quote_alias_v1",
+                        "units_verified": False, "observation_time_inferred": False,
+                    }
+                    quality = "unverified" if recognized and not invalid_fields else "raw_only" if not recognized else "incomplete"
+                    raw_json, normalized_json = canonical(raw), canonical(normalized)
+                    content_hash = digest({"source_id": source_id, "dataset_type": dataset_type,
+                                           "instrument_id": str(instrument_id), "raw": raw})
+                    cursor = conn.execute(
+                        """INSERT OR IGNORE INTO market_data_records
+                           (instrument_id,symbol,dataset_type,observation_time,received_at,
+                            source_id,source_record_id,raw_json,normalized_json,content_hash,
+                            quality_status,adjustment_status,unit_metadata_json,batch_id)
+                           VALUES(?,?,?,NULL,?,?,?,?,?,?,?,?,?,?)""",
+                        (str(instrument_id), instrument["symbol"], dataset_type, now_iso(),
+                         source_id, None, raw_json, normalized_json, content_hash, quality,
+                         "unknown", canonical({"price_unit": None, "volume_unit": None,
+                                                "currency": None, "verified": False}), batch),
+                    )
+                    if cursor.rowcount:
+                        inserted += 1
+                        if invalid_fields or not recognized:
+                            conn.execute(
+                                """INSERT INTO market_data_quality_issues
+                                   (record_id,batch_id,instrument_id,issue_code,severity,
+                                    field_name,details_json,detected_at)
+                                   VALUES(?,?,?,?,'warning',NULL,?,?)""",
+                                (cursor.lastrowid, batch, str(instrument_id),
+                                 "QUOTE_FIELDS_UNAVAILABLE_OR_INVALID",
+                                 canonical({"invalid_fields": invalid_fields,
+                                            "recognized_numeric_fields": recognized}), now_iso()),
+                            )
+                    else:
+                        duplicates += 1
+                except Exception as exc:
+                    rejected += 1
+                    conn.execute(
+                        """INSERT INTO market_data_quality_issues
+                           (record_id,batch_id,instrument_id,issue_code,severity,
+                            field_name,details_json,detected_at)
+                           VALUES(NULL,?,?, 'MARKET_DATA_RECORD_REJECTED','error',NULL,?,?)""",
+                        (batch, str(pair[0]) if isinstance(pair, (tuple,list)) and pair else None,
+                         canonical({"row_index": index, "error_type": type(exc).__name__,
+                                    "error": str(exc)}), now_iso()),
+                    )
+            conn.execute(
+                """UPDATE market_data_batches SET completed_at=?,record_count=?,
+                   inserted_count=?,duplicate_count=?,rejected_count=?,status=? WHERE batch_id=?""",
+                (now_iso(), len(records), inserted, duplicates, rejected,
+                 "partial" if rejected else "completed", batch),
+            )
+        return {"batch_id": batch, "seen": len(records), "inserted": inserted,
+                "duplicates": duplicates, "rejected": rejected,
+                "status": "partial" if rejected else "completed",
+                "units_verified": False, "observation_time_inferred": False}
+
     def _persist_daily_history_records(self, instrument_id: str, rows: list):
         """Persist source-native daily bars without guessing calendar or timezone."""
         import math
@@ -672,6 +790,7 @@ class DataService:
             saved = duplicates = 0
             observations_saved = observations_duplicates = 0
             errors = []
+            market_data_rows = []
             seen_codes = set()
 
             for row in rows:
@@ -703,6 +822,7 @@ class DataService:
 
                 ok, result = self._upsert_instrument(row, source_id)
                 if ok:
+                    market_data_rows.append((code, row))
                     if exists:
                         duplicates += 1
                     else:
@@ -714,12 +834,18 @@ class DataService:
                 else:
                     errors.append(result)
 
+            market_data_persistence = self._persist_market_data_records(
+                "market_watch", market_data_rows
+            ) if market_data_rows else {"seen": 0, "inserted": 0, "duplicates": 0, "rejected": 0, "status": "empty"}
+            if market_data_persistence["rejected"]:
+                errors.append({"type": "market_data_persistence", "rejected": market_data_persistence["rejected"]})
             status = "partial" if errors else "success"
             self._run_finish(
                 rid, status, len(rows), saved, duplicates, errors
             )
             return {
                 "run_id": rid,
+                "market_data_persistence": market_data_persistence,
                 "seen": len(rows),
                 "saved": saved,
                 "duplicates": duplicates,
@@ -780,6 +906,12 @@ class DataService:
                     items = payload if isinstance(payload, list) else [payload]
                     if kind == "daily_history":
                         daily_history_rows = [item for item in items if item is not None]
+                    if kind == "quote" and isinstance(payload, dict):
+                        quote_persistence = self._persist_market_data_records(
+                            "quote", [(str(ins_code), payload)]
+                        )
+                        if quote_persistence["rejected"]:
+                            errors.append({"type": "quote_persistence", "result": quote_persistence})
                     for item in items:
                         if item is None:
                             continue

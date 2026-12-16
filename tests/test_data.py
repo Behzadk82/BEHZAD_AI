@@ -53,6 +53,20 @@ class DataTests(unittest.TestCase):
     def test_market_watch_persists_instrument(self):
         result=self.svc.collect_market_watch(); self.assertEqual(result["saved"],1)
         self.assertEqual(self.db.execute("SELECT symbol FROM instruments")[0]["symbol"],"نمادآزمایی")
+    def test_market_watch_persists_raw_and_conservative_normalization(self):
+        result = self.svc.collect_market_watch()
+        self.assertEqual(result["market_data_persistence"]["inserted"], 1)
+        rows = self.db.execute(
+            "SELECT dataset_type,observation_time,quality_status,normalized_json,unit_metadata_json "
+            "FROM market_data_records WHERE dataset_type='market_watch'"
+        )
+        self.assertEqual(len(rows), 1)
+        self.assertIsNone(rows[0]["observation_time"])
+        self.assertEqual(rows[0]["quality_status"], "raw_only")
+        normalized = json.loads(rows[0]["normalized_json"])
+        self.assertFalse(normalized["units_verified"])
+        self.assertFalse(normalized["observation_time_inferred"])
+
     def test_search_stores_results(self):
         result=self.svc.search_symbols("جستجو"); self.assertEqual(result["saved_to_central_database"],1)
     def test_history_and_duplicate_detection(self):
@@ -60,6 +74,14 @@ class DataTests(unittest.TestCase):
         first=self.svc.collect_symbol_history("1001"); second=self.svc.collect_symbol_history("1001")
         self.assertGreater(first["saved"],0); self.assertGreater(second["duplicates"],0)
         self.assertEqual(first["daily_history"]["inserted"], 1)
+        quote_rows = self.db.execute(
+            "SELECT dataset_type,quality_status,normalized_json FROM market_data_records WHERE dataset_type='quote'"
+        )
+        self.assertEqual(len(quote_rows), 1)
+        quote_normalized = json.loads(quote_rows[0]["normalized_json"])
+        self.assertEqual(quote_normalized["close_price"], 1234)
+        self.assertEqual(quote_normalized["volume"], 100)
+        self.assertFalse(quote_normalized["units_verified"])
         self.assertEqual(second["daily_history"]["duplicates"], 1)
         bars = self.db.execute(
             "SELECT source_date_raw, source_calendar, close_price, last_price, normalized_json, "
