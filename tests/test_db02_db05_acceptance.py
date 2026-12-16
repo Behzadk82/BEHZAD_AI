@@ -4,6 +4,7 @@ from pathlib import Path
 
 from scripts.db02_db05_operational_sync import (
     finish_history_checkpoint,
+    history_data_quality_acceptance,
     history_ingestion_acceptance,
     select_history_candidates,
     start_history_checkpoint,
