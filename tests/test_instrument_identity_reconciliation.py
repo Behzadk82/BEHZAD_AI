@@ -187,5 +187,23 @@ class InstrumentIdentityReconciliationTests(unittest.TestCase):
         self.assertEqual(repeated["planned_tsetmc_aliases"], 0)
 
 
+    def test_identity_coverage_is_read_only_and_exposes_missing_source_fields(self):
+        from scripts.db02_identity_coverage import identity_coverage
+
+        before = self.db.execute(
+            "SELECT COUNT(*) AS n FROM instrument_identity_registry"
+        )[0]["n"]
+        result = identity_coverage(self.db)
+        after = self.db.execute(
+            "SELECT COUNT(*) AS n FROM instrument_identity_registry"
+        )[0]["n"]
+        self.assertEqual(result["target_instruments"], 3)
+        self.assertEqual(result["missing_isin"], 0)
+        self.assertEqual(result["missing_instrument_type"], 3)
+        self.assertEqual(result["registry_rows"], 1)
+        self.assertEqual(result["read_only"], True)
+        self.assertEqual(before, after)
+
+
 if __name__ == "__main__":
     unittest.main()
