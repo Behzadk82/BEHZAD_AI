@@ -294,6 +294,26 @@ class DataTests(unittest.TestCase):
             len(raw["_behzad_ai"]["document_detail"]["attachment_extractions"]), 1
         )
 
+    def test_tsetmc_instrument_state_codes_set_active_flag(self):
+        cases = (("A", "مجاز", 1), ("M", "ممنوع", 0), ("AS", "مجاز-تعلیق", 0))
+        for index, (code, title, expected) in enumerate(cases):
+            instrument_id = "STATE-" + str(index)
+            ok, detail = self.svc._upsert_instrument({
+                "insCode": instrument_id,
+                "lVal18AFC": "نمادوضعیت" + str(index),
+                "lVal30": "شرکت وضعیت",
+                "cEtaval": code,
+                "cEtavalTitle": title,
+                "status": title,
+            }, "tsetmc_cdn_unofficial")
+            self.assertTrue(ok, detail)
+            row = self.db.execute(
+                "SELECT active,status FROM instruments WHERE instrument_id=?",
+                (instrument_id,),
+            )[0]
+            self.assertEqual(row["active"], expected)
+            self.assertEqual(row["status"], title)
+
     def test_unknown_active_state_is_not_falsely_marked_inactive(self):
         self.svc.collect_market_watch()
         row=self.db.execute("SELECT active FROM instruments WHERE instrument_id='1001'")[0]
