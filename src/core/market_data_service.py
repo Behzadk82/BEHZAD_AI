@@ -96,10 +96,19 @@ class MarketDataService:
                     issues.extend(
                         (record_id, *issue[1:]) for issue in record_issues
                     )
-                except sqlite3.IntegrityError:
-                    duplicates+=1
-                    issues.append((None,iid,"DUPLICATE_RECORD","info",None,
-                                   {"content_hash":digest}))
+                except sqlite3.IntegrityError as exc:
+                    existing=c.execute(
+                        "SELECT record_id FROM market_data_records WHERE content_hash=?",
+                        (digest,),
+                    ).fetchone()
+                    if existing:
+                        duplicates+=1
+                        issues.append((None,iid,"DUPLICATE_RECORD","info",None,
+                                       {"content_hash":digest}))
+                    else:
+                        rejected+=1
+                        issues.append((None,iid,"INSERT_CONSTRAINT_VIOLATION","error",None,
+                                       {"content_hash":digest,"error":str(exc)}))
             for rid,iid,code,severity,field,details in issues:
                 c.execute("""INSERT INTO market_data_quality_issues
                 (record_id,batch_id,instrument_id,issue_code,severity,
