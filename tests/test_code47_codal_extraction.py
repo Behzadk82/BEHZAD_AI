@@ -50,6 +50,45 @@ def test_document_extraction_preserves_raw_values():
     assert item["rows"][0]["values"][0]["display_value"] == "۱۰۰۰"
     assert item["rows"][0]["values"][0]["numeric_value"] == 1000.0
 
+def test_reporting_date_is_scalar_and_persistable(tmp_path):
+    html = """
+    <h2>صورت وضعیت مالی</h2>
+    <p>دوره منتهی به ۱۴۰۴/۰۹/۳۰</p>
+    <table><tr><th>شرح</th><th>مبلغ</th></tr>
+    <tr><td>دارایی</td><td>۱۰۰۰</td></tr></table>
+    """
+    result = mod.extract_document(html, "DOC-DATE", {"title": "صورت وضعیت مالی"})
+    assert result["statements"][0]["reporting_date"] == "1404/09/30"
+
+    db = tmp_path / "date.sqlite3"
+    con = sqlite3.connect(db)
+    con.executescript("""
+    CREATE TABLE codal_extracted_statements (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      document_id TEXT NOT NULL, source_hash TEXT NOT NULL,
+      company_id TEXT, instrument_id TEXT, statement_type TEXT NOT NULL,
+      table_index INTEGER NOT NULL, table_title TEXT, period_label TEXT,
+      reporting_date TEXT, unit_label TEXT, extraction_status TEXT NOT NULL,
+      raw_table_json TEXT NOT NULL, extracted_at TEXT NOT NULL,
+      UNIQUE(document_id, source_hash, table_index)
+    );
+    CREATE TABLE codal_extracted_statement_rows (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      statement_id INTEGER NOT NULL, row_index INTEGER NOT NULL,
+      item_label TEXT, item_code TEXT, values_json TEXT NOT NULL,
+      FOREIGN KEY(statement_id) REFERENCES codal_extracted_statements(id)
+    );
+    """)
+    con.close()
+    assert mod.persist_extraction(db, result) == 1
+    con = sqlite3.connect(db)
+    stored = con.execute(
+        "SELECT reporting_date FROM codal_extracted_statements"
+    ).fetchone()[0]
+    con.close()
+    assert stored == "1404/09/30"
+
+
 def test_persistence_in_central_database(tmp_path):
     db = tmp_path / "test.sqlite3"
     con = sqlite3.connect(db)
