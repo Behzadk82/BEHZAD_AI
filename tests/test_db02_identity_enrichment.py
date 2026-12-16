@@ -17,6 +17,8 @@ class FakeIdentityProvider:
             "insCode": instrument_id,
             "lVal18AFC": "نمادآزمایی",
             "lVal30": "شرکت آزمایشی",
+            "lSoc30": "شرکت مادر آزمایشی",
+            "instrumentID": "IR0987654321",
             "instrumentType": "stock",
             "status": "active",
         }
@@ -104,7 +106,17 @@ class DB02IdentityEnrichmentTests(unittest.TestCase):
             "SELECT isin,instrument_type,status FROM instruments WHERE instrument_id='INS-1'"
         )[0]
         self.assertEqual(result["counts"]["persisted"], 1)
-        self.assertEqual(row["isin"], "IR1234567890")
+        self.assertEqual(row["isin"], "IR0987654321")
+        self.assertEqual(result["counts"]["registry_instruments"], 1)
+        self.assertEqual(result["counts"]["company_rows_registered"], 1)
+        self.assertEqual(result["counts"]["company_links_registered"], 1)
+        company = self.db.execute(
+            "SELECT company_id,canonical_name FROM company_identity_registry"
+        )[0]
+        self.assertEqual(company["company_id"], "IR1234567890")
+        self.assertEqual(company["canonical_name"], "شرکت مادر آزمایشی")
+        link = self.db.execute("SELECT company_id FROM instrument_company_links")[0]
+        self.assertEqual(link["company_id"], "IR1234567890")
         self.assertEqual(row["instrument_type"], "stock")
         self.assertEqual(row["status"], "مجاز")
         self.assertEqual(result["counts"]["state_fetched"], 1)
