@@ -396,7 +396,7 @@ class DataService:
         status_value = pick(row,"status","statusTitle","instrumentState","state")
         status = str(status_value).strip() if status_value not in (None, "") else "unknown"
         active_value = pick(row,"active","isActive","traded")
-        active = int(active_value.strip().lower() in {"1", "true", "yes", "y", "active", "on"}) if isinstance(active_value, str) else int(bool(active_value)) if active_value is not None else (0 if any(x in status.lower() for x in ("وقف","متوقف","غیرفعال","suspend","inactive")) else None)
+        active = (int(active_value.strip().lower() in {"1", "true", "yes", "y", "active", "on"}) if active_value.strip() else None) if isinstance(active_value, str) else int(bool(active_value)) if active_value is not None else (0 if any(x in status.lower() for x in ("وقف","متوقف","غیرفعال","suspend","inactive")) else None)
         with closing(self.db.connect()) as c, c:
             c.execute("""INSERT INTO instruments(instrument_id,symbol,name,isin,market,instrument_type,status,active,source_id,source_updated_at,fetched_at,raw_json)
             VALUES(?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(instrument_id) DO UPDATE SET
