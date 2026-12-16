@@ -224,6 +224,36 @@ def collect_history_coverage(db: Database, target_instrument_count: int | None =
         "calendar_or_timezone_inferred": False,
     }
 
+def history_ingestion_acceptance(health_ok: bool, foreign_key_violations: int,
+                                history: dict, checkpoint_coverage: dict,
+                                instrument_count: int) -> bool:
+    """Accept only when every TSETMC instrument has a completed checkpoint.
+
+    A limited run may be successful as an execution, but it is never global
+    history acceptance unless previously completed checkpoints cover the
+    entire source population. This prevents a small sample from being
+    reported as complete market history.
+    """
+    eligible = int(history.get("eligible", 0))
+    attempted = int(history.get("attempted", 0))
+    completed_this_run = int(history.get("completed_instruments", 0))
+    checkpoint_completed = int(checkpoint_coverage.get("completed_instruments", 0))
+    checkpoint_pending = int(checkpoint_coverage.get(
+        "pending_instruments", max(0, instrument_count - checkpoint_completed)
+    ))
+    return bool(
+        health_ok
+        and int(foreign_key_violations) == 0
+        and attempted == eligible
+        and completed_this_run == eligible
+        and not history.get("errors")
+        and int(history.get("rejected", 0)) == 0
+        and int(history.get("incomplete", 0)) == 0
+        and checkpoint_completed == int(instrument_count)
+        and checkpoint_pending == 0
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project-root", type=Path, default=None)
@@ -454,14 +484,13 @@ def main() -> int:
         report["history_checkpoint_coverage"] = history_checkpoint_coverage(db, fetch_profile)
         report["acceptance"] = (
             "PASS_CODE_AND_LOCAL_DB_CHECKS"
-            if health.get("ok")
-            and not fk_violations
-            and report["history"]["attempted"] == report["history"]["eligible"]
-            and report["history"]["completed_instruments"] == report["history"]["eligible"]
-            and not report["history"]["errors"]
-            and report["history"]["rejected"] == 0
-            and report["history"]["incomplete"] == 0
-            and report["history_checkpoint_coverage"]["completed_instruments"] == instrument_count
+            if history_ingestion_acceptance(
+                health_ok=bool(health.get("ok")),
+                foreign_key_violations=len(fk_violations),
+                history=report["history"],
+                checkpoint_coverage=report["history_checkpoint_coverage"],
+                instrument_count=instrument_count,
+            )
             else "PARTIAL_REQUIRES_REMEDIATION"
         )
 
