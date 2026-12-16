@@ -167,6 +167,41 @@ class DataTests(unittest.TestCase):
         )[0]
         self.assertEqual(batch["status"], "partial")
 
+    def test_client_type_and_shareholders_are_persisted_with_raw_provenance(self):
+        self.svc.collect_market_watch()
+        result = self.svc.collect_symbol_history("1001")
+        self.assertEqual(result["status"], "success")
+        self.assertEqual(result["participant_persistence"]["client_type"]["saved"], 1)
+        self.assertEqual(result["participant_persistence"]["shareholders"]["saved"], 1)
+        rows = self.db.execute(
+            "SELECT observation_type,payload_json FROM market_observations "
+            "WHERE observation_type IN ('client_type','shareholders') "
+            "ORDER BY observation_type"
+        )
+        self.assertEqual(len(rows), 2)
+        by_type = {row["observation_type"]: json.loads(row["payload_json"]) for row in rows}
+        client = by_type["client_type"]
+        self.assertEqual(client["raw"]["buy_I_Volume"], 10)
+        self.assertEqual(client["normalized"]["buy_individual_volume"], 10)
+        self.assertEqual(client["normalized"]["buy_legal_volume"], 20)
+        self.assertFalse(client["normalized"]["units_verified"])
+        shareholder = by_type["shareholders"]
+        self.assertEqual(shareholder["raw"]["shareholder"], "مالک نمونه")
+        self.assertEqual(shareholder["normalized"]["quality_status"], "raw_only")
+
+    def test_empty_participant_feeds_are_not_reported_as_success(self):
+        self.svc.collect_market_watch()
+        self.svc.tsetmc.client_type = lambda _code: {}
+        self.svc.tsetmc.shareholders = lambda _code: []
+        result = self.svc.collect_symbol_history("1001")
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual(result["source_outcomes"]["client_type"], "empty_source_response")
+        self.assertEqual(result["source_outcomes"]["shareholders"], "empty_source_response")
+        self.assertTrue(any(
+            item.get("status") == "empty_source_response"
+            for item in result["errors"]
+        ))
+
     def test_unknown_active_state_is_not_falsely_marked_inactive(self):
         self.svc.collect_market_watch()
         row=self.db.execute("SELECT active FROM instruments WHERE instrument_id='1001'")[0]
