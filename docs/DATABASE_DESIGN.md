@@ -32,3 +32,6 @@ BEHZAD_AI فقط یک پایگاه داده عملیاتی مرکزی دارد: 
 - `market_history_records`: تاریخچه روزانه ساخت‌یافته با OHLCV، حجم، ارزش، تعداد معاملات، payload خام، payload نرمال‌شده و hash تکرارناپذیری.
 
 تاریخ TSETMC در `source_date_raw` بدون تبدیل تقویم نگهداری می‌شود؛ `source_calendar` تا زمان اثبات مستقل NULL می‌ماند. `observation_time` نیز از تاریخ روزانه یا منطقه زمانی حدس زده نمی‌شود. رکورد ناقص حفظ می‌شود اما با `quality_status=incomplete` علامت می‌خورد. درج مجدد همان payload idempotent است.
+
+
+Migration 0031 adds `last_price` separately from `close_price`: TSETMC `last`/`pDrCotVal` populate the last-traded-price field, while `pClosing` remains the closing-price field. `DataService.get_daily_history()` retrieves stored bars with optional source-native date bounds; it does not convert the source calendar.
