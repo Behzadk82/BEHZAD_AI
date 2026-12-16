@@ -29,6 +29,26 @@ class DatabaseTests(unittest.TestCase):
         self.assertEqual(self.db.initialize(MIGRATIONS), [])
         self.assertEqual(self.db.health_check()["migration_count"], len(list(MIGRATIONS.glob("*.sql"))))
 
+    def test_failed_migration_rolls_back_schema_and_history(self):
+        migration_dir = Path(self.temp.name) / "migrations"
+        migration_dir.mkdir()
+        (migration_dir / "0001_broken.sql").write_text(
+            "CREATE TABLE should_rollback (id INTEGER PRIMARY KEY);\\n"
+            "THIS IS NOT VALID SQL;\\n",
+            encoding="utf-8",
+        )
+        with self.assertRaises(DatabaseError):
+            self.db.initialize(migration_dir)
+
+        tables = {row["name"] for row in self.db.execute(
+            "SELECT name FROM sqlite_master WHERE type='table'"
+        )}
+        self.assertNotIn("should_rollback", tables)
+        self.assertEqual(
+            self.db.execute("SELECT COUNT(*) AS n FROM schema_migrations")[0]["n"],
+            0,
+        )
+
     def test_core_tables_exist(self):
         self.db.initialize(MIGRATIONS)
         names = {row["name"] for row in self.db.execute(
