@@ -71,11 +71,44 @@ def extract_pdf(content: bytes):
         return {"status": "parse_failed", "format": "pdf",
                 "error_type": type(exc).__name__, "text": None}
 
+def extract_xls(content: bytes, max_sheets: int = 100, max_rows: int = 200000):
+    """Extract legacy XLS workbooks when optional xlrd is installed."""
+    if not isinstance(content, (bytes, bytearray)) or not bytes(content).startswith(
+        b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
+    ):
+        raise ValueError("Input is not an XLS compound document")
+    try:
+        import xlrd
+    except ImportError:
+        return {"status": "awaiting_dependency", "format": "xls",
+                "dependency": "xlrd", "sheets": None}
+    workbook = xlrd.open_workbook(file_contents=bytes(content), on_demand=True)
+    try:
+        sheets, total_rows = [], 0
+        for sheet in workbook.sheets()[:max_sheets]:
+            rows = []
+            for row_index in range(sheet.nrows):
+                rows.append([
+                    sheet.cell_value(row_index, col_index)
+                    for col_index in range(sheet.ncols)
+                ])
+                total_rows += 1
+                if total_rows > max_rows:
+                    raise ValueError("XLS row limit exceeded")
+            sheets.append({"name": sheet.name, "rows": rows})
+        return {
+            "status": "extracted" if sheets else "empty_workbook",
+            "format": "xls", "sheets": sheets,
+            "sheet_count": len(sheets), "row_count": total_rows,
+            "unit_conversion": False, "canonical_mapping": False,
+        }
+    finally:
+        workbook.release_resources()
+
+
 def extract_attachment(attachment: dict):
     kind = attachment.get("kind")
     if kind == "xlsx": return extract_xlsx(attachment.get("content", b""))
     if kind == "pdf": return extract_pdf(attachment.get("content", b""))
-    if kind == "xls":
-        return {"status": "awaiting_dependency", "format": "xls",
-                "dependency": "xlrd", "text": None}
+    if kind == "xls": return extract_xls(attachment.get("content", b""))
     return {"status": "unsupported_format", "format": kind}
