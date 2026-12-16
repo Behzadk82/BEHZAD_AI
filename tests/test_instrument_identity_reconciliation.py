@@ -113,6 +113,17 @@ class InstrumentIdentityReconciliationTests(unittest.TestCase):
         self.assertIsNone(resolved["instrument_id"])
         self.assertEqual(resolved["candidates"], ["INS-A", "INS-C"])
 
+    def test_company_cisin_alias_cannot_resolve_as_instrument_isin(self):
+        self.identity.add_instrument_alias(
+            "INS-A", "tsetmc_isin", "IR-COMPANY-ONLY",
+            evidence={"source_field": "cIsin"},
+        )
+        resolved = self.identity.resolve_instrument(
+            "tsetmc_isin", "IR-COMPANY-ONLY"
+        )
+        self.assertEqual(resolved["status"], "unresolved")
+        self.assertIsNone(resolved["instrument_id"])
+
     def test_stale_isin_alias_cannot_override_current_source_identity(self):
         self.identity.add_instrument_alias(
             "INS-A", "tsetmc_isin", "IR-UNIQUE-B",
