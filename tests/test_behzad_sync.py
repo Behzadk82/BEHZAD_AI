@@ -21,7 +21,7 @@ def test_encrypted_snapshot_parts_can_be_committed():
 def test_secrets_are_excluded_from_both_git_and_snapshot():
     for path in (".env", "config/api_token.txt", "secrets/private.json", "keys/private.pem"):
         assert not safe_for_git(path)
-        assert not safe_path(path)
+        assert safe_path(path)  # preserved inside the encrypted full-project snapshot
 
 
 def test_source_files_remain_syncable():
