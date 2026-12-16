@@ -1,0 +1,19 @@
+{
+  "package": "PACKAGE_08_05",
+  "stage": "08",
+  "component_id": "AI08-14-003",
+  "component": "Plotly",
+  "distribution": "plotly",
+  "version": "6.5.0",
+  "python": "3.13.13",
+  "architecture": "aarch64",
+  "environment": "/data/data/com.termux/files/home/.behzad_ai/venvs/stage08_package03",
+  "status": "INSTALLED_AND_SMOKE_TESTED",
+  "checks": [
+    "plotly_import",
+    "plotly_scatter_figure_serialization"
+  ],
+  "database_changed": false,
+  "global_python_changed": false,
+  "installation_scope": "stage08_virtual_environment"
+}
