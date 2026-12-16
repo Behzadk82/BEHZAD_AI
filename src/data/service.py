@@ -1265,28 +1265,30 @@ class DataService:
                     continue
 
                 try:
-                    fetched = self.codal.fetch_document_html(
-                        urljoin("https://www.codal.ir/", str(url))
+                    from src.data.service import fetch_codal_document_detail
+
+                    detail = fetch_codal_document_detail(
+                        self.codal,
+                        urljoin("https://www.codal.ir/", str(url)),
                     )
-
+                    fetched = detail["raw_record"]
                     meta = ai.get("metadata", {})
-                    code = pick(meta, "letter_code", "company_code")
-
+                    # TracingNo/letter_code is the preferred stable disclosure ID.
+                    # CompanyCode alone identifies an issuer, not an individual letter.
+                    letter_code = pick(meta, "letter_code")
                     document_id = str(
-                        code or hashlib.sha256(
-                            str(url).encode("utf-8")
+                        letter_code or hashlib.sha256(
+                            str(detail["url"]).encode("utf-8")
                         ).hexdigest()
                     )
 
                     instrument_id = meta.get("instrument_id")
-
                     if instrument_id is not None:
-                        with closing(self.db.connect()) as c:
-                            known = c.execute(
+                        with closing(self.db.connect()) as db_conn:
+                            known = db_conn.execute(
                                 "SELECT 1 FROM instruments WHERE instrument_id=?",
                                 (str(instrument_id),),
                             ).fetchone()
-
                         if not known:
                             instrument_id = None
 
@@ -1298,15 +1300,54 @@ class DataService:
                             "company_id": ("CODAL:" + str(meta.get("company_code"))) if meta.get("company_code") else None,
                             "instrument_id": instrument_id,
                             "title": row.get("title"),
-                            "source_url": fetched.get("url"),
-                            "source_encoding": fetched.get("encoding"),
+                            "source_url": detail["url"],
+                            "source_encoding": fetched.get("fetch_metadata", {}).get("encoding"),
                         },
                     )
+
+                    # Attach the fetched HTML, attachment hashes, extraction outcomes,
+                    # and errors to the already stored source document. The raw source
+                    # document remains the authority; no financial units are inferred.
+                    enriched_document = dict(row)
+                    enriched_document["_behzad_ai"] = {
+                        **ai,
+                        "document_detail": {
+                            "url": detail["url"],
+                            "fetch_metadata": detail["fetch_metadata"],
+                            "financial_tables": detail["financial_tables"],
+                            "financial_metadata": detail["financial_metadata"],
+                            "attachment_links": detail["links"],
+                            "attachment_extractions": detail["attachment_extractions"],
+                            "attachment_errors": detail["attachment_errors"],
+                            "raw_html_preserved": True,
+                        },
+                    }
+                    document_hash = digest(row)
+                    with closing(self.db.connect()) as db_conn, db_conn:
+                        stored_document = db_conn.execute(
+                            "SELECT document_id FROM company_documents "
+                            "WHERE source_id=? AND content_hash=?",
+                            (sid, document_hash),
+                        ).fetchone()
+                        if stored_document:
+                            db_conn.execute(
+                                "UPDATE company_documents SET raw_json=? WHERE document_id=?",
+                                (canonical(enriched_document), stored_document["document_id"]),
+                            )
+
+                    if detail["attachment_errors"]:
+                        extraction_errors.extend({
+                            "document": row.get("title"),
+                            "attachment_error": item,
+                        } for item in detail["attachment_errors"])
 
                     extraction_results.append({
                         "document_id": document_id,
                         "table_count": extracted["table_count"],
                         "source_hash": extracted["source_hash"],
+                        "attachment_count": detail["attachment_count"],
+                        "attachment_extractions": len(detail["attachment_extractions"]),
+                        "attachment_errors": len(detail["attachment_errors"]),
                     })
 
                 except Exception as exc:
