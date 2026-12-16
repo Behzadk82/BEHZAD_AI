@@ -89,9 +89,9 @@ def test_termux_identity_generation_uses_openssh_not_age_keygen(monkeypatch, tmp
         if args[0] == "ssh-keygen" and "-t" in args:
             key_path = Path(args[args.index("-f") + 1])
             key_path.write_text("OPENSSH PRIVATE KEY TEST", encoding="utf-8")
-            Path(str(key_path) + ".pub").write_text(public + " behzad-ai-sync\\n", encoding="utf-8")
+            Path(str(key_path) + ".pub").write_text(public + " behzad-ai-sync\n", encoding="utf-8")
         elif args[0] == "ssh-keygen" and "-y" in args:
-            return type("Result", (), {"stdout": public + " behzad-ai-sync\\n"})()
+            return type("Result", (), {"stdout": public + " behzad-ai-sync\n"})()
         return type("Result", (), {"stdout": ""})()
 
     monkeypatch.setattr(behzad_sync, "run", fake_run)
