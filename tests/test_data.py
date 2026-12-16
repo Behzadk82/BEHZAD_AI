@@ -378,6 +378,14 @@ class DataTests(unittest.TestCase):
             records_inserted=1, source_dates=["14050101"],
         )
         self.assertNotIn("1001", select_history_candidates(self.db))
+        start_history_checkpoint(self.db, "1001")
+        checkpoint = self.db.execute(
+            "SELECT status,completed_at FROM market_history_ingestion_state "
+            "WHERE instrument_id='1001' AND source_id='tsetmc_cdn_unofficial'"
+        )[0]
+        self.assertEqual(checkpoint["status"], "in_progress")
+        self.assertIsNone(checkpoint["completed_at"])
+        self.assertIn("1001", select_history_candidates(self.db))
 
     def test_database_quality_snapshot_is_read_only_and_reports_real_coverage(self):
         self.svc.collect_market_watch()
