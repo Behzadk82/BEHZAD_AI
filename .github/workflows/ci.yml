@@ -49,6 +49,19 @@ jobs:
         run: docker build --file frontend/Dockerfile --tag behzad-ai-stage08-dashboard:ci .
       - name: Validate Compose deployment definition
         run: docker compose --file deployment/docker-compose.ml.yml config --quiet
+      - name: Smoke test persistent API and dashboard containers
+        env:
+          BEHZAD_AI_DATABASE_DIR: ${{ github.workspace }}/.ci-data
+          BEHZAD_AI_MODELS_DIR: ${{ github.workspace }}/.ci-models
+        run: |
+          mkdir -p .ci-data .ci-models
+          python -c "from src.core.database import Database; Database('.ci-data/behzad_ai.sqlite3').initialize('database/schema')"
+          trap 'docker compose --file deployment/docker-compose.ml.yml down --volumes' EXIT
+          docker compose --file deployment/docker-compose.ml.yml up -d --build
+          curl --fail --retry 20 --retry-connrefused --retry-delay 2 http://127.0.0.1:8000/health
+          curl --fail --retry 20 --retry-connrefused --retry-delay 2 http://127.0.0.1:8000/models
+          curl --fail --retry 20 --retry-connrefused --retry-delay 2 http://127.0.0.1:8080/
+          curl --fail http://127.0.0.1:8080/models
 
   frontend-build:
     name: Stage 08 dashboard build

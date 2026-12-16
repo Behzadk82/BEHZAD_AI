@@ -10,8 +10,8 @@ services:
       BEHZAD_AI_DB_PATH: /data/behzad_ai.sqlite3
       BEHZAD_AI_BUSY_TIMEOUT_MS: "30000"
     volumes:
-      - ../database:/data:rw
-      - ../models:/app/models:rw
+      - ${BEHZAD_AI_DATABASE_DIR:-../database}:/data:rw
+      - ${BEHZAD_AI_MODELS_DIR:-../models}:/app/models:rw
     init: true
     restart: unless-stopped
     security_opt:
