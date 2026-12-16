@@ -60,6 +60,12 @@ def main() -> int:
 
     db = Database(database_path, settings.busy_timeout_ms)
     service = DataService(db=db)
+    if args.apply and not callable(getattr(service, "_persist_daily_history_records", None)):
+        parser.error(
+            "Local DataService is missing _persist_daily_history_records; "
+            "sync src/data/service.py from origin/main before applying. "
+            "No backup, migration, or database write has been performed by this preflight."
+        )
     report = {
         "package": "DB-02+DB-05_OPERATIONAL_SYNC",
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
