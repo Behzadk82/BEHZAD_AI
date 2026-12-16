@@ -85,12 +85,12 @@ def test_age_identity_generation_uses_output_file(monkeypatch, tmp_path):
     calls = []
     def fake_run(args, **kwargs):
         calls.append(args)
-        if args[0] == "age-keygen":
+        if args[0] == "age-keygen" and "-o" in args:
             Path(args[args.index("-o") + 1]).write_text(
                 "# created: test\\n# public key: age1examplepublicrecipient\\nAGE-SECRET-KEY-EXAMPLE\\n",
                 encoding="utf-8",
             )
-        return type("Result", (), {"stdout": ""})()
+        return type("Result", (), {"stdout": "age1examplepublicrecipient\\n" if "-y" in args else ""})()
     monkeypatch.setattr(behzad_sync, "run", fake_run)
     monkeypatch.setattr(behzad_sync, "git", lambda *args, **kwargs: None)
 
