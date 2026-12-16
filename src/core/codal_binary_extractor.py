@@ -65,6 +65,10 @@ def extract_pdf(content: bytes, document_id: str, metadata: dict | None = None) 
     """Extract selectable text from PDF pages using pypdf; scanned PDFs need OCR."""
     metadata = dict(metadata or {})
     digest = hashlib.sha256(content).hexdigest()
+    # Validate the file signature before checking optional parser dependencies.
+    # Invalid input is a parse error even on minimal installations without pypdf.
+    if not content.startswith(b"%PDF-"):
+        return _result(document_id, digest, [], "parse_error", "InvalidPDFHeader")
     try:
         from pypdf import PdfReader
     except ImportError:
