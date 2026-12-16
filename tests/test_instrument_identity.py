@@ -93,6 +93,11 @@ class InstrumentIdentityTests(unittest.TestCase):
             identity_status="verified", evidence={"source": "official"},
         )
         self.service.register_company("CO-VERIFIED")
+        self.service.register_company(
+            "CO-VERIFIED", canonical_name="Unverified overwrite",
+            national_id="0000000000", country_code="XX",
+            identity_status="provisional", evidence={"source": "unofficial"},
+        )
         with self.service._connect() as conn:
             saved = conn.execute(
                 "SELECT * FROM company_identity_registry WHERE company_id=?",
