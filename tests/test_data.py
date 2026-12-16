@@ -11,7 +11,7 @@ class FakeTsetmc:
     def search_instruments(self,q): return [{"insCode":"1002","lVal18AFC":"جستجو","lVal30":"شرکت جستجو"}]
     def instrument_info(self,c): return {"insCode":c,"zTitad":1000,"floatShares":250}
     def quote(self,c): return {"insCode":c,"pClosing":1234,"qTotTran5J":100,"qTotCap":123400}
-    def daily_history(self,c,top): return [{"dEven":14050101,"pClosing":1200}]
+    def daily_history(self,c,top): return [{"dEven":14050101,"pClosing":1200,"last":1180,"pDrCotVal":1185}]
     def client_type(self,c): return {"buy_I_Volume":10,"buy_N_Volume":20}
     def shareholders(self,c): return [{"shareholder":"مالک نمونه","shares":100}]
 
@@ -58,7 +58,7 @@ class DataTests(unittest.TestCase):
         self.assertEqual(first["daily_history"]["inserted"], 1)
         self.assertEqual(second["daily_history"]["duplicates"], 1)
         bars = self.db.execute(
-            "SELECT source_date_raw, source_calendar, close_price, normalized_json, "
+            "SELECT source_date_raw, source_calendar, close_price, last_price, normalized_json, "
             "quality_status FROM market_history_records WHERE instrument_id='1001'"
         )
         self.assertEqual(len(bars), 1)
@@ -66,7 +66,14 @@ class DataTests(unittest.TestCase):
         self.assertIsNone(bars[0]["source_calendar"])
         self.assertIsNone(json.loads(bars[0]["normalized_json"])["observation_time"])
         self.assertEqual(bars[0]["close_price"], 1200)
+        self.assertEqual(bars[0]["last_price"], 1180)
         self.assertEqual(bars[0]["quality_status"], "incomplete")
+        retrieved = self.svc.get_daily_history("1001")
+        self.assertEqual(retrieved["count"], 1)
+        self.assertEqual(retrieved["records"][0]["normalized"]["last_price"], 1180)
+        self.assertFalse(retrieved["calendar_inferred"])
+        with self.assertRaises(ValueError):
+            self.svc.get_daily_history("1001", start_date="1405/01/01")
     def test_unknown_active_state_is_not_falsely_marked_inactive(self):
         self.svc.collect_market_watch()
         row=self.db.execute("SELECT active FROM instruments WHERE instrument_id='1001'")[0]
