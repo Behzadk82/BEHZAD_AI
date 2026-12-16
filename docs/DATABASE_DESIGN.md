@@ -49,6 +49,20 @@ checkpoint فقط وقتی `completed` می‌شود که پاسخ غیرخال�
 جداول `instrument_identity_registry`، `instrument_identity_aliases`، `company_identity_registry`، `instrument_company_links` و `identity_resolution_audit` اکنون تحت مالکیت migration مرکزی 0033 هستند. ساخت مستقیم جدول از داخل سرویس هویت حذف شده است؛ `InstrumentIdentityService` فقط از `Database` مرکزی اتصال می‌گیرد و در صورت اعمال‌نشدن migration، خطای صریح می‌دهد. دستور `CREATE TABLE IF NOT EXISTS` داده‌های رجیستری موجود را حفظ می‌کند.
 
 
+## قرارداد هویت ابزار و ناشر در TSETMC
+
+- `insCode` شناسه پایدار ابزار در TSETMC است و کلید ارتباط درخواست‌های ابزارمحور خواهد بود.
+- `instrumentID` شناسه ISIN خود ابزار است و فقط همین فیلد (یا فیلد ISIN صریح و هم‌معنی) در ستون `instruments.isin` و فضای نام `tsetmc_isin` قرار می‌گیرد.
+- `cIsin` شناسه جداگانه ناشر/شرکت است؛ به‌عنوان ISIN ابزار ثبت نمی‌شود. در صورت وجود هم‌زمان `cIsin` و `lSoc30`، رجیستری شرکت و رابطه `issuer` به‌صورت `provisional` و با شواهد منبع ثبت می‌شود.
+- `flow` برای بازار/تابلو و `yVal` برای طبقه دارایی منبع هستند. نگاشت نوع ابزار فقط با مقدار صریح یا فرهنگ منبعِ منطبق انجام می‌شود؛ کدهای مبهم یا فاقد فرهنگ معتبر NULL باقی می‌مانند. فرهنگ `PaperType` به‌تنهایی فرهنگ `yVal` محسوب نمی‌شود.
+- وضعیت جاری از `MarketData/GetInstrumentState/{insCode}/{date}` با فیلدهای `cEtaval` و `cEtavalTitle` دریافت می‌شود؛ در صورت خالی بودن، وضعیت تعبیه‌شده در `ClosingPrice/GetClosingPriceInfo/{insCode}` بررسی می‌شود.
+- رکوردهای رجیستری و پیوند ناشر تا زمان تطبیق مستقل و کامل، `provisional` هستند و به‌عنوان هویت تأییدشده گزارش نمی‌شوند.
+
+مراجع فنی بازمهندسی‌شده برای نام فیلدها و قرارداد endpoint (غیررسمی و نیازمند پایش تغییرات TSETMC):
+- https://github.com/5j9/tsetmc/blob/main/tsetmc/instruments.py
+- https://github.com/amirziveh/tsetmc-skill/blob/master/references/data-schemas.md
+- https://github.com/amirziveh/tsetmc-skill/blob/master/references/tsetmc-api-endpoints.md
+
 ## سخت‌گیری پذیرش کیفیت تاریخچه
 
 پاسخ غیرخالی و تاریخ ۸ رقمی به‌تنهایی برای تکمیل دریافت کافی نیست. هر bar دارای OHLCV ناقص یا فیلد عددی نامعتبر با `quality_status=incomplete` باقی می‌ماند؛ batch آن `partial` است و checkpoint ابزار تکمیل نمی‌شود. گزارش عملیاتی شمارنده `incomplete` را جدا از `rejected` ثبت می‌کند. بنابراین وجود داده ذخیره‌شده با پذیرش کیفیت اشتباه گرفته نمی‌شود.
