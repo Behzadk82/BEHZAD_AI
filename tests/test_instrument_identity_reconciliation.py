@@ -80,7 +80,9 @@ class InstrumentIdentityReconciliationTests(unittest.TestCase):
             ambiguity["candidate_instrument_ids"], ["INS-A", "INS-C"]
         )
         resolved = self.identity.resolve_instrument("tsetmc_symbol", "AAA")
-        self.assertEqual(resolved["instrument_id"], "INS-A")
+        self.assertEqual(resolved["status"], "ambiguous")
+        self.assertIsNone(resolved["instrument_id"])
+        self.assertEqual(resolved["candidates"], ["INS-A", "INS-C"])
 
     def test_apply_requires_backup_and_is_idempotent(self):
         with self.assertRaises(IdentityError):
@@ -96,7 +98,10 @@ class InstrumentIdentityReconciliationTests(unittest.TestCase):
         verified = self.identity.get_instrument("INS-A")
         self.assertEqual(verified["identity_status"], "verified")
         self.assertEqual(verified["canonical_name"], "Verified Company A")
-        self.assertIsNone(self.identity.resolve_instrument("tsetmc_symbol", "AAA")["instrument_id"])
+        ambiguous = self.identity.resolve_instrument("tsetmc_symbol", "AAA")
+        self.assertEqual(ambiguous["status"], "ambiguous")
+        self.assertIsNone(ambiguous["instrument_id"])
+        self.assertEqual(ambiguous["candidates"], ["INS-A", "INS-C"])
         self.assertEqual(
             self.identity.resolve_instrument("tsetmc_symbol", "BBB")["instrument_id"],
             "INS-B",
