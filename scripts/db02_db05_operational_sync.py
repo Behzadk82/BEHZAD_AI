@@ -134,33 +134,90 @@ def history_checkpoint_coverage(db: Database, fetch_profile: str = HISTORY_FETCH
 
 
 def collect_history_coverage(db: Database, target_instrument_count: int | None = None) -> dict:
-    """Return daily-history coverage without inventing a trading calendar."""
+    """Return TSETMC-only history coverage; never mix provider populations."""
+    source_id = TsetmcProvider.SOURCE_ID
     with db.connect() as conn:
-        has_table = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='market_history_records'").fetchone() is not None
-        total = conn.execute("SELECT COUNT(*) FROM instruments").fetchone()[0]
+        has_table = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='market_history_records'"
+        ).fetchone() is not None
+        total_source_instruments = int(conn.execute(
+            "SELECT COUNT(*) FROM instruments WHERE source_id=?", (source_id,)
+        ).fetchone()[0])
+        denominator = int(target_instrument_count if target_instrument_count is not None
+                          else total_source_instruments)
         if not has_table:
-            denominator = int(target_instrument_count if target_instrument_count is not None else total)
-            return {"table_available": False, "target_instruments": denominator, "instruments_with_history": 0, "instruments_without_history": total, "instrument_coverage_pct": 0.0, "records": 0, "duplicate_instrument_date_groups": 0, "invalid_source_date_rows": 0, "quality_status_counts": {}, "unknown_unit_rows": 0, "trading_calendar_gap_analysis": "AWAITING_VERIFIED_CALENDAR", "calendar_or_timezone_inferred": False}
-        records = conn.execute("SELECT COUNT(*) FROM market_history_records").fetchone()[0]
-        covered = conn.execute("SELECT COUNT(DISTINCT instrument_id) FROM market_history_records").fetchone()[0]
-        without_history = conn.execute("SELECT COUNT(*) FROM instruments i WHERE NOT EXISTS (SELECT 1 FROM market_history_records h WHERE h.instrument_id=i.instrument_id)").fetchone()[0]
-        duplicate_groups = conn.execute("SELECT COUNT(*) FROM (SELECT instrument_id, source_id, source_date_raw FROM market_history_records WHERE source_date_raw IS NOT NULL GROUP BY instrument_id, source_id, source_date_raw HAVING COUNT(*) > 1)").fetchone()[0]
-        invalid_dates = conn.execute("SELECT COUNT(*) FROM market_history_records WHERE source_date_raw IS NULL OR length(source_date_raw) != 8 OR source_date_raw GLOB '*[^0-9]*'").fetchone()[0]
-        unknown_units = conn.execute("SELECT COUNT(*) FROM market_history_records WHERE price_unit IS NULL OR volume_unit IS NULL OR currency IS NULL").fetchone()[0]
-        quality_rows = conn.execute("SELECT quality_status, COUNT(*) AS n FROM market_history_records GROUP BY quality_status").fetchall()
-        date_range = conn.execute("SELECT MIN(source_date_raw), MAX(source_date_raw) FROM market_history_records WHERE source_date_raw IS NOT NULL").fetchone()
-    denominator = int(target_instrument_count if target_instrument_count is not None else total)
+            return {
+                "table_available": False,
+                "source_id": source_id,
+                "target_instruments": denominator,
+                "instruments_with_history": 0,
+                "instruments_without_history": denominator,
+                "instrument_coverage_pct": 0.0,
+                "records": 0,
+                "duplicate_instrument_date_groups": 0,
+                "invalid_source_date_rows": 0,
+                "quality_status_counts": {},
+                "unknown_unit_rows": 0,
+                "trading_calendar_gap_analysis": "AWAITING_VERIFIED_CALENDAR",
+                "calendar_or_timezone_inferred": False,
+            }
+        scope = (source_id, source_id)
+        records = int(conn.execute(
+            "SELECT COUNT(*) FROM market_history_records h JOIN instruments i "
+            "ON i.instrument_id=h.instrument_id WHERE h.source_id=? AND i.source_id=?",
+            scope,
+        ).fetchone()[0])
+        covered = int(conn.execute(
+            "SELECT COUNT(DISTINCT h.instrument_id) FROM market_history_records h "
+            "JOIN instruments i ON i.instrument_id=h.instrument_id "
+            "WHERE h.source_id=? AND i.source_id=?", scope,
+        ).fetchone()[0])
+        without_history = int(conn.execute(
+            "SELECT COUNT(*) FROM instruments i WHERE i.source_id=? AND NOT EXISTS "
+            "(SELECT 1 FROM market_history_records h WHERE h.instrument_id=i.instrument_id "
+            "AND h.source_id=?)", (source_id, source_id),
+        ).fetchone()[0])
+        duplicate_groups = int(conn.execute(
+            "SELECT COUNT(*) FROM (SELECT h.instrument_id,h.source_id,h.source_date_raw "
+            "FROM market_history_records h JOIN instruments i ON i.instrument_id=h.instrument_id "
+            "WHERE h.source_id=? AND i.source_id=? AND h.source_date_raw IS NOT NULL "
+            "GROUP BY h.instrument_id,h.source_id,h.source_date_raw HAVING COUNT(*)>1)",
+            scope,
+        ).fetchone()[0])
+        invalid_dates = int(conn.execute(
+            "SELECT COUNT(*) FROM market_history_records h JOIN instruments i "
+            "ON i.instrument_id=h.instrument_id WHERE h.source_id=? AND i.source_id=? "
+            "AND (h.source_date_raw IS NULL OR length(h.source_date_raw)!=8 "
+            "OR h.source_date_raw GLOB '*[^0-9]*')", scope,
+        ).fetchone()[0])
+        unknown_units = int(conn.execute(
+            "SELECT COUNT(*) FROM market_history_records h JOIN instruments i "
+            "ON i.instrument_id=h.instrument_id WHERE h.source_id=? AND i.source_id=? "
+            "AND (h.price_unit IS NULL OR h.volume_unit IS NULL OR h.currency IS NULL)",
+            scope,
+        ).fetchone()[0])
+        quality_rows = conn.execute(
+            "SELECT h.quality_status,COUNT(*) AS n FROM market_history_records h "
+            "JOIN instruments i ON i.instrument_id=h.instrument_id "
+            "WHERE h.source_id=? AND i.source_id=? GROUP BY h.quality_status", scope,
+        ).fetchall()
+        date_range = conn.execute(
+            "SELECT MIN(h.source_date_raw),MAX(h.source_date_raw) "
+            "FROM market_history_records h JOIN instruments i ON i.instrument_id=h.instrument_id "
+            "WHERE h.source_id=? AND i.source_id=? AND h.source_date_raw IS NOT NULL", scope,
+        ).fetchone()
     return {
         "table_available": True,
+        "source_id": source_id,
         "target_instruments": denominator,
-        "instruments_with_history": int(covered),
-        "instruments_without_history": int(without_history),
+        "instruments_with_history": covered,
+        "instruments_without_history": without_history,
         "instrument_coverage_pct": round((covered / denominator) * 100, 4) if denominator else 0.0,
-        "records": int(records),
-        "duplicate_instrument_date_groups": int(duplicate_groups),
-        "invalid_source_date_rows": int(invalid_dates),
+        "records": records,
+        "duplicate_instrument_date_groups": duplicate_groups,
+        "invalid_source_date_rows": invalid_dates,
         "quality_status_counts": {row["quality_status"]: int(row["n"]) for row in quality_rows},
-        "unknown_unit_rows": int(unknown_units),
+        "unknown_unit_rows": unknown_units,
         "source_date_raw_min": date_range[0],
         "source_date_raw_max": date_range[1],
         "trading_calendar_gap_analysis": "AWAITING_VERIFIED_CALENDAR",
