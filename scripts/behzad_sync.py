@@ -57,7 +57,12 @@ def safe_path(rel: str) -> bool:
         return False
     if any(rel.startswith(prefix) for prefix in EXCLUDED_PREFIXES):
         return False
-    if p.name in SECRET_NAMES or p.name.endswith((".pem", ".key")):
+    name = p.name.lower()
+    if name in SECRET_NAMES or name.startswith(".env") or name.endswith((".pem", ".key")):
+        return False
+    if any(term in name for term in ("credential", "secret", "token")):
+        return False
+    if any(part.lower() in {"secrets", "credentials"} for part in p.parts):
         return False
     if p.suffix in {".pyc", ".pyo"}:
         return False
@@ -86,8 +91,9 @@ def content_tree_digest():
             continue
         if not safe_path(rel):
             continue
+        stat = path.stat()
         h.update(rel.encode("utf-8") + b"\\0")
-        h.update(sha256(path).encode("ascii") + b"\\n")
+        h.update(f"{stat.st_size}:{stat.st_mtime_ns}\\n".encode("ascii"))
     return h.hexdigest()
 
 
@@ -132,9 +138,14 @@ def ensure_repo():
 
 
 def pull_source():
+    # Preserve dirty edits without touching ignored SQLite files. A conflict
+    # leaves the stash available and stops; never reset or force-push.
+    git("stash", "push", "--include-untracked", "-m", "BEHZAD_AI automatic sync")
     git("fetch", REMOTE, "main")
-    # Rebase preserves both local and remote commits; conflicts stop safely.
     git("pull", "--rebase", REMOTE, "main")
+    stash_list = git("stash", "list", capture=True).stdout
+    if "BEHZAD_AI automatic sync" in stash_list:
+        git("stash", "pop")
 
 
 def commit_local_source():
