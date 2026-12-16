@@ -121,3 +121,22 @@ def test_persistence_in_central_database(tmp_path):
     ).fetchone()[0]
     con.close()
     assert count > 0
+
+def test_reporting_dates_are_not_parsed_as_financial_amounts():
+    assert mod.parse_numeric("۱۴۰۴/۰۹/۳۰") is None
+    assert mod.parse_numeric("2025-03-20") is None
+
+
+def test_extraction_preserves_source_column_headers():
+    html = """
+    <table>
+      <tr><th>شرح</th><th>دوره جاری</th><th>دوره قبل</th></tr>
+      <tr><td>درآمد عملیاتی</td><td>۱۲۵۰۰</td><td>۹۰۰۰</td></tr>
+    </table>
+    """
+    result = mod.extract_document(html, "DOC-COLUMNS", {"title": "صورت سود و زیان"})
+    values = result["statements"][0]["rows"][0]["values"]
+    assert values[0]["column_header"] == "دوره جاری"
+    assert values[1]["column_header"] == "دوره قبل"
+    assert values[0]["display_value"] == "۱۲۵۰۰"
+    assert values[0]["numeric_value"] == 12500.0
