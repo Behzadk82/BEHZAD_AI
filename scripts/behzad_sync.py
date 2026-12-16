@@ -70,6 +70,8 @@ def safe_for_git(rel: str) -> bool:
     if not safe_path(rel):
         return False
     name = p.name.lower()
+    if name.endswith((".bak", ".backup", ".local-backup")) or ".local-" in name:
+        return False
     if name in SECRET_NAMES or name.startswith(".env") or name.endswith((".pem", ".key")):
         return False
     if any(term in name for term in ("credential", "secret", "token")):
