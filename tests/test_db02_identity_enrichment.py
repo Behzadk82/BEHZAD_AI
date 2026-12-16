@@ -129,6 +129,29 @@ class DB02IdentityEnrichmentTests(unittest.TestCase):
         self.assertEqual(result["counts"]["instrument_type_filled"], 1)
         self.assertEqual(result["counts"]["type_dictionary_entries"], 1)
 
+    def test_confirmed_common_stock_yval_is_normalized_without_dictionary_guessing(self):
+        class CommonStockProvider(FakeIdentityProvider):
+            def instrument_info(self, instrument_id):
+                return {
+                    "insCode": instrument_id,
+                    "lVal18AFC": "نمادآزمایی",
+                    "lVal30": "شرکت آزمایشی",
+                    "yVal": "300",
+                }
+
+            def static_data(self):
+                return []
+
+        result = run(
+            self.db, self.service, CommonStockProvider(),
+            limit=10, delay_seconds=0, apply=True,
+        )
+        row = self.db.execute(
+            "SELECT instrument_type FROM instruments WHERE instrument_id='INS-1'"
+        )[0]
+        self.assertEqual(row["instrument_type"], "سهام")
+        self.assertEqual(result["counts"]["instrument_type_filled"], 1)
+
     def test_unknown_yval_is_not_guessed(self):
         class UnmappedProvider(YValOnlyProvider):
             def static_data(self):
