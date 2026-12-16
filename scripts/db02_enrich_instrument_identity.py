@@ -19,6 +19,7 @@ if str(ROOT) not in sys.path:
 
 from src.core.config import load_settings
 from src.core.database import Database
+from src.core.instrument_identity import InstrumentIdentityService
 from src.data.providers import TsetmcProvider
 from src.data.service import DataService
 
@@ -148,7 +149,11 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
         "invalid_payload": 0, "errors": 0, "isin_filled": 0,
         "instrument_type_filled": 0, "type_dictionary_entries": len(type_dictionary),
         "type_code_unmapped": 0, "status_filled": 0, "state_fetched": 0,
+        "isin_corrected": 0, "registry_instruments": 0,
+        "company_rows_registered": 0, "company_links_registered": 0,
+        "company_link_conflicts": 0,
     }
+    identity_service = InstrumentIdentityService(database.path) if apply else None
     failures = []
     for index, target in enumerate(targets):
         instrument_id = str(target["instrument_id"])
@@ -232,7 +237,7 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
             for column, aliases in (
                 ("symbol", ("lVal18AFC", "lva", "lVa", "LVA", "symbol", "ticker")),
                 ("name", ("lVal30", "lvc", "lVc", "LVC", "name", "companyName")),
-                ("isin", ("cIsin", "isin", "ISIN")),
+                ("isin", ("instrumentID", "isin", "ISIN")),
                 ("market", ("flowTitle", "market", "marketName", "marketCode")),
                 ("instrument_type", ("instrumentType", "type")),
                 ("status", ("status", "statusTitle", "instrumentState", "state", "cEtavalTitle", "cEtaval")),
@@ -261,9 +266,105 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
                     failures.append({"instrument_id": instrument_id, "error": str(detail)})
                     continue
                 counts["persisted"] += 1
+                if identity_service is not None:
+                    try:
+                        flow = str(merged.get("flow", "")).strip()
+                        exchange_code = {
+                            "1": "TSE", "2": "IFB", "4": "BASE",
+                            "6": "ENERGY", "7": "IME", "18": "FUND",
+                            "19": "PROFESSIONAL",
+                        }.get(flow)
+                        instrument_type = _instrument_type_value(merged, type_dictionary)
+                        evidence = {
+                            "source_id": SOURCE_ID,
+                            "source_endpoint": "Instrument/GetInstrumentInfo",
+                            "insCode": instrument_id,
+                            "instrumentID": merged.get("instrumentID"),
+                            "cIsin": merged.get("cIsin"),
+                            "yVal": merged.get("yVal"),
+                            "flow": merged.get("flow"),
+                            "cgrValCot": merged.get("cgrValCot"),
+                            "cSocCSAC": merged.get("cSocCSAC"),
+                            "sector": merged.get("sector"),
+                            "subSector": merged.get("subSector"),
+                            "identity_endpoint": "Instrument/GetInstrumentIdentity",
+                        }
+                        identity_service.register_instrument(
+                            instrument_id,
+                            instrument_type=instrument_type,
+                            canonical_symbol=merged.get("lVal18AFC") or merged.get("symbol"),
+                            canonical_name=merged.get("lVal30") or merged.get("name"),
+                            exchange_code=exchange_code,
+                            identity_status="provisional",
+                            evidence=evidence,
+                        )
+                        identity_service.add_instrument_alias(
+                            instrument_id, "tsetmc_ins_code", instrument_id, evidence
+                        )
+                        if source_instrument_isin := (
+                            merged.get("instrumentID") or merged.get("isin") or merged.get("ISIN")
+                        ):
+                            identity_service.add_instrument_alias(
+                                instrument_id, "tsetmc_isin",
+                                str(source_instrument_isin).strip().upper(), evidence
+                            )
+                        counts["registry_instruments"] += 1
 
+                        company_id = str(merged.get("cIsin") or "").strip().upper()
+                        company_name = str(merged.get("lSoc30") or "").strip()
+                        if company_id and company_name:
+                            with database.connect() as conn:
+                                existing_company = conn.execute(
+                                    "SELECT canonical_name FROM company_identity_registry WHERE company_id=?",
+                                    (company_id,),
+                                ).fetchone()
+                            existing_name = (
+                                str(existing_company["canonical_name"] or "").strip()
+                                if existing_company else ""
+                            )
+                            if existing_name and existing_name != company_name:
+                                counts["company_link_conflicts"] += 1
+                                failures.append({
+                                    "instrument_id": instrument_id,
+                                    "company_id": company_id,
+                                    "error": "company_identifier_name_conflict",
+                                })
+                            else:
+                                company_evidence = {
+                                    "source_id": SOURCE_ID,
+                                    "source_endpoint": "Instrument/GetInstrumentInfo",
+                                    "company_identifier_field": "cIsin",
+                                    "company_name_field": "lSoc30",
+                                    "instrument_id": instrument_id,
+                                    "cSocCSAC": merged.get("cSocCSAC"),
+                                }
+                                identity_service.register_company(
+                                    company_id, canonical_name=company_name,
+                                    identity_status="provisional",
+                                    evidence=company_evidence,
+                                )
+                                counts["company_rows_registered"] += 1
+                                identity_service.link_company(
+                                    instrument_id, company_id,
+                                    relationship_type="issuer",
+                                    evidence=company_evidence,
+                                )
+                                counts["company_links_registered"] += 1
+                    except Exception as identity_exc:
+                        counts["errors"] += 1
+                        failures.append({
+                            "instrument_id": instrument_id,
+                            "identity_registry_error": str(identity_exc)[:400],
+                        })
+
+            source_instrument_isin = merged.get("instrumentID") or merged.get("isin") or merged.get("ISIN")
             counts["isin_filled"] += int(
-                target["isin"] in (None, "") and _has_value(merged, "cIsin", "isin", "ISIN")
+                target["isin"] in (None, "") and source_instrument_isin not in (None, "")
+            )
+            counts["isin_corrected"] += int(
+                target["isin"] not in (None, "")
+                and source_instrument_isin not in (None, "")
+                and str(target["isin"]).strip().upper() != str(source_instrument_isin).strip().upper()
             )
             counts["instrument_type_filled"] += int(
                 target["instrument_type"] in (None, "")
