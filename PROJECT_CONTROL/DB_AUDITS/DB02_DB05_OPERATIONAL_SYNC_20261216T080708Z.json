@@ -1,0 +1,33 @@
+{
+  "backup_path": null,
+  "calendar_or_timezone_inferred": false,
+  "created_at_utc": "2026-12-16T08:07:08.379911+00:00",
+  "database": "/storage/emulated/0/Download/BEHZAD_AI/database/behzad_ai.sqlite3",
+  "database_health": null,
+  "history": {
+    "attempted": 0,
+    "duplicates": 0,
+    "eligible": 4655,
+    "empty_responses": 0,
+    "errors": [],
+    "inserted": 0,
+    "rejected": 0
+  },
+  "history_table_existed_before": false,
+  "identity_reconciliation": null,
+  "instrument_count_before": 4655,
+  "instruments_with_history_before": 0,
+  "migrations_applied": [],
+  "mode": "dry_run",
+  "package": "DB-02+DB-05_OPERATIONAL_SYNC",
+  "planned_actions": [
+    "Create SQLite backup",
+    "Apply pending schema migrations",
+    "Register configured default sources",
+    "Reconcile TSETMC-backed instrument identities only",
+    "Fetch and persist missing daily-history records",
+    "Run SQLite integrity and foreign-key checks"
+  ],
+  "synthetic_data_used": false,
+  "unit_inference_performed": false
+}

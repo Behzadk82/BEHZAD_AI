@@ -1,0 +1,61 @@
+{
+  "acceptance": "PASS_CODE_AND_LOCAL_DB_CHECKS",
+  "backup_path": "/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/DB02_DB05_OPERATIONAL_SYNC_20261216T083419Z/behzad_ai_20261216T083419Z.sqlite3",
+  "backup_verification": {
+    "foreign_key_violations": 0,
+    "integrity_check": "ok",
+    "sha256": "b6efc0fc8355a525ad507e5d9f3756af989b349fe783d115f7994603cc63d7f2",
+    "size_bytes": 46329856,
+    "status": "PASS",
+    "table_count": 73
+  },
+  "calendar_or_timezone_inferred": false,
+  "created_at_utc": "2026-12-16T08:34:19.169522+00:00",
+  "database": "/storage/emulated/0/Download/BEHZAD_AI/database/behzad_ai.sqlite3",
+  "database_health": {
+    "database_exists": true,
+    "foreign_key_violations": 0,
+    "instruments_with_history": 5,
+    "integrity": "ok",
+    "market_history_records": 3133,
+    "migration_count": 31,
+    "ok": true,
+    "path": "/storage/emulated/0/Download/BEHZAD_AI/database/behzad_ai.sqlite3"
+  },
+  "history": {
+    "attempted": 5,
+    "duplicates": 0,
+    "eligible": 4655,
+    "empty_responses": 0,
+    "errors": [],
+    "inserted": 3133,
+    "rejected": 0
+  },
+  "history_table_existed_before": true,
+  "identity_reconciliation": {
+    "alias_conflicts": [],
+    "ambiguous_existing_symbol_aliases": [],
+    "ambiguous_symbol_values": 0,
+    "ambiguous_symbols": [],
+    "applied_tsetmc_aliases": 0,
+    "backup_path": "/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/DB02_DB05_OPERATIONAL_SYNC_20261216T083419Z/identity_reconciliation/behzad_ai_20261216T083420Z.sqlite3",
+    "company_links_created": 0,
+    "eligible_tsetmc_records": 4655,
+    "exchange_country_currency_inferred": false,
+    "instrument_type_inferred": false,
+    "new_registry_rows": 0,
+    "planned_tsetmc_aliases": 0,
+    "records_scanned": 4655,
+    "registry_rows_after": 4655,
+    "skipped_other_source_records": 0,
+    "status": "APPLIED",
+    "synthetic_data_used": false
+  },
+  "instrument_count_before": 4655,
+  "instruments_with_history_before": 0,
+  "migrations_applied": [],
+  "mode": "apply",
+  "package": "DB-02+DB-05_OPERATIONAL_SYNC",
+  "synthetic_data_used": false,
+  "unit_inference_performed": false
+}
