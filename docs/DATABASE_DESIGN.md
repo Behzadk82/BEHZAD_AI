@@ -79,3 +79,15 @@ checkpoint فقط وقتی `completed` می‌شود که پاسخ غیرخال�
 - شناسه سند استخراجی از `TracingNo/letter_code` استفاده می‌کند و در نبود آن از hash URL نهایی؛ `CompanyCode` به‌تنهایی شناسه نامه نیست.
 - استخراج PDF فاقد text layer یا وابستگی لازم و فایل XLS قدیمی با وضعیت dependency/limitation گزارش می‌شود؛ هیچ مقدار مالی یا واحدی از این وضعیت‌ها حدس زده نمی‌شود.
 - آزمون regression برای پیوند metadata پیوست اضافه شده است. تا پایان CI و اجرای زنده روی Codal، DB-07 همچنان IN_PROGRESS است.
+
+### DB-11 read-only quality snapshot
+
+The data service exposes `database_quality_snapshot()` and the CLI command
+`quality-snapshot`. It reports table coverage, history completeness, missing
+source-native dates/timestamps, unknown units, identity verification state,
+ingestion outcomes, SQLite integrity and foreign-key violations. It does not
+create or resolve quality issues and does not change source data.
+
+Its acceptance value is deliberately limited to
+`PASS_PHYSICAL_INTEGRITY_ONLY`; this does not certify source authenticity,
+market coverage, historical completeness, or semantic correctness.
