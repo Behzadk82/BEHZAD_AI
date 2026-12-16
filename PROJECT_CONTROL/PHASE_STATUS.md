@@ -50,3 +50,11 @@ DB-05 commit `a5cc72e1` را به منبع TSETMC محدود می‌کند تا 
 
 
 CI نهایی commit `a5cc72e1`: هر سه نسخه Python، 549 passed و 3 skipped؛ build دو image، Compose validation و smoke test کانتینرها PASS. این نتیجه پذیرش منبع یا اجرای SQLite گوشی محسوب نمی‌شود.
+
+
+## DB-06 — دریافت حقیقی/حقوقی و سهامداران
+- کد GitHub اکنون client_type و shareholders را از TSETMC می‌گیرد و raw payload را در market_observations حفظ می‌کند.
+- client_type فقط برای کلیدهای شناخته‌شده خرید/فروش حقیقی و حقوقی projection نسخه‌دار دارد؛ واحد پول/حجم تأیید نشده است.
+- shareholder payload فعلاً raw_only است؛ مالکیت canonical بدون معنای معتبر کلیدهای منبع ساخته نمی‌شود.
+- feed خالی/ناموفق به partial تبدیل می‌شود و در source_outcomes ثبت می‌شود.
+- تست‌های مربوطه اضافه شده‌اند؛ تا مشاهده CI و اجرای منبع واقعی، DB-06 همچنان IN_PROGRESS است.
