@@ -33,8 +33,8 @@ class DatabaseTests(unittest.TestCase):
         migration_dir = Path(self.temp.name) / "migrations"
         migration_dir.mkdir()
         (migration_dir / "0001_broken.sql").write_text(
-            "CREATE TABLE should_rollback (id INTEGER PRIMARY KEY);\\n"
-            "THIS IS NOT VALID SQL;\\n",
+            "CREATE TABLE should_rollback (id INTEGER PRIMARY KEY);\n"
+            "THIS IS NOT VALID SQL;\n",
             encoding="utf-8",
         )
         with self.assertRaises(DatabaseError):
