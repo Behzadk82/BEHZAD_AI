@@ -1,0 +1,1328 @@
+BEHZAD_AI - PACKAGE 08 DEEP SOURCE AUDIT
+UTC: 2026-12-13T10:39:31.525210+00:00
+PYTHON: 3.13.13 (main, Apr 10 2026, 13:09:22) [Clang 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f0
+PLATFORM: Android-13-aarch64-64bit-ELF
+
+=== SOURCE FILES ===
+
+======================================================================
+FILE: src/ai_ecosystem/__init__.py
+SIZE: 965
+SHA256: ed60cb78b2599eeeb51964bc0d0685d863cd2816de1adca88147e921ec093e24
+AST: PASS
+FROM: catalog
+FROM: modeling
+FROM: workflows
+FROM: capabilities
+
+--- FULL SOURCE ---
+"""BEHZAD_AI Stage 08: full AI/ML ecosystem inventory and model capability layer."""
+from .catalog import all_components, categories, get_component, get_components_by_name, plan_profile, runtime_report, validate_inventory, roadmap_coverage
+from .modeling import chronological_holdout, walk_forward_splits, purged_time_splits, fit_optional_estimator, regression_metrics, classification_metrics, dataset_fingerprint, model_card
+from .workflows import train_chronological, walk_forward_evaluate
+from .capabilities import capability_map, get_capability
+__all__=["all_components","categories","get_component","get_components_by_name","plan_profile","runtime_report","validate_inventory","roadmap_coverage",
+         "chronological_holdout","walk_forward_splits","purged_time_splits","fit_optional_estimator","regression_metrics","classification_metrics","dataset_fingerprint","model_card","train_chronological","walk_forward_evaluate","capability_map","get_capability"]
+
+
+======================================================================
+FILE: src/ai_ecosystem/capabilities.py
+SIZE: 392
+SHA256: c8f24aa5882231df99e92c06c656aa960fdb418bd835f39f9abb511620994e2f
+AST: PASS
+FROM: __future__
+FROM: catalog
+FUNCTION: capability_map LINE:6
+FUNCTION: get_capability LINE:10
+
+--- FULL SOURCE ---
+"""Machine-readable Stage 08 capability map for roadmap references 74–95."""
+from __future__ import annotations
+from .catalog import roadmap_coverage
+
+
+def capability_map():
+    return [dict(item) for item in roadmap_coverage()]
+
+
+def get_capability(roadmap_item: int):
+    for item in roadmap_coverage():
+        if item["item"]==roadmap_item: return item
+    raise KeyError(roadmap_item)
+
+
+======================================================================
+FILE: src/ai_ecosystem/catalog.py
+SIZE: 2915
+SHA256: 77b0ff42606f92bf59a59f21b8782bc090ca5968cac7281b03dd25fa0962a06f
+AST: PASS
+FROM: __future__
+IMPORT: json
+IMPORT: platform
+IMPORT: sys
+FROM: pathlib
+FROM: typing
+FUNCTION: categories LINE:16
+FUNCTION: all_components LINE:20
+FUNCTION: get_component LINE:24
+FUNCTION: get_components_by_name LINE:34
+FUNCTION: validate_inventory LINE:39
+FUNCTION: runtime_report LINE:54
+FUNCTION: plan_profile LINE:64
+FUNCTION: roadmap_coverage LINE:73
+
+--- FULL SOURCE ---
+"""Stage 08 ecosystem inventory and runtime-aware capability planning.
+
+This module is deliberately side-effect free: it never installs packages,
+opens network connections, writes files, or connects to project storage.
+"""
+from __future__ import annotations
+import json
+import platform
+import sys
+from pathlib import Path
+from typing import Any
+
+_DATA = json.loads((Path(__file__).with_name("catalog.json")).read_text(encoding="utf-8"))
+
+
+def categories() -> dict[str, list[str]]:
+    return {k: list(v.split("|")) for k, v in _DATA["categories"].items()}
+
+
+def all_components() -> list[dict[str, Any]]:
+    return [dict(x) for x in _DATA["entries"]]
+
+
+def get_component(name_or_id: str) -> dict[str, Any]:
+    key = str(name_or_id).casefold().strip()
+    matches = [x for x in _DATA["entries"] if x["id"].casefold() == key or x["name"].casefold() == key]
+    if not matches:
+        raise KeyError(name_or_id)
+    if len(matches) > 1:
+        raise ValueError(f"ambiguous component name {name_or_id!r}; use an independent component ID")
+    return dict(matches[0])
+
+
+def get_components_by_name(name: str) -> list[dict[str, Any]]:
+    key = str(name).casefold().strip()
+    return [dict(x) for x in _DATA["entries"] if x["name"].casefold() == key]
+
+
+def validate_inventory() -> dict[str, Any]:
+    entries = _DATA.get("entries", [])
+    ids = [x.get("id") for x in entries]
+    missing = [x.get("id", "<missing>") for x in entries if not all(x.get(k) for k in ("id", "name", "category", "artifact_kind", "install_strategy", "runtime_profiles"))]
+    return {
+        "stage": _DATA.get("stage"),
+        "components": len(entries),
+        "categories": len(_DATA.get("categories", {})),
+        "unique_ids": len(set(ids)) == len(ids),
+        "missing_required_metadata_ids": missing,
+        "roadmap_items": len(_DATA.get("roadmap_items", [])),
+        "duplicate_names": {n: [x["id"] for x in entries if x["name"] == n] for n in sorted({x["name"] for x in entries}) if sum(y["name"] == n for y in entries) > 1},
+    }
+
+
+def runtime_report() -> dict[str, Any]:
+    return {
+        "python": sys.version.split()[0], "implementation": platform.python_implementation(),
+        "system": platform.system(), "machine": platform.machine(), "platform": platform.platform(),
+        "cuda_detected": None,
+        "cuda_detection_state": "not_probed",
+        "cuda_detection_note": "CUDA acceptance belongs to the infrastructure phase.",
+    }
+
+
+def plan_profile(profile: str) -> dict[str, Any]:
+    profiles = _DATA["runtime_profiles"]
+    if profile not in profiles:
+        raise ValueError(f"unknown profile: {profile}; choose one of {sorted(profiles)}")
+    item = dict(profiles[profile])
+    item.update({"profile": profile, "automatic_install": False, "requires_operator_review": True})
+    return item
+
+
+def roadmap_coverage() -> list[dict[str, Any]]:
+    return [dict(x) for x in _DATA["roadmap_coverage"]]
+
+
+======================================================================
+FILE: src/ai_ecosystem/evaluation/__init__.py
+SIZE: 526
+SHA256: 45aaed025db9a8ae1855ac2e641e5a90cf61817c23a3890cbaddbbd5799ccc7a
+AST: PASS
+FROM: splits
+FROM: metrics
+FROM: regimes
+FROM: drift
+FROM: monitoring
+
+--- FULL SOURCE ---
+from .splits import chronological_holdout, walk_forward_splits, purged_time_splits
+from .metrics import regression_metrics, classification_metrics
+from .regimes import classify_regimes
+from .drift import population_stability_index, mean_shift, assess_drift
+from .monitoring import evaluate_model_health
+__all__=["chronological_holdout","walk_forward_splits","purged_time_splits","regression_metrics","classification_metrics","classify_regimes","population_stability_index","mean_shift","assess_drift","evaluate_model_health"]
+
+
+======================================================================
+FILE: src/ai_ecosystem/evaluation/drift.py
+SIZE: 2108
+SHA256: ff2e798dcb30a235db07a8d95b56cfd000af4ec100e50cbbd36c4e3bc432669b
+AST: PASS
+FROM: __future__
+IMPORT: math
+FUNCTION: population_stability_index LINE:6
+FUNCTION: mean_shift LINE:22
+FUNCTION: assess_drift LINE:33
+FUNCTION: dist LINE:11
+
+--- FULL SOURCE ---
+"""Univariate feature and prediction drift diagnostics without hidden persistence."""
+from __future__ import annotations
+import math
+
+
+def population_stability_index(reference, current, *, bins=10, epsilon=1e-6):
+    if len(reference)<2 or len(current)<2 or bins<2 or epsilon<=0: raise ValueError("invalid PSI inputs")
+    ref=[float(x) for x in reference]; cur=[float(x) for x in current]
+    if any(not math.isfinite(x) for x in ref+cur): raise ValueError("non-finite drift input")
+    ordered=sorted(ref); cuts=[ordered[min(len(ordered)-1,int(i*len(ordered)/bins))] for i in range(1,bins)]
+    def dist(values):
+        counts=[0]*(len(cuts)+1)
+        for v in values:
+            idx=0
+            while idx<len(cuts) and v>cuts[idx]: idx+=1
+            counts[idx]+=1
+        return [(c+epsilon)/(len(values)+epsilon*len(counts)) for c in counts]
+    a,b=dist(ref),dist(cur)
+    return sum((y-x)*math.log(y/x) for x,y in zip(a,b))
+
+
+def mean_shift(reference, current):
+    if len(reference)<2 or len(current)<2: raise ValueError("each sample requires at least two values")
+    a=[float(x) for x in reference]; b=[float(x) for x in current]
+    if any(not math.isfinite(x) for x in a+b): raise ValueError("non-finite drift input")
+    ma=sum(a)/len(a); mb=sum(b)/len(b)
+    va=sum((x-ma)**2 for x in a)/(len(a)-1); vb=sum((x-mb)**2 for x in b)/(len(b)-1)
+    pooled=math.sqrt((va+vb)/2)
+    return {"reference_mean":ma,"current_mean":mb,"standardized_mean_shift":(mb-ma)/pooled if pooled else 0.0,
+            "reference_variance":va,"current_variance":vb}
+
+
+def assess_drift(reference, current, *, psi_warning=0.1, psi_critical=0.25, mean_shift_warning=1.0):
+    psi=population_stability_index(reference,current); shift=mean_shift(reference,current)
+    level="critical" if psi>=psi_critical else ("warning" if psi>=psi_warning or abs(shift["standardized_mean_shift"])>=mean_shift_warning else "normal")
+    return {"psi":psi,**shift,"level":level,"method":"PSI_plus_standardized_mean_shift","thresholds":{"psi_warning":psi_warning,"psi_critical":psi_critical,"mean_shift_warning":mean_shift_warning}}
+
+
+======================================================================
+FILE: src/ai_ecosystem/evaluation/metrics.py
+SIZE: 1647
+SHA256: 2283839c68ee4979f64f0ed556a5a54676af2f62c6376cfcbaab6d29ff860488
+AST: PASS
+FROM: __future__
+IMPORT: math
+FUNCTION: regression_metrics LINE:6
+FUNCTION: classification_metrics LINE:19
+
+--- FULL SOURCE ---
+"""Dependency-light metrics for model evaluation."""
+from __future__ import annotations
+import math
+
+
+def regression_metrics(y_true, y_pred):
+    if len(y_true)!=len(y_pred) or not y_true: raise ValueError("y_true/y_pred must be non-empty and equal length")
+    pairs=[(float(a),float(b)) for a,b in zip(y_true,y_pred)]
+    if any(not math.isfinite(a) or not math.isfinite(b) for a,b in pairs): raise ValueError("non-finite values")
+    errors=[b-a for a,b in pairs]; mae=sum(abs(e) for e in errors)/len(errors)
+    rmse=math.sqrt(sum(e*e for e in errors)/len(errors))
+    nonzero=[abs((b-a)/a) for a,b in pairs if a!=0]
+    mean=sum(a for a,_ in pairs)/len(pairs); ss_tot=sum((a-mean)**2 for a,_ in pairs)
+    ss_res=sum(e*e for e in errors)
+    return {"mae":mae,"rmse":rmse,"mape":sum(nonzero)/len(nonzero) if nonzero else None,
+            "r2":1-ss_res/ss_tot if ss_tot else None,"n":len(pairs)}
+
+
+def classification_metrics(y_true, y_pred, *, positive_label=1):
+    if len(y_true)!=len(y_pred) or not y_true: raise ValueError("y_true/y_pred must be non-empty and equal length")
+    tp=sum(a==positive_label and b==positive_label for a,b in zip(y_true,y_pred))
+    fp=sum(a!=positive_label and b==positive_label for a,b in zip(y_true,y_pred))
+    fn=sum(a==positive_label and b!=positive_label for a,b in zip(y_true,y_pred))
+    accuracy=sum(a==b for a,b in zip(y_true,y_pred))/len(y_true)
+    precision=tp/(tp+fp) if tp+fp else 0.0; recall=tp/(tp+fn) if tp+fn else 0.0
+    return {"accuracy":accuracy,"precision":precision,"recall":recall,
+            "f1":2*precision*recall/(precision+recall) if precision+recall else 0.0,"n":len(y_true)}
+
+
+======================================================================
+FILE: src/ai_ecosystem/evaluation/monitoring.py
+SIZE: 1430
+SHA256: d46cd0d0732361d07b1b40d39424499d365cb1cb9cddd8dc34f22fecc6868461
+AST: PASS
+FROM: __future__
+FROM: drift
+FUNCTION: evaluate_model_health LINE:6
+
+--- FULL SOURCE ---
+"""In-memory model monitoring and alert decision rules; delivery is adapter-owned."""
+from __future__ import annotations
+from .drift import assess_drift
+
+
+def evaluate_model_health(*, reference_features: dict, current_features: dict,
+                          max_error_rate=None, observed_error_rate=None,
+                          max_latency_ms=None, observed_latency_ms=None):
+    if set(reference_features)!=set(current_features):
+        raise ValueError("reference/current feature keys must match")
+    feature_results={k:assess_drift(reference_features[k],current_features[k]) for k in sorted(reference_features)}
+    alerts=[]
+    for name,result in feature_results.items():
+        if result["level"]!="normal": alerts.append({"type":"feature_drift","feature":name,"severity":result["level"]})
+    if max_error_rate is not None and observed_error_rate is not None and observed_error_rate>max_error_rate:
+        alerts.append({"type":"error_rate","severity":"critical","observed":observed_error_rate,"limit":max_error_rate})
+    if max_latency_ms is not None and observed_latency_ms is not None and observed_latency_ms>max_latency_ms:
+        alerts.append({"type":"latency","severity":"warning","observed":observed_latency_ms,"limit":max_latency_ms})
+    return {"status":"alert" if alerts else "healthy","feature_drift":feature_results,"alerts":alerts,
+            "delivery":"not_configured_in_implementation_phase"}
+
+
+======================================================================
+FILE: src/ai_ecosystem/evaluation/regimes.py
+SIZE: 1574
+SHA256: 13b39ec61785a32855395b8a39163e27b2b62951d493fd18530a32e642704605
+AST: PASS
+FROM: __future__
+IMPORT: math
+FUNCTION: classify_regimes LINE:5
+
+--- FULL SOURCE ---
+"""Transparent rule-based market regime labels; diagnostics, not forecasts."""
+from __future__ import annotations
+import math
+
+def classify_regimes(returns, *, window=20, trend_threshold=0.0, volatility_threshold=None, min_history_windows=5):
+    if window<2 or len(returns)<window: raise ValueError("returns length must be >= window >= 2")
+    if min_history_windows<1: raise ValueError("min_history_windows must be positive")
+    vals=[float(x) for x in returns]
+    if any(not math.isfinite(x) for x in vals): raise ValueError("returns contain non-finite values")
+    result=[]; historical_vols=[]
+    for end in range(window,len(vals)+1):
+        w=vals[end-window:end]; mean=sum(w)/window
+        vol=math.sqrt(sum((x-mean)**2 for x in w)/window)
+        if volatility_threshold is not None:
+            threshold=float(volatility_threshold)
+        elif len(historical_vols)>=min_history_windows:
+            ordered=sorted(historical_vols); threshold=ordered[len(ordered)//2]
+        else:
+            threshold=float("inf")
+        regime="high_volatility" if vol>threshold else ("bull_trend" if mean>trend_threshold else ("bear_trend" if mean < -trend_threshold else "sideways"))
+        result.append({"end_index":end-1,"mean_return":mean,"volatility":vol,
+                       "volatility_threshold":threshold if math.isfinite(threshold) else None,
+                       "regime":regime,"method":"rolling_mean_volatility_rule",
+                       "volatility_baseline_ready":math.isfinite(threshold)})
+        historical_vols.append(vol)
+    return result
+
+
+======================================================================
+FILE: src/ai_ecosystem/evaluation/splits.py
+SIZE: 2076
+SHA256: 0ac938d6b2ac721dd08713fb3d3b9370560c06acc0d2df221c351a80675c6864
+AST: PASS
+FROM: __future__
+FUNCTION: chronological_holdout LINE:5
+FUNCTION: walk_forward_splits LINE:14
+FUNCTION: purged_time_splits LINE:28
+
+--- FULL SOURCE ---
+"""Leakage-conscious chronological evaluation splits for ordered observations."""
+from __future__ import annotations
+
+
+def chronological_holdout(X, y, test_fraction=0.2):
+    if len(X)!=len(y) or len(X)<5 or not 0<test_fraction<0.5:
+        raise ValueError("X/y must match, contain >=5 rows, and test_fraction must be in (0,0.5)")
+    cut=max(2,min(len(X)-1,int(len(X)*(1-test_fraction))))
+    return {"X_train":list(X[:cut]),"X_test":list(X[cut:]),"y_train":list(y[:cut]),"y_test":list(y[cut:]),
+            "train_indices":list(range(cut)),"test_indices":list(range(cut,len(X))),
+            "split":"chronological_no_shuffle","leakage_guard":cut-1 < cut}
+
+
+def walk_forward_splits(n_samples: int, *, min_train_size: int, test_size: int, step: int | None=None, gap: int=0):
+    if n_samples<1 or min_train_size<2 or test_size<1 or gap<0:
+        raise ValueError("invalid walk-forward dimensions")
+    step=test_size if step is None else step
+    if step<1: raise ValueError("step must be positive")
+    out=[]; train_end=min_train_size
+    while train_end+gap+test_size <= n_samples:
+        test_start=train_end+gap; test_end=test_start+test_size
+        out.append({"train_indices":list(range(train_end)),"test_indices":list(range(test_start,test_end)),
+                    "gap_indices":list(range(train_end,test_start)),"split":"expanding_walk_forward"})
+        train_end += step
+    return out
+
+
+def purged_time_splits(n_samples: int, *, n_splits=5, embargo=0):
+    if n_samples<3 or n_splits<2 or n_splits>=n_samples or embargo<0:
+        raise ValueError("invalid purged split dimensions")
+    fold=max(1,n_samples//(n_splits+1)); out=[]
+    for i in range(1,n_splits+1):
+        train_end=min(n_samples, i*fold)
+        test_start=min(n_samples, train_end+embargo)
+        test_end=min(n_samples, test_start+fold)
+        if train_end and test_start<test_end:
+            out.append({"train_indices":list(range(train_end)),"test_indices":list(range(test_start,test_end)),
+                        "embargo":embargo,"split":"purged_expanding_time"})
+    return out
+
+
+======================================================================
+FILE: src/ai_ecosystem/features/__init__.py
+SIZE: 194
+SHA256: 9b21c170e461600a37bd2daad7fcc2da7b6f0035043f1597857ebfb587089cdc
+AST: PASS
+FROM: selection
+
+--- FULL SOURCE ---
+from .selection import variance_scores, variance_filter, correlation_prune, model_feature_importance
+__all__=["variance_scores","variance_filter","correlation_prune","model_feature_importance"]
+
+
+======================================================================
+FILE: src/ai_ecosystem/features/selection.py
+SIZE: 2922
+SHA256: 581e32cdef6e69be83247b9b2ec95022e969b3598308175f3d72520343efcf53
+AST: PASS
+FROM: __future__
+IMPORT: math
+FUNCTION: _columns LINE:6
+FUNCTION: variance_scores LINE:19
+FUNCTION: variance_filter LINE:26
+FUNCTION: correlation_prune LINE:32
+FUNCTION: model_feature_importance LINE:48
+
+--- FULL SOURCE ---
+"""Feature screening helpers. Input matrices are row-major and never imputed."""
+from __future__ import annotations
+import math
+
+
+def _columns(X):
+    if not X or not X[0]: raise ValueError("X must be a non-empty rectangular matrix")
+    width=len(X[0])
+    if any(len(r)!=width for r in X): raise ValueError("X must be rectangular")
+    cols=list(zip(*X))
+    out=[]
+    for c in cols:
+        vals=[float(v) for v in c]
+        if any(not math.isfinite(v) for v in vals): raise ValueError("X contains non-finite values")
+        out.append(vals)
+    return out
+
+
+def variance_scores(X):
+    cols=_columns(X); scores=[]
+    for c in cols:
+        m=sum(c)/len(c); scores.append(sum((v-m)**2 for v in c)/len(c))
+    return scores
+
+
+def variance_filter(X, *, threshold=0.0):
+    if threshold < 0: raise ValueError("threshold must be non-negative")
+    scores=variance_scores(X); kept=[i for i,v in enumerate(scores) if v > threshold]
+    return {"selected_indices":kept,"scores":scores,"X_selected":[[row[i] for i in kept] for row in X]}
+
+
+def correlation_prune(X, *, threshold=0.98):
+    if not 0 < threshold <= 1: raise ValueError("threshold must be in (0,1]")
+    cols=_columns(X); kept=[]; dropped=[]
+    for i,c in enumerate(cols):
+        redundant=False
+        for j in kept:
+            d=cols[j]; mc=sum(c)/len(c); md=sum(d)/len(d)
+            vc=sum((x-mc)**2 for x in c); vd=sum((x-md)**2 for x in d)
+            if vc == 0 or vd == 0: corr=1.0 if vc == vd == 0 else 0.0
+            else: corr=sum((x-mc)*(y-md) for x,y in zip(c,d))/math.sqrt(vc*vd)
+            if abs(corr) >= threshold: redundant=True; break
+        (dropped if redundant else kept).append(i)
+    return {"selected_indices":kept,"dropped_indices":dropped,
+            "X_selected":[[row[i] for i in kept] for row in X],"threshold":threshold}
+
+
+def model_feature_importance(estimator, feature_names=None):
+    values=getattr(estimator,"feature_importances_",None)
+    if values is None:
+        coef=getattr(estimator,"coef_",None)
+        if coef is None: raise TypeError("estimator exposes neither feature_importances_ nor coef_")
+        if hasattr(coef, "tolist"): coef=coef.tolist()
+        if coef and isinstance(coef[0], (list, tuple)):
+            width=len(coef[0])
+            if any(len(row)!=width for row in coef): raise ValueError("inconsistent coefficient matrix")
+            values=[sum(abs(float(row[j])) for row in coef)/len(coef) for j in range(width)]
+        else:
+            values=[abs(float(v)) for v in coef]
+    if hasattr(values, "tolist"): values=values.tolist()
+    values=[float(v) for v in values]
+    names=list(feature_names) if feature_names is not None else [f"feature_{i}" for i in range(len(values))]
+    if len(names)!=len(values): raise ValueError("feature_names length mismatch")
+    return sorted(({"feature":n,"importance":v} for n,v in zip(names,values)),key=lambda x:x["importance"],reverse=True)
+
+
+======================================================================
+FILE: src/ai_ecosystem/installation.py
+SIZE: 1377
+SHA256: 4b75ccbbf6c5e662889d1bf0932ba6572be5ffd8f9d3af1ca2c1317dadf91e14
+AST: PASS
+FROM: __future__
+FROM: catalog
+FUNCTION: load_inventory LINE:6
+FUNCTION: summarize LINE:10
+FUNCTION: component_install_plan LINE:23
+FUNCTION: count LINE:12
+FROM: catalog
+
+--- FULL SOURCE ---
+"""Read-only inventory and environment planning; intentionally no installer."""
+from __future__ import annotations
+from .catalog import all_components, categories, plan_profile, validate_inventory
+
+
+def load_inventory():
+    return {"entries":all_components(),"categories":categories()}
+
+
+def summarize(inventory=None):
+    inv=inventory or load_inventory(); entries=inv.get("entries",[])
+    def count(key):
+        out={}
+        for item in entries:
+            val=item.get(key,"unknown"); out[val]=out.get(val,0)+1
+        return dict(sorted(out.items()))
+    return {"components":len(entries),"categories":len(inv.get("categories",{})),
+            "by_artifact_kind":count("artifact_kind"),"by_install_strategy":count("install_strategy"),
+            "by_termux_policy":count("termux_policy"),"installation_claims":0,
+            "validation_state":"deferred_until_post_implementation_phase"}
+
+
+def component_install_plan(component_id, profile):
+    from .catalog import get_component
+    item=get_component(component_id)
+    return {"component_id":item["id"],"name":item["name"],"profile":profile,
+            "profile_policy":plan_profile(profile),"component_profile_status":item["runtime_profiles"].get(profile),
+            "install_strategy":item["install_strategy"],"activation_requirements":item["activation_requirements"],
+            "automatic_install":False}
+
+
+======================================================================
+FILE: src/ai_ecosystem/integrations/__init__.py
+SIZE: 322
+SHA256: ca02c9568499ae11e755b6be4ac91263e1b88e234c6cece06eaac09746aa91d9
+AST: PASS
+FROM: optuna_tuning
+FROM: automl
+FROM: explainability
+
+--- FULL SOURCE ---
+"""Optional integrations are lazy and fail explicitly when dependencies are absent."""
+from .optuna_tuning import optimize
+from .automl import fit_flaml, fit_autogluon
+from .explainability import explain_with_shap, explain_with_lime
+__all__=["optimize","fit_flaml","fit_autogluon","explain_with_shap","explain_with_lime"]
+
+
+======================================================================
+FILE: src/ai_ecosystem/integrations/automl.py
+SIZE: 778
+SHA256: 57af6c1584a9480c832057fb3710c809ed7766fb31ba7d42a7de2bef9951ee73
+AST: PASS
+FROM: __future__
+FUNCTION: fit_flaml LINE:5
+FUNCTION: fit_autogluon LINE:12
+FROM: flaml
+FROM: autogluon.tabular
+
+--- FULL SOURCE ---
+"""Lazy AutoML entry points. Search budgets and time limits must be explicit."""
+from __future__ import annotations
+
+
+def fit_flaml(X_train, y_train, *, task="regression", time_budget=60, **kwargs):
+    if time_budget<1: raise ValueError("time_budget must be positive")
+    from flaml import AutoML
+    model=AutoML(); model.fit(X_train=X_train,y_train=y_train,task=task,time_budget=time_budget,**kwargs)
+    return model
+
+
+def fit_autogluon(train_data, *, label, time_limit=60, problem_type=None, **kwargs):
+    if time_limit<1: raise ValueError("time_limit must be positive")
+    from autogluon.tabular import TabularPredictor
+    predictor=TabularPredictor(label=label,problem_type=problem_type,**kwargs)
+    return predictor.fit(train_data=train_data,time_limit=time_limit)
+
+
+======================================================================
+FILE: src/ai_ecosystem/integrations/explainability.py
+SIZE: 1243
+SHA256: a2a28a6e2130edfffcb7542d4677741f74ca83c014fd6981de25bd54ec3e4add
+AST: PASS
+FROM: __future__
+FUNCTION: explain_with_shap LINE:5
+FUNCTION: explain_with_lime LINE:14
+IMPORT: shap
+FROM: lime.lime_tabular
+
+--- FULL SOURCE ---
+"""Optional SHAP and LIME integrations; never silently substitutes a fake explanation."""
+from __future__ import annotations
+
+
+def explain_with_shap(model, background, samples, *, max_background=100):
+    try: import shap
+    except ImportError as exc: raise RuntimeError("SHAP is not installed in the selected runtime profile") from exc
+    if not background or not samples: raise ValueError("background and samples must be non-empty")
+    explainer=shap.Explainer(model, background[:max_background])
+    values=explainer(samples)
+    return {"method":"shap.Explainer","values":values.values.tolist(),"base_values":values.base_values.tolist() if hasattr(values.base_values,"tolist") else values.base_values}
+
+
+def explain_with_lime(predict_fn, training_data, sample, *, feature_names=None, mode="regression", num_features=10):
+    try: from lime.lime_tabular import LimeTabularExplainer
+    except ImportError as exc: raise RuntimeError("LIME is not installed in the selected runtime profile") from exc
+    explainer=LimeTabularExplainer(training_data,feature_names=feature_names,mode=mode)
+    exp=explainer.explain_instance(sample,predict_fn,num_features=num_features)
+    return {"method":"lime_tabular","local_explanation":exp.as_list()}
+
+
+======================================================================
+FILE: src/ai_ecosystem/integrations/optuna_tuning.py
+SIZE: 959
+SHA256: 2bd6eb3201e87ada4d9412c7c0f150ff2f3abfb887d6f154a5b68f3e2382e2a5
+AST: PASS
+FROM: __future__
+FUNCTION: optimize LINE:5
+IMPORT: optuna
+
+--- FULL SOURCE ---
+"""Optuna adapter with explicit objective and finite trial budget."""
+from __future__ import annotations
+
+
+def optimize(objective, *, n_trials=50, timeout=None, direction="minimize", sampler_seed=42):
+    if n_trials<1: raise ValueError("n_trials must be positive")
+    if timeout is not None and timeout<1: raise ValueError("timeout must be positive")
+    if direction not in {"minimize","maximize"}: raise ValueError("invalid direction")
+    try: import optuna
+    except ImportError as exc: raise RuntimeError("Optuna is not installed in the selected runtime profile") from exc
+    study=optuna.create_study(direction=direction,sampler=optuna.samplers.TPESampler(seed=sampler_seed))
+    study.optimize(objective,n_trials=n_trials,timeout=timeout)
+    return {"best_value":study.best_value,"best_params":dict(study.best_params),
+            "completed_trials":len(study.trials),"direction":direction,"sampler":"TPESampler",
+            "seed":sampler_seed}
+
+
+======================================================================
+FILE: src/ai_ecosystem/modeling.py
+SIZE: 2439
+SHA256: 51cd002e58ada697ac4b7ae0155f0aa62ca2a016514f73e6078a6c2073f4457e
+AST: PASS
+FROM: __future__
+IMPORT: hashlib
+IMPORT: json
+FROM: evaluation.splits
+FROM: evaluation.metrics
+FUNCTION: fit_optional_estimator LINE:9
+FUNCTION: dataset_fingerprint LINE:20
+FUNCTION: model_card LINE:25
+
+--- FULL SOURCE ---
+"""Model lifecycle helpers. No database, file, network, or project-core coupling."""
+from __future__ import annotations
+import hashlib
+import json
+from .evaluation.splits import chronological_holdout, walk_forward_splits, purged_time_splits
+from .evaluation.metrics import regression_metrics, classification_metrics
+
+
+def fit_optional_estimator(estimator, X_train, y_train, X_test, *, task="regression"):
+    if task not in {"regression","classification"}: raise ValueError("invalid task")
+    if not hasattr(estimator,"fit") or not hasattr(estimator,"predict"): raise TypeError("estimator must implement fit and predict")
+    if len(X_train)!=len(y_train) or not X_train or not X_test: raise ValueError("invalid training/test arrays")
+    estimator.fit(X_train,y_train); predictions=estimator.predict(X_test)
+    result={"predictions":list(predictions),"estimator_class":estimator.__class__.__name__,"train_count":len(X_train),
+            "test_count":len(X_test),"task":task,"fit_status":"completed","feature_preprocessing":"caller_managed_explicitly"}
+    if task=="classification" and hasattr(estimator,"predict_proba"): result["probabilities"]=estimator.predict_proba(X_test).tolist()
+    return result
+
+
+def dataset_fingerprint(X, y):
+    payload=json.dumps({"X":X,"y":y},sort_keys=True,separators=(",",":"),default=str).encode()
+    return hashlib.sha256(payload).hexdigest()
+
+
+def model_card(*, model_name, model_version, task, feature_names, parameters, dataset_hash,
+               code_version=None, random_seed=None, environment=None, limitations=None):
+    if not model_name or not model_version or not task or not dataset_hash: raise ValueError("model identity, task and dataset hash are required")
+    return {"model_name":model_name,"model_version":model_version,"task":task,"feature_names":list(feature_names),
+            "parameters":dict(parameters),"dataset_hash":dataset_hash,"code_version":code_version,
+            "random_seed":random_seed,"environment":dict(environment or {}),"limitations":list(limitations or []),
+            "preprocessing_policy":"fit transformations on training partition only; no implicit imputation",
+            "evaluation_policy":"chronological or purged time split for market time series"}
+
+__all__=["chronological_holdout","walk_forward_splits","purged_time_splits","fit_optional_estimator",
+         "regression_metrics","classification_metrics","dataset_fingerprint","model_card"]
+
+
+======================================================================
+FILE: src/ai_ecosystem/models/__init__.py
+SIZE: 237
+SHA256: a4dda15fd11dcd226ea02f2c9b5c3b5be0114666cd7cf2bb03e2a4d5db3fadd6
+AST: PASS
+FROM: classical
+FROM: deep_learning
+
+--- FULL SOURCE ---
+"""Optional model families, imported lazily by caller."""
+from .classical import create_estimator, available_estimators
+from .deep_learning import build_torch_model
+__all__=["create_estimator","available_estimators","build_torch_model"]
+
+
+======================================================================
+FILE: src/ai_ecosystem/models/classical.py
+SIZE: 2655
+SHA256: 817d425a42e55a23d897f79bd6ba2cf7a51d5331a65a3386ca13a38bce7ef525
+AST: PASS
+FROM: __future__
+FUNCTION: available_estimators LINE:11
+FUNCTION: create_estimator LINE:18
+IMPORT: importlib.util
+FROM: sklearn
+FROM: xgboost
+FROM: lightgbm
+FROM: catboost
+
+--- FULL SOURCE ---
+"""Lazy adapters for classical ML estimators; no heavyweight import at module load."""
+from __future__ import annotations
+
+_ALIASES = {
+    "decision_tree": "decision_tree", "random_forest": "random_forest",
+    "gradient_boosting": "gradient_boosting", "xgboost": "xgboost",
+    "lightgbm": "lightgbm", "catboost": "catboost", "svm": "svm", "knn": "knn",
+}
+
+
+def available_estimators() -> dict[str, bool]:
+    import importlib.util
+    return {name: importlib.util.find_spec(mod) is not None for name, mod in {
+        "scikit_learn": "sklearn", "xgboost": "xgboost", "lightgbm": "lightgbm", "catboost": "catboost"
+    }.items()}
+
+
+def create_estimator(kind: str, *, task: str = "regression", params: dict | None = None):
+    """Create an estimator. task is regression or classification; imports are lazy."""
+    if task not in {"regression", "classification"}:
+        raise ValueError("task must be regression or classification")
+    if kind not in _ALIASES:
+        raise ValueError(f"unsupported estimator: {kind}")
+    p = dict(params or {})
+    if kind in {"decision_tree", "random_forest", "gradient_boosting", "svm", "knn"}:
+        from sklearn import tree, ensemble, svm, neighbors
+        cls = {
+            ("decision_tree", "regression"): tree.DecisionTreeRegressor,
+            ("decision_tree", "classification"): tree.DecisionTreeClassifier,
+            ("random_forest", "regression"): ensemble.RandomForestRegressor,
+            ("random_forest", "classification"): ensemble.RandomForestClassifier,
+            ("gradient_boosting", "regression"): ensemble.HistGradientBoostingRegressor,
+            ("gradient_boosting", "classification"): ensemble.HistGradientBoostingClassifier,
+            ("svm", "regression"): svm.SVR,
+            ("svm", "classification"): svm.SVC,
+            ("knn", "regression"): neighbors.KNeighborsRegressor,
+            ("knn", "classification"): neighbors.KNeighborsClassifier,
+        }[(kind, task)]
+        if kind == "svm" and task == "classification": p.setdefault("probability", True)
+        return cls(**p)
+    if kind == "xgboost":
+        from xgboost import XGBRegressor, XGBClassifier
+        return (XGBRegressor if task == "regression" else XGBClassifier)(**p)
+    if kind == "lightgbm":
+        from lightgbm import LGBMRegressor, LGBMClassifier
+        return (LGBMRegressor if task == "regression" else LGBMClassifier)(**p)
+    if kind == "catboost":
+        from catboost import CatBoostRegressor, CatBoostClassifier
+        p.setdefault("verbose", False)
+        return (CatBoostRegressor if task == "regression" else CatBoostClassifier)(**p)
+    raise AssertionError("unreachable")
+
+
+======================================================================
+FILE: src/ai_ecosystem/models/deep_learning.py
+SIZE: 6273
+SHA256: 75c147e1ad96bdeb8c535b07324074d6336dac3da9afa17b9fb276a13e16b857
+AST: PASS
+FROM: __future__
+FUNCTION: build_torch_model LINE:5
+IMPORT: torch
+FROM: torch
+CLASS: SequenceModel LINE:23
+CLASS: TemporalTransformer LINE:34
+CLASS: GatedResidualNetwork LINE:47
+CLASS: TemporalFusionTransformer LINE:54
+CLASS: AutoEncoder LINE:79
+CLASS: VAE LINE:87
+FUNCTION: __init__ LINE:24
+FUNCTION: forward LINE:28
+FUNCTION: __init__ LINE:35
+FUNCTION: forward LINE:41
+FUNCTION: __init__ LINE:48
+FUNCTION: forward LINE:51
+FUNCTION: __init__ LINE:56
+FUNCTION: forward LINE:66
+FUNCTION: __init__ LINE:80
+FUNCTION: forward LINE:83
+FUNCTION: encode LINE:84
+FUNCTION: __init__ LINE:88
+FUNCTION: forward LINE:92
+
+--- FULL SOURCE ---
+"""Optional PyTorch architectures for tabular, sequence and temporal inputs."""
+from __future__ import annotations
+
+
+def build_torch_model(kind: str, *, input_size: int, output_size: int = 1,
+                      hidden_size: int = 64, num_layers: int = 2, dropout: float = 0.1,
+                      channels: int = 16, latent_size: int = 16, heads: int = 4):
+    """Return an untrained torch.nn.Module. Training and persistence are intentionally separate."""
+    import torch
+    from torch import nn
+    if min(input_size, output_size, hidden_size, num_layers, channels, latent_size, heads) < 1:
+        raise ValueError("model dimensions must be positive")
+    if kind == "mlp":
+        return nn.Sequential(nn.Linear(input_size, hidden_size), nn.GELU(), nn.Dropout(dropout),
+                             *sum(([nn.Linear(hidden_size, hidden_size), nn.GELU(), nn.Dropout(dropout)] for _ in range(num_layers-1)), []),
+                             nn.Linear(hidden_size, output_size))
+    if kind == "cnn1d":
+        return nn.Sequential(nn.Conv1d(input_size, channels, 3, padding=1), nn.GELU(),
+                             nn.Conv1d(channels, channels*2, 3, padding=1), nn.GELU(),
+                             nn.AdaptiveAvgPool1d(1), nn.Flatten(), nn.Linear(channels*2, output_size))
+    if kind in {"lstm", "gru"}:
+        rnn = nn.LSTM if kind == "lstm" else nn.GRU
+        class SequenceModel(nn.Module):
+            def __init__(self):
+                super().__init__(); self.rnn = rnn(input_size, hidden_size, num_layers=num_layers,
+                    batch_first=True, dropout=dropout if num_layers > 1 else 0.0)
+                self.head = nn.Linear(hidden_size, output_size)
+            def forward(self, x):
+                y, _ = self.rnn(x); return self.head(y[:, -1, :])
+        return SequenceModel()
+    if kind == "transformer":
+        if hidden_size % heads:
+            raise ValueError("hidden_size must be divisible by heads")
+        class TemporalTransformer(nn.Module):
+            def __init__(self):
+                super().__init__(); self.project = nn.Linear(input_size, hidden_size)
+                layer = nn.TransformerEncoderLayer(d_model=hidden_size, nhead=heads,
+                    dim_feedforward=hidden_size*4, dropout=dropout, batch_first=True, norm_first=True)
+                self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+                self.head = nn.Linear(hidden_size, output_size)
+            def forward(self, x):
+                z = self.encoder(self.project(x)); return self.head(z[:, -1, :])
+        return TemporalTransformer()
+    if kind == "tft":
+        if hidden_size % heads:
+            raise ValueError("hidden_size must be divisible by heads")
+        class GatedResidualNetwork(nn.Module):
+            def __init__(self, width):
+                super().__init__(); self.fc1=nn.Linear(width,width); self.fc2=nn.Linear(width,width)
+                self.gate=nn.Linear(width,width); self.norm=nn.LayerNorm(width)
+            def forward(self, z):
+                h=torch.nn.functional.elu(self.fc1(z)); h=self.fc2(h)
+                return self.norm(z + torch.sigmoid(self.gate(h))*h)
+        class TemporalFusionTransformer(nn.Module):
+            """TFT-style encoder for observed continuous covariates; no static/category embeddings."""
+            def __init__(self):
+                super().__init__(); self.variable_projectors=nn.ModuleList([nn.Linear(1,hidden_size) for _ in range(input_size)])
+                self.variable_weights=nn.Sequential(nn.Linear(input_size*hidden_size,hidden_size),nn.ELU(),nn.Linear(hidden_size,input_size))
+                self.variable_grn=GatedResidualNetwork(hidden_size)
+                self.local_lstm=nn.LSTM(hidden_size,hidden_size,batch_first=True)
+                self.post_lstm_gate=nn.Linear(hidden_size,hidden_size)
+                self.post_lstm_norm=nn.LayerNorm(hidden_size)
+                self.attention=nn.MultiheadAttention(hidden_size,heads,dropout=dropout,batch_first=True)
+                self.post_attention_grn=GatedResidualNetwork(hidden_size)
+                self.head=nn.Linear(hidden_size,output_size)
+            def forward(self,x):
+                variables=[proj(x[...,i:i+1]) for i,proj in enumerate(self.variable_projectors)]
+                stacked=torch.stack(variables,dim=-2)
+                weights=torch.softmax(self.variable_weights(torch.cat(variables,dim=-1)),dim=-1).unsqueeze(-1)
+                selected=(stacked*weights).sum(dim=-2)
+                selected=self.variable_grn(selected)
+                local,_=self.local_lstm(selected)
+                gated=self.post_lstm_norm(selected + torch.sigmoid(self.post_lstm_gate(local))*local)
+                attended,_=self.attention(gated,gated,gated,need_weights=False)
+                fused=self.post_attention_grn(gated+attended)
+                return self.head(fused[:,-1,:])
+        return TemporalFusionTransformer()
+    if kind == "autoencoder":
+        class AutoEncoder(nn.Module):
+            def __init__(self):
+                super().__init__(); self.encoder = nn.Sequential(nn.Linear(input_size, hidden_size), nn.GELU(), nn.Linear(hidden_size, latent_size))
+                self.decoder = nn.Sequential(nn.Linear(latent_size, hidden_size), nn.GELU(), nn.Linear(hidden_size, input_size))
+            def forward(self, x): return self.decoder(self.encoder(x))
+            def encode(self, x): return self.encoder(x)
+        return AutoEncoder()
+    if kind == "vae":
+        class VAE(nn.Module):
+            def __init__(self):
+                super().__init__(); self.hidden = nn.Linear(input_size, hidden_size)
+                self.mu = nn.Linear(hidden_size, latent_size); self.logvar = nn.Linear(hidden_size, latent_size)
+                self.decoder = nn.Sequential(nn.Linear(latent_size, hidden_size), nn.GELU(), nn.Linear(hidden_size, input_size))
+            def forward(self, x):
+                h = torch.nn.functional.gelu(self.hidden(x)); mu, logvar = self.mu(h), self.logvar(h)
+                std = torch.exp(0.5 * logvar); z = mu + torch.randn_like(std) * std
+                return {"reconstruction": self.decoder(z), "mu": mu, "logvar": logvar}
+        return VAE()
+    raise ValueError(f"unknown torch architecture: {kind}")
+
+
+======================================================================
+FILE: src/ai_ecosystem/models/reinforcement.py
+SIZE: 684
+SHA256: 58c2cc8ad7a94378aa9531f8ff74a84e2a38b1449b01dd654c364db172a67807
+AST: PASS
+FROM: __future__
+FUNCTION: make_environment LINE:5
+FUNCTION: create_agent LINE:10
+IMPORT: gymnasium
+FROM: stable_baselines3
+
+--- FULL SOURCE ---
+"""Optional Gymnasium / Stable-Baselines3 bridge; no environment is started implicitly."""
+from __future__ import annotations
+
+
+def make_environment(env_id: str, *, render_mode=None, **kwargs):
+    import gymnasium as gym
+    return gym.make(env_id, render_mode=render_mode, **kwargs)
+
+
+def create_agent(algorithm: str, env, *, policy: str = "MlpPolicy", params=None):
+    from stable_baselines3 import A2C, DQN, PPO, SAC, TD3
+    classes = {"a2c": A2C, "dqn": DQN, "ppo": PPO, "sac": SAC, "td3": TD3}
+    if algorithm.lower() not in classes:
+        raise ValueError(f"unsupported SB3 algorithm: {algorithm}")
+    return classes[algorithm.lower()](policy, env, **dict(params or {}))
+
+
+======================================================================
+FILE: src/ai_ecosystem/serving/__init__.py
+SIZE: 99
+SHA256: 110af281d1bc9d1bc7ee9e52604baff4657ff2e1694ad3ecfce331ac67261c44
+AST: PASS
+FROM: registry
+
+--- FULL SOURCE ---
+from .registry import InMemoryModelRegistry, registry
+__all__=["InMemoryModelRegistry","registry"]
+
+
+======================================================================
+FILE: src/ai_ecosystem/serving/app.py
+SIZE: 1174
+SHA256: 8275f6f6574441ce03cd4b589c7e1e6d4b3d5e3a94eab6489021931f5e7b1bce
+AST: PASS
+FROM: __future__
+FROM: fastapi
+FROM: pydantic
+FROM: registry
+CLASS: PredictionRequest LINE:10
+FUNCTION: health LINE:14
+FUNCTION: models LINE:18
+FUNCTION: predict LINE:22
+
+--- FULL SOURCE ---
+"""Optional FastAPI inference surface. No data ingestion or persistence."""
+from __future__ import annotations
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field
+from .registry import registry
+
+app=FastAPI(title="BEHZAD_AI Stage 08 Model Serving",version="0.8.0",
+            description="In-memory model serving scaffold; persistence and market-data integration are deferred.")
+
+class PredictionRequest(BaseModel):
+    rows: list[list[float]]=Field(min_length=1)
+
+@app.get("/health")
+def health():
+    return {"status":"ok","registry":"in_memory","persistence":"disabled","market_data":"not_connected"}
+
+@app.get("/models")
+def models():
+    return {"items":registry.list()}
+
+@app.post("/predict/{model_id}")
+def predict(model_id: str, request: PredictionRequest):
+    try: item=registry.get(model_id)
+    except KeyError: raise HTTPException(status_code=404,detail="model not registered")
+    try: result=item["model"].predict(request.rows)
+    except Exception as exc: raise HTTPException(status_code=422,detail=f"prediction failed: {type(exc).__name__}")
+    return {"model_id":model_id,"predictions":list(result),"persistence":"disabled"}
+
+
+======================================================================
+FILE: src/ai_ecosystem/serving/registry.py
+SIZE: 1129
+SHA256: dadab87f1e8b213d73b11b80ab2607ce30cd88cff2e0514161518b943209dfc3
+AST: PASS
+FROM: __future__
+FROM: threading
+CLASS: InMemoryModelRegistry LINE:5
+FUNCTION: __init__ LINE:6
+FUNCTION: register LINE:8
+FUNCTION: get LINE:14
+FUNCTION: list LINE:18
+FUNCTION: clear LINE:21
+
+--- FULL SOURCE ---
+"""Process-local model registry. Deliberately non-persistent in this phase."""
+from __future__ import annotations
+from threading import RLock
+
+class InMemoryModelRegistry:
+    def __init__(self):
+        self._models={}; self._lock=RLock()
+    def register(self, model_id: str, model, *, metadata=None):
+        if not model_id or not hasattr(model,"predict"): raise ValueError("model_id and predict-capable model are required")
+        with self._lock:
+            if model_id in self._models: raise ValueError(f"model already registered: {model_id}")
+            self._models[model_id]={"model":model,"metadata":dict(metadata or {})}
+        return {"model_id":model_id,"status":"registered_in_memory"}
+    def get(self, model_id: str):
+        with self._lock:
+            if model_id not in self._models: raise KeyError(model_id)
+            return self._models[model_id]
+    def list(self):
+        with self._lock:
+            return [{"model_id":k,"metadata":dict(v["metadata"])} for k,v in sorted(self._models.items())]
+    def clear(self):
+        with self._lock: self._models.clear()
+
+registry=InMemoryModelRegistry()
+
+
+======================================================================
+FILE: src/ai_ecosystem/workflows.py
+SIZE: 2674
+SHA256: 324bf8faccc35d6e6692d8fff1c12190446874da28452d2a326996bc7337d9d9
+AST: PASS
+FROM: __future__
+FROM: modeling
+FROM: evaluation.splits
+FROM: evaluation.metrics
+FUNCTION: train_chronological LINE:8
+FUNCTION: walk_forward_evaluate LINE:24
+
+--- FULL SOURCE ---
+"""In-memory training/evaluation workflows. No database or market-source dependency."""
+from __future__ import annotations
+from .modeling import fit_optional_estimator, model_card, dataset_fingerprint
+from .evaluation.splits import chronological_holdout, walk_forward_splits
+from .evaluation.metrics import regression_metrics, classification_metrics
+
+
+def train_chronological(estimator, X, y, *, task="regression", test_fraction=0.2,
+                        model_name="unnamed", model_version="0.1.0", feature_names=None,
+                        parameters=None, code_version=None, random_seed=None, environment=None,
+                        limitations=None):
+    split=chronological_holdout(X,y,test_fraction)
+    fit=fit_optional_estimator(estimator,split["X_train"],split["y_train"],split["X_test"],task=task)
+    metrics=(regression_metrics(split["y_test"],fit["predictions"]) if task=="regression"
+             else classification_metrics(split["y_test"],fit["predictions"]))
+    card=model_card(model_name=model_name,model_version=model_version,task=task,
+        feature_names=feature_names or [f"feature_{i}" for i in range(len(X[0]))],
+        parameters=parameters or {},dataset_hash=dataset_fingerprint(X,y),code_version=code_version,
+        random_seed=random_seed,environment=environment,limitations=limitations)
+    return {"model_card":card,"split":{k:split[k] for k in ("split","train_indices","test_indices","leakage_guard")},
+            "metrics":metrics,"predictions":fit["predictions"],"estimator":estimator}
+
+
+def walk_forward_evaluate(estimator_factory, X, y, *, task="regression", min_train_size=100,
+                          test_size=20, step=None, gap=0):
+    if len(X)!=len(y): raise ValueError("X/y length mismatch")
+    folds=walk_forward_splits(len(X),min_train_size=min_train_size,test_size=test_size,step=step,gap=gap)
+    if not folds: raise ValueError("no walk-forward folds fit the supplied sample and split sizes")
+    results=[]
+    for fold_no,fold in enumerate(folds,1):
+        train=fold["train_indices"]; test=fold["test_indices"]
+        model=estimator_factory()
+        fit=fit_optional_estimator(model,[X[i] for i in train],[y[i] for i in train],[X[i] for i in test],task=task)
+        metrics=(regression_metrics([y[i] for i in test],fit["predictions"]) if task=="regression"
+                 else classification_metrics([y[i] for i in test],fit["predictions"]))
+        results.append({"fold":fold_no,"train_count":len(train),"test_count":len(test),"metrics":metrics})
+    return {"method":"expanding_walk_forward","folds":results,"fold_count":len(results),
+            "aggregation":"per_fold_only_no_implicit_average"}
+
+
+=== REQUIREMENTS RAW CONTENT ===
+
+FILE: requirements/requirements-ml-linux-cpu-full.txt
+RAW_REPR: '# Full catalogued Python distribution attempt list; install on a dedicated Linux venv/container.\\nadtk\\nai-edge-litert\\nalbumentations\\nalibi-detect\\naltair\\nanomalib\\narviz\\nautogen-agentchat\\nautogluon\\nautokeras\\nbentoml\\nbokeh\\nbrowser-use\\ncatboost\\nchromadb\\ncognita\\ncrewai\\ndagster\\ndask[complete]\\ndatashader\\ndeepface\\ndeeplake\\ndiffusers\\ndm-haiku\\nduckdb\\ndvc\\neasyocr\\nedge-impulse-linux\\nedward2\\nequinox\\nevaluate\\nevidently\\nexecutorch\\nfaiss-cpu\\nfastapi\\nflaml\\nflax\\ngluonts\\ngradio\\nguardrails-ai\\nguidance\\nh2o\\nhpbandster\\nhyperopt\\nimplicit\\njax\\nkats\\nkeras\\nkornia\\nlancedb\\nlangchain\\nlanggraph\\nlangroid\\nlangtrace-python-sdk\\nlibretranslate\\nlightfm\\nlightgbm\\nlightning\\nlime\\nllama-index\\nmatplotlib\\nmcp\\nmem0ai\\nmlc-llm\\nmlflow\\nnemoguardrails\\nnetworkx\\nneuralforecast\\nnltk\\nnni\\nnumpy\\nnumpyro\\nomni-eda\\nonnx\\nonnxruntime\\nopencv-python-headless\\nopenllm\\nopenrlhf\\noptuna\\noxenai\\npandas\\npanel\\npgvector\\nplotly\\npolars\\nprefect\\nprophet\\npyarrow\\npycaret\\npydantic-ai\\npymc\\npyod\\npyro-ppl\\npytesseract\\npytorch-forecasting\\nray[tune]\\nrecbole\\nriver\\nsalesforce-merlion\\nscikit-image\\nscikit-learn\\nscikit-surprise\\nscipy\\nscrapegraphai\\nseaborn\\nsegment-anything\\nsentence-transformers\\nshap\\nsktime\\nspacy\\nstable-baselines3\\nstanza\\nstatsforecast\\nstatsmodels\\nstreamlit\\ntensorflow\\ntensorflow-recommenders\\ntext-generation\\ntimesfm\\ntimm\\ntinygrad\\ntokenizers\\ntorch\\ntorchmetrics\\ntorchserve\\ntpot\\ntransformers\\ntriton\\ntsai\\nu8darts\\nultralytics\\nvowpalwabbit\\nxgboost\\nzarr\\n'
+LINES: 1
+LITERAL_BACKSLASH_N: True
+
+FILE: requirements/requirements-ml-linux-cpu.txt
+RAW_REPR: 'numpy>=1.26\npandas>=2.1\nscipy>=1.11\nscikit-learn>=1.4\nstatsmodels>=0.14\noptuna>=3.5\n'
+LINES: 6
+LITERAL_BACKSLASH_N: False
+
+FILE: requirements/requirements-ml-linux-gpu-full.txt
+RAW_REPR: '# Install only after matching NVIDIA driver/CUDA/cuDNN setup.\\ntorch\\ntorchvision\\ntorchaudio\\ntensorflow\\njax[cuda12]\\ncupy-cuda12x\\ncudf-cu12\\ncuml-cu12\\ncugraph-cu12\\ntensorrt\\nonnxruntime-gpu\\ndeepspeed\\nvllm\\n'
+LINES: 1
+LITERAL_BACKSLASH_N: True
+
+FILE: requirements/requirements-ml-linux-gpu.NOTES.txt
+RAW_REPR: 'GPU dependencies are intentionally not pinned here. Install the exact PyTorch/TensorFlow/CUDA/cuDNN/TensorRT build selected from the official vendor compatibility matrix for the target driver, OS, Python and GPU. Do not install a guessed CUDA wheel.\n'
+LINES: 1
+LITERAL_BACKSLASH_N: False
+
+FILE: requirements/requirements-ml-linux-gpu.txt
+RAW_REPR: '# GPU packages are intentionally not pinned here. Install vendor-matched builds only after checking driver/CUDA compatibility.\n# PyTorch / TensorFlow / JAX / RAPIDS / TensorRT / DeepSpeed are not auto-installed.\n'
+LINES: 2
+LITERAL_BACKSLASH_N: False
+
+FILE: requirements/requirements-ml-linux-nlp.txt
+RAW_REPR: 'transformers>=4.40\nspacy>=3.7\nnltk>=3.8\nsentence-transformers>=2.6\ntokenizers>=0.19\nstanza>=1.8\n'
+LINES: 6
+LITERAL_BACKSLASH_N: False
+
+FILE: requirements/requirements-ml-linux-ops.txt
+RAW_REPR: '# Optional Linux MLOps API/monitoring profile.\nmlflow\nfastapi\nuvicorn\nevidently\nprefect\n'
+LINES: 6
+LITERAL_BACKSLASH_N: False
+
+FILE: requirements/requirements-ml-linux-vision.txt
+RAW_REPR: 'opencv-python-headless>=4.9\nscikit-image>=0.22\nkornia>=0.7\nalbumentations>=1.4\ntimm>=0.9\nultralytics>=8.2\neasyocr>=1.7\n'
+LINES: 7
+LITERAL_BACKSLASH_N: False
+
+FILE: requirements/requirements-ml-server.txt
+RAW_REPR: 'fastapi>=0.110\nuvicorn[standard]>=0.27\npydantic>=2.6\n'
+LINES: 3
+LITERAL_BACKSLASH_N: False
+
+FILE: requirements/requirements-ml-termux-core.txt
+RAW_REPR: '# No bulk ML dependencies are installed on Termux by this package.\n# Runtime-aware core uses the Python standard library until compatibility is validated.\n'
+LINES: 2
+LITERAL_BACKSLASH_N: False
+
+=== CENTRAL CORE INTERFACE ===
+
+FILE: src/core/database.py
+"""Single-database SQLite gateway, migrations, health checks and backups."""
+from __future__ import annotations
+import hashlib
+from contextlib import closing
+import sqlite3
+from pathlib import Path
+from datetime import datetime, timezone
+from typing import Any
+
+class DatabaseError(RuntimeError):
+    pass
+
+class Database:
+    """The only supported database gateway for all BEHZAD_AI modules."""
+
+    def __init__(self, database_path: str | Path, busy_timeout_ms: int = 5000):
+        self.path = Path(database_path).expanduser().resolve()
+        self.busy_timeout_ms = int(busy_timeout_ms)
+        if self.busy_timeout_ms < 0:
+            raise ValueError("busy_timeout_ms cannot be negative.")
+
+    def connect(self) -> sqlite3.Connection:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(str(self.path), timeout=self.busy_timeout_ms / 1000)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA foreign_keys = ON")
+        conn.execute(f"PRAGMA busy_timeout = {self.busy_timeout_ms}")
+        return conn
+
+    def initialize(self, migrations_dir: str | Path) -> list[str]:
+        migration_dir = Path(migrations_dir).resolve()
+        if not migration_dir.is_dir():
+            raise DatabaseError(f"Migration directory not found: {migration_dir}")
+        applied_now: list[str] = []
+        with self.connect() as conn:
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS schema_migrations (
+                    version TEXT PRIMARY KEY,
+                    checksum TEXT NOT NULL,
+                    applied_at TEXT NOT NULL
+                )
+            """)
+            for migration in sorted(migration_dir.glob("*.sql")):
+                sql = migration.read_text(encoding="utf-8")
+                checksum = hashlib.sha256(sql.encode("utf-8")).hexdigest()
+                row = conn.execute(
+                    "SELECT checksum FROM schema_migrations WHERE version = ?",
+                    (migration.name,),
+                ).fetchone()
+                if row:
+                    if row["checksum"] != checksum:
+                        raise DatabaseError(
+                            f"Applied migration was modified: {migration.name}. "
+                            "Create a new migration instead."
+                        )
+                    continue
+                try:
+                    conn.executescript(sql)
+                    conn.execute(
+                        "INSERT INTO schema_migrations(version, checksum, applied_at) "
+                        "VALUES (?, ?, ?)",
+                        (migration.name, checksum, datetime.now(timezone.utc).isoformat()),
+                    )
+                    applied_now.append(migration.name)
+                except sqlite3.Error as exc:
+                    raise DatabaseError(f"Migration failed: {migration.name}: {exc}") from exc
+        return applied_now
+
+    def health_check(self) -> dict[str, Any]:
+        if not self.path.exists():
+            return {"ok": False, "database_exists": False, "path": str(self.path)}
+        try:
+            with self.connect() as conn:
+                integrity = conn.execute("PRAGMA quick_check").fetchone()[0]
+                version_count = conn.execute(
+                    "SELECT COUNT(*) FROM schema_migrations"
+                ).fetchone()[0] if self._table_exists(conn, "schema_migrations") else 0
+            return {
+                "ok": integrity == "ok",
+                "database_exists": True,
+                "integrity": integrity,
+                "migration_count": version_count,
+                "path": str(self.path),
+            }
+        except sqlite3.Error as exc:
+            return {"ok": False, "database_exists": True, "error": str(exc), "path": str(self.path)}
+
+    @staticmethod
+    def _table_exists(conn: sqlite3.Connection, name: str) -> bool:
+        return conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (name,)
+        ).fetchone() is not None
+
+    def backup(self, backup_dir: str | Path) -> Path:
+        if not self.path.exists():
+            raise DatabaseError("Cannot back up a database that has not been initialized.")
+        destination_dir = Path(backup_dir).resolve()
+        destination_dir.mkdir(parents=True, exist_ok=True)
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        destination = destination_dir / f"behzad_ai_{stamp}.sqlite3"
+        source_conn = self.connect()
+        target_conn = sqlite3.connect(str(destination))
+        try:
+            source_conn.backup(target_conn)
+            target_conn.commit()
+        except sqlite3.Error as exc:
+            destination.unlink(missing_ok=True)
+            raise DatabaseError(f"Backup failed: {exc}") from exc
+        finally:
+            target_conn.close()
+            source_conn.close()
+        return destination
+
+    def execute(self, sql: str, parameters: tuple = ()) -> list[dict[str, Any]]:
+        """Execute a parameterized read query; writes should use a controlled service."""
+        with closing(self.connect()) as conn, conn:
+            cursor = conn.execute(sql, parameters)
+            if cursor.description is None:
+                return []
+            return [dict(row) for row in cursor.fetchall()]
+
+
+FILE: src/core/orchestrator.py
+"""Central orchestration and component health registry."""
+from __future__ import annotations
+from typing import Callable
+from .database import Database
+
+class Orchestrator:
+    def __init__(self, database: Database):
+        self.database = database
+        self._health_checks: dict[str, Callable[[], dict]] = {
+            "central_database": self.database.health_check
+        }
+
+    def register_health_check(self, component_id: str, check: Callable[[], dict]) -> None:
+        if not component_id or component_id in self._health_checks:
+            raise ValueError(f"Invalid or duplicate component id: {component_id!r}")
+        self._health_checks[component_id] = check
+
+    def health_report(self) -> dict:
+        components = {}
+        for component_id, check in self._health_checks.items():
+            try:
+                components[component_id] = check()
+            except Exception as exc:  # report component failure without hiding it
+                components[component_id] = {"ok": False, "error": str(exc)}
+        return {
+            "application": "BEHZAD_AI",
+            "ok": all(item.get("ok", False) for item in components.values()),
+            "components": components,
+        }
+
+
+FILE: src/core/config.py
+"""Central configuration; database path is defined once for the whole project."""
+from __future__ import annotations
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+@dataclass(frozen=True)
+class Settings:
+    project_root: Path
+    database_path: Path
+    backup_dir: Path
+    log_level: str = "INFO"
+    busy_timeout_ms: int = 5000
+
+    @classmethod
+    def from_environment(cls, project_root: Path | None = None) -> "Settings":
+        root = (project_root or PROJECT_ROOT).resolve()
+        raw_db = os.environ.get("BEHZAD_AI_DB_PATH", "database/behzad_ai.sqlite3")
+        db_path = Path(raw_db)
+        if not db_path.is_absolute():
+            db_path = root / db_path
+        raw_timeout = os.environ.get("BEHZAD_AI_BUSY_TIMEOUT_MS", "5000")
+        try:
+            timeout = int(raw_timeout)
+        except ValueError as exc:
+            raise ValueError("BEHZAD_AI_BUSY_TIMEOUT_MS must be an integer.") from exc
+        if timeout < 0:
+            raise ValueError("BEHZAD_AI_BUSY_TIMEOUT_MS cannot be negative.")
+        return cls(
+            project_root=root,
+            database_path=db_path.resolve(),
+            backup_dir=(root / "database" / "backups").resolve(),
+            log_level=os.environ.get("BEHZAD_AI_LOG_LEVEL", "INFO").upper(),
+            busy_timeout_ms=timeout,
+        )
+
+def load_settings(project_root: Path | None = None) -> Settings:
+    return Settings.from_environment(project_root)
+
+
+=== GIT STATUS ===
+fatal: not a git repository (or any parent up to mount point /storage)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+
+
+=== END OF AUDIT ===
