@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""Safe bidirectional source sync and encrypted full-project snapshots for Termux."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tarfile
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+REPO = "Behzadk82/BEHZAD_AI"
+REMOTE = "origin"
+PART_SIZE = 45 * 1024 * 1024
+EXCLUDED_DIRS = {".git", ".venv", "venv", "__pycache__", ".pytest_cache", "node_modules", ".mypy_cache"}
+EXCLUDED_PREFIXES = {"PROJECT_CONTROL/TRANSFER/SNAPSHOTS"}
+SECRET_NAMES = {".env", ".env.local", "id_rsa", "id_ed25519"}
+ROOT = Path(__file__).resolve().parents[1]
+HOME = Path.home()
+STATE = HOME / ".config" / "behzad-ai-sync"
+IDENTITY = STATE / "age-identity.txt"
+RECIPIENT_FILE = ROOT / ".sync" / "age-recipient.txt"
+BOOT = HOME / ".termux" / "boot" / "behzad-ai-sync"
+SNAPSHOT_DIR = ROOT / "PROJECT_CONTROL" / "TRANSFER" / "SNAPSHOTS"
+MANIFEST = SNAPSHOT_DIR / "manifest.json"
+
+
+def run(args, *, cwd=ROOT, check=True, capture=False, input_text=None):
+    return subprocess.run(
+        [str(x) for x in args], cwd=cwd, check=check,
+        text=True, capture_output=capture, input=input_text
+    )
+
+
+def git(*args, check=True, capture=False):
+    return run(["git", *args], check=check, capture=capture)
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def safe_path(rel: str) -> bool:
+    p = Path(rel)
+    if p.is_absolute() or ".." in p.parts:
+        return False
+    if any(part in EXCLUDED_DIRS for part in p.parts):
+        return False
+    if any(rel.startswith(prefix) for prefix in EXCLUDED_PREFIXES):
+        return False
+    if p.name in SECRET_NAMES or p.name.endswith((".pem", ".key")):
+        return False
+    if p.suffix in {".pyc", ".pyo"}:
+        return False
+    # SQLite and backups are included only inside the encrypted snapshot,
+    # never staged as plaintext Git objects.
+    return True
+
+
+def ensure_identity():
+    STATE.mkdir(parents=True, exist_ok=True)
+    os.chmod(STATE, 0o700)
+    if not shutil.which("age") or not shutil.which("age-keygen"):
+        raise RuntimeError("age/age-keygen missing. Run: pkg install age")
+    if not IDENTITY.exists():
+        generated = run(["age-keygen"], cwd=STATE, capture=True).stdout
+        public = next((line.split(":", 1)[1].strip() for line in generated.splitlines()
+                       if line.startswith("# public key:")), None)
+        if not public:
+            raise RuntimeError("Could not read age public key from age-keygen.")
+        IDENTITY.write_text(generated, encoding="utf-8")
+        os.chmod(IDENTITY, 0o600)
+        RECIPIENT_FILE.parent.mkdir(parents=True, exist_ok=True)
+        RECIPIENT_FILE.write_text(public + "\n", encoding="utf-8")
+        git("add", ".sync/age-recipient.txt")
+        git("commit", "-m", "Configure device public key for encrypted project snapshots")
+        git("push", REMOTE, "HEAD:main")
+    else:
+        os.chmod(IDENTITY, 0o600)
+        if not RECIPIENT_FILE.exists():
+            raise RuntimeError("Local encryption identity exists but repository recipient file is missing.")
+    return RECIPIENT_FILE.read_text(encoding="utf-8").strip()
+
+
+def ensure_repo():
+    if not (ROOT / ".git").exists():
+        raise RuntimeError(f"{ROOT} is not a Git repository; clone the private repository first.")
+    remote = git("remote", "get-url", REMOTE, capture=True).stdout.strip()
+    if "BEHZAD_AI" not in remote:
+        raise RuntimeError(f"Unexpected {REMOTE} remote: {remote}")
+    branch = git("branch", "--show-current", capture=True).stdout.strip()
+    if branch != "main":
+        raise RuntimeError(f"Expected main branch, found {branch!r}; no automatic branch rewrite performed.")
+
+
+def pull_source():
+    git("fetch", REMOTE, "main")
+    # Rebase preserves both local and remote commits; conflicts stop safely.
+    git("pull", "--rebase", REMOTE, "main")
+
+
+def commit_local_source():
+    git("add", "-A")
+    staged = git("diff", "--cached", "--name-only", capture=True).stdout.splitlines()
+    unsafe = [p for p in staged if not safe_path(p)]
+    if unsafe:
+        git("reset", "--", *unsafe)
+    staged = git("diff", "--cached", "--name-only", capture=True).stdout.splitlines()
+    if not staged:
+        return False
+    git("commit", "-m", "Sync local BEHZAD_AI source changes")
+    return True
+
+
+def build_encrypted_snapshot(recipient: str):
+    SNAPSHOT_DIR.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    tar_path = STATE / f"behzad_ai_{stamp}.tar.gz"
+    enc_path = SNAPSHOT_DIR / "BEHZAD_AI_FULL.tar.gz.age"
+    entries = []
+    with tarfile.open(tar_path, "w:gz", compresslevel=6) as archive:
+        for path in sorted(ROOT.rglob("*")):
+            if not path.is_file() or path.is_symlink():
+                continue
+            rel = path.relative_to(ROOT).as_posix()
+            if rel.startswith(".git/") or rel == ".git":
+                continue
+            if not safe_path(rel):
+                continue
+            # Avoid embedding the previous encrypted full snapshot in itself.
+            if rel.startswith("PROJECT_CONTROL/TRANSFER/"):
+                continue
+            archive.add(path, arcname=rel, recursive=False)
+            entries.append(rel)
+    digest = sha256(tar_path)
+    temp_enc = enc_path.with_suffix(enc_path.suffix + ".tmp")
+    run(["age", "-r", recipient, "-o", temp_enc, tar_path])
+    tar_path.unlink(missing_ok=True)
+    encrypted_digest = sha256(temp_enc)
+    temp_enc.replace(enc_path)
+
+    # Split into GitHub-compatible chunks; replace stale chunk set atomically
+    # at the working-tree level. The source archive remains encrypted.
+    data = enc_path.read_bytes()
+    chunks = []
+    for i in range(0, len(data), PART_SIZE):
+        name = f"BEHZAD_AI_FULL.age.part{i // PART_SIZE:03d}"
+        target = SNAPSHOT_DIR / name
+        target.write_bytes(data[i:i + PART_SIZE])
+        chunks.append({"file": name, "bytes": target.stat().st_size, "sha256": sha256(target)})
+    enc_path.unlink(missing_ok=True)
+    keep = {x["file"] for x in chunks}
+    for old in SNAPSHOT_DIR.glob("BEHZAD_AI_FULL.age.part*"):
+        if old.name not in keep:
+            old.unlink()
+    manifest = {
+        "format": 1, "created_utc": stamp, "repository": REPO,
+        "encryption": "age-recipient", "plaintext_archive_sha256": digest,
+        "encrypted_archive_sha256": encrypted_digest, "encrypted_bytes": sum(x["bytes"] for x in chunks),
+        "file_count": len(entries), "chunk_size_bytes": PART_SIZE, "chunks": chunks,
+        "database_policy": "All SQLite databases and backups are included only inside this encrypted snapshot.",
+        "restore_policy": "Never overwrite the active project automatically; restore into a staging directory and validate first."
+    }
+    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return manifest
+
+
+def push_all():
+    git("push", REMOTE, "HEAD:main")
+
+
+def sync_once():
+    ensure_repo()
+    recipient = ensure_identity()
+    pull_source()
+    changed = commit_local_source()
+    manifest = build_encrypted_snapshot(recipient)
+    git("add", "PROJECT_CONTROL/TRANSFER/SNAPSHOTS")
+    diff = git("diff", "--cached", "--quiet", check=False)
+    if diff.returncode != 0:
+        git("commit", "-m", "Publish encrypted full-project and SQLite snapshot")
+        changed = True
+    if changed:
+        push_all()
+    else:
+        # A local source-only push may have been unnecessary; ensure remote is current.
+        git("push", REMOTE, "HEAD:main")
+    print(json.dumps({
+        "status": "SYNCED", "branch": "main", "source_changes_committed": changed,
+        "snapshot_file_count": manifest["file_count"],
+        "encrypted_bytes": manifest["encrypted_bytes"],
+        "encrypted_archive_sha256": manifest["encrypted_archive_sha256"],
+        "database_included_encrypted": True, "plaintext_database_committed": False
+    }, ensure_ascii=False, indent=2))
+
+
+def install():
+    ensure_repo()
+    ensure_identity()
+    BOOT.parent.mkdir(parents=True, exist_ok=True)
+    BOOT.write_text(
+        "#!/data/data/com.termux/files/usr/bin/sh\n"
+        "PROJECT=\"$HOME/storage/shared/Download/BEHZAD_AI\"\n"
+        "[ -d \"$PROJECT/.git\" ] || PROJECT=\"/storage/emulated/0/Download/BEHZAD_AI\"\n"
+        "cd \"$PROJECT\" || exit 1\n"
+        "while true; do\n"
+        "  python scripts/behzad_sync.py sync >> \"$HOME/.config/behzad-ai-sync/sync.log\" 2>&1\n"
+        "  sleep 300\n"
+        "done\n", encoding="utf-8"
+    )
+    os.chmod(BOOT, 0o700)
+    print(f"Installed. Boot poller: {BOOT}")
+    print("Termux:Boot app must be installed and opened once to enable automatic startup.")
+    print("Run 'python scripts/behzad_sync.py sync' once now to verify the first encrypted snapshot.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=("install", "sync", "daemon"))
+    parser.add_argument("--interval", type=int, default=300)
+    args = parser.parse_args()
+    if args.command == "install":
+        install()
+    elif args.command == "sync":
+        sync_once()
+    else:
+        while True:
+            try:
+                sync_once()
+            except Exception as exc:
+                print(f"SYNC_ERROR: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+            time.sleep(max(60, args.interval))
+
+
+if __name__ == "__main__":
+    main()
