@@ -35,3 +35,8 @@ BEHZAD_AI فقط یک پایگاه داده عملیاتی مرکزی دارد: 
 
 
 Migration 0031 adds `last_price` separately from `close_price`: TSETMC `last`/`pDrCotVal` populate the last-traded-price field, while `pClosing` remains the closing-price field. `DataService.get_daily_history()` retrieves stored bars with optional source-native date bounds; it does not convert the source calendar.
+
+
+## پایش پوشش تاریخچه روزانه — DB-05
+
+اسکریپت `scripts/db02_db05_operational_sync.py` در اجرای dry-run و apply، پوشش ابزارها را بر اساس تعداد ابزارهای دارای حداقل یک رکورد تاریخچه در برابر کل ابزارهای مرکزی گزارش می‌کند. همچنین رکوردهای تاریخ نامعتبر، گروه‌های تکراری ابزار/منبع/تاریخ، وضعیت کیفیت و ردیف‌های فاقد واحد قیمت/حجم/ارز را جداگانه می‌شمارد. تاریخ‌های منبع در قالب خام نگهداری می‌شوند؛ تا زمان اتصال تقویم معاملاتی معتبر، محاسبه شکاف روزهای معاملاتی صراحتاً `AWAITING_VERIFIED_CALENDAR` باقی می‌ماند.
