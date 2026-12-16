@@ -67,6 +67,14 @@ class TsetmcProvider:
         """Fetch TSETMC static reference dictionaries (including paper types when exposed)."""
         data = self._get("StaticData/GetStaticData")
         return data.get("staticData", data) if isinstance(data, dict) else data
+    def instrument_state(self, ins_code: str, date: str):
+        """Fetch source-backed instrument trading state for Gregorian YYYYMMDD."""
+        date_value = str(date).strip()
+        if len(date_value) != 8 or not date_value.isdigit():
+            raise ValueError("date must be Gregorian YYYYMMDD")
+        path = "MarketData/GetInstrumentState/" + quote(str(ins_code), safe="") + "/" + date_value
+        data = self._get(path)
+        return data.get("instrumentState", data) if isinstance(data, dict) else data
     def quote(self, ins_code: str):
         data = self._get(f"ClosingPrice/GetClosingPriceInfo/{quote(str(ins_code), safe='')}")
         return data.get("closingPriceInfo", data) if isinstance(data, dict) else data
