@@ -13,6 +13,13 @@ import json
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+import sys
+
+# Running a file from scripts/ puts scripts/, not the repository root, on
+# sys.path. Add the project root so package imports work in Termux and CI.
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.core.config import load_settings
 from src.core.database import Database
