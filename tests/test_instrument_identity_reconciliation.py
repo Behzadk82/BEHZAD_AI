@@ -25,11 +25,11 @@ class InstrumentIdentityReconciliationTests(unittest.TestCase):
 
         self.data._upsert_instrument({
             "insCode": "INS-A", "lva": "AAA", "lvc": "Company A",
-            "cIsin": "IR-SHARED",
+            "instrumentID": "IR-SHARED",
         }, "tsetmc_cdn_unofficial")
         self.data._upsert_instrument({
             "insCode": "INS-B", "lva": "BBB", "lvc": "Company B",
-            "cIsin": "IR-UNIQUE-B",
+            "instrumentID": "IR-UNIQUE-B",
         }, "tsetmc_cdn_unofficial")
         self.data._upsert_instrument({
             "insCode": "INS-C", "lva": "AAA", "lvc": "Company C",
