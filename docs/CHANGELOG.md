@@ -41,3 +41,10 @@
 - اتصال `DataService.collect_symbol_history` به ذخیره روزانه OHLCV؛ حفظ تاریخ منبع به شکل خام، بدون حدس تقویم/منطقه زمانی؛ نگهداری raw و normalized payload و hash؛ dedup idempotent و ثبت هشدار برای تاریخ/فیلدهای ناقص.
 - آزمون یکپارچه موجود `test_history_and_duplicate_detection` گسترش یافت؛ تست جدید جداگانه یا ممیزی تکراری اضافه نشد.
 - CI commit 267f11776156ad3969c5b19e745df8964f106501: Python 3.11/3.12/3.13 هرکدام 536 passed و 3 skipped؛ API image و dashboard build نیز PASS. این CI از SQLite موقت استفاده می‌کند و جایگزین پذیرش روی SQLite گوشی یا دریافت واقعی تاریخچه نیست.
+
+
+## DB-05 — تفکیک قیمت آخرین معامله و بازیابی تاریخچه
+- Migration 0031 ستون `last_price` را بدون تغییر migration اعمال‌شده 0030 اضافه می‌کند.
+- `last`/`pDrCotVal` در `last_price` ذخیره می‌شوند؛ `pClosing` فقط برای `close_price` استفاده می‌شود.
+- `DataService.get_daily_history()` تاریخچه ذخیره‌شده را با فیلتر تاریخ خام منبع و سقف تعداد رکورد بازیابی می‌کند.
+- آزمون یکپارچه موجود توسعه یافت تا تفاوت قیمت پایانی و آخرین معامله و بازیابی تاریخچه را بررسی کند.
