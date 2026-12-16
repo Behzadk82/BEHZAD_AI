@@ -30,7 +30,17 @@ class FakeIdentityProvider:
         }
 
     def static_data(self):
-        return [{"type": "PaperType", "code": 311, "name": "نوع ابزار از مرجع TSETMC"}]
+        return [{"type": "YVal", "code": 311, "name": "نوع ابزار از مرجع TSETMC"}]
+
+    def instrument_state(self, instrument_id, date):
+        return {
+            "instrumentState": [{
+                "insCode": instrument_id,
+                "dEven": int(date),
+                "cEtaval": "A",
+                "cEtavalTitle": "مجاز",
+            }]
+        }
 
 
 class YValOnlyProvider(FakeIdentityProvider):
@@ -48,6 +58,9 @@ class UnknownStatusProvider(FakeIdentityProvider):
         row = super().instrument_info(instrument_id)
         row["status"] = "unknown"
         return row
+
+    def instrument_state(self, instrument_id, date):
+        return {"instrumentState": []}
 
 
 class DB02IdentityEnrichmentTests(unittest.TestCase):
@@ -93,7 +106,8 @@ class DB02IdentityEnrichmentTests(unittest.TestCase):
         self.assertEqual(result["counts"]["persisted"], 1)
         self.assertEqual(row["isin"], "IR1234567890")
         self.assertEqual(row["instrument_type"], "stock")
-        self.assertEqual(row["status"], "active")
+        self.assertEqual(row["status"], "مجاز")
+        self.assertEqual(result["counts"]["state_fetched"], 1)
         self.assertFalse(result["synthetic_data_used"])
 
     def test_unknown_status_is_never_counted_as_filled(self):
@@ -118,7 +132,7 @@ class DB02IdentityEnrichmentTests(unittest.TestCase):
     def test_unknown_yval_is_not_guessed(self):
         class UnmappedProvider(YValOnlyProvider):
             def static_data(self):
-                return [{"type": "PaperType", "code": 999, "name": "نوع دیگر"}]
+                return [{"type": "YVal", "code": 999, "name": "نوع دیگر"}]
 
         result = run(
             self.db, self.service, UnmappedProvider(),
