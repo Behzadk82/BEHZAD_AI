@@ -183,8 +183,9 @@ def _find_dates(text):
     )
     found = []
     for pattern in patterns:
-        found.extend(re.findall(pattern, normalized))
-    return found
+        found.extend(match.group(0) for match in re.finditer(pattern, normalized))
+    # Preserve the complete source-rendered date as a scalar SQLite TEXT value.
+    return list(dict.fromkeys(found))
 
 
 
