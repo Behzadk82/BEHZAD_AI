@@ -343,4 +343,23 @@ class DataTests(unittest.TestCase):
         self.assertEqual(result["skipped_reasons"]["source_identity_missing"], 1)
         self.assertEqual(len(self.db.execute("SELECT event_id FROM market_events")), 0)
 
+
+    def test_database_quality_snapshot_is_read_only_and_reports_real_coverage(self):
+        self.svc.collect_market_watch()
+        self.svc.collect_symbol_history("1001")
+        before = self.db.execute("SELECT COUNT(*) AS n FROM data_quality_issues")[0]["n"]
+        snapshot = self.svc.database_quality_snapshot()
+        after = self.db.execute("SELECT COUNT(*) AS n FROM data_quality_issues")[0]["n"]
+        self.assertTrue(snapshot["read_only"])
+        self.assertFalse(snapshot["synthetic_data_used"])
+        self.assertEqual(before, after)
+        self.assertEqual(snapshot["market_history"]["records"], 1)
+        self.assertEqual(snapshot["market_history"]["instruments_with_history"], 1)
+        self.assertEqual(snapshot["market_history"]["unknown_units"], 1)
+        self.assertEqual(snapshot["market_data_records"]["records"], 2)
+        self.assertEqual(snapshot["identity"]["registry_records"], 0)
+        self.assertTrue(snapshot["physical_integrity"]["ok"])
+        self.assertEqual(snapshot["physical_integrity"]["foreign_key_violations"], 0)
+        self.assertEqual(snapshot["acceptance"], "PASS_PHYSICAL_INTEGRITY_ONLY")
+
 if __name__=="__main__": unittest.main()
