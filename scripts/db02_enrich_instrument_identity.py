@@ -21,6 +21,7 @@ from src.core.config import load_settings
 from src.core.database import Database
 from src.core.instrument_identity import InstrumentIdentityService
 from src.data.providers import TsetmcProvider
+from scripts.db02_identity_coverage import identity_coverage
 from src.data.service import DataService
 
 SOURCE_ID = TsetmcProvider.SOURCE_ID
@@ -493,16 +494,36 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
         if delay_seconds and index + 1 < len(targets):
             time.sleep(delay_seconds)
 
+    coverage_after = identity_coverage(database)
+    required_gaps = (
+        "missing_symbol", "missing_company_name", "missing_isin",
+        "missing_instrument_type", "unknown_activity_status",
+    )
+    source_coverage_complete = (
+        coverage_after["target_instruments"] > 0
+        and all(coverage_after.get(key, 0) == 0 for key in required_gaps)
+        and coverage_after["registry_rows"] == coverage_after["target_instruments"]
+        and coverage_after["ambiguous_symbol_values"] == 0
+        and coverage_after["ambiguous_isin_values"] == 0
+    )
+    if not source_coverage_complete:
+        acceptance = "AWAITING_SOURCE"
+    elif coverage_after["registry_unverified_rows"]:
+        acceptance = "SOURCE_ENRICHMENT_COMPLETE_PENDING_INDEPENDENT_VERIFICATION"
+    else:
+        acceptance = "PASS_DB02_FULL_ACCEPTANCE"
+
     return {
         "package": "DB-02_TSETMC_IDENTITY_ENRICHMENT",
         "source_id": SOURCE_ID,
         "mode": "apply" if apply else "dry_run",
         "counts": counts,
+        "coverage_after": coverage_after,
         "source_warnings": source_warnings,
         "failures": failures,
         "synthetic_data_used": False,
         "unresolved_fields_remain_null": True,
-        "acceptance": "NOT_ACCEPTED_REQUIRES_FULL_SOURCE_COVERAGE" if counts["targeted"] else "NO_TARGETS",
+        "acceptance": acceptance,
     }
 
 
