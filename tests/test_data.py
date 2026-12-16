@@ -1,5 +1,5 @@
 from __future__ import annotations
-import json, tempfile, unittest
+import hashlib, json, tempfile, unittest
 from unittest.mock import patch
 from pathlib import Path
 from src.core.database import Database
@@ -246,7 +246,9 @@ class DataTests(unittest.TestCase):
         self.assertIn("<table>", raw["_behzad_ai"]["document_detail"]["raw_html"])
         self.assertEqual(
             raw["_behzad_ai"]["document_detail"]["raw_html_sha256"],
-            "a" * 64 if False else raw["_behzad_ai"]["document_detail"]["raw_html_sha256"],
+            hashlib.sha256(
+                raw["_behzad_ai"]["document_detail"]["raw_html"].encode("utf-8")
+            ).hexdigest(),
         )
         self.assertEqual(
             len(raw["_behzad_ai"]["document_detail"]["attachment_extractions"]), 1
