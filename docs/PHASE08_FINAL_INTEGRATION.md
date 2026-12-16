@@ -14,12 +14,16 @@ Model artifacts use Python pickle and must be treated as trusted local files onl
 ## Termux policy
 The package does not bulk-install ML libraries. The Termux core path uses the existing Python environment and installed optional dependencies. Heavy DL, GPU, distributed, and cloud components remain classified by their runtime profile; their presence in the catalog is not proof of installation or operational readiness.
 
+## Container runtime contract
+- The persistent API entrypoint is `src.ai_ecosystem.serving.project_app:app`; the in-memory scaffold in `serving.app` is not the persistent production entrypoint.
+- `Dockerfile.ml` mounts the existing central SQLite directory at `/data` and model artifacts at `/app/models`; it never packages the private database into the image.
+- Compose requires the existing database and required tables. It does not run migrations or create replacement data.
+- The API is bound to host loopback. External exposure requires a TLS reverse proxy and deployment-specific access controls.
+- GitHub CI builds the image after the Python matrix passes; build success is not a production deployment or live-source acceptance.
+
 ## Acceptance boundaries
 - Unit/integration tests validate the adapter and database persistence using isolated test databases; this is not evidence of live market-data acceptance.
 - `scripts/stage08_market_data_preflight.py` reports actual observation coverage in the user's central database.
 - A real training run requires a verified instrument, observation type, explicit feature/target mapping, sufficient real observations, and a compatible estimator.
-- Stage 08 remains `IN_PROGRESS` until real-source training/evaluation evidence is recorded and the server/frontend deployment gate is completed in its appropriate infrastructure environment.
+- Stage 08 remains `IN_PROGRESS` until real-source training/evaluation evidence is recorded and the API is deployed against the existing central database in its intended server environment.
 - SQLite remains the sole active Termux database. PostgreSQL/TimescaleDB are future server infrastructure only.
-
-## API and dashboard boundary
-`src/ai_ecosystem/serving/project_app.py` exposes persisted model telemetry and monitoring through FastAPI. `frontend_stage08/src/ModelHealthDashboardContainer.tsx` fetches `/models` and supplies the existing presentational dashboard. The frontend build and API deployment must be executed in the supported Linux/server environment; installation on Termux alone does not satisfy this gate.

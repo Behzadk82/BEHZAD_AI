@@ -5,10 +5,24 @@ services:
       dockerfile: Dockerfile.ml
     image: behzad-ai-ml-api:stage08
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     environment:
-      BEHZAD_ML_PERSISTENCE: "disabled"
-      BEHZAD_MARKET_DATA_CONNECTION: "disabled"
+      BEHZAD_AI_DB_PATH: /data/behzad_ai.sqlite3
+      BEHZAD_AI_BUSY_TIMEOUT_MS: "30000"
+    volumes:
+      - ../database:/data:rw
+      - ../models:/app/models:rw
+    init: true
     restart: unless-stopped
-    # No database service or volume is declared in this implementation package.
-    # PostgreSQL/TimescaleDB and central project integration belong to the next phase.
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).read()"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s

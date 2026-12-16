@@ -35,3 +35,13 @@ jobs:
         run: python -m compileall -q src tests
       - name: Run test suite
         run: python -m pytest -q
+
+  container-build:
+    name: Stage 08 persistent API image
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build persistent API image
+        run: docker build --file Dockerfile.ml --tag behzad-ai-stage08:ci .
