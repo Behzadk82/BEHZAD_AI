@@ -115,13 +115,18 @@ def ensure_identity():
     if not IDENTITY.exists():
         if RECIPIENT_FILE.exists():
             raise RuntimeError("This repository already has an encryption recipient. Import the original private age identity to this device; a new key would make existing snapshots unreadable.")
-        generated = run(["age-keygen"], cwd=STATE, capture=True).stdout
+        # age-keygen writes the identity to the requested file; its public-key
+        # comment is embedded in that file (not reliably emitted on stdout).
+        run(["age-keygen", "-o", IDENTITY], cwd=STATE, capture=True)
+        if not IDENTITY.is_file() or IDENTITY.stat().st_size == 0:
+            raise RuntimeError("age-keygen did not create a private identity file.")
+        os.chmod(IDENTITY, 0o600)
+        generated = IDENTITY.read_text(encoding="utf-8")
         public = next((line.split(":", 1)[1].strip() for line in generated.splitlines()
                        if line.startswith("# public key:")), None)
-        if not public:
-            raise RuntimeError("Could not read age public key from age-keygen.")
-        IDENTITY.write_text(generated, encoding="utf-8")
-        os.chmod(IDENTITY, 0o600)
+        if not public or not public.startswith("age1"):
+            IDENTITY.unlink(missing_ok=True)
+            raise RuntimeError("Could not extract a valid public recipient from the generated age identity.")
         RECIPIENT_FILE.parent.mkdir(parents=True, exist_ok=True)
         RECIPIENT_FILE.write_text(public + "\n", encoding="utf-8")
         git("add", ".sync/age-recipient.txt")
