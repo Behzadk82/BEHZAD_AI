@@ -152,12 +152,16 @@ def pull_source():
     git("pull", "--rebase", REMOTE, "main")
 
 
+def _deleted_staged_paths(paths):
+    return [p for p in paths if not (ROOT / p).exists()]
+
+
 def commit_local_source():
     git("add", "-A")
     staged = git("diff", "--cached", "--name-only", capture=True).stdout.splitlines()
     # Deletions are never synchronized automatically. Restore tracked files
     # from HEAD instead of allowing an accidental folder removal to propagate.
-    deleted = [p for p in staged if not (ROOT / p).exists()]
+    deleted = _deleted_staged_paths(staged)
     if deleted:
         git("restore", "--source=HEAD", "--worktree", "--staged", "--", *deleted)
     staged = git("diff", "--cached", "--name-only", capture=True).stdout.splitlines()
