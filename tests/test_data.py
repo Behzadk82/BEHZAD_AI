@@ -1,5 +1,5 @@
 from __future__ import annotations
-import tempfile, unittest
+import json, tempfile, unittest
 from pathlib import Path
 from src.core.database import Database
 from src.data.service import DataService
@@ -58,13 +58,13 @@ class DataTests(unittest.TestCase):
         self.assertEqual(first["daily_history"]["inserted"], 1)
         self.assertEqual(second["daily_history"]["duplicates"], 1)
         bars = self.db.execute(
-            "SELECT source_date_raw, source_calendar, observation_time, close_price, "
+            "SELECT source_date_raw, source_calendar, close_price, normalized_json, "
             "quality_status FROM market_history_records WHERE instrument_id='1001'"
         )
         self.assertEqual(len(bars), 1)
         self.assertEqual(bars[0]["source_date_raw"], "14050101")
         self.assertIsNone(bars[0]["source_calendar"])
-        self.assertIsNone(bars[0]["observation_time"])
+        self.assertIsNone(json.loads(bars[0]["normalized_json"])["observation_time"])
         self.assertEqual(bars[0]["close_price"], 1200)
         self.assertEqual(bars[0]["quality_status"], "incomplete")
     def test_unknown_active_state_is_not_falsely_marked_inactive(self):
