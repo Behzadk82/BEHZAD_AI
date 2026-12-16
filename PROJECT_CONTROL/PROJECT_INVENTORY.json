@@ -1,0 +1,3798 @@
+{
+  "project": "BEHZAD_AI",
+  "root": "/storage/emulated/0/Download/BEHZAD_AI",
+  "python": "3.13.13 (main, Apr 10 2026, 13:09:22) [Clang 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f0",
+  "platform": "Android-13-aarch64-64bit-ELF",
+  "architecture": "aarch64",
+  "database_exists": true,
+  "database_integrity": "ok",
+  "files": [
+    {
+      "path": ".env.example",
+      "size": 271
+    },
+    {
+      "path": ".gitignore",
+      "size": 36
+    },
+    {
+      "path": "BEHZAD_AI_BASELINE_MANIFEST_20261211T093738Z.json",
+      "size": 100311
+    },
+    {
+      "path": "BEHZAD_AI_BASELINE_REPORT_20261211T093738Z.txt",
+      "size": 81891
+    },
+    {
+      "path": "BEHZAD_AI_PROJECT_STRUCTURE.txt",
+      "size": 10241
+    },
+    {
+      "path": "BEHZAD_AI_SOURCE_FOR_STAGES_01_05.zip",
+      "size": 215149
+    },
+    {
+      "path": "BEHZAD_AI_STAGE01_LIVE_DIAGNOSTIC_V2_20261211_201012.json",
+      "size": 1329
+    },
+    {
+      "path": "BEHZAD_AI_STAGE01_LIVE_DIAGNOSTIC_V2_20261211_211813.json",
+      "size": 1277
+    },
+    {
+      "path": "BEHZAD_AI_STAGE01_NETWORK_RECOVERY_20261211_201642.json",
+      "size": 1715
+    },
+    {
+      "path": "BEHZAD_FULL_AUDIT.py",
+      "size": 5282
+    },
+    {
+      "path": "Dockerfile.ml",
+      "size": 229
+    },
+    {
+      "path": "INSTALL_PACKAGE_02.py",
+      "size": 3063
+    },
+    {
+      "path": "INSTALL_PACKAGE_03.py",
+      "size": 8954
+    },
+    {
+      "path": "INSTALL_PACKAGE_04.py",
+      "size": 5556
+    },
+    {
+      "path": "INSTALL_PACKAGE_05.py",
+      "size": 5342
+    },
+    {
+      "path": "INSTALL_PACKAGE_06.py",
+      "size": 9396
+    },
+    {
+      "path": "INSTALL_PACKAGE_07.py",
+      "size": 5942
+    },
+    {
+      "path": "INSTALL_PACKAGE_08.py",
+      "size": 4718
+    },
+    {
+      "path": "INSTALL_PHASE034.py",
+      "size": 16083
+    },
+    {
+      "path": "INSTALL_PHASE035.py",
+      "size": 15694
+    },
+    {
+      "path": "INSTALL_PHASE036.py",
+      "size": 17077
+    },
+    {
+      "path": "INSTALL_PHASE04.py",
+      "size": 19867
+    },
+    {
+      "path": "PACKAGE_01/SHA256SUMS.json",
+      "size": 4743
+    },
+    {
+      "path": "PACKAGE_01/docs/README_FA.md",
+      "size": 5272
+    },
+    {
+      "path": "PACKAGE_01/fixtures/tsetmc_market_watch_raw.json",
+      "size": 2820444
+    },
+    {
+      "path": "PACKAGE_01/install.py",
+      "size": 8343
+    },
+    {
+      "path": "PACKAGE_01/install_termux.sh",
+      "size": 335
+    },
+    {
+      "path": "PACKAGE_01/overlay/PROJECT_CONTROL/PACKAGE_01_GAP_STATUS.md",
+      "size": 3714
+    },
+    {
+      "path": "PACKAGE_01/overlay/config/stage01_rss_feeds.json",
+      "size": 182
+    },
+    {
+      "path": "PACKAGE_01/overlay/database/schema/0001_core.sql",
+      "size": 659
+    },
+    {
+      "path": "PACKAGE_01/overlay/database/schema/0002_market_data.sql",
+      "size": 3462
+    },
+    {
+      "path": "PACKAGE_01/overlay/database/schema/0003_indicators.sql",
+      "size": 951
+    },
+    {
+      "path": "PACKAGE_01/overlay/database/schema/0004_technical_analysis.sql",
+      "size": 607
+    },
+    {
+      "path": "PACKAGE_01/overlay/database/schema/0005_fundamental_valuation_macro.sql",
+      "size": 572
+    },
+    {
+      "path": "PACKAGE_01/overlay/database/schema/0006_quant_ai_sentiment.sql",
+      "size": 495
+    },
+    {
+      "path": "PACKAGE_01/overlay/database/schema/0007_market_industry_events.sql",
+      "size": 595
+    },
+    {
+      "path": "PACKAGE_01/overlay/database/schema/0008_named_indicator_outputs.sql",
+      "size": 956
+    },
+    {
+      "path": "PACKAGE_01/overlay/database/schema/0009_stage01_02_reference_and_data_contracts.sql",
+      "size": 1314
+    },
+    {
+      "path": "PACKAGE_01/overlay/database/schema/0010_codal_structured_extraction.sql",
+      "size": 1351
+    },
+    {
+      "path": "PACKAGE_01/overlay/database/schema/0011_codal_canonical_concept_mapping.sql",
+      "size": 1420
+    },
+    {
+      "path": "PACKAGE_01/overlay/database/schema/0012_codal_document_identity_linkage.sql",
+      "size": 2733
+    },
+    {
+      "path": "PACKAGE_01/overlay/docs/PHASE01_DATA_CATALOG.md",
+      "size": 4899
+    },
+    {
+      "path": "PACKAGE_01/overlay/reports/stage01_live_raw/tsetmc_market_watch_raw.json",
+      "size": 2820444
+    },
+    {
+      "path": "PACKAGE_01/overlay/scripts/stage01_live_source_diagnostic.py",
+      "size": 8078
+    },
+    {
+      "path": "PACKAGE_01/overlay/scripts/stage01_live_source_diagnostic_v2.py",
+      "size": 6453
+    },
+    {
+      "path": "PACKAGE_01/overlay/scripts/stage01_network_recovery_diagnostic.py",
+      "size": 7213
+    },
+    {
+      "path": "PACKAGE_01/overlay/src/core/__init__.py",
+      "size": 229
+    },
+    {
+      "path": "PACKAGE_01/overlay/src/core/codal_binary_extractor.py",
+      "size": 8502
+    },
+    {
+      "path": "PACKAGE_01/overlay/src/core/codal_concepts.py",
+      "size": 6084
+    },
+    {
+      "path": "PACKAGE_01/overlay/src/core/codal_financial_extractor.py",
+      "size": 13328
+    },
+    {
+      "path": "PACKAGE_01/overlay/src/core/config.py",
+      "size": 1501
+    },
+    {
+      "path": "PACKAGE_01/overlay/src/core/database.py",
+      "size": 5302
+    },
+    {
+      "path": "PACKAGE_01/overlay/src/core/instrument_identity.py",
+      "size": 12511
+    },
+    {
+      "path": "PACKAGE_01/overlay/src/core/market_data_contracts.py",
+      "size": 14496
+    },
+    {
+      "path": "PACKAGE_01/overlay/src/core/market_data_service.py",
+      "size": 6932
+    },
+    {
+      "path": "PACKAGE_01/overlay/src/data/__init__.py",
+      "size": 113
+    },
+    {
+      "path": "PACKAGE_01/overlay/src/data/cli.py",
+      "size": 2839
+    },
+    {
+      "path": "PACKAGE_01/overlay/src/data/codal_attachments.py",
+      "size": 4233
+    },
+    {
+      "path": "PACKAGE_01/overlay/src/data/contracts.py",
+      "size": 6128
+    },
+    {
+      "path": "PACKAGE_01/overlay/src/data/http.py",
+      "size": 2113
+    },
+    {
+      "path": "PACKAGE_01/overlay/src/data/providers.py",
+      "size": 12933
+    },
+    {
+      "path": "PACKAGE_01/overlay/src/data/service.py",
+      "size": 67067
+    },
+    {
+      "path": "PACKAGE_01/overlay/tests/test_stage01_02_runtime.py",
+      "size": 2825
+    },
+    {
+      "path": "PACKAGE_01/overlay/tests/test_stage01_binary_extraction.py",
+      "size": 2831
+    },
+    {
+      "path": "PACKAGE_01/overlay/tests/test_stage01_codal_attachments.py",
+      "size": 3169
+    },
+    {
+      "path": "PACKAGE_01/overlay/tests/test_stage01_codal_concept_mapping.py",
+      "size": 4720
+    },
+    {
+      "path": "PACKAGE_01/overlay/tests/test_stage01_codal_identity_linkage.py",
+      "size": 5593
+    },
+    {
+      "path": "PACKAGE_01/overlay/tests/test_stage01_market_watch_normalization.py",
+      "size": 1247
+    },
+    {
+      "path": "PACKAGE_01/overlay/tests/test_stage01_market_watch_persistence.py",
+      "size": 1868
+    },
+    {
+      "path": "PACKAGE_01/overlay/tests/test_stage01_source_units.py",
+      "size": 1464
+    },
+    {
+      "path": "PACKAGE_01/requirements-stage01.txt",
+      "size": 35
+    },
+    {
+      "path": "PACKAGE_01_DATA_INFRASTRUCTURE.zip",
+      "size": 853594
+    },
+    {
+      "path": "PACKAGE_04_MANIFEST.json",
+      "size": 1606
+    },
+    {
+      "path": "PACKAGE_04_PAYLOAD/PROJECT_CONTROL/PHASE04_ACCEPTANCE.json",
+      "size": 774
+    },
+    {
+      "path": "PACKAGE_04_PAYLOAD/PROJECT_CONTROL/PHASE04_STATUS.md",
+      "size": 685
+    },
+    {
+      "path": "PACKAGE_04_PAYLOAD/PROJECT_CONTROL/SESSION_LOG/PHASE04.md",
+      "size": 296
+    },
+    {
+      "path": "PACKAGE_04_PAYLOAD/docs/PHASE04_FUNDAMENTAL_ANALYSIS_CATALOG.md",
+      "size": 2254
+    },
+    {
+      "path": "PACKAGE_04_PAYLOAD/src/fundamentals/__init__.py",
+      "size": 548
+    },
+    {
+      "path": "PACKAGE_04_PAYLOAD/src/fundamentals/analysis.py",
+      "size": 6125
+    },
+    {
+      "path": "PACKAGE_04_PAYLOAD/src/fundamentals/catalog.py",
+      "size": 1915
+    },
+    {
+      "path": "PACKAGE_04_PAYLOAD/src/fundamentals/mapping.py",
+      "size": 3602
+    },
+    {
+      "path": "PACKAGE_04_PAYLOAD/src/fundamentals/periods.py",
+      "size": 2158
+    },
+    {
+      "path": "PACKAGE_04_PAYLOAD/src/fundamentals/provenance.py",
+      "size": 1065
+    },
+    {
+      "path": "PACKAGE_04_PAYLOAD/src/fundamentals/statement_pipeline.py",
+      "size": 6415
+    },
+    {
+      "path": "PACKAGE_04_PAYLOAD/tests/test_package04_fundamentals.py",
+      "size": 5516
+    },
+    {
+      "path": "PACKAGE_05_MANIFEST.json",
+      "size": 1320
+    },
+    {
+      "path": "PACKAGE_05_PAYLOAD/PROJECT_CONTROL/PHASE05_ACCEPTANCE.json",
+      "size": 522
+    },
+    {
+      "path": "PACKAGE_05_PAYLOAD/PROJECT_CONTROL/PHASE05_STATUS.md",
+      "size": 993
+    },
+    {
+      "path": "PACKAGE_05_PAYLOAD/PROJECT_CONTROL/SESSION_LOG/PHASE05.md",
+      "size": 399
+    },
+    {
+      "path": "PACKAGE_05_PAYLOAD/docs/PHASE05_VALUATION_CATALOG.md",
+      "size": 1956
+    },
+    {
+      "path": "PACKAGE_05_PAYLOAD/src/valuation/__init__.py",
+      "size": 880
+    },
+    {
+      "path": "PACKAGE_05_PAYLOAD/src/valuation/integration.py",
+      "size": 10622
+    },
+    {
+      "path": "PACKAGE_05_PAYLOAD/tests/test_package05_valuation_integration.py",
+      "size": 5385
+    },
+    {
+      "path": "PACKAGE_06_PAYLOAD/PACKAGE_06_MANIFEST.json",
+      "size": 1619
+    },
+    {
+      "path": "PACKAGE_06_PAYLOAD/PROJECT_CONTROL/PHASE06_STATUS.md",
+      "size": 826
+    },
+    {
+      "path": "PACKAGE_06_PAYLOAD/PROJECT_CONTROL/SESSION_LOG/PHASE06.md",
+      "size": 674
+    },
+    {
+      "path": "PACKAGE_06_PAYLOAD/database/schema/0013_macro_economic_data.sql",
+      "size": 3616
+    },
+    {
+      "path": "PACKAGE_06_PAYLOAD/docs/PHASE06_MACROECONOMIC_CATALOG.md",
+      "size": 4034
+    },
+    {
+      "path": "PACKAGE_06_PAYLOAD/src/macro/__init__.py",
+      "size": 580
+    },
+    {
+      "path": "PACKAGE_06_PAYLOAD/src/macro/catalog.py",
+      "size": 6386
+    },
+    {
+      "path": "PACKAGE_06_PAYLOAD/src/macro/engine.py",
+      "size": 12998
+    },
+    {
+      "path": "PACKAGE_06_PAYLOAD/src/macro/repository.py",
+      "size": 18943
+    },
+    {
+      "path": "PACKAGE_06_PAYLOAD/tests/test_stage06_macro.py",
+      "size": 10121
+    },
+    {
+      "path": "PACKAGE_07_PAYLOAD/PACKAGE_07_MANIFEST.json",
+      "size": 1570
+    },
+    {
+      "path": "PACKAGE_07_PAYLOAD/PROJECT_CONTROL/PHASE07_STATUS.md",
+      "size": 521
+    },
+    {
+      "path": "PACKAGE_07_PAYLOAD/PROJECT_CONTROL/SESSION_LOG/PHASE07.md",
+      "size": 228
+    },
+    {
+      "path": "PACKAGE_07_PAYLOAD/database/schema/0014_quantitative_model_runs.sql",
+      "size": 551
+    },
+    {
+      "path": "PACKAGE_07_PAYLOAD/docs/PHASE07_QUANTITATIVE_CATALOG.md",
+      "size": 1601
+    },
+    {
+      "path": "PACKAGE_07_PAYLOAD/src/quantitative/__init__.py",
+      "size": 114
+    },
+    {
+      "path": "PACKAGE_07_PAYLOAD/src/quantitative/engine.py",
+      "size": 15385
+    },
+    {
+      "path": "PACKAGE_07_PAYLOAD/src/quantitative/repository.py",
+      "size": 1587
+    },
+    {
+      "path": "PACKAGE_07_PAYLOAD/tests/test_stage07_quantitative.py",
+      "size": 2404
+    },
+    {
+      "path": "PACKAGE_08_PAYLOAD/PACKAGE_08_MANIFEST.json",
+      "size": 2680
+    },
+    {
+      "path": "PACKAGE_08_PAYLOAD/PROJECT_CONTROL/PHASE08_STATUS.md",
+      "size": 643
+    },
+    {
+      "path": "PACKAGE_08_PAYLOAD/PROJECT_CONTROL/SESSION_LOG/PHASE08.md",
+      "size": 205
+    },
+    {
+      "path": "PACKAGE_08_PAYLOAD/docs/PHASE08_AI_ML_ECOSYSTEM_CATALOG.md",
+      "size": 5281
+    },
+    {
+      "path": "PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-cpu.txt",
+      "size": 141
+    },
+    {
+      "path": "PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-gpu.txt",
+      "size": 212
+    },
+    {
+      "path": "PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-nlp.txt",
+      "size": 132
+    },
+    {
+      "path": "PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-ops.txt",
+      "size": 88
+    },
+    {
+      "path": "PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-vision.txt",
+      "size": 162
+    },
+    {
+      "path": "PACKAGE_08_PAYLOAD/src/ai_ecosystem/__init__.py",
+      "size": 387
+    },
+    {
+      "path": "PACKAGE_08_PAYLOAD/src/ai_ecosystem/catalog.json",
+      "size": 110512
+    },
+    {
+      "path": "PACKAGE_08_PAYLOAD/src/ai_ecosystem/catalog.py",
+      "size": 2383
+    },
+    {
+      "path": "PACKAGE_08_PAYLOAD/src/ai_ecosystem/modeling.py",
+      "size": 1636
+    },
+    {
+      "path": "PACKAGE_08_PAYLOAD/tests/test_stage08_ai_ecosystem.py",
+      "size": 1660
+    },
+    {
+      "path": "PROJECT_CONTROL/DECISIONS.md",
+      "size": 1058
+    },
+    {
+      "path": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "size": 725
+    },
+    {
+      "path": "PROJECT_CONTROL/MASTER_TASK_LIST_11_15.md",
+      "size": 14263
+    },
+    {
+      "path": "PROJECT_CONTROL/MASTER_TASK_LIST_16_19.md",
+      "size": 1486
+    },
+    {
+      "path": "PROJECT_CONTROL/PACKAGE_01_GAP_STATUS.md",
+      "size": 3714
+    },
+    {
+      "path": "PROJECT_CONTROL/PACKAGE_01_INSTALL_REPORT.json",
+      "size": 1390
+    },
+    {
+      "path": "PROJECT_CONTROL/PACKAGE_03_INSTALL_REPORT.json",
+      "size": 3048
+    },
+    {
+      "path": "PROJECT_CONTROL/PACKAGE_04_INSTALL_REPORT.json",
+      "size": 1635
+    },
+    {
+      "path": "PROJECT_CONTROL/PACKAGE_05_INSTALL_REPORT.json",
+      "size": 1650
+    },
+    {
+      "path": "PROJECT_CONTROL/PACKAGE_06_INSTALL_REPORT.json",
+      "size": 1229
+    },
+    {
+      "path": "PROJECT_CONTROL/PACKAGE_07_INSTALL_REPORT.json",
+      "size": 1173
+    },
+    {
+      "path": "PROJECT_CONTROL/PACKAGE_08_COMPLETION_REPORT.json",
+      "size": 94374
+    },
+    {
+      "path": "PROJECT_CONTROL/PACKAGE_08_INSTALL_REPORT.json",
+      "size": 961
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE01_ZIP02_STATUS.md",
+      "size": 1599
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE02_ZIP01_STATUS.md",
+      "size": 435
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE02_ZIP02_STATUS.md",
+      "size": 544
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE03_ACCEPTANCE.json",
+      "size": 708
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE03_STATUS.md",
+      "size": 1007
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE04_06_STATUS.md",
+      "size": 296
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE04_ACCEPTANCE.json",
+      "size": 774
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE04_STATUS.md",
+      "size": 685
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE05_ACCEPTANCE.json",
+      "size": 522
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE05_STATUS.md",
+      "size": 993
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE06_STATUS.md",
+      "size": 826
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE07_09_STATUS.md",
+      "size": 550
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE07_STATUS.md",
+      "size": 521
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE08_STATUS.md",
+      "size": 1110
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE08_STATUS.md.pre_package08_completion_20261213T030419Z",
+      "size": 643
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE08_STATUS.md.pre_package08_completion_20261213T030552Z",
+      "size": 1110
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE10_12_STATUS.md",
+      "size": 349
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE_STATUS.md",
+      "size": 353
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE_STATUS_11_15.md",
+      "size": 833
+    },
+    {
+      "path": "PROJECT_CONTROL/PHASE_STATUS_16_19.md",
+      "size": 892
+    },
+    {
+      "path": "PROJECT_CONTROL/SESSION_LOG/PHASE02_ZIP01.md",
+      "size": 357
+    },
+    {
+      "path": "PROJECT_CONTROL/SESSION_LOG/PHASE02_ZIP02.md",
+      "size": 321
+    },
+    {
+      "path": "PROJECT_CONTROL/SESSION_LOG/PHASE03.md",
+      "size": 632
+    },
+    {
+      "path": "PROJECT_CONTROL/SESSION_LOG/PHASE04.md",
+      "size": 296
+    },
+    {
+      "path": "PROJECT_CONTROL/SESSION_LOG/PHASE04_06.md",
+      "size": 315
+    },
+    {
+      "path": "PROJECT_CONTROL/SESSION_LOG/PHASE05.md",
+      "size": 399
+    },
+    {
+      "path": "PROJECT_CONTROL/SESSION_LOG/PHASE06.md",
+      "size": 674
+    },
+    {
+      "path": "PROJECT_CONTROL/SESSION_LOG/PHASE07.md",
+      "size": 228
+    },
+    {
+      "path": "PROJECT_CONTROL/SESSION_LOG/PHASE07_09.md",
+      "size": 275
+    },
+    {
+      "path": "PROJECT_CONTROL/SESSION_LOG/PHASE08.md",
+      "size": 239
+    },
+    {
+      "path": "PROJECT_CONTROL/SESSION_LOG/PHASE08.md.pre_package08_completion_20261213T030419Z",
+      "size": 205
+    },
+    {
+      "path": "PROJECT_CONTROL/SESSION_LOG/PHASE08.md.pre_package08_completion_20261213T030552Z",
+      "size": 239
+    },
+    {
+      "path": "PROJECT_CONTROL/SESSION_LOG/PHASE10_12.md",
+      "size": 319
+    },
+    {
+      "path": "PROJECT_CONTROL/SESSION_LOG/ZIP_01.md",
+      "size": 308
+    },
+    {
+      "path": "PROJECT_CONTROL/SESSION_LOG/ZIP_02.md",
+      "size": 622
+    },
+    {
+      "path": "README.md",
+      "size": 1525
+    },
+    {
+      "path": "README.txt",
+      "size": 1284
+    },
+    {
+      "path": "README_INSTALL.txt",
+      "size": 605
+    },
+    {
+      "path": "README_PACKAGE_03.md",
+      "size": 3190
+    },
+    {
+      "path": "RELEASE_MANIFEST.json",
+      "size": 2252
+    },
+    {
+      "path": "SHA256SUMS.txt",
+      "size": 1692
+    },
+    {
+      "path": "all-available-packages.txt",
+      "size": 121518
+    },
+    {
+      "path": "behzad_phase11_15.py",
+      "size": 21112
+    },
+    {
+      "path": "code134_pkg/INSTALL_CODE134.py",
+      "size": 15583
+    },
+    {
+      "path": "code144_pkg/INSTALL_CODE144.py",
+      "size": 12917
+    },
+    {
+      "path": "code144_pkg/README.txt",
+      "size": 231
+    },
+    {
+      "path": "collect_project_data.py",
+      "size": 7781
+    },
+    {
+      "path": "config/stage01_rss_feeds.json",
+      "size": 182
+    },
+    {
+      "path": "config.py",
+      "size": 148
+    },
+    {
+      "path": "database/backups/.gitkeep",
+      "size": 0
+    },
+    {
+      "path": "database/backups/advanced_20261210_165639.py",
+      "size": 16049
+    },
+    {
+      "path": "database/backups/behzad_ai_20261210T035410Z.sqlite3",
+      "size": 290816
+    },
+    {
+      "path": "database/backups/behzad_ai_20261211T072047Z.sqlite3",
+      "size": 638976
+    },
+    {
+      "path": "database/backups/behzad_ai_20261211T113546Z.sqlite3",
+      "size": 638976
+    },
+    {
+      "path": "database/backups/behzad_ai_20261211T113735Z.sqlite3",
+      "size": 638976
+    },
+    {
+      "path": "database/backups/code132_20261212T080554_ml_api.py",
+      "size": 140
+    },
+    {
+      "path": "database/backups/code132_20261212T080554_ml_pipeline.py",
+      "size": 17577
+    },
+    {
+      "path": "database/backups/code74_stage03_test.py",
+      "size": 3614
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/behzad_ai_before_package01.sqlite3",
+      "size": 679936
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/existing_files.json",
+      "size": 1720
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/config/stage01_rss_feeds.json",
+      "size": 182
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/database/schema/0001_core.sql",
+      "size": 659
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/database/schema/0002_market_data.sql",
+      "size": 3462
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/database/schema/0003_indicators.sql",
+      "size": 951
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/database/schema/0004_technical_analysis.sql",
+      "size": 607
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/database/schema/0005_fundamental_valuation_macro.sql",
+      "size": 572
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/database/schema/0006_quant_ai_sentiment.sql",
+      "size": 495
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/database/schema/0007_market_industry_events.sql",
+      "size": 595
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/database/schema/0008_named_indicator_outputs.sql",
+      "size": 956
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/database/schema/0009_stage01_02_reference_and_data_contracts.sql",
+      "size": 1314
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/database/schema/0010_codal_structured_extraction.sql",
+      "size": 1351
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/database/schema/0011_codal_canonical_concept_mapping.sql",
+      "size": 1420
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/database/schema/0012_codal_document_identity_linkage.sql",
+      "size": 2733
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/docs/PHASE01_DATA_CATALOG.md",
+      "size": 4899
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/reports/stage01_live_raw/tsetmc_market_watch_raw.json",
+      "size": 2820444
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/scripts/stage01_live_source_diagnostic.py",
+      "size": 8078
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/scripts/stage01_live_source_diagnostic_v2.py",
+      "size": 6453
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/scripts/stage01_network_recovery_diagnostic.py",
+      "size": 7213
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/src/core/__init__.py",
+      "size": 229
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/src/core/codal_binary_extractor.py",
+      "size": 8502
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/src/core/codal_concepts.py",
+      "size": 6084
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/src/core/codal_financial_extractor.py",
+      "size": 13328
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/src/core/config.py",
+      "size": 1501
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/src/core/database.py",
+      "size": 5302
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/src/core/instrument_identity.py",
+      "size": 12511
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/src/core/market_data_contracts.py",
+      "size": 14496
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/src/core/market_data_service.py",
+      "size": 6932
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/src/data/__init__.py",
+      "size": 113
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/src/data/cli.py",
+      "size": 2839
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/src/data/codal_attachments.py",
+      "size": 4233
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/src/data/contracts.py",
+      "size": 6128
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/src/data/http.py",
+      "size": 2113
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/src/data/providers.py",
+      "size": 12912
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/src/data/service.py",
+      "size": 67031
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/tests/test_stage01_02_runtime.py",
+      "size": 2825
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/tests/test_stage01_binary_extraction.py",
+      "size": 2831
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/tests/test_stage01_codal_attachments.py",
+      "size": 3169
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/tests/test_stage01_codal_concept_mapping.py",
+      "size": 4720
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/tests/test_stage01_codal_identity_linkage.py",
+      "size": 5593
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/tests/test_stage01_market_watch_normalization.py",
+      "size": 916
+    },
+    {
+      "path": "database/backups/package01_preinstall_20261212T130904Z/files/tests/test_stage01_source_units.py",
+      "size": 1464
+    },
+    {
+      "path": "database/backups/phase02_catalog_reconcile_20261210_164348.sqlite3",
+      "size": 327680
+    },
+    {
+      "path": "database/backups/pre_apply_migration_0009_20261211_085456/behzad_ai.sqlite3",
+      "size": 360448
+    },
+    {
+      "path": "database/backups/pre_codal_classification_20261210_221441/service.py",
+      "size": 13813
+    },
+    {
+      "path": "database/backups/pre_codal_dates_lineitems_20261210_233232/service.py",
+      "size": 41877
+    },
+    {
+      "path": "database/backups/pre_codal_detail_fetch_20261210_225741/providers.py",
+      "size": 4599
+    },
+    {
+      "path": "database/backups/pre_codal_extraction_20261210_221901/service.py",
+      "size": 16701
+    },
+    {
+      "path": "database/backups/pre_codal_extraction_fix_20261211_045606/service.py",
+      "size": 46223
+    },
+    {
+      "path": "database/backups/pre_codal_financial_semantics_20261210_232846/service.py",
+      "size": 35663
+    },
+    {
+      "path": "database/backups/pre_codal_identity_link_20261210_224815/service.py",
+      "size": 20719
+    },
+    {
+      "path": "database/backups/pre_codal_import_fix_20261210_222623/service.py",
+      "size": 20658
+    },
+    {
+      "path": "database/backups/pre_codal_link_extraction_20261210_225327/service.py",
+      "size": 23540
+    },
+    {
+      "path": "database/backups/pre_codal_local_import_fix_20261210_225629/service.py",
+      "size": 25376
+    },
+    {
+      "path": "database/backups/pre_codal_metadata_repair_20261210_225056/service.py",
+      "size": 20826
+    },
+    {
+      "path": "database/backups/pre_codal_metadata_validation_20261210_225205/service.py",
+      "size": 21971
+    },
+    {
+      "path": "database/backups/pre_codal_persistence_20261210_232020/service.py",
+      "size": 27038
+    },
+    {
+      "path": "database/backups/pre_codal_pipeline_20261210_225830/service.py",
+      "size": 25423
+    },
+    {
+      "path": "database/backups/pre_codal_structured_tables_20261210_232738/service.py",
+      "size": 29772
+    },
+    {
+      "path": "database/backups/pre_codal_urljoin_fix_20261210_225433/service.py",
+      "size": 25343
+    },
+    {
+      "path": "database/backups/pre_code100_20261211T172411Z/src/indicators/mother_catalog.py",
+      "size": 9913
+    },
+    {
+      "path": "database/backups/pre_code100_20261211T172411Z/src/indicators/registry.py",
+      "size": 2200
+    },
+    {
+      "path": "database/backups/pre_code101_20261211T205726/src__indicators__mother_catalog.py.bak",
+      "size": 10212
+    },
+    {
+      "path": "database/backups/pre_code101_20261211T205726/src__indicators__registry.py.bak",
+      "size": 2542
+    },
+    {
+      "path": "database/backups/pre_code102_20261211T210227/src__indicators__mother_catalog.py.bak",
+      "size": 10745
+    },
+    {
+      "path": "database/backups/pre_code102_20261211T210227/src__indicators__registry.py.bak",
+      "size": 2751
+    },
+    {
+      "path": "database/backups/pre_code103_20261211T210726/src__indicators__mother_catalog.py.bak",
+      "size": 11221
+    },
+    {
+      "path": "database/backups/pre_code103_20261211T210726/src__indicators__registry.py.bak",
+      "size": 2960
+    },
+    {
+      "path": "database/backups/pre_code104_20261211T212148/src__indicators__mother_catalog.py.bak",
+      "size": 12261
+    },
+    {
+      "path": "database/backups/pre_code104_20261211T212148/src__indicators__registry.py.bak",
+      "size": 3378
+    },
+    {
+      "path": "database/backups/pre_code105_20261211T211647/src__indicators__mother_catalog.py.bak",
+      "size": 11756
+    },
+    {
+      "path": "database/backups/pre_code105_20261211T211647/src__indicators__registry.py.bak",
+      "size": 3169
+    },
+    {
+      "path": "database/backups/pre_code105_fix1_20261211T213115/src__indicators__mother_catalog.py.bak",
+      "size": 12742
+    },
+    {
+      "path": "database/backups/pre_code105_fix1_20261211T213115/src__indicators__registry.py.bak",
+      "size": 3587
+    },
+    {
+      "path": "database/backups/pre_code107_catalog_sync_20261211T181325Z.sqlite3",
+      "size": 675840
+    },
+    {
+      "path": "database/backups/pre_code107_catalog_sync_20261211T181408Z.sqlite3",
+      "size": 679936
+    },
+    {
+      "path": "database/backups/pre_code108_fix1/stage02_test_evidence_audit_code108_20261211T214902.py",
+      "size": 4143
+    },
+    {
+      "path": "database/backups/pre_code126_ml_api_20261212T075237.py",
+      "size": 140
+    },
+    {
+      "path": "database/backups/pre_code134_20261212T070953Z/mother_catalog.py",
+      "size": 13260
+    },
+    {
+      "path": "database/backups/pre_code134_20261212T070953Z/mother_execution.py",
+      "size": 27957
+    },
+    {
+      "path": "database/backups/pre_code134_20261212T070953Z/registry.py",
+      "size": 3833
+    },
+    {
+      "path": "database/backups/pre_code144_20261212T090403Z/mother_catalog.py",
+      "size": 13260
+    },
+    {
+      "path": "database/backups/pre_code144_20261212T090403Z/mother_execution.py",
+      "size": 27957
+    },
+    {
+      "path": "database/backups/pre_code144_20261212T090403Z/registry.py",
+      "size": 3833
+    },
+    {
+      "path": "database/backups/pre_code47_codal_extraction_20261211_095559/behzad_ai.sqlite3",
+      "size": 606208
+    },
+    {
+      "path": "database/backups/pre_code48_20261211_095755/codal_financial_extractor.py",
+      "size": 10688
+    },
+    {
+      "path": "database/backups/pre_code48_20261211_095755/test_code47_codal_extraction.py",
+      "size": 3256
+    },
+    {
+      "path": "database/backups/pre_code49_20261211_095850/codal_financial_extractor.py",
+      "size": 11159
+    },
+    {
+      "path": "database/backups/pre_code49_20261211_095850/test_code47_codal_extraction.py",
+      "size": 3256
+    },
+    {
+      "path": "database/backups/pre_code52_20261211_102336/src/core/codal_financial_extractor.py",
+      "size": 11473
+    },
+    {
+      "path": "database/backups/pre_code52_20261211_102336/tests/test_core.py",
+      "size": 2391
+    },
+    {
+      "path": "database/backups/pre_code52_20261211_102336/tests/test_data.py",
+      "size": 3117
+    },
+    {
+      "path": "database/backups/pre_code52_20261211_102336/tests/test_indicators.py",
+      "size": 2599
+    },
+    {
+      "path": "database/backups/pre_code52_20261211_102336/tests/test_indicators_advanced.py",
+      "size": 4763
+    },
+    {
+      "path": "database/backups/pre_code53_20261211_102601/src/core/codal_financial_extractor.py",
+      "size": 11473
+    },
+    {
+      "path": "database/backups/pre_code53_20261211_102601/tests/test_core.py",
+      "size": 2391
+    },
+    {
+      "path": "database/backups/pre_code53_20261211_102601/tests/test_data.py",
+      "size": 3117
+    },
+    {
+      "path": "database/backups/pre_code53_20261211_102601/tests/test_indicators.py",
+      "size": 2599
+    },
+    {
+      "path": "database/backups/pre_code53_20261211_102601/tests/test_indicators_advanced.py",
+      "size": 4763
+    },
+    {
+      "path": "database/backups/pre_code54_20261211_103036/tests/test_indicators.py",
+      "size": 2599
+    },
+    {
+      "path": "database/backups/pre_code54_20261211_103036/tests/test_indicators_advanced.py",
+      "size": 4763
+    },
+    {
+      "path": "database/backups/pre_code57_20261211_105656/src/fundamentals/engine.py",
+      "size": 17101
+    },
+    {
+      "path": "database/backups/pre_code58_20261211_110006/src/fundamentals/engine.py",
+      "size": 17101
+    },
+    {
+      "path": "database/backups/pre_code59_20261211_110319/src/valuation/engine.py",
+      "size": 23724
+    },
+    {
+      "path": "database/backups/pre_code60_20261211_110423/src/valuation/engine.py",
+      "size": 23724
+    },
+    {
+      "path": "database/backups/pre_code61_20261211_110523/src/valuation/engine.py",
+      "size": 29190
+    },
+    {
+      "path": "database/backups/pre_code62_20261211_110759/src/valuation/engine.py",
+      "size": 36085
+    },
+    {
+      "path": "database/backups/pre_code63_20261211_110859/src/valuation/engine.py",
+      "size": 42646
+    },
+    {
+      "path": "database/backups/pre_code64_20261211_111214/src/valuation/engine.py",
+      "size": 42646
+    },
+    {
+      "path": "database/backups/pre_code65_20261211T074457Z/mother_execution.py",
+      "size": 18651
+    },
+    {
+      "path": "database/backups/pre_code65_20261211T074457Z/test_mother_execution.py",
+      "size": 2704
+    },
+    {
+      "path": "database/backups/pre_code66_20261211T074700Z/mother_execution.py",
+      "size": 18651
+    },
+    {
+      "path": "database/backups/pre_code67_20261211T075239Z/mother_execution.py",
+      "size": 18651
+    },
+    {
+      "path": "database/backups/pre_code68_20261211T075651Z/mother_execution.py",
+      "size": 18651
+    },
+    {
+      "path": "database/backups/pre_code69_20261211T080440Z/mother_execution.py",
+      "size": 18651
+    },
+    {
+      "path": "database/backups/pre_code69_20261211T080930Z/mother_execution.py",
+      "size": 21352
+    },
+    {
+      "path": "database/backups/pre_code70_20261211T081102Z/mother_execution.py",
+      "size": 21352
+    },
+    {
+      "path": "database/backups/pre_code71_20261211T081621Z/mother_execution.py",
+      "size": 25409
+    },
+    {
+      "path": "database/backups/pre_code72_20261211T081932Z.py",
+      "size": 25766
+    },
+    {
+      "path": "database/backups/pre_code73_20261211T082226Z.py",
+      "size": 25766
+    },
+    {
+      "path": "database/backups/pre_code74_20261211T083546Z.py",
+      "size": 76174
+    },
+    {
+      "path": "database/backups/pre_code76_stage03_20261211T085327Z.py",
+      "size": 76174
+    },
+    {
+      "path": "database/backups/pre_code77_stage03_20261211T090704Z.py",
+      "size": 82151
+    },
+    {
+      "path": "database/backups/pre_code78_stage03_20261211T090812Z.py",
+      "size": 91512
+    },
+    {
+      "path": "database/backups/pre_code79_stage03_20261211T090953Z.py",
+      "size": 100732
+    },
+    {
+      "path": "database/backups/pre_code80_stage04_20261211T091151Z.py",
+      "size": 29880
+    },
+    {
+      "path": "database/backups/pre_code80_stage04_20261211T091238Z.py",
+      "size": 38169
+    },
+    {
+      "path": "database/backups/pre_code81_stage04_20261211T091441Z.py",
+      "size": 38169
+    },
+    {
+      "path": "database/backups/pre_code82_stage04_20261211T091608Z.py",
+      "size": 38330
+    },
+    {
+      "path": "database/backups/pre_code83_stage04_20261211T091743Z.py",
+      "size": 47432
+    },
+    {
+      "path": "database/backups/pre_code84_stage04_20261211T091940Z.py",
+      "size": 57786
+    },
+    {
+      "path": "database/backups/pre_code85_stage05_20261211T092057Z.py",
+      "size": 42646
+    },
+    {
+      "path": "database/backups/pre_code86_stage05_20261211T092207Z.py",
+      "size": 48195
+    },
+    {
+      "path": "database/backups/pre_code97_20261211T165247Z/src/indicators/momentum.py",
+      "size": 16826
+    },
+    {
+      "path": "database/backups/pre_code97_20261211T165247Z/src/indicators/mother_catalog.py",
+      "size": 9345
+    },
+    {
+      "path": "database/backups/pre_code98_20261211T171248Z/src/indicators/mother_catalog.py",
+      "size": 9660
+    },
+    {
+      "path": "database/backups/pre_code98_20261211T171248Z/src/indicators/registry.py",
+      "size": 2018
+    },
+    {
+      "path": "database/backups/pre_code99_20261211T171546Z/mother_catalog.py",
+      "size": 9660
+    },
+    {
+      "path": "database/backups/pre_completion_01_05_20261211T104513Z/engine.py",
+      "size": 48195
+    },
+    {
+      "path": "database/backups/pre_data_contracts_20261211_091338/behzad_ai.sqlite3",
+      "size": 507904
+    },
+    {
+      "path": "database/backups/pre_data_contracts_20261211_091450/behzad_ai.sqlite3",
+      "size": 536576
+    },
+    {
+      "path": "database/backups/pre_data_contracts_20261211_091450/market_data_contracts.py",
+      "size": 14496
+    },
+    {
+      "path": "database/backups/pre_data_contracts_20261211_091450/test_market_data_contracts.py",
+      "size": 4156
+    },
+    {
+      "path": "database/backups/pre_data_contracts_20261211_092015/behzad_ai.sqlite3",
+      "size": 536576
+    },
+    {
+      "path": "database/backups/pre_data_contracts_20261211_092015/market_data_contracts.py",
+      "size": 14496
+    },
+    {
+      "path": "database/backups/pre_data_contracts_20261211_092015/test_market_data_contracts.py",
+      "size": 4156
+    },
+    {
+      "path": "database/backups/pre_instrument_identity_20261211_092225/behzad_ai.sqlite3",
+      "size": 536576
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/__init__.py",
+      "size": 644
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/advanced.py",
+      "size": 15590
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/advanced_cli.py",
+      "size": 1416
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/advanced_service.py",
+      "size": 8481
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/cli.py",
+      "size": 1231
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/composite.py",
+      "size": 12261
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/cycles.py",
+      "size": 8642
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/engine.py",
+      "size": 8183
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/iran_market.py",
+      "size": 3766
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/momentum.py",
+      "size": 16826
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/mother_catalog.py",
+      "size": 9345
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/orderflow.py",
+      "size": 10600
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/price_structure.py",
+      "size": 13544
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/registry.py",
+      "size": 2018
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/service.py",
+      "size": 557
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/statistical.py",
+      "size": 10593
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/trend.py",
+      "size": 18841
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/volatility.py",
+      "size": 13145
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/src/indicators/volume.py",
+      "size": 11917
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/__init__.py",
+      "size": 0
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_core.py",
+      "size": 2391
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_data.py",
+      "size": 3117
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_finance_bundle.py",
+      "size": 11426
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_finance_bundle.py.pre_04_20261210_195524",
+      "size": 3223
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_finance_bundle.py.pre_05_20261210_195838",
+      "size": 7056
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_indicators.py",
+      "size": 2599
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_indicators_advanced.py",
+      "size": 4763
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_market_intelligence.py",
+      "size": 5976
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_phase11_15.py",
+      "size": 2614
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_phase16_19.py",
+      "size": 1609
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_quant_ai_sentiment.py",
+      "size": 3266
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_technical_analysis.py",
+      "size": 16004
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_technical_analysis.py.pre_032_20261210_174813",
+      "size": 2181
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_technical_analysis.py.pre_033_20261210_180114",
+      "size": 4308
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_technical_analysis.py.pre_034_20261210_192613",
+      "size": 7172
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_technical_analysis.py.pre_035_20261210_193657",
+      "size": 9762
+    },
+    {
+      "path": "database/backups/pre_market_calculation_20261211_090417/tests/test_technical_analysis.py.pre_036_20261210_194100",
+      "size": 12967
+    },
+    {
+      "path": "database/backups/pre_ml_completion_files_20261211T113731Z/.env.example",
+      "size": 174
+    },
+    {
+      "path": "database/backups/pre_ml_completion_files_20261211T113731Z/src/quant_ai_sentiment/__init__.py",
+      "size": 114
+    },
+    {
+      "path": "database/backups/pre_mother_execution_20261211_093106/behzad_ai.sqlite3",
+      "size": 581632
+    },
+    {
+      "path": "database/backups/pre_package03_20261212T142747Z/PROJECT_CONTROL/PHASE03_STATUS.md",
+      "size": 415
+    },
+    {
+      "path": "database/backups/pre_package03_20261212T142747Z/PROJECT_CONTROL/SESSION_LOG/PHASE03.md",
+      "size": 342
+    },
+    {
+      "path": "database/backups/pre_package03_20261212T142747Z/behzad_ai.sqlite3",
+      "size": 679936
+    },
+    {
+      "path": "database/backups/pre_package03_20261212T142747Z/docs/PHASE03_TECHNICAL_ANALYSIS_CATALOG.md",
+      "size": 1208
+    },
+    {
+      "path": "database/backups/pre_package03_20261212T142747Z/src/technical_analysis/__init__.py",
+      "size": 1673
+    },
+    {
+      "path": "database/backups/pre_package03_20261212T142747Z/src/technical_analysis/cli.py",
+      "size": 787
+    },
+    {
+      "path": "database/backups/pre_package03_20261212T142747Z/src/technical_analysis/engine.py",
+      "size": 105172
+    },
+    {
+      "path": "database/backups/pre_package03_20261212T142747Z/src/technical_analysis/service.py",
+      "size": 3117
+    },
+    {
+      "path": "database/backups/pre_package04_20261212T143543Z/behzad_ai.sqlite3",
+      "size": 679936
+    },
+    {
+      "path": "database/backups/pre_package04_20261212T143543Z/files/src/fundamentals/__init__.py",
+      "size": 316
+    },
+    {
+      "path": "database/backups/pre_package04_20261212T164040Z/behzad_ai.sqlite3",
+      "size": 679936
+    },
+    {
+      "path": "database/backups/pre_package04_20261212T164040Z/files/src/fundamentals/__init__.py",
+      "size": 316
+    },
+    {
+      "path": "database/backups/pre_package05_20261212T164845Z/behzad_ai.sqlite3",
+      "size": 679936
+    },
+    {
+      "path": "database/backups/pre_package05_20261212T164845Z/files/src/valuation/__init__.py",
+      "size": 643
+    },
+    {
+      "path": "database/backups/pre_package06_20261212T192022Z/behzad_ai_before_package06.sqlite3",
+      "size": 679936
+    },
+    {
+      "path": "database/backups/pre_package06_20261212T192022Z/project_files/src/macro/__init__.py",
+      "size": 291
+    },
+    {
+      "path": "database/backups/pre_package06_20261212T192022Z/project_files/src/macro/engine.py",
+      "size": 5576
+    },
+    {
+      "path": "database/backups/pre_package06_20261212T192022Z/project_files/tests/test_core.py",
+      "size": 2553
+    },
+    {
+      "path": "database/backups/pre_package06_20261212T192022Z/project_files/tests/test_data.py",
+      "size": 4593
+    },
+    {
+      "path": "database/backups/pre_package06_20261212T192022Z/project_files/tests/test_indicators.py",
+      "size": 2600
+    },
+    {
+      "path": "database/backups/pre_package06_20261212T192022Z/project_files/tests/test_indicators_advanced.py",
+      "size": 4764
+    },
+    {
+      "path": "database/backups/pre_package06_20261213T014725Z/behzad_ai_before_package06.sqlite3",
+      "size": 753664
+    },
+    {
+      "path": "database/backups/pre_package06_20261213T014725Z/project_files/PROJECT_CONTROL/PHASE06_STATUS.md",
+      "size": 826
+    },
+    {
+      "path": "database/backups/pre_package06_20261213T014725Z/project_files/PROJECT_CONTROL/SESSION_LOG/PHASE06.md",
+      "size": 674
+    },
+    {
+      "path": "database/backups/pre_package06_20261213T014725Z/project_files/database/schema/0013_macro_economic_data.sql",
+      "size": 3616
+    },
+    {
+      "path": "database/backups/pre_package06_20261213T014725Z/project_files/docs/PHASE06_MACROECONOMIC_CATALOG.md",
+      "size": 4034
+    },
+    {
+      "path": "database/backups/pre_package06_20261213T014725Z/project_files/src/macro/__init__.py",
+      "size": 580
+    },
+    {
+      "path": "database/backups/pre_package06_20261213T014725Z/project_files/src/macro/catalog.py",
+      "size": 6386
+    },
+    {
+      "path": "database/backups/pre_package06_20261213T014725Z/project_files/src/macro/engine.py",
+      "size": 12998
+    },
+    {
+      "path": "database/backups/pre_package06_20261213T014725Z/project_files/src/macro/repository.py",
+      "size": 18943
+    },
+    {
+      "path": "database/backups/pre_package06_20261213T014725Z/project_files/tests/test_stage06_macro.py",
+      "size": 10121
+    },
+    {
+      "path": "database/backups/pre_package07_20261213T015633Z/behzad_ai_before_package07.sqlite3",
+      "size": 753664
+    },
+    {
+      "path": "database/backups/pre_package07_20261213T015633Z/project_files/tests/test_core.py",
+      "size": 2589
+    },
+    {
+      "path": "database/backups/pre_package07_20261213T015633Z/project_files/tests/test_data.py",
+      "size": 4593
+    },
+    {
+      "path": "database/backups/pre_package07_20261213T015633Z/project_files/tests/test_indicators.py",
+      "size": 2600
+    },
+    {
+      "path": "database/backups/pre_package07_20261213T015633Z/project_files/tests/test_indicators_advanced.py",
+      "size": 4764
+    },
+    {
+      "path": "database/backups/pre_package08_20261213T025540Z/behzad_ai_before_package08.sqlite3",
+      "size": 761856
+    },
+    {
+      "path": "database/backups/pre_package08_completion_20261213T030419Z/behzad_ai.sqlite3",
+      "size": 761856
+    },
+    {
+      "path": "database/backups/pre_package08_completion_20261213T030552Z/behzad_ai.sqlite3",
+      "size": 761856
+    },
+    {
+      "path": "database/backups/pre_phase01_active_flag_20261210_220745/service.py",
+      "size": 13696
+    },
+    {
+      "path": "database/backups/pre_phase06_10_20261210_201645/src/macro/__init__.py",
+      "size": 108
+    },
+    {
+      "path": "database/backups/pre_phase06_10_20261210_201645/src/macro/engine.py",
+      "size": 2031
+    },
+    {
+      "path": "database/backups/pre_phase06_10_20261210_201645/src/market_intelligence/microstructure.py",
+      "size": 7773
+    },
+    {
+      "path": "database/backups/pre_phase06_10_20261210_201645/src/quant_ai_sentiment/engine.py",
+      "size": 13059
+    },
+    {
+      "path": "database/backups/pre_phase16_19_turnover_fix_20261210_214027/test_phase16_19.bak",
+      "size": 1609
+    },
+    {
+      "path": "database/backups/pre_pytest_repair_20261211_091011/tests_init.py",
+      "size": 0
+    },
+    {
+      "path": "database/backups/pre_quality_history_fix_20261211_083448/service.py",
+      "size": 48325
+    },
+    {
+      "path": "database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0001_core.sql",
+      "size": 659
+    },
+    {
+      "path": "database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0002_market_data.sql",
+      "size": 3462
+    },
+    {
+      "path": "database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0003_indicators.sql",
+      "size": 951
+    },
+    {
+      "path": "database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0004_technical_analysis.sql",
+      "size": 607
+    },
+    {
+      "path": "database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0005_fundamental_valuation_macro.sql",
+      "size": 572
+    },
+    {
+      "path": "database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0006_quant_ai_sentiment.sql",
+      "size": 495
+    },
+    {
+      "path": "database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0007_market_industry_events.sql",
+      "size": 595
+    },
+    {
+      "path": "database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0008_named_indicator_outputs.sql",
+      "size": 956
+    },
+    {
+      "path": "database/backups/pre_stage01_02_completion_20261211_084644/src/core/database.py",
+      "size": 5302
+    },
+    {
+      "path": "database/backups/pre_stage01_02_completion_20261211_084644/src/data/providers.py",
+      "size": 7448
+    },
+    {
+      "path": "database/backups/pre_stage01_02_completion_20261211_084644/src/data/service.py",
+      "size": 53400
+    },
+    {
+      "path": "database/backups/pre_stage01_02_completion_20261211_084644/src/indicators/advanced_service.py",
+      "size": 8314
+    },
+    {
+      "path": "database/backups/pre_stage01_02_completion_20261211_084644/src/indicators/registry.py",
+      "size": 2018
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/behzad_ai.sqlite3",
+      "size": 454656
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/core/__init__.py",
+      "size": 229
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/core/cli.py",
+      "size": 2245
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/core/config.py",
+      "size": 1501
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/core/database.py",
+      "size": 5302
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/core/orchestrator.py",
+      "size": 1214
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/__init__.py",
+      "size": 644
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/advanced.py",
+      "size": 15590
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/advanced_cli.py",
+      "size": 1416
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/advanced_service.py",
+      "size": 8481
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/cli.py",
+      "size": 1231
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/composite.py",
+      "size": 12261
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/cycles.py",
+      "size": 8642
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/engine.py",
+      "size": 8183
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/iran_market.py",
+      "size": 3766
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/market_calculation.py",
+      "size": 9811
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/momentum.py",
+      "size": 16826
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/mother_catalog.py",
+      "size": 9345
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/orderflow.py",
+      "size": 10600
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/price_structure.py",
+      "size": 13544
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/registry.py",
+      "size": 2018
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/service.py",
+      "size": 557
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/statistical.py",
+      "size": 10593
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/trend.py",
+      "size": 18841
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/volatility.py",
+      "size": 13145
+    },
+    {
+      "path": "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/volume.py",
+      "size": 11917
+    },
+    {
+      "path": "database/backups/pre_stage01_02_test_alignment_20261211_085050/test_core.py.bak",
+      "size": 2391
+    },
+    {
+      "path": "database/backups/pre_stage01_02_test_alignment_20261211_085050/test_data.py.bak",
+      "size": 3117
+    },
+    {
+      "path": "database/backups/pre_stage01_02_test_alignment_20261211_085050/test_indicators.py.bak",
+      "size": 2599
+    },
+    {
+      "path": "database/backups/pre_stage01_02_test_alignment_20261211_085050/test_indicators_advanced.py.bak",
+      "size": 4763
+    },
+    {
+      "path": "database/backups/pre_stage01_codal_concepts_20261211T131258Z/behzad_ai.sqlite3",
+      "size": 638976
+    },
+    {
+      "path": "database/backups/pre_stage01_codal_concepts_20261211T131258Z/src/core/codal_financial_extractor.py",
+      "size": 11893
+    },
+    {
+      "path": "database/backups/pre_stage01_codal_concepts_20261211T131258Z/tests/test_core.py",
+      "size": 2433
+    },
+    {
+      "path": "database/backups/pre_stage01_codal_concepts_20261211T131258Z/tests/test_data.py",
+      "size": 4593
+    },
+    {
+      "path": "database/backups/pre_stage01_codal_concepts_20261211T131258Z/tests/test_indicators.py",
+      "size": 2600
+    },
+    {
+      "path": "database/backups/pre_stage01_codal_concepts_20261211T131258Z/tests/test_indicators_advanced.py",
+      "size": 4764
+    },
+    {
+      "path": "database/backups/pre_stage01_codal_concepts_20261211T143556Z/behzad_ai.sqlite3",
+      "size": 667648
+    },
+    {
+      "path": "database/backups/pre_stage01_codal_concepts_20261211T143556Z/database/schema/0011_codal_canonical_concept_mapping.sql",
+      "size": 1420
+    },
+    {
+      "path": "database/backups/pre_stage01_codal_concepts_20261211T143556Z/src/core/codal_concepts.py",
+      "size": 6084
+    },
+    {
+      "path": "database/backups/pre_stage01_codal_concepts_20261211T143556Z/src/core/codal_financial_extractor.py",
+      "size": 13328
+    },
+    {
+      "path": "database/backups/pre_stage01_codal_concepts_20261211T143556Z/tests/test_core.py",
+      "size": 2477
+    },
+    {
+      "path": "database/backups/pre_stage01_codal_concepts_20261211T143556Z/tests/test_data.py",
+      "size": 4593
+    },
+    {
+      "path": "database/backups/pre_stage01_codal_concepts_20261211T143556Z/tests/test_indicators.py",
+      "size": 2600
+    },
+    {
+      "path": "database/backups/pre_stage01_codal_concepts_20261211T143556Z/tests/test_indicators_advanced.py",
+      "size": 4764
+    },
+    {
+      "path": "database/backups/pre_stage01_codal_concepts_20261211T143556Z/tests/test_stage01_codal_concept_mapping.py",
+      "size": 4720
+    },
+    {
+      "path": "database/backups/pre_stage01_codal_rss_20261211T130601Z/src/data/providers.py",
+      "size": 9303
+    },
+    {
+      "path": "database/backups/pre_stage01_codal_rss_20261211T130601Z/src/data/service.py",
+      "size": 58234
+    },
+    {
+      "path": "database/backups/pre_stage01_identity_linkage_20261211T143738Z/central_database.sqlite3",
+      "size": 667648
+    },
+    {
+      "path": "database/backups/pre_stage01_identity_linkage_20261211T143738Z/src/data/service.py",
+      "size": 60064
+    },
+    {
+      "path": "database/backups/pre_stage01_identity_linkage_20261211T143738Z/tests/test_core.py",
+      "size": 2477
+    },
+    {
+      "path": "database/backups/pre_stage01_identity_linkage_20261211T143738Z/tests/test_data.py",
+      "size": 4593
+    },
+    {
+      "path": "database/backups/pre_stage01_identity_linkage_20261211T143738Z/tests/test_indicators.py",
+      "size": 2600
+    },
+    {
+      "path": "database/backups/pre_stage01_identity_linkage_20261211T143738Z/tests/test_indicators_advanced.py",
+      "size": 4764
+    },
+    {
+      "path": "database/backups/pre_stage01_identity_linkage_unitfix_20261211T144534Z/central_database.sqlite3",
+      "size": 667648
+    },
+    {
+      "path": "database/backups/pre_stage01_identity_linkage_unitfix_20261211T144534Z/src/data/service.py",
+      "size": 60064
+    },
+    {
+      "path": "database/backups/pre_stage01_identity_linkage_unitfix_20261211T144534Z/tests/test_core.py",
+      "size": 2477
+    },
+    {
+      "path": "database/backups/pre_stage01_identity_linkage_unitfix_20261211T144534Z/tests/test_data.py",
+      "size": 4593
+    },
+    {
+      "path": "database/backups/pre_stage01_identity_linkage_unitfix_20261211T144534Z/tests/test_indicators.py",
+      "size": 2600
+    },
+    {
+      "path": "database/backups/pre_stage01_identity_linkage_unitfix_20261211T144534Z/tests/test_indicators_advanced.py",
+      "size": 4764
+    },
+    {
+      "path": "database/backups/pre_stage01_live_diag_v2_20261211T174239Z/stage01_live_source_diagnostic_v2.py",
+      "size": 6453
+    },
+    {
+      "path": "database/backups/pre_stage01_live_diag_v2_20261211T174239Z/stage01_rss_feeds.json",
+      "size": 182
+    },
+    {
+      "path": "database/backups/pre_stage01_tsetmc_20261211T124503Z/src/data/providers.py",
+      "size": 7448
+    },
+    {
+      "path": "database/backups/pre_stage01_tsetmc_20261211T124503Z/src/data/service.py",
+      "size": 57835
+    },
+    {
+      "path": "database/backups/pre_stage01_tsetmc_20261211T130600Z/src/data/providers.py",
+      "size": 9303
+    },
+    {
+      "path": "database/backups/pre_stage01_tsetmc_20261211T130600Z/src/data/service.py",
+      "size": 58234
+    },
+    {
+      "path": "database/backups/pre_stage01_unit_provenance_20261211T130603Z/behzad_ai.sqlite3",
+      "size": 638976
+    },
+    {
+      "path": "database/backups/pre_stage01_unit_provenance_20261211T130603Z/service.py",
+      "size": 60112
+    },
+    {
+      "path": "database/backups/pre_stage06_10_20261211T105542Z/src/quant_ai_sentiment/engine.py",
+      "size": 19430
+    },
+    {
+      "path": "database/backups/pre_stage06_10_20261211T105542Z/tests/test_completion_stage06_10.py.ABSENT",
+      "size": 0
+    },
+    {
+      "path": "database/backups/pre_stage06_10_20261211T110001Z/src/quant_ai_sentiment/engine.py",
+      "size": 19585
+    },
+    {
+      "path": "database/backups/pre_stage06_10_20261211T110001Z/tests/test_completion_stage06_10.py",
+      "size": 570
+    },
+    {
+      "path": "database/backups/pre_stage11_15_20261211T105556Z/src/market_intelligence/events.py",
+      "size": 6057
+    },
+    {
+      "path": "database/backups/pre_stage11_15_20261211T105556Z/tests/test_completion_stage11_15.py.ABSENT",
+      "size": 0
+    },
+    {
+      "path": "database/backups/pre_stage11_15_20261211T110012Z/src/market_intelligence/events.py",
+      "size": 8037
+    },
+    {
+      "path": "database/backups/pre_stage11_15_20261211T110012Z/tests/test_completion_stage11_15.py",
+      "size": 1275
+    },
+    {
+      "path": "database/backups/pre_stage16_19_20261211T105610Z/src/analyst_knowledge/engine.py",
+      "size": 1916
+    },
+    {
+      "path": "database/backups/pre_stage16_19_20261211T105610Z/tests/test_completion_stage16_19.py.ABSENT",
+      "size": 0
+    },
+    {
+      "path": "database/backups/pre_stage16_19_20261211T110025Z/src/analyst_knowledge/engine.py",
+      "size": 4442
+    },
+    {
+      "path": "database/backups/pre_stage16_19_20261211T110025Z/tests/test_completion_stage16_19.py",
+      "size": 608
+    },
+    {
+      "path": "database/backups/pre_stages01_05_completion_20261211_105046/src/core/codal_financial_extractor.py",
+      "size": 11473
+    },
+    {
+      "path": "database/backups/pre_stages01_05_completion_20261211_105046/src/data/service.py",
+      "size": 54694
+    },
+    {
+      "path": "database/backups/pre_stages01_05_completion_20261211_105046/tests/test_core.py",
+      "size": 2391
+    },
+    {
+      "path": "database/backups/pre_stages01_05_completion_20261211_105046/tests/test_data.py",
+      "size": 3117
+    },
+    {
+      "path": "database/backups/pre_stages01_05_completion_20261211_105046/tests/test_indicators.py",
+      "size": 2599
+    },
+    {
+      "path": "database/backups/pre_stages01_05_completion_20261211_105046/tests/test_indicators_advanced.py",
+      "size": 4763
+    },
+    {
+      "path": "database/backups/registry_20261210_165639.py",
+      "size": 2018
+    },
+    {
+      "path": "database/backups/test_file_backups/test_phase11_15_backup_20261210_211742.bak",
+      "size": 2615
+    },
+    {
+      "path": "database/behzad_ai.sqlite3",
+      "size": 761856
+    },
+    {
+      "path": "database/schema/0001_core.sql",
+      "size": 659
+    },
+    {
+      "path": "database/schema/0002_market_data.sql",
+      "size": 3462
+    },
+    {
+      "path": "database/schema/0003_indicators.sql",
+      "size": 951
+    },
+    {
+      "path": "database/schema/0004_technical_analysis.sql",
+      "size": 607
+    },
+    {
+      "path": "database/schema/0005_fundamental_valuation_macro.sql",
+      "size": 572
+    },
+    {
+      "path": "database/schema/0006_quant_ai_sentiment.sql",
+      "size": 495
+    },
+    {
+      "path": "database/schema/0007_market_industry_events.sql",
+      "size": 595
+    },
+    {
+      "path": "database/schema/0008_named_indicator_outputs.sql",
+      "size": 956
+    },
+    {
+      "path": "database/schema/0009_stage01_02_reference_and_data_contracts.sql",
+      "size": 1314
+    },
+    {
+      "path": "database/schema/0010_codal_structured_extraction.sql",
+      "size": 1351
+    },
+    {
+      "path": "database/schema/0011_codal_canonical_concept_mapping.sql",
+      "size": 1420
+    },
+    {
+      "path": "database/schema/0012_codal_document_identity_linkage.sql",
+      "size": 2733
+    },
+    {
+      "path": "database/schema/0013_macro_economic_data.sql",
+      "size": 3616
+    },
+    {
+      "path": "database/schema/0014_quantitative_model_runs.sql",
+      "size": 551
+    },
+    {
+      "path": "docker-compose.ml.yml",
+      "size": 932
+    },
+    {
+      "path": "docs/CHANGELOG.md",
+      "size": 446
+    },
+    {
+      "path": "docs/DATABASE_DESIGN.md",
+      "size": 1633
+    },
+    {
+      "path": "docs/HANDOVER.md",
+      "size": 512
+    },
+    {
+      "path": "docs/ML_COMPLETION_PACKAGE.md",
+      "size": 2454
+    },
+    {
+      "path": "docs/PHASE01_DATA_CATALOG.md",
+      "size": 4899
+    },
+    {
+      "path": "docs/PHASE02_INDICATOR_CATALOG.md",
+      "size": 4348
+    },
+    {
+      "path": "docs/PHASE02_ZIP02_ADVANCED_INDICATORS.md",
+      "size": 4048
+    },
+    {
+      "path": "docs/PHASE03_TECHNICAL_ANALYSIS_CATALOG.md",
+      "size": 2652
+    },
+    {
+      "path": "docs/PHASE04_06_CATALOG.md",
+      "size": 1559
+    },
+    {
+      "path": "docs/PHASE04_FUNDAMENTAL_ANALYSIS_CATALOG.md",
+      "size": 2254
+    },
+    {
+      "path": "docs/PHASE05_VALUATION_CATALOG.md",
+      "size": 1956
+    },
+    {
+      "path": "docs/PHASE06_MACROECONOMIC_CATALOG.md",
+      "size": 4034
+    },
+    {
+      "path": "docs/PHASE07_09_CATALOG.md",
+      "size": 2614
+    },
+    {
+      "path": "docs/PHASE07_QUANTITATIVE_CATALOG.md",
+      "size": 1601
+    },
+    {
+      "path": "docs/PHASE08_AI_ML_ECOSYSTEM_CATALOG.md",
+      "size": 5281
+    },
+    {
+      "path": "docs/PHASE08_AI_ML_ECOSYSTEM_CATALOG.md.pre_package08_completion_20261213T030419Z",
+      "size": 5281
+    },
+    {
+      "path": "docs/PHASE08_AI_ML_ECOSYSTEM_CATALOG.md.pre_package08_completion_20261213T030552Z",
+      "size": 5281
+    },
+    {
+      "path": "docs/PHASE10_12_CATALOG.md",
+      "size": 1633
+    },
+    {
+      "path": "docs/PROJECT_STATUS.md",
+      "size": 942
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "size": 583
+    },
+    {
+      "path": "frontend/index.html",
+      "size": 72
+    },
+    {
+      "path": "frontend/package.json",
+      "size": 472
+    },
+    {
+      "path": "frontend/src/main.tsx",
+      "size": 858
+    },
+    {
+      "path": "frontend/src/style.css",
+      "size": 296
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "size": 439
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "size": 215
+    },
+    {
+      "path": "installed-packages.txt",
+      "size": 10360
+    },
+    {
+      "path": "main.py",
+      "size": 151
+    },
+    {
+      "path": "pytest.ini",
+      "size": 86
+    },
+    {
+      "path": "reports/STAGE02_BATCH10_CODE120_20261211T234047.json",
+      "size": 9363
+    },
+    {
+      "path": "reports/STAGE02_BATCH10_CODE120_20261211T234047.txt",
+      "size": 9363
+    },
+    {
+      "path": "reports/STAGE02_BATCH10_CODE123_20261212T074543.json",
+      "size": 20546
+    },
+    {
+      "path": "reports/STAGE02_BATCH10_CODE123_20261212T074543.txt",
+      "size": 20546
+    },
+    {
+      "path": "reports/STAGE02_BATCH10_CODE126_20261212T075237.json",
+      "size": 548
+    },
+    {
+      "path": "reports/STAGE02_BATCH10_CODE126_20261212T075237.txt",
+      "size": 365
+    },
+    {
+      "path": "reports/STAGE02_BATCH10_CODE128_20261212T080059.json",
+      "size": 243
+    },
+    {
+      "path": "reports/STAGE02_BATCH10_CODE129_20261212T080159.json",
+      "size": 3976
+    },
+    {
+      "path": "reports/STAGE02_BATCH10_CODE130_20261212T080240.json",
+      "size": 8465
+    },
+    {
+      "path": "reports/STAGE02_BATCH10_CODE131_20261212T080508.json",
+      "size": 6816
+    },
+    {
+      "path": "reports/STAGE02_BATCH10_CODE134_20261212T070953Z.json",
+      "size": 3021
+    },
+    {
+      "path": "reports/STAGE02_BATCH10_CODE134_20261212T070953Z.txt",
+      "size": 3295
+    },
+    {
+      "path": "reports/STAGE02_BATCH10_CODE144_20261212T090403Z.json",
+      "size": 1344
+    },
+    {
+      "path": "reports/STAGE02_CALLABLE_RECOVERY_CODE122_20261212T003326.json",
+      "size": 396732
+    },
+    {
+      "path": "reports/STAGE02_CALLABLE_RECOVERY_CODE122_20261212T003326.txt",
+      "size": 396732
+    },
+    {
+      "path": "reports/STAGE02_CATALOG_SYNC_CODE107_20261211T181325Z.json",
+      "size": 1763
+    },
+    {
+      "path": "reports/STAGE02_CATALOG_SYNC_CODE107_20261211T181325Z.txt",
+      "size": 1497
+    },
+    {
+      "path": "reports/STAGE02_CATALOG_SYNC_CODE107_20261211T181408Z.json",
+      "size": 1763
+    },
+    {
+      "path": "reports/STAGE02_CATALOG_SYNC_CODE107_20261211T181408Z.txt",
+      "size": 1497
+    },
+    {
+      "path": "reports/STAGE02_CODE114_REGISTRY_FORENSICS_20261211T222339.json",
+      "size": 16173
+    },
+    {
+      "path": "reports/STAGE02_CODE114_REGISTRY_FORENSICS_20261211T222339.txt",
+      "size": 8961
+    },
+    {
+      "path": "reports/STAGE02_COMPLETION_BATCH10_CODE121_20261212T002958.json",
+      "size": 310200
+    },
+    {
+      "path": "reports/STAGE02_COMPLETION_BATCH10_CODE121_20261212T002958.txt",
+      "size": 310200
+    },
+    {
+      "path": "reports/STAGE02_MOTHER_CALLABLE_RECONCILIATION_CODE110_20261211T183504Z.json",
+      "size": 7914
+    },
+    {
+      "path": "reports/STAGE02_MOTHER_CALLABLE_RECONCILIATION_CODE110_20261211T183504Z.txt",
+      "size": 5338
+    },
+    {
+      "path": "reports/STAGE02_RECONCILIATION_CODE106_20261211_213658.json",
+      "size": 2850
+    },
+    {
+      "path": "reports/STAGE02_RECONCILIATION_CODE106_20261211_213658.txt",
+      "size": 2351
+    },
+    {
+      "path": "reports/STAGE02_REGISTRY_RECOVERY_CODE118_20261211T223025.json",
+      "size": 16538
+    },
+    {
+      "path": "reports/STAGE02_REGISTRY_RECOVERY_CODE118_20261211T223025.txt",
+      "size": 16538
+    },
+    {
+      "path": "reports/STAGE02_ROLLING_STD_CODE117_20261211T222802.json",
+      "size": 523
+    },
+    {
+      "path": "reports/STAGE02_ROLLING_STD_CODE117_20261211T222802.txt",
+      "size": 568
+    },
+    {
+      "path": "reports/STAGE02_ROLLING_STD_REGISTRY_WIRING_CODE113_20261211T184529Z.json",
+      "size": 3427
+    },
+    {
+      "path": "reports/STAGE02_ROLLING_STD_REGISTRY_WIRING_CODE113_20261211T184529Z.txt",
+      "size": 439
+    },
+    {
+      "path": "reports/STAGE02_ROLLING_STD_SOURCE_AUDIT_CODE112_20261211T183813Z.json",
+      "size": 698
+    },
+    {
+      "path": "reports/STAGE02_ROLLING_STD_SOURCE_AUDIT_CODE112_20261211T183813Z.txt",
+      "size": 815
+    },
+    {
+      "path": "reports/STAGE02_STANDARD_DEVIATION_INSPECTION_CODE111_20261211T183653Z.json",
+      "size": 2535
+    },
+    {
+      "path": "reports/STAGE02_STANDARD_DEVIATION_INSPECTION_CODE111_20261211T183653Z.txt",
+      "size": 2160
+    },
+    {
+      "path": "reports/STAGE02_TARGETED_INVENTORY_CODE109_20261211T182252Z.json",
+      "size": 5833
+    },
+    {
+      "path": "reports/STAGE02_TARGETED_INVENTORY_CODE109_20261211T182252Z.txt",
+      "size": 4631
+    },
+    {
+      "path": "reports/STAGE02_TEST_EVIDENCE_CODE108_20261211T181903Z.json",
+      "size": 6020
+    },
+    {
+      "path": "reports/STAGE02_TEST_EVIDENCE_CODE108_20261211T181903Z.txt",
+      "size": 4962
+    },
+    {
+      "path": "reports/stage01_02_audit.json",
+      "size": 4774
+    },
+    {
+      "path": "reports/stage01_live_raw/tsetmc_market_watch_raw.json",
+      "size": 2820444
+    },
+    {
+      "path": "requirements/requirements-ml-linux-cpu-full.txt",
+      "size": 1524
+    },
+    {
+      "path": "requirements/requirements-ml-linux-cpu-full.txt.pre_package08_completion_20261213T030552Z",
+      "size": 1524
+    },
+    {
+      "path": "requirements/requirements-ml-linux-cpu.txt",
+      "size": 141
+    },
+    {
+      "path": "requirements/requirements-ml-linux-cpu.txt.pre_package08_completion_20261213T030419Z",
+      "size": 141
+    },
+    {
+      "path": "requirements/requirements-ml-linux-cpu.txt.pre_package08_completion_20261213T030552Z",
+      "size": 141
+    },
+    {
+      "path": "requirements/requirements-ml-linux-gpu-full.txt",
+      "size": 214
+    },
+    {
+      "path": "requirements/requirements-ml-linux-gpu-full.txt.pre_package08_completion_20261213T030552Z",
+      "size": 214
+    },
+    {
+      "path": "requirements/requirements-ml-linux-gpu.txt",
+      "size": 212
+    },
+    {
+      "path": "requirements/requirements-ml-linux-gpu.txt.pre_package08_completion_20261213T030419Z",
+      "size": 212
+    },
+    {
+      "path": "requirements/requirements-ml-linux-gpu.txt.pre_package08_completion_20261213T030552Z",
+      "size": 212
+    },
+    {
+      "path": "requirements/requirements-ml-linux-nlp.txt",
+      "size": 132
+    },
+    {
+      "path": "requirements/requirements-ml-linux-nlp.txt.pre_package08_completion_20261213T030419Z",
+      "size": 132
+    },
+    {
+      "path": "requirements/requirements-ml-linux-nlp.txt.pre_package08_completion_20261213T030552Z",
+      "size": 132
+    },
+    {
+      "path": "requirements/requirements-ml-linux-ops.txt",
+      "size": 88
+    },
+    {
+      "path": "requirements/requirements-ml-linux-ops.txt.pre_package08_completion_20261213T030419Z",
+      "size": 88
+    },
+    {
+      "path": "requirements/requirements-ml-linux-ops.txt.pre_package08_completion_20261213T030552Z",
+      "size": 88
+    },
+    {
+      "path": "requirements/requirements-ml-linux-vision.txt",
+      "size": 162
+    },
+    {
+      "path": "requirements/requirements-ml-linux-vision.txt.pre_package08_completion_20261213T030419Z",
+      "size": 162
+    },
+    {
+      "path": "requirements/requirements-ml-linux-vision.txt.pre_package08_completion_20261213T030552Z",
+      "size": 162
+    },
+    {
+      "path": "requirements/requirements-ml-termux-core.txt",
+      "size": 170
+    },
+    {
+      "path": "requirements/requirements-ml-termux-core.txt.pre_package08_completion_20261213T030552Z",
+      "size": 170
+    },
+    {
+      "path": "requirements-api.txt",
+      "size": 53
+    },
+    {
+      "path": "requirements-ml.txt",
+      "size": 153
+    },
+    {
+      "path": "requirements-server.txt",
+      "size": 68
+    },
+    {
+      "path": "requirements.txt",
+      "size": 62
+    },
+    {
+      "path": "scripts/install_ml_completion.sh",
+      "size": 1042
+    },
+    {
+      "path": "scripts/install_phase01_zip02.sh",
+      "size": 555
+    },
+    {
+      "path": "scripts/install_phase02_zip01.sh",
+      "size": 576
+    },
+    {
+      "path": "scripts/install_phase02_zip02.sh",
+      "size": 633
+    },
+    {
+      "path": "scripts/install_phase03.sh",
+      "size": 618
+    },
+    {
+      "path": "scripts/install_phase04_06.sh",
+      "size": 619
+    },
+    {
+      "path": "scripts/install_phase07_09.sh",
+      "size": 147
+    },
+    {
+      "path": "scripts/install_termux.sh",
+      "size": 420
+    },
+    {
+      "path": "scripts/stage01_live_source_diagnostic.py",
+      "size": 8078
+    },
+    {
+      "path": "scripts/stage01_live_source_diagnostic_v2.py",
+      "size": 6453
+    },
+    {
+      "path": "scripts/stage01_network_recovery_diagnostic.py",
+      "size": 7213
+    },
+    {
+      "path": "scripts/stage02_batch10_code120.py",
+      "size": 8161
+    },
+    {
+      "path": "scripts/stage02_batch10_code123.py",
+      "size": 10385
+    },
+    {
+      "path": "scripts/stage02_batch10_code124.py",
+      "size": 1219
+    },
+    {
+      "path": "scripts/stage02_batch10_code125.py",
+      "size": 934
+    },
+    {
+      "path": "scripts/stage02_batch10_code126.py",
+      "size": 3405
+    },
+    {
+      "path": "scripts/stage02_batch10_code127.py",
+      "size": 1118
+    },
+    {
+      "path": "scripts/stage02_batch10_code128.py",
+      "size": 2506
+    },
+    {
+      "path": "scripts/stage02_batch10_code129.py",
+      "size": 3467
+    },
+    {
+      "path": "scripts/stage02_batch10_code130.py",
+      "size": 2117
+    },
+    {
+      "path": "scripts/stage02_batch10_code131.py",
+      "size": 2371
+    },
+    {
+      "path": "scripts/stage02_batch10_code132.py",
+      "size": 5223
+    },
+    {
+      "path": "scripts/stage02_callable_recovery_code122.py",
+      "size": 11939
+    },
+    {
+      "path": "scripts/stage02_completion_batch10_code121.py",
+      "size": 12120
+    },
+    {
+      "path": "scripts/stage02_mother_callable_reconciliation_code110.py",
+      "size": 5012
+    },
+    {
+      "path": "scripts/stage02_reconciliation_audit_code106.py",
+      "size": 7716
+    },
+    {
+      "path": "scripts/stage02_registry_forensics_code114.py",
+      "size": 4223
+    },
+    {
+      "path": "scripts/stage02_registry_recovery_code118.py",
+      "size": 5389
+    },
+    {
+      "path": "scripts/stage02_rolling_std_numerical_audit_code117.py",
+      "size": 4912
+    },
+    {
+      "path": "scripts/stage02_rolling_std_registry_wiring_code113.py",
+      "size": 4403
+    },
+    {
+      "path": "scripts/stage02_rolling_std_source_audit_code112.py",
+      "size": 3925
+    },
+    {
+      "path": "scripts/stage02_standard_deviation_inspection_code111.py",
+      "size": 3977
+    },
+    {
+      "path": "scripts/stage02_targeted_inventory_code109.py",
+      "size": 4682
+    },
+    {
+      "path": "scripts/stage02_test_evidence_audit_code108.py",
+      "size": 5204
+    },
+    {
+      "path": "scripts/verify.sh",
+      "size": 147
+    },
+    {
+      "path": "server/postgres_init.sql",
+      "size": 867
+    },
+    {
+      "path": "server/postgres_store.py",
+      "size": 1941
+    },
+    {
+      "path": "src/__init__.py",
+      "size": 0
+    },
+    {
+      "path": "src/ai_ecosystem/__init__.py",
+      "size": 387
+    },
+    {
+      "path": "src/ai_ecosystem/__init__.py.pre_package08_completion_20261213T030419Z",
+      "size": 387
+    },
+    {
+      "path": "src/ai_ecosystem/__init__.py.pre_package08_completion_20261213T030552Z",
+      "size": 387
+    },
+    {
+      "path": "src/ai_ecosystem/catalog.json",
+      "size": 160557
+    },
+    {
+      "path": "src/ai_ecosystem/catalog.json.pre_package08_completion_20261213T030419Z",
+      "size": 110512
+    },
+    {
+      "path": "src/ai_ecosystem/catalog.json.pre_package08_completion_20261213T030552Z",
+      "size": 160557
+    },
+    {
+      "path": "src/ai_ecosystem/catalog.py",
+      "size": 2383
+    },
+    {
+      "path": "src/ai_ecosystem/catalog.py.pre_package08_completion_20261213T030419Z",
+      "size": 2383
+    },
+    {
+      "path": "src/ai_ecosystem/catalog.py.pre_package08_completion_20261213T030552Z",
+      "size": 2383
+    },
+    {
+      "path": "src/ai_ecosystem/installation.py",
+      "size": 844
+    },
+    {
+      "path": "src/ai_ecosystem/installation.py.pre_package08_completion_20261213T030552Z",
+      "size": 844
+    },
+    {
+      "path": "src/ai_ecosystem/modeling.py",
+      "size": 1636
+    },
+    {
+      "path": "src/ai_ecosystem/modeling.py.pre_package08_completion_20261213T030419Z",
+      "size": 1636
+    },
+    {
+      "path": "src/ai_ecosystem/modeling.py.pre_package08_completion_20261213T030552Z",
+      "size": 1636
+    },
+    {
+      "path": "src/analyst_knowledge/__init__.py",
+      "size": 22
+    },
+    {
+      "path": "src/analyst_knowledge/engine.py",
+      "size": 4442
+    },
+    {
+      "path": "src/backtest/__init__.py",
+      "size": 22
+    },
+    {
+      "path": "src/backtest/engine.py",
+      "size": 4719
+    },
+    {
+      "path": "src/behavioral_finance/__init__.py",
+      "size": 22
+    },
+    {
+      "path": "src/behavioral_finance/engine.py",
+      "size": 1827
+    },
+    {
+      "path": "src/core/__init__.py",
+      "size": 229
+    },
+    {
+      "path": "src/core/cli.py",
+      "size": 2245
+    },
+    {
+      "path": "src/core/codal_binary_extractor.py",
+      "size": 8502
+    },
+    {
+      "path": "src/core/codal_concepts.py",
+      "size": 6084
+    },
+    {
+      "path": "src/core/codal_financial_extractor.py",
+      "size": 13328
+    },
+    {
+      "path": "src/core/config.py",
+      "size": 1501
+    },
+    {
+      "path": "src/core/database.py",
+      "size": 5302
+    },
+    {
+      "path": "src/core/instrument_identity.py",
+      "size": 12511
+    },
+    {
+      "path": "src/core/market_data_contracts.py",
+      "size": 14496
+    },
+    {
+      "path": "src/core/market_data_service.py",
+      "size": 6932
+    },
+    {
+      "path": "src/core/orchestrator.py",
+      "size": 1214
+    },
+    {
+      "path": "src/data/__init__.py",
+      "size": 113
+    },
+    {
+      "path": "src/data/cli.py",
+      "size": 2839
+    },
+    {
+      "path": "src/data/codal_attachments.py",
+      "size": 4233
+    },
+    {
+      "path": "src/data/contracts.py",
+      "size": 6128
+    },
+    {
+      "path": "src/data/http.py",
+      "size": 2113
+    },
+    {
+      "path": "src/data/providers.py",
+      "size": 12933
+    },
+    {
+      "path": "src/data/service.py",
+      "size": 67067
+    },
+    {
+      "path": "src/derivatives/__init__.py",
+      "size": 22
+    },
+    {
+      "path": "src/derivatives/engine.py",
+      "size": 5446
+    },
+    {
+      "path": "src/finance_bundle/__init__.py",
+      "size": 44
+    },
+    {
+      "path": "src/finance_bundle/service.py",
+      "size": 1886
+    },
+    {
+      "path": "src/fundamentals/__init__.py",
+      "size": 548
+    },
+    {
+      "path": "src/fundamentals/__init__.py.pre_04_20261210_195524",
+      "size": 100
+    },
+    {
+      "path": "src/fundamentals/analysis.py",
+      "size": 6125
+    },
+    {
+      "path": "src/fundamentals/catalog.py",
+      "size": 1915
+    },
+    {
+      "path": "src/fundamentals/engine.py",
+      "size": 65676
+    },
+    {
+      "path": "src/fundamentals/engine.py.pre_04_20261210_195524",
+      "size": 2885
+    },
+    {
+      "path": "src/fundamentals/mapping.py",
+      "size": 3602
+    },
+    {
+      "path": "src/fundamentals/periods.py",
+      "size": 2158
+    },
+    {
+      "path": "src/fundamentals/provenance.py",
+      "size": 1065
+    },
+    {
+      "path": "src/fundamentals/statement_pipeline.py",
+      "size": 6415
+    },
+    {
+      "path": "src/indicators/__init__.py",
+      "size": 644
+    },
+    {
+      "path": "src/indicators/advanced.py",
+      "size": 15590
+    },
+    {
+      "path": "src/indicators/advanced_cli.py",
+      "size": 1416
+    },
+    {
+      "path": "src/indicators/advanced_service.py",
+      "size": 8481
+    },
+    {
+      "path": "src/indicators/cli.py",
+      "size": 1231
+    },
+    {
+      "path": "src/indicators/composite.py",
+      "size": 12261
+    },
+    {
+      "path": "src/indicators/cycles.py",
+      "size": 8642
+    },
+    {
+      "path": "src/indicators/engine.py",
+      "size": 8183
+    },
+    {
+      "path": "src/indicators/iran_market.py",
+      "size": 3766
+    },
+    {
+      "path": "src/indicators/market_calculation.py",
+      "size": 9811
+    },
+    {
+      "path": "src/indicators/momentum.py",
+      "size": 17198
+    },
+    {
+      "path": "src/indicators/mother_catalog.py",
+      "size": 13260
+    },
+    {
+      "path": "src/indicators/mother_engine.py",
+      "size": 6086
+    },
+    {
+      "path": "src/indicators/mother_execution.py",
+      "size": 27957
+    },
+    {
+      "path": "src/indicators/orderflow.py",
+      "size": 10600
+    },
+    {
+      "path": "src/indicators/price_structure.py",
+      "size": 13544
+    },
+    {
+      "path": "src/indicators/registry.py",
+      "size": 3833
+    },
+    {
+      "path": "src/indicators/service.py",
+      "size": 557
+    },
+    {
+      "path": "src/indicators/stage02_batch1.py",
+      "size": 5846
+    },
+    {
+      "path": "src/indicators/stage02_iran_batch1.py",
+      "size": 5315
+    },
+    {
+      "path": "src/indicators/stage02_iran_batch2.py",
+      "size": 4567
+    },
+    {
+      "path": "src/indicators/stage02_iran_batch3.py",
+      "size": 4776
+    },
+    {
+      "path": "src/indicators/stage02_iran_batch4.py",
+      "size": 6003
+    },
+    {
+      "path": "src/indicators/stage02_iran_batch5.py",
+      "size": 4278
+    },
+    {
+      "path": "src/indicators/stage02_iran_batch5_code105.py",
+      "size": 7646
+    },
+    {
+      "path": "src/indicators/statistical.py",
+      "size": 10593
+    },
+    {
+      "path": "src/indicators/trend.py",
+      "size": 18841
+    },
+    {
+      "path": "src/indicators/volatility.py",
+      "size": 13145
+    },
+    {
+      "path": "src/indicators/volume.py",
+      "size": 11917
+    },
+    {
+      "path": "src/macro/__init__.py",
+      "size": 580
+    },
+    {
+      "path": "src/macro/catalog.py",
+      "size": 6386
+    },
+    {
+      "path": "src/macro/engine.py",
+      "size": 12998
+    },
+    {
+      "path": "src/macro/repository.py",
+      "size": 18943
+    },
+    {
+      "path": "src/market_intelligence/__init__.py",
+      "size": 193
+    },
+    {
+      "path": "src/market_intelligence/events.py",
+      "size": 8037
+    },
+    {
+      "path": "src/market_intelligence/industry.py",
+      "size": 5716
+    },
+    {
+      "path": "src/market_intelligence/microstructure.py",
+      "size": 12040
+    },
+    {
+      "path": "src/market_intelligence/service.py",
+      "size": 2929
+    },
+    {
+      "path": "src/portfolio/__init__.py",
+      "size": 22
+    },
+    {
+      "path": "src/portfolio/engine.py",
+      "size": 4670
+    },
+    {
+      "path": "src/quant_ai_sentiment/__init__.py",
+      "size": 142
+    },
+    {
+      "path": "src/quant_ai_sentiment/engine.py",
+      "size": 19585
+    },
+    {
+      "path": "src/quant_ai_sentiment/ml_api.py",
+      "size": 140
+    },
+    {
+      "path": "src/quant_ai_sentiment/ml_pipeline.py",
+      "size": 17577
+    },
+    {
+      "path": "src/quant_ai_sentiment/service.py",
+      "size": 2569
+    },
+    {
+      "path": "src/quantitative/__init__.py",
+      "size": 114
+    },
+    {
+      "path": "src/quantitative/engine.py",
+      "size": 15385
+    },
+    {
+      "path": "src/quantitative/repository.py",
+      "size": 1587
+    },
+    {
+      "path": "src/reporting/__init__.py",
+      "size": 22
+    },
+    {
+      "path": "src/reporting/engine.py",
+      "size": 2290
+    },
+    {
+      "path": "src/risk/__init__.py",
+      "size": 22
+    },
+    {
+      "path": "src/risk/engine.py",
+      "size": 3286
+    },
+    {
+      "path": "src/technical_analysis/__init__.py",
+      "size": 2339
+    },
+    {
+      "path": "src/technical_analysis/__init__.py.pre_032_20261210_174813",
+      "size": 215
+    },
+    {
+      "path": "src/technical_analysis/__init__.py.pre_033_20261210_180114",
+      "size": 417
+    },
+    {
+      "path": "src/technical_analysis/__init__.py.pre_034_20261210_192613",
+      "size": 791
+    },
+    {
+      "path": "src/technical_analysis/__init__.py.pre_035_20261210_193657",
+      "size": 1145
+    },
+    {
+      "path": "src/technical_analysis/__init__.py.pre_036_20261210_194100",
+      "size": 1529
+    },
+    {
+      "path": "src/technical_analysis/catalog.py",
+      "size": 5269
+    },
+    {
+      "path": "src/technical_analysis/cli.py",
+      "size": 1432
+    },
+    {
+      "path": "src/technical_analysis/engine.py",
+      "size": 76174
+    },
+    {
+      "path": "src/technical_analysis/engine.py.pre_032_20261210_174813",
+      "size": 15892
+    },
+    {
+      "path": "src/technical_analysis/engine.py.pre_033_20261210_180114",
+      "size": 30027
+    },
+    {
+      "path": "src/technical_analysis/engine.py.pre_034_20261210_192613",
+      "size": 46281
+    },
+    {
+      "path": "src/technical_analysis/engine.py.pre_035_20261210_193657",
+      "size": 56869
+    },
+    {
+      "path": "src/technical_analysis/engine.py.pre_036_20261210_194100",
+      "size": 65711
+    },
+    {
+      "path": "src/technical_analysis/engine.py.pre_036_marker_fix_20261210_194204",
+      "size": 76172
+    },
+    {
+      "path": "src/technical_analysis/provenance.py",
+      "size": 4884
+    },
+    {
+      "path": "src/technical_analysis/service.py",
+      "size": 4688
+    },
+    {
+      "path": "src/valuation/__init__.py",
+      "size": 880
+    },
+    {
+      "path": "src/valuation/__init__.py.pre_05_20261210_195838",
+      "size": 111
+    },
+    {
+      "path": "src/valuation/engine.py",
+      "size": 53400
+    },
+    {
+      "path": "src/valuation/engine.py.pre_05_20261210_195838",
+      "size": 3204
+    },
+    {
+      "path": "src/valuation/engine.py.pre_05_floatfix_20261210_200227",
+      "size": 23713
+    },
+    {
+      "path": "src/valuation/integration.py",
+      "size": 10622
+    },
+    {
+      "path": "tests/__init__.py",
+      "size": 0
+    },
+    {
+      "path": "tests/fixtures/stage03_labeled_fixture.json",
+      "size": 685
+    },
+    {
+      "path": "tests/test_code100_stage02_batch3.py",
+      "size": 1758
+    },
+    {
+      "path": "tests/test_code101_stage02_iran_batch1.py",
+      "size": 912
+    },
+    {
+      "path": "tests/test_code102_stage02_iran_batch2.py",
+      "size": 1116
+    },
+    {
+      "path": "tests/test_code103_stage02_iran_batch3.py",
+      "size": 1407
+    },
+    {
+      "path": "tests/test_code104_stage02_iran_batch4.py",
+      "size": 1459
+    },
+    {
+      "path": "tests/test_code105_stage02_iran_batch5.py",
+      "size": 1159
+    },
+    {
+      "path": "tests/test_code105_stage02_iran_batch5_code105.py",
+      "size": 1948
+    },
+    {
+      "path": "tests/test_code47_codal_extraction.py",
+      "size": 3256
+    },
+    {
+      "path": "tests/test_code97_stage02_first_five.py",
+      "size": 2014
+    },
+    {
+      "path": "tests/test_code98_stage02_batch1.py",
+      "size": 2918
+    },
+    {
+      "path": "tests/test_code99_stage02_batch2.py",
+      "size": 1424
+    },
+    {
+      "path": "tests/test_completion_stage06_10.py",
+      "size": 570
+    },
+    {
+      "path": "tests/test_completion_stage11_15.py",
+      "size": 1275
+    },
+    {
+      "path": "tests/test_completion_stage16_19.py",
+      "size": 608
+    },
+    {
+      "path": "tests/test_core.py",
+      "size": 2589
+    },
+    {
+      "path": "tests/test_data.py",
+      "size": 4593
+    },
+    {
+      "path": "tests/test_finance_bundle.py",
+      "size": 11426
+    },
+    {
+      "path": "tests/test_finance_bundle.py.pre_04_20261210_195524",
+      "size": 3223
+    },
+    {
+      "path": "tests/test_finance_bundle.py.pre_05_20261210_195838",
+      "size": 7056
+    },
+    {
+      "path": "tests/test_indicators.py",
+      "size": 2600
+    },
+    {
+      "path": "tests/test_indicators_advanced.py",
+      "size": 4764
+    },
+    {
+      "path": "tests/test_instrument_identity.py",
+      "size": 3288
+    },
+    {
+      "path": "tests/test_market_calculation.py",
+      "size": 1488
+    },
+    {
+      "path": "tests/test_market_data_contracts.py",
+      "size": 4156
+    },
+    {
+      "path": "tests/test_market_intelligence.py",
+      "size": 5976
+    },
+    {
+      "path": "tests/test_ml_pipeline.py",
+      "size": 3623
+    },
+    {
+      "path": "tests/test_mother_execution.py",
+      "size": 2704
+    },
+    {
+      "path": "tests/test_package04_fundamentals.py",
+      "size": 5516
+    },
+    {
+      "path": "tests/test_package05_valuation_integration.py",
+      "size": 5385
+    },
+    {
+      "path": "tests/test_phase05_completion.py",
+      "size": 2667
+    },
+    {
+      "path": "tests/test_phase11_15.py",
+      "size": 2614
+    },
+    {
+      "path": "tests/test_phase16_19.py",
+      "size": 1609
+    },
+    {
+      "path": "tests/test_quant_ai_sentiment.py",
+      "size": 3266
+    },
+    {
+      "path": "tests/test_stage01_02_runtime.py",
+      "size": 2825
+    },
+    {
+      "path": "tests/test_stage01_binary_extraction.py",
+      "size": 2831
+    },
+    {
+      "path": "tests/test_stage01_codal_attachments.py",
+      "size": 3169
+    },
+    {
+      "path": "tests/test_stage01_codal_concept_mapping.py",
+      "size": 4720
+    },
+    {
+      "path": "tests/test_stage01_codal_identity_linkage.py",
+      "size": 5593
+    },
+    {
+      "path": "tests/test_stage01_market_watch_normalization.py",
+      "size": 1247
+    },
+    {
+      "path": "tests/test_stage01_market_watch_persistence.py",
+      "size": 1868
+    },
+    {
+      "path": "tests/test_stage01_source_units.py",
+      "size": 1464
+    },
+    {
+      "path": "tests/test_stage03_provenance.py",
+      "size": 5371
+    },
+    {
+      "path": "tests/test_stage03_registry.py",
+      "size": 4600
+    },
+    {
+      "path": "tests/test_stage06_macro.py",
+      "size": 10121
+    },
+    {
+      "path": "tests/test_stage07_quantitative.py",
+      "size": 2404
+    },
+    {
+      "path": "tests/test_stage08_ai_ecosystem.py",
+      "size": 1660
+    },
+    {
+      "path": "tests/test_technical_analysis.py",
+      "size": 16004
+    },
+    {
+      "path": "tests/test_technical_analysis.py.pre_032_20261210_174813",
+      "size": 2181
+    },
+    {
+      "path": "tests/test_technical_analysis.py.pre_033_20261210_180114",
+      "size": 4308
+    },
+    {
+      "path": "tests/test_technical_analysis.py.pre_034_20261210_192613",
+      "size": 7172
+    },
+    {
+      "path": "tests/test_technical_analysis.py.pre_035_20261210_193657",
+      "size": 9762
+    },
+    {
+      "path": "tests/test_technical_analysis.py.pre_036_20261210_194100",
+      "size": 12967
+    }
+  ],
+  "directories": [
+    "PACKAGE_01",
+    "PACKAGE_01/docs",
+    "PACKAGE_01/fixtures",
+    "PACKAGE_01/overlay",
+    "PACKAGE_01/overlay/PROJECT_CONTROL",
+    "PACKAGE_01/overlay/config",
+    "PACKAGE_01/overlay/database",
+    "PACKAGE_01/overlay/database/schema",
+    "PACKAGE_01/overlay/docs",
+    "PACKAGE_01/overlay/reports",
+    "PACKAGE_01/overlay/reports/stage01_live_raw",
+    "PACKAGE_01/overlay/scripts",
+    "PACKAGE_01/overlay/src",
+    "PACKAGE_01/overlay/src/core",
+    "PACKAGE_01/overlay/src/data",
+    "PACKAGE_01/overlay/tests",
+    "PACKAGE_01/scripts",
+    "PACKAGE_04_PAYLOAD",
+    "PACKAGE_04_PAYLOAD/PROJECT_CONTROL",
+    "PACKAGE_04_PAYLOAD/PROJECT_CONTROL/SESSION_LOG",
+    "PACKAGE_04_PAYLOAD/docs",
+    "PACKAGE_04_PAYLOAD/src",
+    "PACKAGE_04_PAYLOAD/src/fundamentals",
+    "PACKAGE_04_PAYLOAD/tests",
+    "PACKAGE_05_PAYLOAD",
+    "PACKAGE_05_PAYLOAD/PROJECT_CONTROL",
+    "PACKAGE_05_PAYLOAD/PROJECT_CONTROL/SESSION_LOG",
+    "PACKAGE_05_PAYLOAD/docs",
+    "PACKAGE_05_PAYLOAD/src",
+    "PACKAGE_05_PAYLOAD/src/valuation",
+    "PACKAGE_05_PAYLOAD/tests",
+    "PACKAGE_06_PAYLOAD",
+    "PACKAGE_06_PAYLOAD/PROJECT_CONTROL",
+    "PACKAGE_06_PAYLOAD/PROJECT_CONTROL/SESSION_LOG",
+    "PACKAGE_06_PAYLOAD/database",
+    "PACKAGE_06_PAYLOAD/database/schema",
+    "PACKAGE_06_PAYLOAD/docs",
+    "PACKAGE_06_PAYLOAD/src",
+    "PACKAGE_06_PAYLOAD/src/macro",
+    "PACKAGE_06_PAYLOAD/tests",
+    "PACKAGE_07_PAYLOAD",
+    "PACKAGE_07_PAYLOAD/PROJECT_CONTROL",
+    "PACKAGE_07_PAYLOAD/PROJECT_CONTROL/SESSION_LOG",
+    "PACKAGE_07_PAYLOAD/database",
+    "PACKAGE_07_PAYLOAD/database/schema",
+    "PACKAGE_07_PAYLOAD/docs",
+    "PACKAGE_07_PAYLOAD/src",
+    "PACKAGE_07_PAYLOAD/src/quantitative",
+    "PACKAGE_07_PAYLOAD/tests",
+    "PACKAGE_08_PAYLOAD",
+    "PACKAGE_08_PAYLOAD/PROJECT_CONTROL",
+    "PACKAGE_08_PAYLOAD/PROJECT_CONTROL/SESSION_LOG",
+    "PACKAGE_08_PAYLOAD/docs",
+    "PACKAGE_08_PAYLOAD/requirements",
+    "PACKAGE_08_PAYLOAD/src",
+    "PACKAGE_08_PAYLOAD/src/ai_ecosystem",
+    "PACKAGE_08_PAYLOAD/tests",
+    "PROJECT_CONTROL",
+    "PROJECT_CONTROL/SESSION_LOG",
+    "backups",
+    "code134_pkg",
+    "code144_pkg",
+    "config",
+    "database",
+    "database/backups",
+    "database/backups/package01_preinstall_20261212T130904Z",
+    "database/backups/package01_preinstall_20261212T130904Z/files",
+    "database/backups/package01_preinstall_20261212T130904Z/files/config",
+    "database/backups/package01_preinstall_20261212T130904Z/files/database",
+    "database/backups/package01_preinstall_20261212T130904Z/files/database/schema",
+    "database/backups/package01_preinstall_20261212T130904Z/files/docs",
+    "database/backups/package01_preinstall_20261212T130904Z/files/reports",
+    "database/backups/package01_preinstall_20261212T130904Z/files/reports/stage01_live_raw",
+    "database/backups/package01_preinstall_20261212T130904Z/files/scripts",
+    "database/backups/package01_preinstall_20261212T130904Z/files/src",
+    "database/backups/package01_preinstall_20261212T130904Z/files/src/core",
+    "database/backups/package01_preinstall_20261212T130904Z/files/src/data",
+    "database/backups/package01_preinstall_20261212T130904Z/files/tests",
+    "database/backups/pre_apply_migration_0009_20261211_085456",
+    "database/backups/pre_codal_classification_20261210_221441",
+    "database/backups/pre_codal_dates_lineitems_20261210_233232",
+    "database/backups/pre_codal_detail_fetch_20261210_225741",
+    "database/backups/pre_codal_extraction_20261210_221901",
+    "database/backups/pre_codal_extraction_fix_20261211_045606",
+    "database/backups/pre_codal_financial_semantics_20261210_232846",
+    "database/backups/pre_codal_identity_link_20261210_224815",
+    "database/backups/pre_codal_import_fix_20261210_222623",
+    "database/backups/pre_codal_link_extraction_20261210_225327",
+    "database/backups/pre_codal_local_import_fix_20261210_225629",
+    "database/backups/pre_codal_metadata_repair_20261210_225056",
+    "database/backups/pre_codal_metadata_validation_20261210_225205",
+    "database/backups/pre_codal_persistence_20261210_232020",
+    "database/backups/pre_codal_pipeline_20261210_225830",
+    "database/backups/pre_codal_structured_tables_20261210_232738",
+    "database/backups/pre_codal_urljoin_fix_20261210_225433",
+    "database/backups/pre_code100_20261211T172411Z",
+    "database/backups/pre_code100_20261211T172411Z/src",
+    "database/backups/pre_code100_20261211T172411Z/src/indicators",
+    "database/backups/pre_code101_20261211T205726",
+    "database/backups/pre_code102_20261211T210227",
+    "database/backups/pre_code103_20261211T210726",
+    "database/backups/pre_code104_20261211T212148",
+    "database/backups/pre_code104_20261211T214205",
+    "database/backups/pre_code105_20261211T211647",
+    "database/backups/pre_code105_20261211T212547",
+    "database/backups/pre_code105_20261211T212742",
+    "database/backups/pre_code105_fix1_20261211T213115",
+    "database/backups/pre_code108_fix1",
+    "database/backups/pre_code134_20261212T070953Z",
+    "database/backups/pre_code144_20261212T090403Z",
+    "database/backups/pre_code47_codal_extraction_20261211_095559",
+    "database/backups/pre_code48_20261211_095755",
+    "database/backups/pre_code49_20261211_095850",
+    "database/backups/pre_code52_20261211_102336",
+    "database/backups/pre_code52_20261211_102336/src",
+    "database/backups/pre_code52_20261211_102336/src/core",
+    "database/backups/pre_code52_20261211_102336/tests",
+    "database/backups/pre_code53_20261211_102601",
+    "database/backups/pre_code53_20261211_102601/src",
+    "database/backups/pre_code53_20261211_102601/src/core",
+    "database/backups/pre_code53_20261211_102601/tests",
+    "database/backups/pre_code54_20261211_103036",
+    "database/backups/pre_code54_20261211_103036/tests",
+    "database/backups/pre_code57_20261211_105656",
+    "database/backups/pre_code57_20261211_105656/src",
+    "database/backups/pre_code57_20261211_105656/src/fundamentals",
+    "database/backups/pre_code58_20261211_110006",
+    "database/backups/pre_code58_20261211_110006/src",
+    "database/backups/pre_code58_20261211_110006/src/fundamentals",
+    "database/backups/pre_code59_20261211_110319",
+    "database/backups/pre_code59_20261211_110319/src",
+    "database/backups/pre_code59_20261211_110319/src/valuation",
+    "database/backups/pre_code60_20261211_110423",
+    "database/backups/pre_code60_20261211_110423/src",
+    "database/backups/pre_code60_20261211_110423/src/valuation",
+    "database/backups/pre_code61_20261211_110523",
+    "database/backups/pre_code61_20261211_110523/src",
+    "database/backups/pre_code61_20261211_110523/src/valuation",
+    "database/backups/pre_code62_20261211_110759",
+    "database/backups/pre_code62_20261211_110759/src",
+    "database/backups/pre_code62_20261211_110759/src/valuation",
+    "database/backups/pre_code63_20261211_110859",
+    "database/backups/pre_code63_20261211_110859/src",
+    "database/backups/pre_code63_20261211_110859/src/valuation",
+    "database/backups/pre_code64_20261211_111214",
+    "database/backups/pre_code64_20261211_111214/src",
+    "database/backups/pre_code64_20261211_111214/src/valuation",
+    "database/backups/pre_code65_20261211T074457Z",
+    "database/backups/pre_code66_20261211T074700Z",
+    "database/backups/pre_code67_20261211T075239Z",
+    "database/backups/pre_code68_20261211T075651Z",
+    "database/backups/pre_code69_20261211T080440Z",
+    "database/backups/pre_code69_20261211T080930Z",
+    "database/backups/pre_code70_20261211T081102Z",
+    "database/backups/pre_code71_20261211T081621Z",
+    "database/backups/pre_code97_20261211T165247Z",
+    "database/backups/pre_code97_20261211T165247Z/src",
+    "database/backups/pre_code97_20261211T165247Z/src/indicators",
+    "database/backups/pre_code98_20261211T171248Z",
+    "database/backups/pre_code98_20261211T171248Z/src",
+    "database/backups/pre_code98_20261211T171248Z/src/indicators",
+    "database/backups/pre_code99_20261211T171546Z",
+    "database/backups/pre_completion_01_05_20261211T104513Z",
+    "database/backups/pre_data_contracts_20261211_091338",
+    "database/backups/pre_data_contracts_20261211_091450",
+    "database/backups/pre_data_contracts_20261211_092015",
+    "database/backups/pre_instrument_identity_20261211_092225",
+    "database/backups/pre_market_calculation_20261211_090417",
+    "database/backups/pre_market_calculation_20261211_090417/src",
+    "database/backups/pre_market_calculation_20261211_090417/src/indicators",
+    "database/backups/pre_market_calculation_20261211_090417/tests",
+    "database/backups/pre_migration_count_test_fix_20261211_084935",
+    "database/backups/pre_ml_completion_files_20261211T113731Z",
+    "database/backups/pre_ml_completion_files_20261211T113731Z/src",
+    "database/backups/pre_ml_completion_files_20261211T113731Z/src/quant_ai_sentiment",
+    "database/backups/pre_mother_execution_20261211_093106",
+    "database/backups/pre_package03_20261212T142747Z",
+    "database/backups/pre_package03_20261212T142747Z/PROJECT_CONTROL",
+    "database/backups/pre_package03_20261212T142747Z/PROJECT_CONTROL/SESSION_LOG",
+    "database/backups/pre_package03_20261212T142747Z/docs",
+    "database/backups/pre_package03_20261212T142747Z/src",
+    "database/backups/pre_package03_20261212T142747Z/src/technical_analysis",
+    "database/backups/pre_package04_20261212T143543Z",
+    "database/backups/pre_package04_20261212T143543Z/files",
+    "database/backups/pre_package04_20261212T143543Z/files/src",
+    "database/backups/pre_package04_20261212T143543Z/files/src/fundamentals",
+    "database/backups/pre_package04_20261212T164040Z",
+    "database/backups/pre_package04_20261212T164040Z/files",
+    "database/backups/pre_package04_20261212T164040Z/files/src",
+    "database/backups/pre_package04_20261212T164040Z/files/src/fundamentals",
+    "database/backups/pre_package05_20261212T164845Z",
+    "database/backups/pre_package05_20261212T164845Z/files",
+    "database/backups/pre_package05_20261212T164845Z/files/src",
+    "database/backups/pre_package05_20261212T164845Z/files/src/valuation",
+    "database/backups/pre_package06_20261212T192022Z",
+    "database/backups/pre_package06_20261212T192022Z/project_files",
+    "database/backups/pre_package06_20261212T192022Z/project_files/src",
+    "database/backups/pre_package06_20261212T192022Z/project_files/src/macro",
+    "database/backups/pre_package06_20261212T192022Z/project_files/tests",
+    "database/backups/pre_package06_20261213T014725Z",
+    "database/backups/pre_package06_20261213T014725Z/project_files",
+    "database/backups/pre_package06_20261213T014725Z/project_files/PROJECT_CONTROL",
+    "database/backups/pre_package06_20261213T014725Z/project_files/PROJECT_CONTROL/SESSION_LOG",
+    "database/backups/pre_package06_20261213T014725Z/project_files/database",
+    "database/backups/pre_package06_20261213T014725Z/project_files/database/schema",
+    "database/backups/pre_package06_20261213T014725Z/project_files/docs",
+    "database/backups/pre_package06_20261213T014725Z/project_files/src",
+    "database/backups/pre_package06_20261213T014725Z/project_files/src/macro",
+    "database/backups/pre_package06_20261213T014725Z/project_files/tests",
+    "database/backups/pre_package07_20261213T015633Z",
+    "database/backups/pre_package07_20261213T015633Z/project_files",
+    "database/backups/pre_package07_20261213T015633Z/project_files/tests",
+    "database/backups/pre_package08_20261213T025540Z",
+    "database/backups/pre_package08_completion_20261213T030419Z",
+    "database/backups/pre_package08_completion_20261213T030552Z",
+    "database/backups/pre_phase01_active_flag_20261210_220745",
+    "database/backups/pre_phase06_10_20261210_201645",
+    "database/backups/pre_phase06_10_20261210_201645/src",
+    "database/backups/pre_phase06_10_20261210_201645/src/macro",
+    "database/backups/pre_phase06_10_20261210_201645/src/market_intelligence",
+    "database/backups/pre_phase06_10_20261210_201645/src/quant_ai_sentiment",
+    "database/backups/pre_phase11_15_20261210_211618",
+    "database/backups/pre_phase16_19_turnover_fix_20261210_214027",
+    "database/backups/pre_pytest_repair_20261211_091011",
+    "database/backups/pre_quality_history_fix_20261211_083448",
+    "database/backups/pre_stage01_02_completion_20261211_084644",
+    "database/backups/pre_stage01_02_completion_20261211_084644/database",
+    "database/backups/pre_stage01_02_completion_20261211_084644/database/schema",
+    "database/backups/pre_stage01_02_completion_20261211_084644/src",
+    "database/backups/pre_stage01_02_completion_20261211_084644/src/core",
+    "database/backups/pre_stage01_02_completion_20261211_084644/src/data",
+    "database/backups/pre_stage01_02_completion_20261211_084644/src/indicators",
+    "database/backups/pre_stage01_02_recovery_20261211_090852",
+    "database/backups/pre_stage01_02_recovery_20261211_090852/src",
+    "database/backups/pre_stage01_02_recovery_20261211_090852/src/core",
+    "database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators",
+    "database/backups/pre_stage01_02_test_alignment_20261211_085050",
+    "database/backups/pre_stage01_binary_extraction_20261211T182241",
+    "database/backups/pre_stage01_codal_concepts_20261211T131258Z",
+    "database/backups/pre_stage01_codal_concepts_20261211T131258Z/src",
+    "database/backups/pre_stage01_codal_concepts_20261211T131258Z/src/core",
+    "database/backups/pre_stage01_codal_concepts_20261211T131258Z/tests",
+    "database/backups/pre_stage01_codal_concepts_20261211T143556Z",
+    "database/backups/pre_stage01_codal_concepts_20261211T143556Z/database",
+    "database/backups/pre_stage01_codal_concepts_20261211T143556Z/database/schema",
+    "database/backups/pre_stage01_codal_concepts_20261211T143556Z/src",
+    "database/backups/pre_stage01_codal_concepts_20261211T143556Z/src/core",
+    "database/backups/pre_stage01_codal_concepts_20261211T143556Z/tests",
+    "database/backups/pre_stage01_codal_rss_20261211T130601Z",
+    "database/backups/pre_stage01_codal_rss_20261211T130601Z/src",
+    "database/backups/pre_stage01_codal_rss_20261211T130601Z/src/data",
+    "database/backups/pre_stage01_identity_linkage_20261211T143738Z",
+    "database/backups/pre_stage01_identity_linkage_20261211T143738Z/src",
+    "database/backups/pre_stage01_identity_linkage_20261211T143738Z/src/data",
+    "database/backups/pre_stage01_identity_linkage_20261211T143738Z/tests",
+    "database/backups/pre_stage01_identity_linkage_unitfix_20261211T144534Z",
+    "database/backups/pre_stage01_identity_linkage_unitfix_20261211T144534Z/src",
+    "database/backups/pre_stage01_identity_linkage_unitfix_20261211T144534Z/src/data",
+    "database/backups/pre_stage01_identity_linkage_unitfix_20261211T144534Z/tests",
+    "database/backups/pre_stage01_live_diag_v2_20261211T174239Z",
+    "database/backups/pre_stage01_tsetmc_20261211T124503Z",
+    "database/backups/pre_stage01_tsetmc_20261211T124503Z/src",
+    "database/backups/pre_stage01_tsetmc_20261211T124503Z/src/data",
+    "database/backups/pre_stage01_tsetmc_20261211T130600Z",
+    "database/backups/pre_stage01_tsetmc_20261211T130600Z/src",
+    "database/backups/pre_stage01_tsetmc_20261211T130600Z/src/data",
+    "database/backups/pre_stage01_unit_provenance_20261211T130603Z",
+    "database/backups/pre_stage06_10_20261211T105542Z",
+    "database/backups/pre_stage06_10_20261211T105542Z/src",
+    "database/backups/pre_stage06_10_20261211T105542Z/src/quant_ai_sentiment",
+    "database/backups/pre_stage06_10_20261211T105542Z/tests",
+    "database/backups/pre_stage06_10_20261211T110001Z",
+    "database/backups/pre_stage06_10_20261211T110001Z/src",
+    "database/backups/pre_stage06_10_20261211T110001Z/src/quant_ai_sentiment",
+    "database/backups/pre_stage06_10_20261211T110001Z/tests",
+    "database/backups/pre_stage11_15_20261211T105556Z",
+    "database/backups/pre_stage11_15_20261211T105556Z/src",
+    "database/backups/pre_stage11_15_20261211T105556Z/src/market_intelligence",
+    "database/backups/pre_stage11_15_20261211T105556Z/tests",
+    "database/backups/pre_stage11_15_20261211T110012Z",
+    "database/backups/pre_stage11_15_20261211T110012Z/src",
+    "database/backups/pre_stage11_15_20261211T110012Z/src/market_intelligence",
+    "database/backups/pre_stage11_15_20261211T110012Z/tests",
+    "database/backups/pre_stage16_19_20261211T105610Z",
+    "database/backups/pre_stage16_19_20261211T105610Z/src",
+    "database/backups/pre_stage16_19_20261211T105610Z/src/analyst_knowledge",
+    "database/backups/pre_stage16_19_20261211T105610Z/tests",
+    "database/backups/pre_stage16_19_20261211T110025Z",
+    "database/backups/pre_stage16_19_20261211T110025Z/src",
+    "database/backups/pre_stage16_19_20261211T110025Z/src/analyst_knowledge",
+    "database/backups/pre_stage16_19_20261211T110025Z/tests",
+    "database/backups/pre_stages01_05_completion_20261211_105046",
+    "database/backups/pre_stages01_05_completion_20261211_105046/src",
+    "database/backups/pre_stages01_05_completion_20261211_105046/src/core",
+    "database/backups/pre_stages01_05_completion_20261211_105046/src/data",
+    "database/backups/pre_stages01_05_completion_20261211_105046/tests",
+    "database/backups/test_file_backups",
+    "database/schema",
+    "docs",
+    "docs/analysis",
+    "frontend",
+    "frontend/src",
+    "reports",
+    "reports/stage01_live_raw",
+    "requirements",
+    "scripts",
+    "server",
+    "src",
+    "src/ai_ecosystem",
+    "src/analyst_knowledge",
+    "src/backtest",
+    "src/behavioral_finance",
+    "src/core",
+    "src/data",
+    "src/derivatives",
+    "src/finance_bundle",
+    "src/fundamentals",
+    "src/indicators",
+    "src/macro",
+    "src/market_intelligence",
+    "src/portfolio",
+    "src/quant_ai_sentiment",
+    "src/quantitative",
+    "src/reporting",
+    "src/risk",
+    "src/technical_analysis",
+    "src/valuation",
+    "tests",
+    "tests/fixtures"
+  ]
+}
