@@ -99,3 +99,9 @@ market coverage, historical completeness, or semantic correctness.
 - redirectها با handler اختصاصی اعتبارسنجی می‌شوند تا redirect به loopback، شبکه خصوصی، link-local یا آدرس رزروشده رد شود.
 - این کنترل، ریسک SSRF را کاهش می‌دهد؛ به‌تنهایی تضمین اتصال به IP pin‌شده در برابر DNS rebinding نیست. برای منابع خبری باید allowlist دامنه‌های تأییدشده و محدودیت شبکه خروجی نیز در استقرار اعمال شود.
 - تست‌های امنیت URL/DNS در `tests/test_rss_provider_security.py` اضافه شده‌اند. CI run `49804942216` هنگام ثبت این تغییرات در حال اجرا بود.
+
+## پایش وضعیت دریافت تاریخچه — DB-05
+
+گزارش `history_checkpoint_coverage` اکنون در حالت dry-run نیز وضعیت checkpointها را به تفکیک منبع و پروفایل نمایش می‌دهد: تعداد ابزارهای واجد شرایط، تکمیل‌شده، باقی‌مانده، درصد تکمیل و شمار وضعیت‌ها. شروع مجدد یک ابزار، `completed_at` قبلی را پاک می‌کند تا checkpoint قدیمی باعث حذف اشتباه آن از صف دریافت نشود. تست regression این رفتار را پوشش می‌دهد.
+
+CI run `49809113351` (run 175) برای commit `29a68a1a23567c67e858e0158d0ed644e0d16cbe` با موفقیت کامل پایان یافت: در Python 3.11/3.12/3.13 هرکدام 572 passed و 3 skipped؛ build API، build dashboard، Compose validation و container smoke tests نیز PASS. این نتیجه صحت کد را تأیید می‌کند، نه اتمام دریافت تاریخچه روی SQLite گوشی یا پذیرش پوشش داده بازار.
