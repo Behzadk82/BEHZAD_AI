@@ -102,3 +102,21 @@ def test_termux_identity_generation_uses_openssh_not_age_keygen(monkeypatch, tmp
     assert recipient_file.read_text(encoding="utf-8").strip() == public
     assert any(call[0] == "ssh-keygen" and "-t" in call for call in calls)
     assert not any(call[0] == "age-keygen" for call in calls)
+
+
+def test_sync_once_skips_when_another_process_holds_lock(monkeypatch, tmp_path, capsys):
+    import fcntl
+    from scripts import behzad_sync
+
+    state = tmp_path / "state"
+    state.mkdir()
+    monkeypatch.setattr(behzad_sync, "STATE", state)
+    lock_path = state / "sync.lock"
+    with lock_path.open("a+") as held_lock:
+        fcntl.flock(held_lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        monkeypatch.setattr(
+            behzad_sync, "_sync_once_unlocked",
+            lambda: (_ for _ in ()).throw(AssertionError("sync must not run while locked")),
+        )
+        behzad_sync.sync_once()
+    assert "SYNC_SKIPPED" in capsys.readouterr().out
