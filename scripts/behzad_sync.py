@@ -169,6 +169,23 @@ def commit_local_source():
     return True
 
 
+
+def sqlite_consistent_copy(source: Path, destination: Path):
+    """Use SQLite's online backup API so a live DB/WAL is captured consistently."""
+    import sqlite3
+    source_uri = source.resolve().as_uri() + "?mode=ro"
+    src = sqlite3.connect(source_uri, uri=True, timeout=30)
+    dst = sqlite3.connect(destination, timeout=30)
+    try:
+        src.backup(dst, pages=2048, sleep=0.05)
+        result = dst.execute("PRAGMA integrity_check").fetchone()[0]
+        if result != "ok":
+            raise RuntimeError(f"SQLite backup integrity failure for {source}: {result}")
+    finally:
+        dst.close()
+        src.close()
+
+
 def build_encrypted_snapshot(recipient: str):
     SNAPSHOT_DIR.mkdir(parents=True, exist_ok=True)
     tree_digest = content_tree_digest()
@@ -195,7 +212,17 @@ def build_encrypted_snapshot(recipient: str):
             # Avoid embedding the previous encrypted full snapshot in itself.
             if rel.startswith("PROJECT_CONTROL/TRANSFER/"):
                 continue
-            archive.add(path, arcname=rel, recursive=False)
+            if path.name.lower().endswith(("-wal", "-shm")):
+                continue
+            if path.suffix.lower() in {".sqlite", ".sqlite3", ".db"}:
+                db_copy = STATE / f"snapshot_{hashlib.sha256(rel.encode()).hexdigest()}.sqlite3"
+                sqlite_consistent_copy(path, db_copy)
+                try:
+                    archive.add(db_copy, arcname=rel, recursive=False)
+                finally:
+                    db_copy.unlink(missing_ok=True)
+            else:
+                archive.add(path, arcname=rel, recursive=False)
             entries.append(rel)
     digest = sha256(tar_path)
     temp_enc = enc_path.with_suffix(enc_path.suffix + ".tmp")
