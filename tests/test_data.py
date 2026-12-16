@@ -54,6 +54,32 @@ class DataTests(unittest.TestCase):
     def test_market_watch_persists_instrument(self):
         result=self.svc.collect_market_watch(); self.assertEqual(result["saved"],1)
         self.assertEqual(self.db.execute("SELECT symbol FROM instruments")[0]["symbol"],"نمادآزمایی")
+    def test_partial_instrument_refresh_preserves_known_identity_attributes(self):
+        self.svc._upsert_instrument({
+            "insCode": "PRESERVE-1",
+            "lVal18AFC": "نمادحفظ",
+            "lVal30": "شرکت حفظ",
+            "cIsin": "IR1234567890",
+            "flowTitle": "بورس",
+            "instrumentType": "stock",
+            "status": "active",
+            "active": True,
+        }, "tsetmc_cdn_unofficial")
+        self.svc._upsert_instrument({
+            "insCode": "PRESERVE-1",
+            "lVal18AFC": "نمادحفظ",
+            "lVal30": "شرکت حفظ",
+        }, "tsetmc_cdn_unofficial")
+        row = self.db.execute(
+            "SELECT isin,market,instrument_type,status,active FROM instruments "
+            "WHERE instrument_id='PRESERVE-1'"
+        )[0]
+        self.assertEqual(row["isin"], "IR1234567890")
+        self.assertEqual(row["market"], "بورس")
+        self.assertEqual(row["instrument_type"], "stock")
+        self.assertEqual(row["status"], "active")
+        self.assertEqual(row["active"], 1)
+
     def test_market_watch_persists_raw_and_conservative_normalization(self):
         result = self.svc.collect_market_watch()
         self.assertEqual(result["market_data_persistence"]["inserted"], 1)
