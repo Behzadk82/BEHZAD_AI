@@ -385,7 +385,8 @@ class DataService:
     def _upsert_instrument(self, row: dict, source_id: str):
         code = str(pick(row,"insCode","inscode","instrumentId","instrumentID","instrument_id","insID","insId","id", default="")).strip()
         symbol = str(pick(row,"lva","lVa","LVA","lVal18AFC","symbol","ticker","Symbol","shortName","shortname","instrumentName", default="")).strip()
-        name = str(pick(row,"lvc","lVc","LVC","lVal30","name","companyName","longName", default=symbol)).strip()
+        name_value = pick(row,"lvc","lVc","LVC","lVal30","name","companyName","longName")
+        name = str(name_value).strip() if name_value is not None and str(name_value).strip() else symbol
         if not code or not symbol: return False, "missing_identity"
         isin_value = pick(row,"cIsin","isin","ISIN")
         market_value = pick(row,"flowTitle","market","marketName")
@@ -401,7 +402,7 @@ class DataService:
             c.execute("""INSERT INTO instruments(instrument_id,symbol,name,isin,market,instrument_type,status,active,source_id,source_updated_at,fetched_at,raw_json)
             VALUES(?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(instrument_id) DO UPDATE SET
             symbol=excluded.symbol,
-            name=excluded.name,
+            name=CASE WHEN trim(excluded.name)='' THEN instruments.name ELSE excluded.name END,
             isin=COALESCE(excluded.isin,instruments.isin),
             market=COALESCE(excluded.market,instruments.market),
             instrument_type=COALESCE(excluded.instrument_type,instruments.instrument_type),

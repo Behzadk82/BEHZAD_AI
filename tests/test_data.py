@@ -68,12 +68,13 @@ class DataTests(unittest.TestCase):
         self.svc._upsert_instrument({
             "insCode": "PRESERVE-1",
             "lVal18AFC": "نمادحفظ",
-            "lVal30": "شرکت حفظ",
+            "lVal30": "",
         }, "tsetmc_cdn_unofficial")
         row = self.db.execute(
-            "SELECT isin,market,instrument_type,status,active FROM instruments "
+            "SELECT name,isin,market,instrument_type,status,active FROM instruments "
             "WHERE instrument_id='PRESERVE-1'"
         )[0]
+        self.assertEqual(row["name"], "شرکت حفظ")
         self.assertEqual(row["isin"], "IR1234567890")
         self.assertEqual(row["market"], "بورس")
         self.assertEqual(row["instrument_type"], "stock")
