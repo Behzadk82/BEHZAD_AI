@@ -89,6 +89,7 @@ def safe_for_git(rel: str) -> bool:
 
 
 def content_tree_digest():
+    """Hash actual file bytes, not timestamps, so every content change is snapshotted."""
     h = hashlib.sha256()
     for path in sorted(ROOT.rglob("*")):
         if not path.is_file() or path.is_symlink():
@@ -98,9 +99,12 @@ def content_tree_digest():
             continue
         if not safe_path(rel):
             continue
-        stat = path.stat()
         h.update(rel.encode("utf-8") + b"\\0")
-        h.update(f"{stat.st_size}:{stat.st_mtime_ns}\\n".encode("ascii"))
+        file_hash = hashlib.sha256()
+        with path.open("rb") as source:
+            for chunk in iter(lambda: source.read(1024 * 1024), b""):
+                file_hash.update(chunk)
+        h.update(file_hash.digest())
     return h.hexdigest()
 
 
