@@ -1775,12 +1775,15 @@ class DataService:
                 snapshot["ingestion"]["run_status_counts"] = {
                     r["status"]: int(r["count"]) for r in rows
                 }
+            foreign_key_violations = len(conn.execute(
+                "PRAGMA foreign_key_check"
+            ).fetchall())
 
         health = self.db.health_check()
         snapshot["physical_integrity"] = {
             "ok": bool(health.get("ok")),
             "integrity": health.get("integrity"),
-            "foreign_key_violations": health.get("foreign_key_violations"),
+            "foreign_key_violations": foreign_key_violations,
             "migration_count": health.get("migration_count"),
         }
         snapshot["acceptance"] = (
