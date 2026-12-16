@@ -136,6 +136,7 @@ class HistoryDataQualityAcceptanceTests(unittest.TestCase):
         self.assertFalse(history_data_quality_acceptance(coverage))
 
 
+class DailyHistoryValidationTests(unittest.TestCase):
     def test_invalid_ohlc_order_is_persisted_as_incomplete(self):
         temp = tempfile.TemporaryDirectory()
         try:
