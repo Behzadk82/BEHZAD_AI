@@ -1220,6 +1220,115 @@ class DataService:
                 unresolved += 1
         return {"scanned": len(rows), "linked_or_provisional": updated, "unresolved": unresolved}
 
+    def _persist_codal_market_events(self, documents, source_id):
+        """Persist source-reported corporate events without inventing dates or values.
+
+        Events are keyed only by source-native instrument/company identifiers.
+        Publication timestamps remain exactly as supplied by Codal metadata.
+        """
+        import hashlib
+
+        event_categories = {
+            "capital_increase": "capital_increase",
+            "dividend": "dividend",
+            "assembly": "assembly",
+            "material_disclosure": "material_disclosure",
+        }
+        inserted = duplicates = skipped = 0
+        skipped_reasons = {}
+
+        with closing(self.db.connect()) as conn, conn:
+            for document in documents:
+                ai = document.get("_behzad_ai", {})
+                metadata = ai.get("metadata", {})
+                categories = ai.get("classification", [])
+                event_types = sorted({
+                    event_categories[item]
+                    for item in categories
+                    if item in event_categories
+                })
+                if not event_types:
+                    continue
+
+                instrument_id = metadata.get("instrument_id")
+                company_code = metadata.get("company_code")
+                if instrument_id:
+                    subject_key = "instrument:" + str(instrument_id)
+                elif company_code:
+                    subject_key = "codal_company_code:" + str(company_code)
+                else:
+                    skipped += len(event_types)
+                    skipped_reasons["source_identity_missing"] = (
+                        skipped_reasons.get("source_identity_missing", 0)
+                        + len(event_types)
+                    )
+                    continue
+
+                published_at = metadata.get("published_at")
+                if published_at is None or not str(published_at).strip():
+                    skipped += len(event_types)
+                    skipped_reasons["publication_timestamp_missing"] = (
+                        skipped_reasons.get("publication_timestamp_missing", 0)
+                        + len(event_types)
+                    )
+                    continue
+
+                title = str(document.get("title") or "").strip()
+                if not title:
+                    skipped += len(event_types)
+                    skipped_reasons["event_title_missing"] = (
+                        skipped_reasons.get("event_title_missing", 0)
+                        + len(event_types)
+                    )
+                    continue
+
+                for event_type in event_types:
+                    source_document_key = (
+                        metadata.get("letter_code")
+                        or metadata.get("url")
+                        or digest(document)
+                    )
+                    event_id = hashlib.sha256(
+                        (source_id + "|" + str(source_document_key) + "|" + event_type)
+                        .encode("utf-8")
+                    ).hexdigest()
+                    payload = {
+                        "source_document_key": str(source_document_key),
+                        "source_metadata": metadata,
+                        "source_classification": categories,
+                        "source_document": document,
+                        "timestamp_preserved_as_reported": True,
+                        "values_inferred": False,
+                    }
+                    payload_json = canonical(payload)
+                    cur = conn.execute(
+                        """
+                        INSERT OR IGNORE INTO market_events(
+                            event_id, subject_key, event_type, event_timestamp,
+                            title, source, source_quality, expected_value,
+                            actual_value, payload_json, payload_hash, created_at
+                        ) VALUES (?, ?, ?, ?, ?, ?, ?, NULL, NULL, ?, ?, ?)
+                        """,
+                        (
+                            event_id, subject_key, event_type, str(published_at),
+                            title, source_id, "unverified_source_metadata",
+                            payload_json, digest(payload), now_iso(),
+                        ),
+                    )
+                    if cur.rowcount:
+                        inserted += 1
+                    else:
+                        duplicates += 1
+
+        return {
+            "inserted": inserted,
+            "duplicates": duplicates,
+            "skipped": skipped,
+            "skipped_reasons": skipped_reasons,
+            "synthetic_values_used": False,
+            "timestamps_inferred": False,
+        }
+
     def collect_codal_search(self, params: dict, document_type: str = "codal_disclosure"):
         sid=CodalSearchProvider.SOURCE_ID; rid=self._run_start(sid,"codal_search")
         try:
@@ -1237,6 +1346,9 @@ class DataService:
             invalid_rows = len(rows) - len(normalized_rows)
             stored = self.store_documents(
                 sid, normalized_rows, document_type
+            )
+            event_persistence = self._persist_codal_market_events(
+                normalized_rows, sid
             )
 
             extraction_results = []
@@ -1379,6 +1491,7 @@ class DataService:
                 "invalid_records": invalid_rows,
                 "financial_extractions": extraction_results,
                 "financial_extraction_errors": extraction_errors,
+                "event_persistence": event_persistence,
                 "status": status,
                 **stored
             }
