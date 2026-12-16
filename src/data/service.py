@@ -1265,8 +1265,6 @@ class DataService:
                     continue
 
                 try:
-                    from src.data.service import fetch_codal_document_detail
-
                     detail = fetch_codal_document_detail(
                         self.codal,
                         urljoin("https://www.codal.ir/", str(url)),
