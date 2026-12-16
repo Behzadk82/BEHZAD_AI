@@ -119,26 +119,77 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
             (SOURCE_ID,),
         ).fetchall()
 
-    # Include incomplete rows and rows whose previous cIsin -> isin mapping
-    # disagrees with TSETMC's instrumentID field. Do not rely on field presence alone.
+    # Read registry state once so unresolved source fields do not trap every
+    # subsequent batch on the same first instruments.
+    with database.connect() as conn:
+        registry_ids = {
+            item["instrument_id"] for item in conn.execute(
+                "SELECT instrument_id FROM instrument_identity_registry"
+            )
+        }
+        linked_instrument_ids = {
+            item["instrument_id"] for item in conn.execute(
+                "SELECT instrument_id FROM instrument_company_links"
+            )
+        }
+        company_names = {
+            item["company_id"]: str(item["canonical_name"] or "").strip()
+            for item in conn.execute(
+                "SELECT company_id,canonical_name FROM company_identity_registry"
+            )
+        }
+
+    # Include never-enriched rows, incorrect legacy cIsin -> isin mappings,
+    # actionable source fields, and missing registry/company relationships.
     targets = []
     for row in source_rows:
         try:
             raw_payload = json.loads(row["raw_json"] or "{}")
         except (TypeError, ValueError):
             raw_payload = {}
+        if not isinstance(raw_payload, dict):
+            raw_payload = {}
+        source_info = raw_payload.get("_behzad_ai_instrument_info")
+        if not isinstance(source_info, dict):
+            source_info = {}
+        source_state = raw_payload.get("_behzad_ai_instrument_state")
+        if not isinstance(source_state, dict):
+            source_state = {}
         source_instrument_isin = (
-            raw_payload.get("instrumentID") if isinstance(raw_payload, dict) else None
+            source_info.get("instrumentID") or raw_payload.get("instrumentID")
+        )
+        source_type_value = _instrument_type_value(source_info or raw_payload, {})
+        source_status_value = (
+            source_state.get("cEtavalTitle") or source_state.get("cEtaval")
+            or source_info.get("status") or source_info.get("statusTitle")
+        )
+        company_id = str(
+            source_info.get("cIsin") or raw_payload.get("cIsin") or ""
+        ).strip().upper()
+        company_name = str(
+            source_info.get("lSoc30") or raw_payload.get("lSoc30") or ""
+        ).strip()
+        company_conflict = bool(
+            company_id and company_name and company_id in company_names
+            and company_names[company_id] and company_names[company_id] != company_name
         )
         needs_enrichment = (
-            row["isin"] in (None, "")
-            or row["instrument_type"] in (None, "")
-            or row["status"] is None
-            or str(row["status"]).strip().lower() in ("", "unknown")
+            not source_info
+            or source_instrument_isin in (None, "")
+            or str(row["isin"] or "").strip().upper()
+                != str(source_instrument_isin or "").strip().upper()
             or (
-                source_instrument_isin not in (None, "")
-                and str(row["isin"] or "").strip().upper()
-                    != str(source_instrument_isin).strip().upper()
+                row["instrument_type"] in (None, "")
+                and source_type_value is not None
+            )
+            or (
+                (row["status"] is None or str(row["status"]).strip().lower() in ("", "unknown"))
+                and source_status_value not in (None, "")
+            )
+            or row["instrument_id"] not in registry_ids
+            or (
+                company_id and company_name and not company_conflict
+                and row["instrument_id"] not in linked_instrument_ids
             )
         )
         if needs_enrichment:
