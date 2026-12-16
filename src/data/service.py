@@ -1673,6 +1673,7 @@ class DataService:
         snapshot = {
             "read_only": True, "synthetic_data_used": False,
             "tables": {}, "market_history": {}, "market_data_records": {},
+            "codal_extraction": {},
             "identity": {}, "observations": {}, "ingestion": {},
         }
         with closing(self.db.connect()) as conn:
@@ -1691,13 +1692,88 @@ class DataService:
                 "instrument_company_links", "market_observations",
                 "market_data_records", "market_history_records",
                 "market_data_batches", "data_sources", "ingestion_runs",
-                "company_documents", "financial_statements",
+                "company_documents", "codal_extracted_statements",
+                "codal_extracted_statement_rows", "canonical_financial_concepts",
+                "codal_financial_concept_map", "financial_statements",
                 "financial_statement_rows", "market_events",
                 "event_reactions", "data_quality_issues",
             ):
                 count = count_table(table)
                 if count is not None:
                     snapshot["tables"][table] = count
+
+            if "codal_extracted_statements" in names:
+                statement_status = conn.execute(
+                    "SELECT extraction_status,COUNT(*) AS n "
+                    "FROM codal_extracted_statements GROUP BY extraction_status"
+                ).fetchall()
+                statement_row_count = (
+                    int(conn.execute(
+                        "SELECT COUNT(*) FROM codal_extracted_statement_rows"
+                    ).fetchone()[0])
+                    if "codal_extracted_statement_rows" in names else 0
+                )
+                snapshot["codal_extraction"]["statements"] = {
+                    "total": int(conn.execute(
+                        "SELECT COUNT(*) FROM codal_extracted_statements"
+                    ).fetchone()[0]),
+                    "status_counts": {
+                        row["extraction_status"]: int(row["n"])
+                        for row in statement_status
+                    },
+                    "missing_reporting_date": int(conn.execute(
+                        "SELECT COUNT(*) FROM codal_extracted_statements "
+                        "WHERE reporting_date IS NULL OR TRIM(reporting_date)=''"
+                    ).fetchone()[0]),
+                    "missing_unit_label": int(conn.execute(
+                        "SELECT COUNT(*) FROM codal_extracted_statements "
+                        "WHERE unit_label IS NULL OR TRIM(unit_label)=''"
+                    ).fetchone()[0]),
+                    "rows": statement_row_count,
+                }
+            if "codal_extracted_statement_rows" in names:
+                columns = {
+                    row["name"] for row in conn.execute(
+                        "PRAGMA table_info(codal_extracted_statement_rows)"
+                    ).fetchall()
+                }
+                if "canonical_mapping_status" in columns:
+                    mappings = conn.execute(
+                        "SELECT canonical_mapping_status,COUNT(*) AS n "
+                        "FROM codal_extracted_statement_rows "
+                        "GROUP BY canonical_mapping_status"
+                    ).fetchall()
+                    snapshot["codal_extraction"]["canonical_mapping_status_counts"] = {
+                        row["canonical_mapping_status"]: int(row["n"])
+                        for row in mappings
+                    }
+                if "canonical_concept_id" in columns:
+                    snapshot["codal_extraction"]["canonical_mapped_rows"] = int(
+                        conn.execute(
+                            "SELECT COUNT(*) FROM codal_extracted_statement_rows "
+                            "WHERE canonical_concept_id IS NOT NULL"
+                        ).fetchone()[0]
+                    )
+            if "canonical_financial_concepts" in names:
+                snapshot["codal_extraction"]["canonical_concepts"] = int(
+                    conn.execute(
+                        "SELECT COUNT(*) FROM canonical_financial_concepts"
+                    ).fetchone()[0]
+                )
+            if "codal_financial_concept_map" in names:
+                mapping_status = conn.execute(
+                    "SELECT mapping_status,COUNT(*) AS n "
+                    "FROM codal_financial_concept_map GROUP BY mapping_status"
+                ).fetchall()
+                snapshot["codal_extraction"]["label_mappings"] = {
+                    "total": int(conn.execute(
+                        "SELECT COUNT(*) FROM codal_financial_concept_map"
+                    ).fetchone()[0]),
+                    "status_counts": {
+                        row["mapping_status"]: int(row["n"])
+                        for row in mapping_status
+                    },
+                }
 
             if "market_history_records" in names:
                 row = conn.execute("""
