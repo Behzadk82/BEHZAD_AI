@@ -7,7 +7,7 @@
 | هسته مرکزی و SQLite gateway | CODE_VERIFIED | migration، backup، health check و آزمون‌ها |
 | CI Python 3.11 | PASS | اجرای GitHub Actions |
 | CI Python 3.12 | PASS | اجرای GitHub Actions |
-| CI Python 3.13 | PASS | اجرای GitHub Actions؛ 529 passed، 3 skipped |
+| CI Python 3.13 | PASS | اجرای GitHub Actions؛ 531 passed، 3 skipped |
 | DB-01 | PARTIALLY_ACCEPTED | integrity ok، FK violations=0؛ تکمیل عملیاتی هنوز اثبات نشده |
 | DB-02 | IN_PROGRESS | 4,655 ابزار در instruments در برابر 4,372 رکورد identity registry؛ تطبیق مستند لازم است |
 | DB-03 | IN_PROGRESS | دریافت خام و provenance نیازمند تکمیل و آزمون منبع واقعی |

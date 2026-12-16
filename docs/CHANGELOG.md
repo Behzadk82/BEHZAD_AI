@@ -19,3 +19,7 @@
 - افزودن آزمون idempotency ذخیره market-watch.
 - فعال‌سازی CI برای Python 3.11/3.12/3.13 و تغییر concurrency به صف‌بندی اجراها به‌جای لغو اجرای فعال.
 - تأیید CI برای commit کد c4c7efc4097817011d52dbd4973f4c2d25af58d0: هر سه نسخه Python موفق؛ 529 passed و 3 skipped در Python 3.13.
+- اصلاح اتصال quality issue در MarketDataService تا فقط به رکورد واقعاً درج‌شده متصل شود؛ رکورد تکراری دیگر هشدار ناقص را به رکورد بعدی منتقل نمی‌کند.
+- تفکیک duplicate واقعی از سایر خطاهای constraint دیتابیس؛ خطای constraint اکنون rejected/error ثبت می‌شود، نه duplicate.
+- افزودن آزمون‌های رگرسیون برای هر دو مورد.
+- CI نهایی commit 9942b1c007ad6e87a4229bdad72afc76d2489b31: Python 3.11، 3.12 و 3.13 همگی PASS؛ هر نسخه 531 passed و 3 skipped.
