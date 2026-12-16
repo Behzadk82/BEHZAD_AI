@@ -67,6 +67,37 @@ class InstrumentIdentityTests(unittest.TestCase):
         with self.assertRaises(IdentityError):
             self.service.add_instrument_alias("MISSING", "vendor", "X")
 
+    def test_provisional_refresh_cannot_downgrade_verified_instrument(self):
+        self.service.register_instrument(
+            "INS-VERIFIED", canonical_symbol="ABC", canonical_name="Company ABC",
+            exchange_code="TSE", country_code="IR", currency_code="IRR",
+            identity_status="verified", evidence={"source": "official"},
+        )
+        self.service.register_instrument("INS-VERIFIED")
+        saved = self.service.get_instrument("INS-VERIFIED")
+        self.assertEqual(saved["identity_status"], "verified")
+        self.assertEqual(saved["canonical_symbol"], "ABC")
+        self.assertEqual(saved["canonical_name"], "Company ABC")
+        self.assertEqual(saved["exchange_code"], "TSE")
+        self.assertEqual(saved["evidence_json"], '{"source": "official"}')
+
+    def test_provisional_refresh_cannot_downgrade_verified_company(self):
+        self.service.register_company(
+            "CO-VERIFIED", canonical_name="Verified Company",
+            national_id="1234567890", country_code="IR",
+            identity_status="verified", evidence={"source": "official"},
+        )
+        self.service.register_company("CO-VERIFIED")
+        with self.service._connect() as conn:
+            saved = conn.execute(
+                "SELECT * FROM company_identity_registry WHERE company_id=?",
+                ("CO-VERIFIED",),
+            ).fetchone()
+        self.assertEqual(saved["identity_status"], "verified")
+        self.assertEqual(saved["canonical_name"], "Verified Company")
+        self.assertEqual(saved["national_id"], "1234567890")
+        self.assertEqual(saved["evidence_json"], '{"source": "official"}')
+
     def test_repeated_registration_is_idempotent(self):
         self.service.register_instrument("INS-001", canonical_symbol="ABC")
         self.service.register_instrument("INS-001", canonical_symbol="ABC")
