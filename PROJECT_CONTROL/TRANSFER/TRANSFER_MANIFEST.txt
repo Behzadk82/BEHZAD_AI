@@ -1,0 +1,10 @@
+BEHZAD_AI COMPLETE TRANSFER
+Repository: Behzadk82/BEHZAD_AI
+Transfer date: 2026-12-15T20:05:45+03:30
+Source: /storage/emulated/0/Download/BEHZAD_AI
+Archive: encrypted age archive
+Encryption: age passphrase mode
+Archive checksum: 17ebfc7403959648a0c827e6dca208bc49dd4bd0a4816da60a98db3ebc1955f4
+Original file count: 2439
+Encrypted archive parts: 2
+Original phone project: preserved
