@@ -211,27 +211,59 @@ class RssJsonFeedProvider:
     def fetch_json(self, endpoint: str, params: dict | None = None): return self.client.get_json(endpoint, params)
 
 class RssFeedProvider:
-    """Bounded RSS 2.0 / Atom reader; publisher identity remains operator-verified."""
+    """Bounded RSS/Atom reader; blocks private-network and unsafe redirect targets."""
     def __init__(self, client: JsonHttpClient | None = None):
         self.client = client or JsonHttpClient()
 
-    def fetch(self, url: str, max_bytes: int = 4 * 1024 * 1024, max_items: int = 500):
-        from urllib.request import Request, urlopen
+    @staticmethod
+    def _validate_public_url(value: str):
+        import ipaddress
+        import socket
         from urllib.parse import urlsplit
+
+        parsed = urlsplit(str(value))
+        if (parsed.scheme not in ("http", "https") or not parsed.hostname
+                or parsed.username or parsed.password):
+            raise ValueError("RSS URL must be an absolute HTTP(S) URL without credentials")
+        host = parsed.hostname.rstrip(".").lower()
+        if host == "localhost" or host.endswith(".localhost") or host.endswith(".local"):
+            raise ValueError("RSS URL cannot target a local hostname")
+        try:
+            literal = ipaddress.ip_address(host)
+            addresses = [literal]
+        except ValueError:
+            try:
+                addresses = [
+                    ipaddress.ip_address(item[4][0].split("%", 1)[0])
+                    for item in socket.getaddrinfo(host, parsed.port or (443 if parsed.scheme == "https" else 80),
+                                                    type=socket.SOCK_STREAM)
+                ]
+            except OSError as exc:
+                raise ValueError("RSS hostname could not be resolved safely") from exc
+        if not addresses or any(not address.is_global for address in addresses):
+            raise ValueError("RSS URL resolves to a non-public or reserved IP address")
+        return parsed
+
+    def fetch(self, url: str, max_bytes: int = 4 * 1024 * 1024, max_items: int = 500):
+        from urllib.request import Request, build_opener, HTTPRedirectHandler
         import xml.etree.ElementTree as ET
-        parsed = urlsplit(str(url))
-        if parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.username or parsed.password:
-            raise ValueError("RSS feed URL must be an absolute HTTP(S) URL without credentials")
+
+        self._validate_public_url(url)
         if max_bytes <= 0 or max_items <= 0:
             raise ValueError("RSS size and item limits must be positive")
+
+        class SafeRedirectHandler(HTTPRedirectHandler):
+            def redirect_request(self, req, fp, code, msg, headers, newurl):
+                RssFeedProvider._validate_public_url(newurl)
+                return super().redirect_request(req, fp, code, msg, headers, newurl)
+
         req = Request(str(url), headers={
             "User-Agent": self.client.user_agent,
             "Accept": "application/rss+xml,application/atom+xml,application/xml,text/xml,*/*",
         })
-        with urlopen(req, timeout=self.client.timeout) as response:
-            final = urlsplit(response.geturl())
-            if final.scheme not in ("http", "https") or not final.hostname:
-                raise ValueError("RSS redirect target is invalid")
+        opener = build_opener(SafeRedirectHandler())
+        with opener.open(req, timeout=self.client.timeout) as response:
+            self._validate_public_url(response.geturl())
             raw = response.read(max_bytes + 1)
         if len(raw) > max_bytes:
             raise ValueError("RSS feed exceeds maximum size")
@@ -254,9 +286,10 @@ class RssFeedProvider:
                 for child in list(node):
                     if local(child.tag) == "link":
                         rel = child.attrib.get("rel", "alternate")
-                        if rel in ("alternate", "" ):
+                        if rel in ("alternate", ""):
                             link = child.attrib.get("href", "")
-                            if link: break
+                            if link:
+                                break
             rows.append({
                 "title": child_text(node, {"title"}),
                 "url": link,
