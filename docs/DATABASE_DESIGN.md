@@ -105,3 +105,8 @@ market coverage, historical completeness, or semantic correctness.
 گزارش `history_checkpoint_coverage` اکنون در حالت dry-run نیز وضعیت checkpointها را به تفکیک منبع و پروفایل نمایش می‌دهد: تعداد ابزارهای واجد شرایط، تکمیل‌شده، باقی‌مانده، درصد تکمیل و شمار وضعیت‌ها. شروع مجدد یک ابزار، `completed_at` قبلی را پاک می‌کند تا checkpoint قدیمی باعث حذف اشتباه آن از صف دریافت نشود. تست regression این رفتار را پوشش می‌دهد.
 
 CI run `49809113351` (run 175) برای commit `29a68a1a23567c67e858e0158d0ed644e0d16cbe` با موفقیت کامل پایان یافت: در Python 3.11/3.12/3.13 هرکدام 572 passed و 3 skipped؛ build API، build dashboard، Compose validation و container smoke tests نیز PASS. این نتیجه صحت کد را تأیید می‌کند، نه اتمام دریافت تاریخچه روی SQLite گوشی یا پذیرش پوشش داده بازار.
+
+
+## DB-11 — پوشش استخراج صورت‌های مالی کدال
+
+گزارش read-only کیفیت پایگاه داده اکنون جداول `codal_extracted_statements`، `codal_extracted_statement_rows`، `canonical_financial_concepts` و `codal_financial_concept_map` را نیز پوشش می‌دهد. snapshot تعداد صورت‌ها و ردیف‌های استخراج‌شده، وضعیت استخراج، تاریخ گزارش و واحدهای نامشخص، وضعیت نگاشت برچسب‌ها و تعداد نگاشت‌های canonical تأییدشده را گزارش می‌کند. این بخش فقط خواندنی است و هیچ نگاشت یا داده مالی را تغییر نمی‌دهد. آزمون regression پوشش این جداول خالی و شاخص‌های نگاشت را بررسی می‌کند.
