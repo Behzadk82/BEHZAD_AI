@@ -1,0 +1,19 @@
+{
+  "package": "15",
+  "project_root": "/storage/emulated/0/Download/BEHZAD_AI",
+  "backup_directory": "/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage15_package_install",
+  "database_backup": "/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage15_package_install/behzad_ai_pre_stage15.sqlite3",
+  "migrations_applied": [
+    "0025_derivatives_market.sql"
+  ],
+  "database_health": {
+    "ok": true,
+    "database_exists": true,
+    "integrity": "ok",
+    "migration_count": 25,
+    "path": "/storage/emulated/0/Download/BEHZAD_AI/database/behzad_ai.sqlite3"
+  },
+  "source_acceptance": "AWAITING_SOURCE",
+  "infrastructure_acceptance": "AWAITING_INFRASTRUCTURE",
+  "stage_status": "IN_PROGRESS"
+}
