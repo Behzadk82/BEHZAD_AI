@@ -1,0 +1,10 @@
+# Development environment packages requested for BEHZAD_AI on Termux.
+# Core application requirements remain separately managed.
+jupyterlab
+numpy
+pandas
+matplotlib
+requests
+flask
+fastapi
+openai
