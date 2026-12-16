@@ -46,3 +46,23 @@ def test_sqlite_consistent_copy_preserves_database_rows(tmp_path):
         assert copied.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
     finally:
         copied.close()
+
+
+def test_tracked_deletions_are_blocked_from_auto_sync(tmp_path, monkeypatch):
+    from scripts import behzad_sync
+
+    tracked = tmp_path / "important.txt"
+    tracked.write_text("original", encoding="utf-8")
+    monkeypatch.setattr(behzad_sync, "ROOT", tmp_path)
+
+    assert behzad_sync._deleted_staged_paths(["important.txt", "missing.txt"]) == ["missing.txt"]
+
+
+def test_pull_source_never_stashes_or_pops(monkeypatch):
+    from scripts import behzad_sync
+
+    calls = []
+    monkeypatch.setattr(behzad_sync, "git", lambda *args, **kwargs: calls.append(args))
+    behzad_sync.pull_source()
+
+    assert calls == [("fetch", "origin", "main"), ("pull", "--rebase", "origin", "main")]
