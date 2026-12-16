@@ -143,14 +143,22 @@ class InstrumentIdentityService:
                     created_at, updated_at
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(instrument_id) DO UPDATE SET
-                    instrument_type=excluded.instrument_type,
-                    canonical_symbol=excluded.canonical_symbol,
-                    canonical_name=excluded.canonical_name,
-                    exchange_code=excluded.exchange_code,
-                    country_code=excluded.country_code,
-                    currency_code=excluded.currency_code,
-                    identity_status=excluded.identity_status,
-                    evidence_json=excluded.evidence_json,
+                    instrument_type=COALESCE(excluded.instrument_type, instrument_identity_registry.instrument_type),
+                    canonical_symbol=COALESCE(excluded.canonical_symbol, instrument_identity_registry.canonical_symbol),
+                    canonical_name=COALESCE(excluded.canonical_name, instrument_identity_registry.canonical_name),
+                    exchange_code=COALESCE(excluded.exchange_code, instrument_identity_registry.exchange_code),
+                    country_code=COALESCE(excluded.country_code, instrument_identity_registry.country_code),
+                    currency_code=COALESCE(excluded.currency_code, instrument_identity_registry.currency_code),
+                    identity_status=CASE
+                        WHEN instrument_identity_registry.identity_status='verified'
+                             AND excluded.identity_status='provisional'
+                        THEN instrument_identity_registry.identity_status
+                        ELSE excluded.identity_status
+                    END,
+                    evidence_json=CASE
+                        WHEN excluded.evidence_json='{}' THEN instrument_identity_registry.evidence_json
+                        ELSE excluded.evidence_json
+                    END,
                     updated_at=excluded.updated_at
             """, (
                 instrument_id, instrument_type, canonical_symbol,
@@ -183,12 +191,20 @@ class InstrumentIdentityService:
                     created_at, updated_at
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(company_id) DO UPDATE SET
-                    canonical_name=excluded.canonical_name,
-                    national_id=excluded.national_id,
-                    registration_id=excluded.registration_id,
-                    country_code=excluded.country_code,
-                    identity_status=excluded.identity_status,
-                    evidence_json=excluded.evidence_json,
+                    canonical_name=COALESCE(excluded.canonical_name, company_identity_registry.canonical_name),
+                    national_id=COALESCE(excluded.national_id, company_identity_registry.national_id),
+                    registration_id=COALESCE(excluded.registration_id, company_identity_registry.registration_id),
+                    country_code=COALESCE(excluded.country_code, company_identity_registry.country_code),
+                    identity_status=CASE
+                        WHEN company_identity_registry.identity_status='verified'
+                             AND excluded.identity_status='provisional'
+                        THEN company_identity_registry.identity_status
+                        ELSE excluded.identity_status
+                    END,
+                    evidence_json=CASE
+                        WHEN excluded.evidence_json='{}' THEN company_identity_registry.evidence_json
+                        ELSE excluded.evidence_json
+                    END,
                     updated_at=excluded.updated_at
             """, (
                 company_id, canonical_name, national_id, registration_id,
