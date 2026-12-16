@@ -157,6 +157,33 @@ def extract_html_tables(source_html: str):
     return parser.tables
 
 
+class _VisibleTextParser(HTMLParser):
+    """Collect visible document text outside table extraction."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+        self._hidden_depth = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() in {"script", "style", "noscript"}:
+            self._hidden_depth += 1
+
+    def handle_endtag(self, tag):
+        if tag.lower() in {"script", "style", "noscript"} and self._hidden_depth:
+            self._hidden_depth -= 1
+
+    def handle_data(self, data):
+        if not self._hidden_depth and data and data.strip():
+            self.parts.append(data)
+
+
+def extract_visible_text(source_html: str) -> str:
+    parser = _VisibleTextParser()
+    parser.feed(source_html or "")
+    parser.close()
+    return normalize_text(" ".join(parser.parts))
+
+
 def classify_statement(table, surrounding_text=""):
     sample = normalize_text(surrounding_text + " " + " ".join(
         " ".join(row) for row in table[:12]
@@ -265,13 +292,18 @@ def extract_document(
     digest = hashlib.sha256(raw.encode("utf-8")).hexdigest()
     tables = extract_html_tables(raw)
     surrounding = normalize_text(metadata.get("title", ""))
+    document_text = extract_visible_text(raw)
+    metadata_text = normalize_text(f"{surrounding} {metadata.get('period_label', '')}")
 
     results = []
     for index, table in enumerate(tables):
         kind = classify_statement(table, surrounding)
         flat = " ".join(" ".join(row) for row in table)
-        dates = _find_dates(flat + " " + surrounding)
-        unit = _find_unit(flat + " " + surrounding)
+        # Reporting dates and units often appear in page paragraphs outside tables.
+        # Read visible document text as context; preserve source-rendered calendar text.
+        context = f"{flat} {document_text} {metadata_text}"
+        dates = _find_dates(context)
+        unit = _find_unit(context)
 
         if kind == "unclassified":
             status = "unclassified"
