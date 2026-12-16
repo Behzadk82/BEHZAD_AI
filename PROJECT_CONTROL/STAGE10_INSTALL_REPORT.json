@@ -1,0 +1,17 @@
+{
+  "package": "10",
+  "installed_at": "2026-12-14T12:14:12.610151+00:00",
+  "backup": "/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage10_20261214T121407Z",
+  "database_backup": "/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage10_20261214T121407Z/database/behzad_ai_pre_stage10.sqlite3",
+  "migrations_applied": [],
+  "tests": "PASS",
+  "database_health": {
+    "ok": true,
+    "database_exists": true,
+    "integrity": "ok",
+    "migration_count": 21,
+    "path": "/storage/emulated/0/Download/BEHZAD_AI/database/behzad_ai.sqlite3"
+  },
+  "live_source_acceptance": "AWAITING_SOURCE",
+  "stage_status": "IN_PROGRESS"
+}
