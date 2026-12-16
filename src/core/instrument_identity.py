@@ -338,7 +338,7 @@ class InstrumentIdentityService:
             if "instruments" not in tables:
                 raise IdentityError("Central instruments table is missing")
             rows = conn.execute("""
-                SELECT instrument_id, symbol, name, instrument_type, source_id
+                SELECT instrument_id, symbol, name, isin, instrument_type, source_id
                 FROM instruments
                 ORDER BY instrument_id
             """).fetchall()
@@ -358,11 +358,20 @@ class InstrumentIdentityService:
 
             tsetmc_ids = set(tsetmc_source_ids)
             symbol_owners = {}
+            isin_owners = {}
             for row in rows:
-                if row["source_id"] in tsetmc_ids and row["symbol"]:
+                if row["source_id"] not in tsetmc_ids:
+                    continue
+                if row["symbol"]:
                     symbol_owners.setdefault(row["symbol"].strip(), []).append(
                         row["instrument_id"]
                     )
+                if row["isin"]:
+                    isin_value = str(row["isin"]).strip().upper()
+                    if isin_value:
+                        isin_owners.setdefault(isin_value, []).append(
+                            row["instrument_id"]
+                        )
 
             planned_aliases = []
             ambiguous_symbols = []
@@ -378,6 +387,17 @@ class InstrumentIdentityService:
                             "candidate_instrument_ids": sorted(owners),
                             "resolution": "manual_review_required",
                         })
+            ambiguous_isins = []
+            for isin_value, owners in isin_owners.items():
+                if len(owners) > 1:
+                    existing_owner = existing_aliases.get(("tsetmc_isin", isin_value))
+                    ambiguous_isins.append({
+                        "isin": isin_value,
+                        "instrument_ids": sorted(owners),
+                        "existing_instrument_id": existing_owner,
+                        "resolution": "manual_review_required",
+                    })
+
             for row in rows:
                 instrument_id = str(row["instrument_id"])
                 if row["source_id"] not in tsetmc_ids:
@@ -386,6 +406,9 @@ class InstrumentIdentityService:
                 candidates = [
                     ("tsetmc_ins_code", instrument_id, "instrument_id"),
                 ]
+                isin_value = str(row["isin"] or "").strip().upper()
+                if isin_value and len(isin_owners.get(isin_value, [])) == 1:
+                    candidates.append(("tsetmc_isin", isin_value, "isin"))
                 symbol = (row["symbol"] or "").strip()
                 if symbol and len(symbol_owners.get(symbol, [])) == 1:
                     candidates.append(("tsetmc_symbol", symbol, "symbol"))
@@ -490,6 +513,7 @@ class InstrumentIdentityService:
                 item["symbol"] for item in ambiguous_symbols
             }),
             "ambiguous_symbols": ambiguous_symbols,
+            "ambiguous_isins": ambiguous_isins,
             "ambiguous_existing_symbol_aliases": ambiguous_existing_symbol_aliases,
             "alias_conflicts": alias_conflicts,
             "company_links_created": 0,

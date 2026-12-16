@@ -25,12 +25,15 @@ class InstrumentIdentityReconciliationTests(unittest.TestCase):
 
         self.data._upsert_instrument({
             "insCode": "INS-A", "lva": "AAA", "lvc": "Company A",
+            "cIsin": "IR-SHARED",
         }, "tsetmc_cdn_unofficial")
         self.data._upsert_instrument({
             "insCode": "INS-B", "lva": "BBB", "lvc": "Company B",
+            "cIsin": "IR-UNIQUE-B",
         }, "tsetmc_cdn_unofficial")
         self.data._upsert_instrument({
             "insCode": "INS-C", "lva": "AAA", "lvc": "Company C",
+            "cIsin": "IR-SHARED",
         }, "tsetmc_cdn_unofficial")
         with self.db.connect() as conn:
             conn.execute(
@@ -76,7 +79,9 @@ class InstrumentIdentityReconciliationTests(unittest.TestCase):
         self.assertEqual(result["eligible_tsetmc_records"], 3)
         self.assertEqual(result["skipped_other_source_records"], 1)
         self.assertEqual(result["new_registry_rows"], 2)
-        self.assertEqual(result["planned_tsetmc_aliases"], 4)
+        self.assertEqual(result["planned_tsetmc_aliases"], 5)
+        self.assertEqual(len(result["ambiguous_isins"]), 1)
+        self.assertEqual(result["ambiguous_isins"][0]["isin"], "IR-SHARED")
         self.assertEqual(result["ambiguous_symbol_values"], 1)
         self.assertEqual(before, after)
 
@@ -108,7 +113,13 @@ class InstrumentIdentityReconciliationTests(unittest.TestCase):
         self.assertEqual(result["new_registry_rows"], 2)
         self.assertEqual(result["eligible_tsetmc_records"], 3)
         self.assertEqual(result["skipped_other_source_records"], 1)
-        self.assertEqual(result["applied_tsetmc_aliases"], 4)
+        self.assertEqual(result["applied_tsetmc_aliases"], 5)
+        self.assertEqual(
+            self.identity.resolve_instrument("tsetmc_isin", "IR-UNIQUE-B")["instrument_id"],
+            "INS-B",
+        )
+        ambiguous_isin = self.identity.resolve_instrument("tsetmc_isin", "IR-SHARED")
+        self.assertEqual(ambiguous_isin["status"], "not_found")
         self.assertIsNone(self.identity.get_instrument("INS-OTHER"))
         self.assertTrue(Path(result["backup_path"]).is_file())
 
