@@ -1,0 +1,99 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from src.core.database import Database
+from src.core.instrument_identity import InstrumentIdentityService
+from src.data.service import DataService
+
+
+ROOT = Path(__file__).resolve().parents[1]
+MIGRATIONS = ROOT / "database" / "schema"
+
+
+class InstrumentIdentityReconciliationTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.db_path = self.root / "behzad.sqlite3"
+        self.backup_dir = self.root / "backups"
+        self.db = Database(self.db_path)
+        self.db.initialize(MIGRATIONS)
+        self.data = DataService(db=self.db)
+        self.data.register_default_sources()
+        self.identity = InstrumentIdentityService(self.db_path)
+
+        self.data._upsert_instrument({
+            "insCode": "INS-A", "lva": "AAA", "lvc": "Company A",
+        }, "tsetmc_cdn_unofficial")
+        self.data._upsert_instrument({
+            "insCode": "INS-B", "lva": "BBB", "lvc": "Company B",
+        }, "tsetmc_cdn_unofficial")
+        self.data._upsert_instrument({
+            "insCode": "INS-C", "lva": "AAA", "lvc": "Company C",
+        }, "tsetmc_cdn_unofficial")
+
+        self.identity.register_instrument(
+            "INS-A", canonical_symbol="AAA", canonical_name="Verified Company A",
+            identity_status="verified", evidence={"source": "official-test-fixture"},
+        )
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def test_dry_run_is_read_only_and_ambiguous_symbols_are_not_aliased(self):
+        before = {
+            "registry": self.db.execute(
+                "SELECT COUNT(*) AS n FROM instrument_identity_registry"
+            )[0]["n"],
+            "aliases": self.db.execute(
+                "SELECT COUNT(*) AS n FROM instrument_identity_aliases"
+            )[0]["n"],
+        }
+        result = self.identity.reconcile_from_instruments()
+        after = {
+            "registry": self.db.execute(
+                "SELECT COUNT(*) AS n FROM instrument_identity_registry"
+            )[0]["n"],
+            "aliases": self.db.execute(
+                "SELECT COUNT(*) AS n FROM instrument_identity_aliases"
+            )[0]["n"],
+        }
+        self.assertEqual(result["status"], "DRY_RUN")
+        self.assertEqual(result["records_scanned"], 3)
+        self.assertEqual(result["new_registry_rows"], 2)
+        self.assertEqual(result["planned_tsetmc_aliases"], 4)
+        self.assertEqual(result["ambiguous_symbol_values"], 1)
+        self.assertEqual(before, after)
+
+    def test_apply_requires_backup_and_is_idempotent(self):
+        with self.assertRaises(Exception):
+            self.identity.reconcile_from_instruments(apply=True)
+        result = self.identity.reconcile_from_instruments(
+            apply=True, backup_dir=self.backup_dir
+        )
+        self.assertEqual(result["status"], "APPLIED")
+        self.assertEqual(result["new_registry_rows"], 2)
+        self.assertEqual(result["applied_tsetmc_aliases"], 4)
+        self.assertTrue(Path(result["backup_path"]).is_file())
+
+        verified = self.identity.get_instrument("INS-A")
+        self.assertEqual(verified["identity_status"], "verified")
+        self.assertEqual(verified["canonical_name"], "Verified Company A")
+        self.assertIsNone(self.identity.resolve_instrument("tsetmc_symbol", "AAA")["instrument_id"])
+        self.assertEqual(
+            self.identity.resolve_instrument("tsetmc_symbol", "BBB")["instrument_id"],
+            "INS-B",
+        )
+        self.assertEqual(
+            self.db.execute("SELECT COUNT(*) AS n FROM instrument_company_links")[0]["n"],
+            0,
+        )
+
+        repeated = self.identity.reconcile_from_instruments()
+        self.assertEqual(repeated["new_registry_rows"], 0)
+        self.assertEqual(repeated["planned_tsetmc_aliases"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
