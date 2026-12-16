@@ -3,6 +3,7 @@ from scripts.behzad_sync import safe_for_git, safe_path
 
 def test_plain_sqlite_is_never_git_safe_but_is_snapshot_safe():
     assert not safe_for_git("database/behzad_ai.sqlite3")
+    assert not safe_for_git("database/behzad_ai.sqlite3-wal")
     assert safe_path("database/behzad_ai.sqlite3")
 
 
