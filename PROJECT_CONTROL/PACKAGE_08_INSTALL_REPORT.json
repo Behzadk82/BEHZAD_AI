@@ -1,0 +1,23 @@
+{
+  "package": "PACKAGE_08_AI_ML_ECOSYSTEM",
+  "status": "PASS",
+  "stage_status": "In_progress",
+  "source_acceptance": "Awaiting_source",
+  "infrastructure_acceptance": "Awaiting_infrastructure",
+  "catalog_components": 211,
+  "category_count": 18,
+  "database_backup": "/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_package08_20261213T025540Z/behzad_ai_before_package08.sqlite3",
+  "migrations_applied": [],
+  "migration_count": 14,
+  "database_integrity": "ok",
+  "foreign_key_violations": 0,
+  "test_output": "..............................                                           [100%]\n30 passed in 1.36s\n",
+  "termux_profile": {
+    "profile": "termux_core",
+    "install": [],
+    "reason": "Preserve Android/Termux compatibility; core BEHZAD_AI AI pipeline is dependency-light. No bulk pip installation.",
+    "automatic_install": false,
+    "requires_operator_review": true
+  },
+  "finished_at": "2026-12-13T02:55:44.568466+00:00"
+}
