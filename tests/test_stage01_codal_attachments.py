@@ -50,7 +50,12 @@ class Stage01CodalAttachmentTests(unittest.TestCase):
             def __exit__(self, *a): pass
             def read(self, n=-1): return xml[:n]
             def geturl(self): return 'https://example.org/feed.xml'
-        with patch('urllib.request.urlopen', return_value=Response()):
+        class Opener:
+            def open(self, request, timeout):
+                return Response()
+        with patch('socket.getaddrinfo', return_value=[
+            (__import__('socket').AF_INET, __import__('socket').SOCK_STREAM, 6, '', ('93.184.216.34', 80))
+        ]), patch('urllib.request.build_opener', return_value=Opener()):
             rows = RssFeedProvider().fetch('https://example.org/feed.xml', max_items=1)
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]['url'], 'https://example.org/a')
