@@ -1668,6 +1668,129 @@ class DataService:
             "stale_threshold_minutes": stale_minutes,
         }
 
+    def database_quality_snapshot(self):
+        """Read-only DB-11 coverage snapshot; never mutates issue records."""
+        snapshot = {
+            "read_only": True, "synthetic_data_used": False,
+            "tables": {}, "market_history": {}, "market_data_records": {},
+            "identity": {}, "observations": {}, "ingestion": {},
+        }
+        with closing(self.db.connect()) as conn:
+            names = {r["name"] for r in conn.execute(
+                "SELECT name FROM sqlite_master WHERE type='table'"
+            ).fetchall()}
+
+            def count_table(table):
+                if table not in names:
+                    return None
+                return int(conn.execute('SELECT COUNT(*) FROM "' + table + '"').fetchone()[0])
+
+            for table in (
+                "instruments", "instrument_identity_registry",
+                "instrument_identity_aliases", "company_identity_registry",
+                "instrument_company_links", "market_observations",
+                "market_data_records", "market_history_records",
+                "market_data_batches", "data_sources", "ingestion_runs",
+                "company_documents", "financial_statements",
+                "financial_statement_rows", "market_events",
+                "event_reactions", "data_quality_issues",
+            ):
+                count = count_table(table)
+                if count is not None:
+                    snapshot["tables"][table] = count
+
+            if "market_history_records" in names:
+                row = conn.execute("""
+                    SELECT COUNT(*) AS total,
+                           COUNT(DISTINCT instrument_id) AS instruments,
+                           SUM(CASE WHEN source_date_raw IS NULL OR TRIM(source_date_raw)='' THEN 1 ELSE 0 END) AS missing_source_date,
+                           SUM(CASE WHEN open_price IS NULL OR high_price IS NULL OR low_price IS NULL OR close_price IS NULL OR volume IS NULL THEN 1 ELSE 0 END) AS missing_required_ohlcv,
+                           SUM(CASE WHEN price_unit IS NULL OR currency IS NULL OR volume_unit IS NULL THEN 1 ELSE 0 END) AS unknown_units
+                    FROM market_history_records
+                """).fetchone()
+                quality = conn.execute("""
+                    SELECT quality_status, COUNT(*) AS count
+                    FROM market_history_records GROUP BY quality_status ORDER BY quality_status
+                """).fetchall()
+                snapshot["market_history"] = {
+                    "records": int(row["total"] or 0),
+                    "instruments_with_history": int(row["instruments"] or 0),
+                    "missing_source_date": int(row["missing_source_date"] or 0),
+                    "missing_required_ohlcv": int(row["missing_required_ohlcv"] or 0),
+                    "unknown_units": int(row["unknown_units"] or 0),
+                    "quality_status_counts": {r["quality_status"]: int(r["count"]) for r in quality},
+                }
+
+            if "market_data_records" in names:
+                row = conn.execute("""
+                    SELECT COUNT(*) AS total,
+                           SUM(CASE WHEN observation_time IS NULL OR TRIM(observation_time)='' THEN 1 ELSE 0 END) AS missing_observation_time,
+                           SUM(CASE WHEN raw_json IS NULL OR TRIM(raw_json) IN ('','{}','[]') THEN 1 ELSE 0 END) AS empty_raw_payload,
+                           SUM(CASE WHEN normalized_json IS NULL OR TRIM(normalized_json) IN ('','{}','[]') THEN 1 ELSE 0 END) AS empty_normalized_payload
+                    FROM market_data_records
+                """).fetchone()
+                quality = conn.execute("""
+                    SELECT quality_status, COUNT(*) AS count
+                    FROM market_data_records GROUP BY quality_status ORDER BY quality_status
+                """).fetchall()
+                snapshot["market_data_records"] = {
+                    "records": int(row["total"] or 0),
+                    "missing_observation_time": int(row["missing_observation_time"] or 0),
+                    "empty_raw_payload": int(row["empty_raw_payload"] or 0),
+                    "empty_normalized_payload": int(row["empty_normalized_payload"] or 0),
+                    "quality_status_counts": {r["quality_status"]: int(r["count"]) for r in quality},
+                }
+
+            if "instrument_identity_registry" in names:
+                row = conn.execute("""
+                    SELECT COUNT(*) AS total,
+                           SUM(CASE WHEN verified=1 THEN 1 ELSE 0 END) AS verified,
+                           SUM(CASE WHEN verified=0 OR verified IS NULL THEN 1 ELSE 0 END) AS provisional
+                    FROM instrument_identity_registry
+                """).fetchone()
+                snapshot["identity"] = {
+                    "registry_records": int(row["total"] or 0),
+                    "verified_records": int(row["verified"] or 0),
+                    "provisional_or_unverified_records": int(row["provisional"] or 0),
+                }
+
+            if "market_observations" in names:
+                row = conn.execute("""
+                    SELECT COUNT(*) AS total,
+                           SUM(CASE WHEN observed_at IS NULL OR TRIM(observed_at)='' THEN 1 ELSE 0 END) AS missing_observed_at,
+                           SUM(CASE WHEN currency_unit IS NULL OR TRIM(currency_unit)='' THEN 1 ELSE 0 END) AS unknown_currency_unit
+                    FROM market_observations
+                """).fetchone()
+                snapshot["observations"] = {
+                    "records": int(row["total"] or 0),
+                    "missing_observed_at": int(row["missing_observed_at"] or 0),
+                    "unknown_currency_unit": int(row["unknown_currency_unit"] or 0),
+                }
+
+            if "ingestion_runs" in names:
+                rows = conn.execute("""
+                    SELECT status, COUNT(*) AS count FROM ingestion_runs
+                    GROUP BY status ORDER BY status
+                """).fetchall()
+                snapshot["ingestion"]["run_status_counts"] = {
+                    r["status"]: int(r["count"]) for r in rows
+                }
+
+        health = self.db.health_check()
+        snapshot["physical_integrity"] = {
+            "ok": bool(health.get("ok")),
+            "integrity": health.get("integrity"),
+            "foreign_key_violations": health.get("foreign_key_violations"),
+            "migration_count": health.get("migration_count"),
+        }
+        snapshot["acceptance"] = (
+            "PASS_PHYSICAL_INTEGRITY_ONLY"
+            if snapshot["physical_integrity"]["ok"]
+            and snapshot["physical_integrity"]["foreign_key_violations"] == 0
+            else "FAIL_PHYSICAL_INTEGRITY"
+        )
+        return snapshot
+
     def audit_observation_contract(
         self, instrument_id, observation_type, payload,
         source_id=None
