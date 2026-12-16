@@ -144,20 +144,22 @@ def ensure_repo():
 
 
 def pull_source():
-    # Preserve dirty edits without touching ignored SQLite files. A conflict
-    # leaves the stash available and stops; never reset or force-push.
-    before = git("stash", "list", capture=True).stdout.splitlines()
-    git("stash", "push", "--include-untracked", "-m", "BEHZAD_AI automatic sync")
-    after = git("stash", "list", capture=True).stdout.splitlines()
-    created_stash = after and (not before or after[0] != before[0])
+    # Never auto-apply a stash: this previously caused destructive-looking
+    # conflicts when a local snapshot contained deletions of tracked files.
+    # Local edits are committed first by sync_once; rebase conflicts preserve
+    # that commit and stop without dropping or rewriting user data.
     git("fetch", REMOTE, "main")
     git("pull", "--rebase", REMOTE, "main")
-    if created_stash:
-        git("stash", "pop")
 
 
 def commit_local_source():
     git("add", "-A")
+    staged = git("diff", "--cached", "--name-only", capture=True).stdout.splitlines()
+    # Deletions are never synchronized automatically. Restore tracked files
+    # from HEAD instead of allowing an accidental folder removal to propagate.
+    deleted = [p for p in staged if not (ROOT / p).exists()]
+    if deleted:
+        git("restore", "--source=HEAD", "--worktree", "--staged", "--", *deleted)
     staged = git("diff", "--cached", "--name-only", capture=True).stdout.splitlines()
     unsafe = [p for p in staged if not safe_for_git(p)]
     if unsafe:
@@ -269,9 +271,9 @@ def push_all():
 
 def sync_once():
     ensure_repo()
-    pull_source()
     recipient = ensure_identity()
     changed = commit_local_source()
+    pull_source()
     manifest = build_encrypted_snapshot(recipient)
     git("add", "PROJECT_CONTROL/TRANSFER/SNAPSHOTS")
     diff = git("diff", "--cached", "--quiet", check=False)
