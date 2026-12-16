@@ -139,10 +139,21 @@ class DB02IdentityEnrichmentTests(unittest.TestCase):
         self.assertEqual(company["canonical_name"], "شرکت مادر آزمایشی")
         link = self.db.execute("SELECT company_id FROM instrument_company_links")[0]
         self.assertEqual(link["company_id"], "IR1234567890")
+        self.assertEqual(result["coverage_after"]["registry_rows"], 1)
+        self.assertEqual(result["coverage_after"]["company_rows"], 1)
+        self.assertEqual(
+            result["acceptance"],
+            "SOURCE_ENRICHMENT_COMPLETE_PENDING_INDEPENDENT_VERIFICATION",
+        )
         self.assertEqual(row["instrument_type"], "stock")
         self.assertEqual(row["status"], "مجاز")
         self.assertEqual(result["counts"]["state_fetched"], 1)
         self.assertFalse(result["synthetic_data_used"])
+        repeated = run(
+            self.db, self.service, FakeIdentityProvider(),
+            limit=10, delay_seconds=0, apply=True,
+        )
+        self.assertEqual(repeated["counts"]["targeted"], 0)
 
     def test_zero_identity_endpoint_response_does_not_discard_valid_info(self):
         result = run(
