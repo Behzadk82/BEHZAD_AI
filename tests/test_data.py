@@ -387,6 +387,34 @@ class DataTests(unittest.TestCase):
         self.assertIsNone(checkpoint["completed_at"])
         self.assertIn("1001", select_history_candidates(self.db))
 
+    def test_database_quality_snapshot_reports_codal_extraction_gaps(self):
+        with self.db.connect() as conn, conn:
+            conn.execute(
+                """INSERT INTO codal_extracted_statements
+                   (document_id,source_hash,statement_type,table_index,
+                    extraction_status,raw_table_json,extracted_at)
+                   VALUES('DOC-1','HASH-1','income_statement',0,
+                          'extracted','[]','2026-12-16T00:00:00+00:00')"""
+            )
+            statement_id = conn.execute(
+                "SELECT id FROM codal_extracted_statements WHERE document_id='DOC-1'"
+            ).fetchone()[0]
+            conn.execute(
+                """INSERT INTO codal_extracted_statement_rows
+                   (statement_id,row_index,item_label,values_json,
+                    canonical_mapping_status)
+                   VALUES(?,0,'دارایی','{}','unmapped')""",
+                (statement_id,),
+            )
+        snapshot = self.svc.database_quality_snapshot()
+        extraction = snapshot["codal_extraction"]
+        self.assertEqual(extraction["statements"]["total"], 1)
+        self.assertEqual(extraction["statements"]["status_counts"], {"extracted": 1})
+        self.assertEqual(extraction["statements"]["missing_reporting_date"], 1)
+        self.assertEqual(extraction["statements"]["missing_unit_label"], 1)
+        self.assertEqual(extraction["statements"]["rows"], 1)
+        self.assertEqual(extraction["canonical_mapping_status_counts"], {"unmapped": 1})
+        self.assertEqual(extraction["canonical_mapped_rows"], 0)
     def test_database_quality_snapshot_is_read_only_and_reports_real_coverage(self):
         self.svc.collect_market_watch()
         self.svc.collect_symbol_history("1001")
