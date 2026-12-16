@@ -869,28 +869,120 @@ class DataService:
                 else: errors.append(detail)
         return {"results":rows,"saved_to_central_database":saved,"errors":errors}
 
+    @staticmethod
+    def _normalize_client_type_observation(payload: dict) -> dict:
+        """Normalize known TSETMC individual/legal buyer/seller fields only."""
+        import math
+        aliases = {
+            "buy_individual_volume": ("buy_I_Volume",),
+            "buy_legal_volume": ("buy_N_Volume",),
+            "buy_individual_value": ("buy_I_Value",),
+            "buy_legal_value": ("buy_N_Value",),
+            "buy_individual_count": ("buy_I_Count",),
+            "buy_legal_count": ("buy_N_Count",),
+            "sell_individual_volume": ("sell_I_Volume",),
+            "sell_legal_volume": ("sell_N_Volume",),
+            "sell_individual_value": ("sell_I_Value",),
+            "sell_legal_value": ("sell_N_Value",),
+            "sell_individual_count": ("sell_I_Count",),
+            "sell_legal_count": ("sell_N_Count",),
+        }
+        normalized, invalid = {}, []
+        for output, keys in aliases.items():
+            value = pick(payload, *keys)
+            if value is None:
+                normalized[output] = None
+                continue
+            if isinstance(value, bool):
+                normalized[output] = None
+                invalid.append(output)
+                continue
+            try:
+                number = float(value)
+                if not math.isfinite(number) or number < 0:
+                    raise ValueError
+                normalized[output] = int(number) if number.is_integer() else number
+            except (TypeError, ValueError, OverflowError):
+                normalized[output] = None
+                invalid.append(output)
+        recognized = sum(value is not None for value in normalized.values())
+        return {
+            **normalized,
+            "quality_status": "incomplete" if invalid else "normalized" if recognized else "raw_only",
+            "invalid_fields": invalid,
+            "recognized_fields": recognized,
+            "currency": None, "value_unit": None, "volume_unit": None,
+            "units_verified": False,
+            "normalization_version": "tsetmc_client_type_v1",
+        }
+
+    def _persist_participant_observation(self, instrument_id: str,
+                                         observation_type: str, payload: Any) -> dict:
+        """Persist raw client-type/shareholder rows; unknown shareholder schema stays raw."""
+        if observation_type not in {"client_type", "shareholders"}:
+            raise ValueError("Unsupported participant observation type")
+        items = payload if isinstance(payload, list) else [payload]
+        saved = duplicates = rejected = 0
+        with closing(self.db.connect()) as conn, conn:
+            for item in items:
+                if item is None:
+                    continue
+                try:
+                    if observation_type == "client_type" and isinstance(item, dict):
+                        normalized = self._normalize_client_type_observation(item)
+                    else:
+                        normalized = {
+                            "quality_status": "raw_only",
+                            "normalization_version": "raw_only_v1",
+                            "reason": "shareholder_fields_not_yet_verified",
+                            "units_verified": False,
+                        }
+                    payload_hash = digest({
+                        "source_id": TsetmcProvider.SOURCE_ID,
+                        "instrument_id": str(instrument_id),
+                        "observation_type": observation_type,
+                        "raw": item,
+                    })
+                    cursor = conn.execute(
+                        """INSERT OR IGNORE INTO market_observations
+                           (observation_id,instrument_id,observation_type,observed_at,
+                            fetched_at,source_id,currency_unit,payload_json,payload_hash)
+                           VALUES(?,?,?,?,?,?,?,?,?)""",
+                        (str(uuid.uuid4()), str(instrument_id), observation_type,
+                         pick(item, "dEven", "date", "time") if isinstance(item, dict) else None,
+                         now_iso(), TsetmcProvider.SOURCE_ID, None,
+                         canonical({"raw": item, "normalized": normalized}), payload_hash),
+                    )
+                    if cursor.rowcount:
+                        saved += 1
+                    else:
+                        duplicates += 1
+                except Exception:
+                    rejected += 1
+        return {"seen": len([item for item in items if item is not None]),
+                "saved": saved, "duplicates": duplicates, "rejected": rejected,
+                "status": "partial" if rejected else "success"}
+
     def collect_symbol_history(self, ins_code: str, top: int = 0):
-        """Fetch quote/history/client-type/shareholder data and persist daily bars."""
+        """Fetch quote/history/client-type/shareholder data with per-feed outcomes."""
         sid = TsetmcProvider.SOURCE_ID
         rid = self._run_start(sid, "symbol_history")
         seen = saved = duplicates = 0
-        errors = []
+        errors, source_outcomes, participant_results = [], {}, {}
         daily_history_rows = []
         daily_history_result = {
             "seen": 0, "inserted": 0, "duplicates": 0,
-            "rejected": 0, "status": "not_fetched",
+            "rejected": 0, "incomplete": 0, "status": "not_fetched",
         }
         try:
             with closing(self.db.connect()) as conn:
                 exists = conn.execute(
-                    "SELECT 1 FROM instruments WHERE instrument_id=?",
-                    (str(ins_code),),
+                    "SELECT 1 FROM instruments WHERE instrument_id=?", (str(ins_code),)
                 ).fetchone()
             if not exists:
                 raise ValueError(
                     "Instrument not in central instruments table. "
-                    "Run market-watch collection first or add the symbol "
-                    "from a verified search result."
+                    "Run market-watch collection first or add the symbol from a verified search result."
                 )
 
             loaders = (
@@ -904,37 +996,46 @@ class DataService:
                 try:
                     payload = loader()
                     items = payload if isinstance(payload, list) else [payload]
+                    nonempty = [item for item in items if item not in (None, {}, [])]
+                    if not nonempty:
+                        source_outcomes[kind] = "empty_source_response"
+                        errors.append({"type": kind, "status": "empty_source_response"})
+                        continue
+                    source_outcomes[kind] = "received"
                     if kind == "daily_history":
-                        daily_history_rows = [item for item in items if item is not None]
+                        daily_history_rows = nonempty
                     if kind == "quote" and isinstance(payload, dict):
-                        quote_persistence = self._persist_market_data_records(
+                        quote_result = self._persist_market_data_records(
                             "quote", [(str(ins_code), payload)]
                         )
-                        if quote_persistence["rejected"]:
-                            errors.append({"type": "quote_persistence", "result": quote_persistence})
-                    for item in items:
-                        if item is None:
-                            continue
+                        if quote_result["rejected"]:
+                            errors.append({"type": "quote_persistence", "result": quote_result})
+                    if kind in {"client_type", "shareholders"}:
+                        participant_results[kind] = self._persist_participant_observation(
+                            str(ins_code), kind, payload
+                        )
+                        if participant_results[kind]["rejected"]:
+                            errors.append({"type": kind + "_persistence",
+                                           "result": participant_results[kind]})
+                        continue
+                    for item in nonempty:
                         seen += 1
-                        payload_hash = digest(item)
                         with closing(self.db.connect()) as conn, conn:
                             cursor = conn.execute(
                                 """INSERT OR IGNORE INTO market_observations
-                                   (observation_id,instrument_id,observation_type,
-                                    observed_at,fetched_at,source_id,currency_unit,
-                                    payload_json,payload_hash)
+                                   (observation_id,instrument_id,observation_type,observed_at,
+                                    fetched_at,source_id,currency_unit,payload_json,payload_hash)
                                    VALUES(?,?,?,?,?,?,?,?,?)""",
-                                (
-                                    str(uuid.uuid4()), str(ins_code), kind,
-                                    pick(item, "dEven", "date", "time"),
-                                    now_iso(), sid, None, canonical(item), payload_hash,
-                                ),
+                                (str(uuid.uuid4()), str(ins_code), kind,
+                                 pick(item, "dEven", "date", "time") if isinstance(item, dict) else None,
+                                 now_iso(), sid, None, canonical(item), digest(item)),
                             )
                             if cursor.rowcount:
                                 saved += 1
                             else:
                                 duplicates += 1
                 except Exception as exc:
+                    source_outcomes[kind] = "failed"
                     errors.append({"type": kind, "error": str(exc)})
 
             if daily_history_rows:
@@ -942,23 +1043,25 @@ class DataService:
                     daily_history_result = self._persist_daily_history_records(
                         str(ins_code), daily_history_rows
                     )
+                    if daily_history_result["rejected"] or daily_history_result["incomplete"]:
+                        errors.append({"type": "daily_history_quality",
+                                       "rejected": daily_history_result["rejected"],
+                                       "incomplete": daily_history_result["incomplete"]})
                 except Exception as exc:
                     errors.append({"type": "daily_history_persistence", "error": str(exc)})
-            elif not any(item.get("type") == "daily_history" for item in errors):
+            elif source_outcomes.get("daily_history") != "failed":
                 daily_history_result = {
                     "seen": 0, "inserted": 0, "duplicates": 0,
-                    "rejected": 0, "status": "empty_source_response",
+                    "rejected": 0, "incomplete": 0, "status": "empty_source_response",
                 }
 
             status = "partial" if errors else "success"
             self._run_finish(rid, status, seen, saved, duplicates, errors)
             return {
-                "run_id": rid,
-                "seen": seen,
-                "saved": saved,
-                "duplicates": duplicates,
-                "daily_history": daily_history_result,
-                "errors": errors,
+                "run_id": rid, "seen": seen, "saved": saved, "duplicates": duplicates,
+                "source_outcomes": source_outcomes,
+                "participant_persistence": participant_results,
+                "daily_history": daily_history_result, "errors": errors, "status": status,
             }
         except Exception as exc:
             self._run_finish(rid, "failed", seen, saved, duplicates, [str(exc)])
