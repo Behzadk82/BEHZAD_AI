@@ -57,3 +57,6 @@ checkpoint فقط وقتی `completed` می‌شود که پاسخ غیرخال�
 ## ذخیره canonical داده جاری — DB-03/DB-04
 
 داده‌های market-watch و quote علاوه بر payload خام `market_observations` در `market_data_records` نیز ذخیره می‌شوند. aliasهای TSETMC برای قیمت پایانی، آخرین معامله، باز/بیشینه/کمینه، حجم، ارزش و تعداد معاملات به فیلدهای canonical نگاشت می‌شوند. زمان مشاهده، واحد قیمت/حجم و ارز بدون قرارداد منبع معتبر حدس زده نمی‌شوند؛ payload خام و وضعیت `unverified` یا `raw_only` حفظ می‌شود. درج تکراری بر اساس hash محتوا idempotent است.
+
+
+دریافت تاریخچه DB-05 فقط ابزارهایی را هدف می‌گیرد که `source_id=tsetmc_cdn_unofficial` دارند؛ ابزارهای متعلق به providerهای دیگر به endpoint نامرتبط TSETMC ارسال نمی‌شوند و در مخرج پوشش TSETMC نیز شمرده نمی‌شوند.

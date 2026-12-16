@@ -45,15 +45,18 @@ def select_history_candidates(db: Database, fetch_profile: str = HISTORY_FETCH_P
             "SELECT 1 FROM sqlite_master WHERE type='table' AND name='market_history_ingestion_state'"
         ).fetchone() is not None
         if not has_state:
-            rows = conn.execute("SELECT instrument_id FROM instruments ORDER BY instrument_id").fetchall()
+            rows = conn.execute(
+                "SELECT instrument_id FROM instruments WHERE source_id=? ORDER BY instrument_id",
+                (TsetmcProvider.SOURCE_ID,),
+            ).fetchall()
         else:
             rows = conn.execute(
                 """SELECT i.instrument_id FROM instruments i
                    LEFT JOIN market_history_ingestion_state s
                      ON s.instrument_id=i.instrument_id AND s.source_id=?
                     AND s.fetch_profile=? AND s.status='completed'
-                   WHERE s.instrument_id IS NULL ORDER BY i.instrument_id""",
-                (TsetmcProvider.SOURCE_ID, fetch_profile),
+                   WHERE s.instrument_id IS NULL AND i.source_id=? ORDER BY i.instrument_id""",
+                (TsetmcProvider.SOURCE_ID, fetch_profile, TsetmcProvider.SOURCE_ID),
             ).fetchall()
     return [str(row["instrument_id"]) for row in rows]
 
@@ -103,7 +106,10 @@ def finish_history_checkpoint(db: Database, instrument_id: str, *, status: str,
 
 def history_checkpoint_coverage(db: Database, fetch_profile: str = HISTORY_FETCH_PROFILE) -> dict:
     with db.connect() as conn:
-        total = int(conn.execute("SELECT COUNT(*) FROM instruments").fetchone()[0])
+        total = int(conn.execute(
+            "SELECT COUNT(*) FROM instruments WHERE source_id=?",
+            (TsetmcProvider.SOURCE_ID,),
+        ).fetchone()[0])
         has_state = conn.execute(
             "SELECT 1 FROM sqlite_master WHERE type='table' AND name='market_history_ingestion_state'"
         ).fetchone() is not None
@@ -215,12 +221,17 @@ def main() -> int:
     }
 
     with db.connect() as conn:
-        instrument_count = conn.execute("SELECT COUNT(*) FROM instruments").fetchone()[0]
+        instrument_count = conn.execute(
+            "SELECT COUNT(*) FROM instruments WHERE source_id=?",
+            (TsetmcProvider.SOURCE_ID,),
+        ).fetchone()[0]
         history_table = conn.execute(
             "SELECT 1 FROM sqlite_master WHERE type='table' AND name='market_history_records'"
         ).fetchone() is not None
         existing_history = conn.execute(
-            "SELECT COUNT(DISTINCT instrument_id) FROM market_history_records"
+            "SELECT COUNT(DISTINCT h.instrument_id) FROM market_history_records h "
+            "JOIN instruments i ON i.instrument_id=h.instrument_id WHERE h.source_id=? AND i.source_id=?",
+            (TsetmcProvider.SOURCE_ID, TsetmcProvider.SOURCE_ID),
         ).fetchone()[0] if history_table else 0
     report["instrument_count_before"] = instrument_count
     report["history_table_existed_before"] = history_table

@@ -107,6 +107,22 @@ class DataTests(unittest.TestCase):
         self.assertEqual(coverage["trading_calendar_gap_analysis"], "AWAITING_VERIFIED_CALENDAR")
         with self.assertRaises(ValueError):
             self.svc.get_daily_history("1001", start_date="1405/01/01")
+    def test_history_candidates_exclude_instruments_from_other_sources(self):
+        with self.db.connect() as conn, conn:
+            conn.execute(
+                """INSERT INTO data_sources
+                   (source_id,display_name,source_type,base_url,trust_level,enabled,notes,created_at,updated_at)
+                   VALUES('other_source','Other source','market_data','https://other.invalid',
+                          'unofficial',1,'','2026-01-01','2026-01-01')"""
+            )
+        ok, detail = self.svc._upsert_instrument(
+            {"insCode": "OTHER-1", "lVal18AFC": "OTHER", "lVal30": "Other source instrument"},
+            "other_source",
+        )
+        self.assertTrue(ok, detail)
+        self.svc.collect_market_watch()
+        self.assertEqual(select_history_candidates(self.db), ["1001"])
+
     def test_full_history_checkpoint_does_not_skip_partial_existing_history(self):
         self.svc.collect_market_watch()
         self.svc._persist_daily_history_records("1001", [
