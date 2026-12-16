@@ -26,3 +26,17 @@ services:
       timeout: 5s
       retries: 3
       start_period: 15s
+
+  behzad-ml-dashboard:
+    build:
+      context: ..
+      dockerfile: frontend/Dockerfile
+    image: behzad-ai-stage08-dashboard:stage08
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      behzad-ml-api:
+        condition: service_healthy
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true

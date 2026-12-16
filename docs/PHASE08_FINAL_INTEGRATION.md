@@ -18,7 +18,7 @@ The package does not bulk-install ML libraries. The Termux core path uses the ex
 - The persistent API entrypoint is `src.ai_ecosystem.serving.project_app:app`; the in-memory scaffold in `serving.app` is not the persistent production entrypoint.
 - `Dockerfile.ml` mounts the existing central SQLite directory at `/data` and model artifacts at `/app/models`; it never packages the private database into the image.
 - Compose requires the existing database and required tables. It does not run migrations or create replacement data.
-- The API is bound to host loopback. External exposure requires a TLS reverse proxy and deployment-specific access controls.
+- The API and Nginx-served React dashboard are separate Compose services, both bound to host loopback; the dashboard proxies `/health` and `/models` to the API. External exposure requires a TLS reverse proxy and deployment-specific access controls.
 - GitHub CI builds the image after the Python matrix passes; build success is not a production deployment or live-source acceptance.
 
 ## Acceptance boundaries
