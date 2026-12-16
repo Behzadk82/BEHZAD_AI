@@ -102,6 +102,39 @@ class HistoryIngestionAcceptanceTests(unittest.TestCase):
         ))
 
 
+class HistoryDataQualityAcceptanceTests(unittest.TestCase):
+    def complete_quality_coverage(self):
+        return {
+            "table_available": True,
+            "unknown_unit_rows": 0,
+            "unknown_adjustment_rows": 0,
+            "incomplete_quality_rows": 0,
+            "trading_calendar_gap_analysis": "VERIFIED_NO_GAPS",
+        }
+
+    def test_full_quality_requires_verified_units_adjustments_and_calendar(self):
+        self.assertTrue(history_data_quality_acceptance(self.complete_quality_coverage()))
+
+    def test_any_unverified_data_quality_dimension_blocks_full_acceptance(self):
+        for field in (
+            "unknown_unit_rows",
+            "unknown_adjustment_rows",
+            "incomplete_quality_rows",
+        ):
+            coverage = self.complete_quality_coverage()
+            coverage[field] = 1
+            self.assertFalse(history_data_quality_acceptance(coverage), field)
+
+        coverage = self.complete_quality_coverage()
+        coverage["trading_calendar_gap_analysis"] = "AWAITING_VERIFIED_CALENDAR"
+        self.assertFalse(history_data_quality_acceptance(coverage))
+
+    def test_missing_history_table_blocks_full_acceptance(self):
+        coverage = self.complete_quality_coverage()
+        coverage["table_available"] = False
+        self.assertFalse(history_data_quality_acceptance(coverage))
+
+
 class HistoryCandidateSelectionTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

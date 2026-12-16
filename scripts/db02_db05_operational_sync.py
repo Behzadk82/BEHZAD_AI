@@ -180,6 +180,8 @@ def collect_history_coverage(db: Database, target_instrument_count: int | None =
                 "invalid_source_date_rows": 0,
                 "quality_status_counts": {},
                 "unknown_unit_rows": 0,
+                "unknown_adjustment_rows": 0,
+                "incomplete_quality_rows": 0,
                 "trading_calendar_gap_analysis": "AWAITING_VERIFIED_CALENDAR",
                 "calendar_or_timezone_inferred": False,
             }
@@ -218,6 +220,18 @@ def collect_history_coverage(db: Database, target_instrument_count: int | None =
             "AND (h.price_unit IS NULL OR h.volume_unit IS NULL OR h.currency IS NULL)",
             scope,
         ).fetchone()[0])
+        unknown_adjustments = int(conn.execute(
+            "SELECT COUNT(*) FROM market_history_records h JOIN instruments i "
+            "ON i.instrument_id=h.instrument_id WHERE h.source_id=? AND i.source_id=? "
+            "AND (h.adjustment_status IS NULL OR lower(trim(h.adjustment_status)) IN ('', 'unknown'))",
+            scope,
+        ).fetchone()[0])
+        incomplete_quality_rows = int(conn.execute(
+            "SELECT COUNT(*) FROM market_history_records h JOIN instruments i "
+            "ON i.instrument_id=h.instrument_id WHERE h.source_id=? AND i.source_id=? "
+            "AND (h.quality_status IS NULL OR h.quality_status!='valid')",
+            scope,
+        ).fetchone()[0])
         quality_rows = conn.execute(
             "SELECT h.quality_status,COUNT(*) AS n FROM market_history_records h "
             "JOIN instruments i ON i.instrument_id=h.instrument_id "
@@ -240,6 +254,8 @@ def collect_history_coverage(db: Database, target_instrument_count: int | None =
         "invalid_source_date_rows": invalid_dates,
         "quality_status_counts": {row["quality_status"]: int(row["n"]) for row in quality_rows},
         "unknown_unit_rows": unknown_units,
+        "unknown_adjustment_rows": unknown_adjustments,
+        "incomplete_quality_rows": incomplete_quality_rows,
         "source_date_raw_min": date_range[0],
         "source_date_raw_max": date_range[1],
         "trading_calendar_gap_analysis": "AWAITING_VERIFIED_CALENDAR",
@@ -282,6 +298,17 @@ def history_ingestion_acceptance(health_ok: bool, foreign_key_violations: int,
             >= int(history_coverage.get("instruments_with_history", 0))
         and int(history_coverage.get("invalid_source_date_rows", 0)) == 0
         and int(history_coverage.get("duplicate_instrument_date_groups", 0)) == 0
+    )
+
+
+def history_data_quality_acceptance(history_coverage: dict) -> bool:
+    """Full DB-05 acceptance also requires verified units, adjustments and calendar."""
+    return bool(
+        history_coverage.get("table_available")
+        and int(history_coverage.get("unknown_unit_rows", 0)) == 0
+        and int(history_coverage.get("unknown_adjustment_rows", 0)) == 0
+        and int(history_coverage.get("incomplete_quality_rows", 0)) == 0
+        and str(history_coverage.get("trading_calendar_gap_analysis", "")).startswith("VERIFIED_")
     )
 
 
@@ -513,16 +540,31 @@ def main() -> int:
         }
         report["history_coverage"] = collect_history_coverage(db, instrument_count)
         report["history_checkpoint_coverage"] = history_checkpoint_coverage(db, fetch_profile)
+        ingestion_ok = history_ingestion_acceptance(
+            health_ok=bool(health.get("ok")),
+            foreign_key_violations=len(fk_violations),
+            history=report["history"],
+            checkpoint_coverage=report["history_checkpoint_coverage"],
+            instrument_count=instrument_count,
+            history_coverage=report["history_coverage"],
+        )
+        quality_ok = history_data_quality_acceptance(report["history_coverage"])
+        report["ingestion_acceptance"] = "PASS" if ingestion_ok else "PARTIAL"
+        report["data_quality_acceptance"] = "PASS" if quality_ok else "AWAITING_SOURCE"
+        report["data_quality_blockers"] = []
+        if not report["history_coverage"].get("table_available"):
+            report["data_quality_blockers"].append("MARKET_HISTORY_TABLE_UNAVAILABLE")
+        if int(report["history_coverage"].get("unknown_unit_rows", 0)):
+            report["data_quality_blockers"].append("PRICE_VOLUME_CURRENCY_UNITS_UNVERIFIED")
+        if int(report["history_coverage"].get("unknown_adjustment_rows", 0)):
+            report["data_quality_blockers"].append("PRICE_ADJUSTMENT_STATUS_UNVERIFIED")
+        if int(report["history_coverage"].get("incomplete_quality_rows", 0)):
+            report["data_quality_blockers"].append("INCOMPLETE_HISTORY_RECORDS_PRESENT")
+        if not str(report["history_coverage"].get("trading_calendar_gap_analysis", "")).startswith("VERIFIED_"):
+            report["data_quality_blockers"].append("TRADING_CALENDAR_NOT_VERIFIED")
         report["acceptance"] = (
-            "PASS_CODE_AND_LOCAL_DB_CHECKS"
-            if history_ingestion_acceptance(
-                health_ok=bool(health.get("ok")),
-                foreign_key_violations=len(fk_violations),
-                history=report["history"],
-                checkpoint_coverage=report["history_checkpoint_coverage"],
-                instrument_count=instrument_count,
-                history_coverage=report["history_coverage"],
-            )
+            "PASS_DB05_FULL_ACCEPTANCE" if ingestion_ok and quality_ok
+            else "AWAITING_SOURCE_DATA_QUALITY" if ingestion_ok
             else "PARTIAL_REQUIRES_REMEDIATION"
         )
 
@@ -530,7 +572,7 @@ def main() -> int:
     temporary.write_text(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf-8")
     temporary.replace(report_path)
     print(json.dumps({**report, "report_path": str(report_path)}, ensure_ascii=False, indent=2))
-    return 0 if not args.apply or report.get("acceptance") == "PASS_CODE_AND_LOCAL_DB_CHECKS" else 2
+    return 0 if not args.apply or report.get("ingestion_acceptance") == "PASS" else 2
 
 
 if __name__ == "__main__":

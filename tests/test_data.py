@@ -5,8 +5,8 @@ from pathlib import Path
 from src.core.database import Database
 from src.data.service import DataService
 from scripts.db02_db05_operational_sync import (
-    collect_history_coverage, select_history_candidates,
-    start_history_checkpoint, finish_history_checkpoint,
+    collect_history_coverage, history_data_quality_acceptance,
+    select_history_candidates, start_history_checkpoint, finish_history_checkpoint,
 )
 
 class FakeTsetmc:
@@ -140,7 +140,10 @@ class DataTests(unittest.TestCase):
         self.assertEqual(coverage["duplicate_instrument_date_groups"], 0)
         self.assertEqual(coverage["invalid_source_date_rows"], 0)
         self.assertEqual(coverage["unknown_unit_rows"], 1)
+        self.assertEqual(coverage["unknown_adjustment_rows"], 1)
+        self.assertEqual(coverage["incomplete_quality_rows"], 1)
         self.assertEqual(coverage["trading_calendar_gap_analysis"], "AWAITING_VERIFIED_CALENDAR")
+        self.assertFalse(history_data_quality_acceptance(coverage))
         with self.assertRaises(ValueError):
             self.svc.get_daily_history("1001", start_date="1405/01/01")
     def test_history_candidates_exclude_instruments_from_other_sources(self):
