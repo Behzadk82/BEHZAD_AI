@@ -39,12 +39,19 @@ HISTORY_FETCH_PROFILE = "tsetmc_daily_top_0_v1"
 
 
 def select_history_candidates(db: Database, fetch_profile: str = HISTORY_FETCH_PROFILE) -> list[str]:
-    """Select instruments without a successful full-history checkpoint."""
+    """Select instruments lacking a completed checkpoint backed by persisted history.
+
+    A stale completed checkpoint must not suppress a retry when its market
+    history rows are absent or the stored completion counters are invalid.
+    """
     with db.connect() as conn:
         has_state = conn.execute(
             "SELECT 1 FROM sqlite_master WHERE type='table' AND name='market_history_ingestion_state'"
         ).fetchone() is not None
-        if not has_state:
+        has_history = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='market_history_records'"
+        ).fetchone() is not None
+        if not has_state or not has_history:
             rows = conn.execute(
                 "SELECT instrument_id FROM instruments WHERE source_id=? ORDER BY instrument_id",
                 (TsetmcProvider.SOURCE_ID,),
@@ -55,6 +62,12 @@ def select_history_candidates(db: Database, fetch_profile: str = HISTORY_FETCH_P
                    LEFT JOIN market_history_ingestion_state s
                      ON s.instrument_id=i.instrument_id AND s.source_id=?
                     AND s.fetch_profile=? AND s.status='completed'
+                    AND s.records_received>0 AND s.records_rejected=0
+                    AND EXISTS (
+                      SELECT 1 FROM market_history_records h
+                      WHERE h.instrument_id=i.instrument_id
+                        AND h.source_id=s.source_id
+                    )
                    WHERE s.instrument_id IS NULL AND i.source_id=? ORDER BY i.instrument_id""",
                 (TsetmcProvider.SOURCE_ID, fetch_profile, TsetmcProvider.SOURCE_ID),
             ).fetchall()
