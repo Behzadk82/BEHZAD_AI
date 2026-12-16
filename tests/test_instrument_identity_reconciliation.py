@@ -66,6 +66,23 @@ class InstrumentIdentityReconciliationTests(unittest.TestCase):
         self.assertEqual(result["ambiguous_symbol_values"], 1)
         self.assertEqual(before, after)
 
+    def test_existing_alias_for_newly_ambiguous_symbol_is_reported_not_deleted(self):
+        self.identity.add_instrument_alias(
+            "INS-A", "tsetmc_symbol", "AAA",
+            source_id="tsetmc_cdn_unofficial",
+            evidence={"source": "prior-verified-mapping"},
+        )
+        result = self.identity.reconcile_from_instruments()
+        self.assertEqual(len(result["ambiguous_existing_symbol_aliases"]), 1)
+        ambiguity = result["ambiguous_existing_symbol_aliases"][0]
+        self.assertEqual(ambiguity["symbol"], "AAA")
+        self.assertEqual(ambiguity["existing_instrument_id"], "INS-A")
+        self.assertEqual(
+            ambiguity["candidate_instrument_ids"], ["INS-A", "INS-C"]
+        )
+        resolved = self.identity.resolve_instrument("tsetmc_symbol", "AAA")
+        self.assertEqual(resolved["instrument_id"], "INS-A")
+
     def test_apply_requires_backup_and_is_idempotent(self):
         with self.assertRaises(IdentityError):
             self.identity.reconcile_from_instruments(apply=True)
