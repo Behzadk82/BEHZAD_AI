@@ -54,7 +54,6 @@ def _valid_status(row):
 # Ambiguous codes remain NULL until an authoritative source dictionary resolves them.
 _TSETMC_YVAL_LABELS = {
     "300": "سهام",
-    "301": "حق‌تقدم",
 }
 
 
