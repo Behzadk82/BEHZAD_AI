@@ -15,20 +15,20 @@
 | DB-001 | پایگاه داده واحد SQLite | CODE_VERIFIED؛ پذیرش محلی مستقل لازم است |
 | DB-002 | migration و checksum | CODE_VERIFIED |
 | DB-003 | پشتیبان‌گیری و health check | CODE_VERIFIED؛ restore عملیاتی باید جداگانه اثبات شود |
-| TEST-001 | آزمون‌های CI | PASS؛ Python 3.11/3.12/3.13؛ 536 passed، 3 skipped در هر نسخه |
+| TEST-001 | آزمون‌های CI | PASS؛ Python 3.11/3.12/3.13؛ 546 passed، 3 skipped در هر نسخه |
 | TERMUX-001 | اجرای نهایی روی Termux و SQLite واقعی | AWAITING_DEVICE |
 | DB-01 | پذیرش جامع زیرساخت و حفاظت | PARTIALLY_ACCEPTED |
-| DB-02 | تطبیق هویت 4,655 ابزار | IN_PROGRESS؛ reconciliation محلی PASS و رجیستری 4,655 ردیف؛ هویت‌ها provisional، لینک issuer/company و اعتبارسنجی مستقل باز است |
+| DB-02 | تطبیق هویت 4,655 ابزار | IN_PROGRESS؛ reconciliation محلی PASS؛ migration 0033 و اتصال سرویس به Database مرکزی در GitHub؛ هویت‌ها provisional و لینک issuer/company و راستی‌آزمایی مستقل باز است |
 | DB-03 | دریافت خام، ذخیره، provenance و replay | IN_PROGRESS |
 | DB-04 | داده جاری بازار و صحت‌سنجی | IN_PROGRESS |
-| DB-05 | تاریخچه بازار | IN_PROGRESS؛ پایلوت SQLite واقعی برای 5 ابزار، 3,133 رکورد، بدون رد/خطا؛ پوشش 4,650 ابزار دیگر و ارزیابی عمق/کیفیت باز است |
+| DB-05 | تاریخچه بازار | IN_PROGRESS؛ پایلوت 5 ابزار/3,133 رکورد؛ migration 0032 checkpoint پایدار و دریافت قابل‌ادامه برای نمادهای دارای تاریخچه جزئی؛ اجرای کامل روی SQLite اصلی هنوز تأیید نشده است |
 | DB-06 | حقیقی/حقوقی و سهامداران | AWAITING_SOURCE برای بخش‌های فاقد feed معتبر |
 | DB-07 | اسناد کدال | IN_PROGRESS |
 | DB-08 | صورت‌های مالی ساختاریافته | IN_PROGRESS |
 | DB-09 | رویدادها، شاخص‌ها و مرجع | IN_PROGRESS |
 | DB-10 | اخبار، مشتقات و داده تخصصی | AWAITING_SOURCE برحسب feed |
 | DB-11 | کیفیت و آزمون جامع | IN_PROGRESS |
-| STAGE-08 | AI/ML | IN_PROGRESS؛ 536 آزمون، dashboard/API build و container smoke PASS؛ پذیرش منبع و استقرار واقعی باز |
+| STAGE-08 | AI/ML | IN_PROGRESS؛ 546 آزمون، dashboard/API build و container smoke PASS؛ پذیرش منبع و استقرار واقعی باز |
 | STAGE-13 | مدیریت ریسک | RESERVED_FOR_FINAL_PHASE |
 | CRYPTO-001 | فاز رمزارز مبتنی بر CMC | NOT_STARTED؛ پس از پذیرش بازار ایران |
 
@@ -39,3 +39,11 @@
 - جدول یا فایل خالی به‌تنهایی معیار تکمیل نیست.
 - تکمیل هر یک از 19 مرحله نیازمند تست واحد، یکپارچه، داده واقعی، ثبت provenance و آزمون عملیاتی است.
 - ترتیب اجرای 11 بسته DB و 19 مرحله اصلی مطابق سند مادر حفظ شود.
+
+
+## تغییرات کد تأییدشده در GitHub — 2026-12-16
+
+- DB-05: migration 0032 و checkpoint مستقل هر ابزار/منبع/پروفایل endpoint؛ تاریخچه جزئی دیگر به‌اشتباه تکمیل فرض نمی‌شود؛ اجرای قطع‌شده قابل ادامه است. پارامتر top در پروفایل checkpoint ثبت می‌شود و ردیف‌های malformed حذف خاموش نمی‌شوند.
+- DB-02: migration 0033 مالکیت جداول هویت را به زنجیره migration مرکزی منتقل کرد؛ سرویس هویت از درگاه Database استفاده می‌کند و schema ad hoc نمی‌سازد.
+- GitHub Actions روی Python 3.11/3.12/3.13: در هر نسخه 546 passed و 3 skipped؛ build داشبورد و API، اعتبارسنجی Compose و smoke test کانتینرها PASS.
+- این تغییرات هنوز روی SQLite گوشی اعمال نشده‌اند؛ وضعیت اجرای محلی AWAITING_DEVICE است. داده گوشی دست‌نخورده باقی می‌ماند تا پس از تثبیت کد، همگام‌سازی کنترل‌شده انجام شود.

@@ -13,12 +13,12 @@
 | هسته مرکزی و SQLite gateway | CODE_VERIFIED | migration، backup، health check و آزمون‌ها |
 | CI Python 3.11 | PASS | اجرای GitHub Actions |
 | CI Python 3.12 | PASS | اجرای GitHub Actions |
-| CI Python 3.13 | PASS | اجرای GitHub Actions؛ 536 passed، 3 skipped |
+| CI Python 3.13 | PASS | اجرای GitHub Actions؛ 546 passed، 3 skipped |
 | DB-01 | PARTIALLY_ACCEPTED | integrity ok، FK violations=0؛ تکمیل عملیاتی هنوز اثبات نشده |
-| DB-02 | IN_PROGRESS | reconciliation روی SQLite اصلی با 4,655 ابزار اجرا شد؛ رجیستری 4,655 ردیف، بدون ابهام و بدون لینک ساختگی شرکت؛ تکمیل issuer/company و راستی‌آزمایی هویت‌ها باز است |
+| DB-02 | IN_PROGRESS | reconciliation روی SQLite اصلی اجرا شد؛ migration 0033 و Database gateway در GitHub آزمون شدند؛ هویت‌ها provisional و issuer/company باز است؛ اعمال migration جدید روی گوشی در انتظار همگام‌سازی است |
 | DB-03 | IN_PROGRESS | دریافت خام و provenance نیازمند تکمیل و آزمون منبع واقعی |
 | DB-04 | IN_PROGRESS | 11,269 market_data_records در snapshot؛ 7,340 observation_time خالی در snapshot اولیه |
-| DB-05 | IN_PROGRESS | اجرای واقعی روی SQLite گوشی موفق: پایلوت 5 ابزار و 3,133 رکورد؛ rejected=0، errors=0؛ پوشش باقی‌مانده 4,650 ابزار و کیفیت/عمق تاریخچه باز است |
+| DB-05 | IN_PROGRESS | پایلوت گوشی 5 ابزار و 3,133 رکورد؛ migration 0032 checkpoint قابل‌ادامه و عدم رد شدن نمادهای دارای تاریخچه جزئی در GitHub آزمون شده؛ اجرای کامل و پوشش SQLite گوشی هنوز تأیید نشده |
 | Stage 8 AI/ML | IN_PROGRESS | بسته‌ها و آزمون کد موفق؛ SOURCE_ACCEPTANCE و INFRASTRUCTURE_ACCEPTANCE هنوز AWAITING |
 | Stage 2–7 و 9–12، 14–19 | طبق وابستگی‌های سند مادر | هیچ‌کدام صرفاً بر اساس وجود فایل Completed نمی‌شوند |
 | Stage 13 مدیریت ریسک | RESERVED_FOR_FINAL_PHASE | مطابق تصمیم مالک پروژه |
@@ -35,3 +35,8 @@ SQLite گوشی حفظ می‌شود؛ هر تغییر داده یا schema مح
 
 
 ورودی واحد اجرای محلی DB-02/DB-05: `scripts/db02_db05_operational_sync.py` (پیش‌فرض dry-run؛ تغییرات فقط با `--apply` و پس از backup).
+
+
+## تغییرات GitHub در 2026-12-16
+
+DB-05 به checkpoint پایدار برای دریافت تاریخچه هر ابزار ارتقا یافت (migration 0032). DB-02 جداول هویت را به migration مرکزی منتقل کرد (migration 0033) و سرویس را به Database gateway متصل کرد. آزمون‌های CI: 546 passed و 3 skipped در هر یک از Python 3.11، 3.12 و 3.13؛ build و smoke test داشبورد/API نیز PASS. این نتایج، آزمون کد و کانتینر هستند؛ نه آزمون داده زنده یا اجرای SQLite گوشی. SQLite محلی هنوز نیازمند sync و اجرای کنترل‌شده است.

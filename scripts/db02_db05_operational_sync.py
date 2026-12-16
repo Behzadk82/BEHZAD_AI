@@ -35,7 +35,7 @@ def utc_stamp() -> str:
 
 
 
-HISTORY_FETCH_PROFILE = "tsetmc_daily_full_v1"
+HISTORY_FETCH_PROFILE = "tsetmc_daily_top_0_v1"
 
 
 def select_history_candidates(db: Database, fetch_profile: str = HISTORY_FETCH_PROFILE) -> list[str]:
@@ -172,6 +172,7 @@ def main() -> int:
     parser.add_argument("--retry-attempts", type=int, default=3, help="Attempts per instrument for transient errors or empty responses.")
     parser.add_argument("--retry-backoff-seconds", type=float, default=2.0, help="Exponential retry base delay.")
     args = parser.parse_args()
+    fetch_profile = f"tsetmc_daily_top_{args.history_top}_v1"
 
     if args.max_symbols < 0 or args.delay_seconds < 0 or args.history_top < 0 or args.retry_attempts < 1 or args.retry_backoff_seconds < 0:
         parser.error("--max-symbols, --delay-seconds and --history-top cannot be negative.")
@@ -203,6 +204,7 @@ def main() -> int:
         "synthetic_data_used": False,
         "calendar_or_timezone_inferred": False,
         "unit_inference_performed": False,
+        "history_fetch_profile": fetch_profile,
         "backup_path": None,
         "migrations_applied": [],
         "identity_reconciliation": None,
@@ -233,7 +235,7 @@ def main() -> int:
             "Fetch and persist missing daily-history records",
             "Run SQLite integrity and foreign-key checks",
         ]
-        report["history"]["eligible"] = max(0, instrument_count - existing_history)
+        report["history"]["eligible"] = len(select_history_candidates(db, fetch_profile))
         report["history_coverage"] = collect_history_coverage(db, instrument_count)
     else:
         backup_path = db.backup(backup_dir)
@@ -280,7 +282,7 @@ def main() -> int:
         )
 
         with db.connect() as conn:
-            candidates = select_history_candidates(db)
+            candidates = select_history_candidates(db, fetch_profile)
         if args.max_symbols:
             candidates = candidates[:args.max_symbols]
         report["history"]["eligible"] = len(candidates)
@@ -291,19 +293,19 @@ def main() -> int:
             last_error = None
             completed = False
             for attempt in range(1, args.retry_attempts + 1):
-                start_history_checkpoint(db, instrument_id)
+                start_history_checkpoint(db, instrument_id, fetch_profile)
                 try:
                     payload = provider.daily_history(instrument_id, args.history_top)
-                    bars = payload if isinstance(payload, list) else [payload]
-                    bars = [item for item in bars if isinstance(item, dict)]
+                    bars = [] if payload is None else (payload if isinstance(payload, list) else [payload])
                     if not bars:
                         last_error = {"status": "empty_source_response"}
                         report["history"]["empty_responses"] += 1
-                        finish_history_checkpoint(db, instrument_id, status="empty",
+                        finish_history_checkpoint(db, instrument_id, fetch_profile=fetch_profile, status="empty",
                                                   error=json.dumps(last_error))
                     else:
                         source_dates = [
                             str(item.get("dEven", item.get("date", item.get("dateValue", "")))).strip()
+                            if isinstance(item, dict) else ""
                             for item in bars
                         ]
                         valid_dates = [v for v in source_dates if len(v) == 8 and v.isdigit()]
@@ -315,7 +317,8 @@ def main() -> int:
                             report["history"]["completed_instruments"] += 1
                             last_error = None
                             finish_history_checkpoint(
-                                db, instrument_id, status="completed", records_received=len(bars),
+                                db, instrument_id, fetch_profile=fetch_profile,
+                                status="completed", records_received=len(bars),
                                 records_inserted=int(result.get("inserted", 0)),
                                 records_duplicates=int(result.get("duplicates", 0)),
                                 records_rejected=int(result.get("rejected", 0)),
@@ -325,7 +328,8 @@ def main() -> int:
                                       "rejected": int(result.get("rejected", 0)),
                                       "invalid_date_rows": len(bars)-len(valid_dates)}
                         finish_history_checkpoint(
-                            db, instrument_id, status="partial", records_received=len(bars),
+                            db, instrument_id, fetch_profile=fetch_profile,
+                            status="partial", records_received=len(bars),
                             records_inserted=int(result.get("inserted", 0)),
                             records_duplicates=int(result.get("duplicates", 0)),
                             records_rejected=int(result.get("rejected", 0)),
@@ -336,7 +340,8 @@ def main() -> int:
                         time.sleep(args.retry_backoff_seconds * (2 ** (attempt - 1)))
                 except Exception as exc:
                     last_error = {"error_type": type(exc).__name__, "error": str(exc)}
-                    finish_history_checkpoint(db, instrument_id, status="failed",
+                    finish_history_checkpoint(db, instrument_id, fetch_profile=fetch_profile,
+                                              status="failed",
                                               error=json.dumps(last_error, ensure_ascii=False))
                     if attempt < args.retry_attempts:
                         report["history"]["retry_attempts"] += 1
@@ -374,7 +379,7 @@ def main() -> int:
             "instruments_with_history": history_instruments,
         }
         report["history_coverage"] = collect_history_coverage(db, instrument_count)
-        report["history_checkpoint_coverage"] = history_checkpoint_coverage(db)
+        report["history_checkpoint_coverage"] = history_checkpoint_coverage(db, fetch_profile)
         report["acceptance"] = (
             "PASS_CODE_AND_LOCAL_DB_CHECKS"
             if health.get("ok")

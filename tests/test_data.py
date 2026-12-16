@@ -95,6 +95,12 @@ class DataTests(unittest.TestCase):
         self.assertEqual(select_history_candidates(self.db), ["1001"])
         start_history_checkpoint(self.db, "1001")
         finish_history_checkpoint(
+            self.db, "1001", status="partial", records_received=1,
+            records_inserted=1, source_dates=["14050101"], error="incomplete"
+        )
+        self.assertEqual(select_history_candidates(self.db), ["1001"])
+        start_history_checkpoint(self.db, "1001")
+        finish_history_checkpoint(
             self.db, "1001", status="completed", records_received=1,
             records_inserted=1, source_dates=["14050101"]
         )
@@ -104,7 +110,7 @@ class DataTests(unittest.TestCase):
             "FROM market_history_ingestion_state WHERE instrument_id='1001'"
         )[0]
         self.assertEqual(state["status"], "completed")
-        self.assertEqual(state["attempt_count"], 1)
+        self.assertEqual(state["attempt_count"], 2)
         self.assertEqual(state["source_date_min"], "14050101")
         self.assertEqual(state["source_date_max"], "14050101")
 

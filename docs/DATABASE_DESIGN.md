@@ -42,3 +42,8 @@ Migration 0031 adds `last_price` separately from `close_price`: TSETMC `last`/`p
 اسکریپت `scripts/db02_db05_operational_sync.py` ابزارهای فاقد checkpoint کامل را انتخاب می‌کند؛ بنابراین ابزارهایی که قبلاً فقط تاریخچه جزئی داشته‌اند نیز وارد دریافت می‌شوند. اجرای نیمه‌تمام قابل ادامه است و درج مجدد payloadهای یکسان به‌صورت idempotent انجام می‌شود.
 
 checkpoint فقط وقتی `completed` می‌شود که پاسخ غیرخالی باشد، همه ردیف‌ها تاریخ خام ۸ رقمی معتبر داشته باشند و هیچ ردیفی رد نشده باشد. این وضعیت صرفاً تکمیل دریافت پاسخ منبع را نشان می‌دهد، نه کامل بودن تقویم معاملاتی، صحت واحدها، تعدیل قیمت یا نبود شکاف تاریخی. تاریخ خام حفظ می‌شود و تحلیل شکاف روزهای معاملاتی تا اتصال تقویم معتبر `AWAITING_VERIFIED_CALENDAR` است.
+
+
+## رجیستری هویت ابزار و ناشر — Migration 0033
+
+جداول `instrument_identity_registry`، `instrument_identity_aliases`، `company_identity_registry`، `instrument_company_links` و `identity_resolution_audit` اکنون تحت مالکیت migration مرکزی 0033 هستند. ساخت مستقیم جدول از داخل سرویس هویت حذف شده است؛ `InstrumentIdentityService` فقط از `Database` مرکزی اتصال می‌گیرد و در صورت اعمال‌نشدن migration، خطای صریح می‌دهد. دستور `CREATE TABLE IF NOT EXISTS` داده‌های رجیستری موجود را حفظ می‌کند.
