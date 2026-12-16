@@ -1,5 +1,6 @@
 from __future__ import annotations
 import json, tempfile, unittest
+from unittest.mock import patch
 from pathlib import Path
 from src.core.database import Database
 from src.data.service import DataService
@@ -204,6 +205,47 @@ class DataTests(unittest.TestCase):
             item.get("status") == "empty_source_response"
             for item in result["errors"]
         ))
+
+    def test_codal_search_persists_detail_and_attachment_extraction_metadata(self):
+        detail = {
+            "url": "https://www.codal.ir/Reports/LetterView.aspx?LetterId=100",
+            "source": "codal",
+            "raw_record": {
+                "url": "https://www.codal.ir/Reports/LetterView.aspx?LetterId=100",
+                "html": "<table><tr><th>شرح</th><th>۱۴۰۴</th></tr><tr><td>صورت وضعیت مالی</td><td>۱۰۰۰</td></tr></table>",
+                "source": "codal",
+                "fetch_metadata": {"http_status": 200, "encoding": "utf-8", "content_bytes": 100},
+            },
+            "fetch_metadata": {"http_status": 200, "encoding": "utf-8", "content_bytes": 100},
+            "financial_tables": {"tables": [], "table_count": 0, "source_format": "html",
+                                 "values_converted": False, "units_inferred": False,
+                                 "periods_inferred": False},
+            "financial_metadata": {"explicit_dates": {"dates": [], "date_count": 0},
+                                   "line_items": {"items": [], "item_count": 0}},
+            "links": [{"url": "https://www.codal.ir/Reports/Attachment/1.pdf", "kind": "link"}],
+            "attachment_count": 1,
+            "attachment_extractions": [{
+                "url": "https://www.codal.ir/Reports/Attachment/1.pdf",
+                "format": "pdf", "sha256": "a" * 64,
+                "extraction": {"status": "no_text_layer", "format": "pdf"},
+                "raw_content_retained": True,
+            }],
+            "attachment_errors": [],
+        }
+        with patch("src.data.service.fetch_codal_document_detail", return_value=detail):
+            result = self.svc.collect_codal_search({"Symbol": "نمادآزمایی"}, "financial_report")
+        self.assertEqual(result["financial_extractions"][0]["attachment_count"], 1)
+        self.assertEqual(result["financial_extractions"][0]["attachment_extractions"], 1)
+        stored = self.db.execute(
+            "SELECT raw_json FROM company_documents WHERE source_id=?",
+            (FakeCodal.SOURCE_ID,),
+        )
+        self.assertEqual(len(stored), 1)
+        raw = json.loads(stored[0]["raw_json"])
+        self.assertTrue(raw["_behzad_ai"]["document_detail"]["raw_html_preserved"])
+        self.assertEqual(
+            len(raw["_behzad_ai"]["document_detail"]["attachment_extractions"]), 1
+        )
 
     def test_unknown_active_state_is_not_falsely_marked_inactive(self):
         self.svc.collect_market_watch()
