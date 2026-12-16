@@ -73,7 +73,7 @@ def safe_for_git(rel: str) -> bool:
     """Never place plaintext databases or backup trees in Git."""
     p = Path(rel)
     if rel.startswith("PROJECT_CONTROL/TRANSFER/SNAPSHOTS/"):
-        return p.name == "manifest.json" or (p.name.startswith("BEHZAD_AI_FULL.age.part") and p.is_file() if p.exists() else p.name.startswith("BEHZAD_AI_FULL.age.part"))
+        return p.name == "manifest.json" or p.name.startswith("BEHZAD_AI_FULL.age.part")
     if not safe_path(rel):
         return False
     if p.suffix.lower() in {".sqlite", ".sqlite3", ".db", ".sqlite-wal", ".sqlite-shm", ".sqlite3-wal", ".sqlite3-shm", ".db-wal", ".db-shm"}:
@@ -111,6 +111,8 @@ def ensure_identity():
         if not shutil.which("age") or not shutil.which("age-keygen"):
             raise RuntimeError("age/age-keygen missing. Install the Termux package 'age'.")
     if not IDENTITY.exists():
+        if RECIPIENT_FILE.exists():
+            raise RuntimeError("This repository already has an encryption recipient. Import the original private age identity to this device; a new key would make existing snapshots unreadable.")
         generated = run(["age-keygen"], cwd=STATE, capture=True).stdout
         public = next((line.split(":", 1)[1].strip() for line in generated.splitlines()
                        if line.startswith("# public key:")), None)
@@ -239,8 +241,8 @@ def push_all():
 
 def sync_once():
     ensure_repo()
-    recipient = ensure_identity()
     pull_source()
+    recipient = ensure_identity()
     changed = commit_local_source()
     manifest = build_encrypted_snapshot(recipient)
     git("add", "PROJECT_CONTROL/TRANSFER/SNAPSHOTS")
@@ -319,7 +321,6 @@ def restore_to_staging():
 
 def install():
     ensure_repo()
-    ensure_identity()
     sync_once()
     BOOT.parent.mkdir(parents=True, exist_ok=True)
     BOOT.write_text(
