@@ -188,6 +188,9 @@ class DataTests(unittest.TestCase):
         shareholder = by_type["shareholders"]
         self.assertEqual(shareholder["raw"]["shareholder"], "مالک نمونه")
         self.assertEqual(shareholder["normalized"]["quality_status"], "raw_only")
+        second = self.svc.collect_symbol_history("1001")
+        self.assertEqual(second["participant_persistence"]["client_type"]["duplicates"], 1)
+        self.assertEqual(second["participant_persistence"]["shareholders"]["duplicates"], 1)
 
     def test_empty_participant_feeds_are_not_reported_as_success(self):
         self.svc.collect_market_watch()
