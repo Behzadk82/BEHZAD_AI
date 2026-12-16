@@ -139,7 +139,9 @@ class InstrumentIdentityReconciliationTests(unittest.TestCase):
             "INS-B",
         )
         ambiguous_isin = self.identity.resolve_instrument("tsetmc_isin", "IR-SHARED")
-        self.assertEqual(ambiguous_isin["status"], "unresolved")
+        self.assertEqual(ambiguous_isin["status"], "ambiguous")
+        self.assertIsNone(ambiguous_isin["instrument_id"])
+        self.assertEqual(ambiguous_isin["candidates"], ["INS-A", "INS-C"])
         self.assertIsNone(self.identity.get_instrument("INS-OTHER"))
         self.assertTrue(Path(result["backup_path"]).is_file())
 
