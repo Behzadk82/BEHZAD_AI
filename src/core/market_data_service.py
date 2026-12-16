@@ -2,6 +2,8 @@
 import sqlite3,json,hashlib
 from datetime import datetime,timezone
 
+from src.core.database import Database
+
 def _now():
     return datetime.now(timezone.utc).isoformat()
 
@@ -13,15 +15,17 @@ def _digest(x):
     return hashlib.sha256(x.encode("utf-8")).hexdigest()
 
 class MarketDataService:
+    """Market-data persistence through the project's central database gateway."""
+
     def __init__(self,database_path):
-        self.database_path=str(database_path)
+        self.database = (
+            database_path if isinstance(database_path, Database)
+            else Database(database_path, busy_timeout_ms=30000)
+        )
+        self.database_path = str(self.database.path)
 
     def _db(self):
-        c=sqlite3.connect(self.database_path)
-        c.row_factory=sqlite3.Row
-        c.execute("PRAGMA foreign_keys=ON")
-        c.execute("PRAGMA busy_timeout=30000")
-        return c
+        return self.database.connect()
 
     def register_source(self,source_id,source_name,source_type,
                         metadata=None,enabled=True):
