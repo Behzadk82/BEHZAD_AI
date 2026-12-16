@@ -41,10 +41,24 @@ def _has_value(row, *keys):
 
 
 def _valid_status(row):
-    return _has_value(row, "status", "statusTitle", "instrumentState", "state") and str(
-        next(row[k] for k in ("status", "statusTitle", "instrumentState", "state")
-             if row.get(k) not in (None, ""))
-    ).strip().lower() not in {"unknown", "none", "null", "n/a"}
+    for key in ("status", "statusTitle", "instrumentState", "state"):
+        value = row.get(key)
+        if value not in (None, "") and str(value).strip().lower() not in {
+            "unknown", "none", "null", "n/a"
+        }:
+            return True
+    return False
+
+
+def _instrument_type_value(row, type_dictionary):
+    for key in ("instrumentType", "type"):
+        value = row.get(key)
+        if value not in (None, ""):
+            return str(value).strip()
+    yval = row.get("yVal")
+    if yval not in (None, ""):
+        return type_dictionary.get(str(yval).strip())
+    return None
 
 
 def _validate_source_identity(payload, instrument_id, endpoint):
@@ -71,11 +85,30 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
             (SOURCE_ID, limit),
         ).fetchall()
 
+    type_dictionary = {}
+    source_warnings = []
+    try:
+        static_rows = provider.static_data()
+        if isinstance(static_rows, dict):
+            static_rows = static_rows.get("staticData", [])
+        if isinstance(static_rows, list):
+            for item in static_rows:
+                if not isinstance(item, dict):
+                    continue
+                kind = str(item.get("type", "")).strip().lower()
+                code = item.get("code")
+                label = item.get("name") or item.get("title")
+                if kind in {"papertype", "yval", "assettype"} and code not in (None, "") and label:
+                    type_dictionary[str(code).strip()] = str(label).strip()
+    except Exception as exc:
+        source_warnings.append({"endpoint": "StaticData/GetStaticData", "error": str(exc)[:300]})
+
     counts = {
         "targeted": len(targets), "fetched": 0, "identity_fetched": 0,
         "info_fetched": 0, "persisted": 0, "not_found": 0,
         "invalid_payload": 0, "errors": 0, "isin_filled": 0,
-        "instrument_type_filled": 0, "status_filled": 0,
+        "instrument_type_filled": 0, "type_dictionary_entries": len(type_dictionary),
+        "type_code_unmapped": 0, "status_filled": 0,
     }
     failures = []
     for index, target in enumerate(targets):
@@ -119,6 +152,12 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
             merged["_behzad_ai_identity"] = identity
             merged["_behzad_ai_instrument_info"] = info
             merged["insCode"] = instrument_id
+            if not _has_value(merged, "instrumentType", "type"):
+                mapped_type = _instrument_type_value(merged, type_dictionary)
+                if mapped_type:
+                    merged["instrumentType"] = mapped_type
+                elif merged.get("yVal") not in (None, ""):
+                    counts["type_code_unmapped"] += 1
 
             for column, aliases in (
                 ("symbol", ("lVal18AFC", "lva", "lVa", "LVA", "symbol", "ticker")),
@@ -157,7 +196,8 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
                 target["isin"] in (None, "") and _has_value(merged, "cIsin", "isin", "ISIN")
             )
             counts["instrument_type_filled"] += int(
-                target["instrument_type"] in (None, "") and _has_value(merged, "instrumentType", "type")
+                target["instrument_type"] in (None, "")
+                and _instrument_type_value(merged, type_dictionary) is not None
             )
             counts["status_filled"] += int(
                 target["status"] in (None, "", "unknown") and _valid_status(merged)
@@ -175,6 +215,7 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
         "source_id": SOURCE_ID,
         "mode": "apply" if apply else "dry_run",
         "counts": counts,
+        "source_warnings": source_warnings,
         "failures": failures,
         "synthetic_data_used": False,
         "unresolved_fields_remain_null": True,

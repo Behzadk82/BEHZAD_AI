@@ -29,6 +29,19 @@ class FakeIdentityProvider:
             "subSector": {"cSoSecVal": 101, "lSoSecVal": "زیر‌بخش آزمایشی"},
         }
 
+    def static_data(self):
+        return [{"type": "PaperType", "code": 311, "name": "نوع ابزار از مرجع TSETMC"}]
+
+
+class YValOnlyProvider(FakeIdentityProvider):
+    def instrument_info(self, instrument_id):
+        return {
+            "insCode": instrument_id,
+            "lVal18AFC": "نمادآزمایی",
+            "lVal30": "شرکت آزمایشی",
+            "yVal": "311",
+        }
+
 
 class UnknownStatusProvider(FakeIdentityProvider):
     def instrument_info(self, instrument_id):
@@ -89,6 +102,30 @@ class DB02IdentityEnrichmentTests(unittest.TestCase):
             limit=10, delay_seconds=0, apply=False,
         )
         self.assertEqual(result["counts"]["status_filled"], 0)
+
+    def test_yval_is_normalized_only_through_source_reference_dictionary(self):
+        result = run(
+            self.db, self.service, YValOnlyProvider(),
+            limit=10, delay_seconds=0, apply=True,
+        )
+        row = self.db.execute(
+            "SELECT instrument_type FROM instruments WHERE instrument_id='INS-1'"
+        )[0]
+        self.assertEqual(row["instrument_type"], "نوع ابزار از مرجع TSETMC")
+        self.assertEqual(result["counts"]["instrument_type_filled"], 1)
+        self.assertEqual(result["counts"]["type_dictionary_entries"], 1)
+
+    def test_unknown_yval_is_not_guessed(self):
+        class UnmappedProvider(YValOnlyProvider):
+            def static_data(self):
+                return [{"type": "PaperType", "code": 999, "name": "نوع دیگر"}]
+
+        result = run(
+            self.db, self.service, UnmappedProvider(),
+            limit=10, delay_seconds=0, apply=False,
+        )
+        self.assertEqual(result["counts"]["instrument_type_filled"], 0)
+        self.assertEqual(result["counts"]["type_code_unmapped"], 1)
 
 
 if __name__ == "__main__":

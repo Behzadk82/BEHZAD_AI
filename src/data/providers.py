@@ -63,6 +63,10 @@ class TsetmcProvider:
         """Fetch source-backed identity, sector and sub-sector metadata."""
         data = self._get(f"Instrument/GetInstrumentIdentity/{quote(str(ins_code), safe='')}")
         return data.get("instrumentIdentity", data) if isinstance(data, dict) else data
+    def static_data(self):
+        """Fetch TSETMC static reference dictionaries (including paper types when exposed)."""
+        data = self._get("StaticData/GetStaticData")
+        return data.get("staticData", data) if isinstance(data, dict) else data
     def quote(self, ins_code: str):
         data = self._get(f"ClosingPrice/GetClosingPriceInfo/{quote(str(ins_code), safe='')}")
         return data.get("closingPriceInfo", data) if isinstance(data, dict) else data
