@@ -74,6 +74,11 @@ class InstrumentIdentityTests(unittest.TestCase):
             identity_status="verified", evidence={"source": "official"},
         )
         self.service.register_instrument("INS-VERIFIED")
+        self.service.register_instrument(
+            "INS-VERIFIED", canonical_symbol="WRONG",
+            canonical_name="Unverified overwrite", identity_status="provisional",
+            evidence={"source": "unofficial"},
+        )
         saved = self.service.get_instrument("INS-VERIFIED")
         self.assertEqual(saved["identity_status"], "verified")
         self.assertEqual(saved["canonical_symbol"], "ABC")
