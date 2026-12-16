@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import tempfile
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -112,31 +113,56 @@ def ensure_identity():
             run([pkg, "install", "-y", "age", "git", "python"])
         if not shutil.which("age") or not shutil.which("age-keygen"):
             raise RuntimeError("age/age-keygen missing. Install the Termux package 'age'.")
-    if not IDENTITY.exists():
+
+    def public_from_identity(path):
+        result = run(["age-keygen", "-y", path], cwd=STATE, capture=True)
+        public = result.stdout.strip().splitlines()[-1] if result.stdout.strip() else ""
+        if not public.startswith("age1"):
+            raise RuntimeError("age-keygen could not derive a valid public recipient from the existing private identity.")
+        return public
+
+    if IDENTITY.exists():
+        # A previous interrupted attempt may already have created the key.
+        # Reuse it; never overwrite or silently rotate a private identity.
+        public = public_from_identity(IDENTITY)
         if RECIPIENT_FILE.exists():
-            raise RuntimeError("This repository already has an encryption recipient. Import the original private age identity to this device; a new key would make existing snapshots unreadable.")
-        # age-keygen writes the identity to the requested file; its public-key
-        # comment is embedded in that file (not reliably emitted on stdout).
-        run(["age-keygen", "-o", IDENTITY], cwd=STATE, capture=True)
-        if not IDENTITY.is_file() or IDENTITY.stat().st_size == 0:
-            raise RuntimeError("age-keygen did not create a private identity file.")
+            configured = RECIPIENT_FILE.read_text(encoding="utf-8").strip()
+            if configured != public:
+                raise RuntimeError("Local private identity does not match the repository recipient. Preserve both keys; do not generate a replacement.")
+        else:
+            RECIPIENT_FILE.parent.mkdir(parents=True, exist_ok=True)
+            RECIPIENT_FILE.write_text(public + "\\n", encoding="utf-8")
+            git("add", ".sync/age-recipient.txt")
+            git("commit", "-m", "Configure device public key for encrypted project snapshots")
+            git("push", REMOTE, "HEAD:main")
         os.chmod(IDENTITY, 0o600)
-        generated = IDENTITY.read_text(encoding="utf-8")
-        public = next((line.split(":", 1)[1].strip() for line in generated.splitlines()
-                       if line.startswith("# public key:")), None)
-        if not public or not public.startswith("age1"):
-            IDENTITY.unlink(missing_ok=True)
-            raise RuntimeError("Could not extract a valid public recipient from the generated age identity.")
+        return public
+
+    if RECIPIENT_FILE.exists():
+        raise RuntimeError("Repository recipient exists but this device has no private identity. Restore the original private identity; creating a new one would make prior snapshots unreadable.")
+
+    # Generate to a unique temporary path. age-keygen refuses to overwrite an
+    # existing output file, which can happen after an interrupted first run.
+    fd, temp_name = tempfile.mkstemp(prefix="age-identity-", suffix=".tmp", dir=STATE)
+    os.close(fd)
+    os.unlink(temp_name)
+    temp_identity = Path(temp_name)
+    try:
+        run(["age-keygen", "-o", temp_identity], cwd=STATE, capture=False)
+        if not temp_identity.is_file() or temp_identity.stat().st_size == 0:
+            raise RuntimeError("age-keygen exited without creating a private identity file.")
+        public = public_from_identity(temp_identity)
+        os.chmod(temp_identity, 0o600)
+        os.replace(temp_identity, IDENTITY)
         RECIPIENT_FILE.parent.mkdir(parents=True, exist_ok=True)
-        RECIPIENT_FILE.write_text(public + "\n", encoding="utf-8")
+        RECIPIENT_FILE.write_text(public + "\\n", encoding="utf-8")
         git("add", ".sync/age-recipient.txt")
         git("commit", "-m", "Configure device public key for encrypted project snapshots")
         git("push", REMOTE, "HEAD:main")
-    else:
-        os.chmod(IDENTITY, 0o600)
-        if not RECIPIENT_FILE.exists():
-            raise RuntimeError("Local encryption identity exists but repository recipient file is missing.")
-    return RECIPIENT_FILE.read_text(encoding="utf-8").strip()
+        return public
+    finally:
+        if temp_identity.exists():
+            temp_identity.unlink()
 
 
 def ensure_repo():
