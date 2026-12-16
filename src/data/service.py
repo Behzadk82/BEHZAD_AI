@@ -828,18 +828,19 @@ class DataService:
         with closing(self.db.connect()) as c, c:
             instruments = c.execute(
                 """
-                SELECT instrument_id, symbol, status, active, fetched_at
+                SELECT instrument_id, symbol, status, active, fetched_at, source_id
                 FROM instruments
                 """
             ).fetchall()
 
             for row in instruments:
                 instrument_id = row["instrument_id"]
+                source_id = row["source_id"]
 
                 if not row["symbol"]:
                     issues.append((
                         "instrument", instrument_id, "missing_symbol",
-                        "error", {}
+                        "error", {}, source_id
                     ))
 
                 try:
@@ -854,21 +855,15 @@ class DataService:
                     issues.append((
                         "instrument", instrument_id, "stale_instrument",
                         "warning",
-                        {"age_seconds": int(age.total_seconds())}
+                        {"age_seconds": int(age.total_seconds())}, source_id
                     ))
 
                 if row["active"] is None:
                     issues.append((
                         "instrument", instrument_id,
                         "activity_status_unknown", "warning",
-                        {"status": row["status"]}
+                        {"status": row["status"]}, source_id
                     ))
-
-            tracked_codes = (
-                "stale_instrument",
-                "activity_status_unknown",
-                "missing_symbol",
-            )
 
             active_rows = c.execute(
                 """
@@ -890,7 +885,7 @@ class DataService:
 
             current_keys = set()
 
-            for entity, key, code, severity, details in issues:
+            for entity, key, code, severity, details, source_id in issues:
                 key = str(key)
                 identity = (entity, key, code)
                 current_keys.add(identity)
@@ -902,22 +897,22 @@ class DataService:
                     c.execute(
                         """
                         UPDATE data_quality_issues
-                        SET severity=?, details_json=?, detected_at=?
+                        SET source_id=?, severity=?, details_json=?, detected_at=?
                         WHERE issue_id=? AND resolved_at IS NULL
                         """,
-                        (severity, details_json, detected_at, existing_id)
+                        (source_id, severity, details_json, detected_at, existing_id)
                     )
                 else:
                     c.execute(
                         """
                         INSERT INTO data_quality_issues(
-                            issue_id, entity_type, entity_key, issue_code,
+                            issue_id, source_id, entity_type, entity_key, issue_code,
                             severity, details_json, detected_at
                         )
-                        VALUES(?,?,?,?,?,?,?)
+                        VALUES(?,?,?,?,?,?,?,?)
                         """,
                         (
-                            str(uuid.uuid4()), entity, key, code,
+                            str(uuid.uuid4()), source_id, entity, key, code,
                             severity, details_json, detected_at
                         )
                     )
