@@ -69,7 +69,6 @@ class InstrumentIdentityReconciliationTests(unittest.TestCase):
     def test_existing_alias_for_newly_ambiguous_symbol_is_reported_not_deleted(self):
         self.identity.add_instrument_alias(
             "INS-A", "tsetmc_symbol", "AAA",
-            source_id="tsetmc_cdn_unofficial",
             evidence={"source": "prior-verified-mapping"},
         )
         result = self.identity.reconcile_from_instruments()
