@@ -12,7 +12,7 @@
 | DB-02 | IN_PROGRESS | reconciliation فقط TSETMC، backup-gated و محافظ هویت verified؛ اجرای apply روی SQLite اصلی AWAITING_DEVICE؛ اختلاف snapshot 4,655 در برابر 4,372 |
 | DB-03 | IN_PROGRESS | دریافت خام و provenance نیازمند تکمیل و آزمون منبع واقعی |
 | DB-04 | IN_PROGRESS | 11,269 market_data_records در snapshot؛ 7,340 observation_time خالی در snapshot اولیه |
-| DB-05 | IN_PROGRESS | migrationهای 0030/0031، ذخیره ساخت‌یافته تاریخچه، تفکیک last_price و API بازیابی؛ اجرای واقعی روی SQLite گوشی و پوشش تاریخی AWAITING_DEVICE |
+| DB-05 | IN_PROGRESS | migrationهای 0030/0031 و API بازیابی در CI PASS؛ اسکریپت یکپارچه اجرای محلی اضافه؛ اجرای واقعی روی SQLite گوشی و پوشش تاریخی AWAITING_DEVICE |
 | Stage 8 AI/ML | IN_PROGRESS | بسته‌ها و آزمون کد موفق؛ SOURCE_ACCEPTANCE و INFRASTRUCTURE_ACCEPTANCE هنوز AWAITING |
 | Stage 2–7 و 9–12، 14–19 | طبق وابستگی‌های سند مادر | هیچ‌کدام صرفاً بر اساس وجود فایل Completed نمی‌شوند |
 | Stage 13 مدیریت ریسک | RESERVED_FOR_FINAL_PHASE | مطابق تصمیم مالک پروژه |
@@ -26,3 +26,6 @@
 - FAILED: آزمون یا معیار پذیرش با شواهد شکست خورده است.
 
 SQLite گوشی حفظ می‌شود؛ هر تغییر داده یا schema محلی نیازمند backup و migration کنترل‌شده است.
+
+
+ورودی واحد اجرای محلی DB-02/DB-05: `scripts/db02_db05_operational_sync.py` (پیش‌فرض dry-run؛ تغییرات فقط با `--apply` و پس از backup).
