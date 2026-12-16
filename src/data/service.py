@@ -386,8 +386,14 @@ class DataService:
         code = str(pick(row,"insCode","inscode","instrumentId","instrumentID","instrument_id","insID","insId","id", default="")).strip()
         symbol = str(pick(row,"lva","lVa","LVA","lVal18AFC","symbol","ticker","Symbol","shortName","shortname","instrumentName", default="")).strip()
         name_value = pick(row,"lvc","lVc","LVC","lVal30","name","companyName","longName")
-        name = str(name_value).strip() if name_value is not None and str(name_value).strip() else symbol
+        name = str(name_value).strip() if name_value is not None and str(name_value).strip() else None
         if not code or not symbol: return False, "missing_identity"
+        if not name:
+            with closing(self.db.connect()) as lookup_conn:
+                existing_name = lookup_conn.execute(
+                    "SELECT name FROM instruments WHERE instrument_id=?", (code,)
+                ).fetchone()
+            name = (existing_name["name"] if existing_name and existing_name["name"] else symbol)
         isin_value = pick(row,"cIsin","isin","ISIN")
         market_value = pick(row,"flowTitle","market","marketName")
         instrument_type_value = pick(row,"instrumentType","type")
