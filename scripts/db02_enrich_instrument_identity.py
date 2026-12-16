@@ -223,7 +223,8 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
         "invalid_payload": 0, "errors": 0, "isin_filled": 0,
         "instrument_type_filled": 0, "type_dictionary_entries": len(type_dictionary),
         "type_code_unmapped": 0, "status_filled": 0, "state_fetched": 0,
-        "isin_corrected": 0, "registry_instruments": 0,
+        "isin_corrected": 0, "isin_cleared_misclassified": 0,
+        "registry_instruments": 0,
         "company_rows_registered": 0, "company_links_registered": 0,
         "company_link_conflicts": 0,
     }
@@ -352,6 +353,7 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
                 failures.append({"instrument_id": instrument_id, "error": "symbol_missing_in_source_and_database"})
                 continue
 
+            source_instrument_isin = merged.get("instrumentID") or merged.get("isin") or merged.get("ISIN")
             if apply:
                 ok, detail = service._upsert_instrument(merged, SOURCE_ID)
                 if not ok:
@@ -359,6 +361,21 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
                     failures.append({"instrument_id": instrument_id, "error": str(detail)})
                     continue
                 counts["persisted"] += 1
+                source_company_isin = str(merged.get("cIsin") or "").strip().upper()
+                if (
+                    not source_instrument_isin and source_company_isin
+                    and target["isin"] not in (None, "")
+                    and str(target["isin"]).strip().upper() == source_company_isin
+                ):
+                    # Correct a known legacy field conflation. The cIsin value
+                    # remains intact in raw_json and company identity evidence.
+                    with database.connect() as conn, conn:
+                        cursor = conn.execute(
+                            """UPDATE instruments SET isin=NULL
+                               WHERE instrument_id=? AND upper(trim(isin))=?""",
+                            (instrument_id, source_company_isin),
+                        )
+                    counts["isin_cleared_misclassified"] += int(cursor.rowcount == 1)
                 if identity_service is not None:
                     try:
                         flow = str(merged.get("flow", "")).strip()
@@ -450,7 +467,6 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
                             "identity_registry_error": str(identity_exc)[:400],
                         })
 
-            source_instrument_isin = merged.get("instrumentID") or merged.get("isin") or merged.get("ISIN")
             counts["isin_filled"] += int(
                 target["isin"] in (None, "") and source_instrument_isin not in (None, "")
             )
