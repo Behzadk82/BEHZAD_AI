@@ -55,14 +55,35 @@ class Database:
                         )
                     continue
                 try:
-                    conn.executescript(sql)
-                    conn.execute(
+                    # executescript() commits any pending transaction before running.
+                    # Put the migration and its ledger row in the same explicit
+                    # transaction so a failed DDL statement cannot leave a
+                    # partially-applied schema without a migration record.
+                    ledger_sql = (
                         "INSERT INTO schema_migrations(version, checksum, applied_at) "
-                        "VALUES (?, ?, ?)",
-                        (migration.name, checksum, datetime.now(timezone.utc).isoformat()),
+                        "VALUES (?, ?, ?)"
+                    )
+                    applied_at = datetime.now(timezone.utc).isoformat()
+                    escaped_version = migration.name.replace("'", "''")
+                    escaped_checksum = checksum.replace("'", "''")
+                    escaped_applied_at = applied_at.replace("'", "''")
+                    conn.executescript(
+                        "BEGIN IMMEDIATE;\\n"
+                        + sql
+                        + "\\n"
+                        + "INSERT INTO schema_migrations(version, checksum, applied_at) "
+                        + "VALUES ('"
+                        + escaped_version
+                        + "', '"
+                        + escaped_checksum
+                        + "', '"
+                        + escaped_applied_at
+                        + "');\\nCOMMIT;"
                     )
                     applied_now.append(migration.name)
                 except sqlite3.Error as exc:
+                    if conn.in_transaction:
+                        conn.rollback()
                     raise DatabaseError(f"Migration failed: {migration.name}: {exc}") from exc
         return applied_now
 
