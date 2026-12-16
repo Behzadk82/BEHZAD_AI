@@ -399,7 +399,18 @@ class InstrumentIdentityService:
 
             planned_aliases = []
             ambiguous_symbols = []
+            ambiguous_existing_symbol_aliases = []
             alias_conflicts = []
+            for symbol, owners in symbol_owners.items():
+                if len(owners) > 1:
+                    existing_owner = existing_aliases.get(("tsetmc_symbol", symbol))
+                    if existing_owner:
+                        ambiguous_existing_symbol_aliases.append({
+                            "symbol": symbol,
+                            "existing_instrument_id": existing_owner,
+                            "candidate_instrument_ids": sorted(owners),
+                            "resolution": "manual_review_required",
+                        })
             for row in rows:
                 instrument_id = str(row["instrument_id"])
                 if row["source_id"] not in tsetmc_ids:
@@ -506,6 +517,7 @@ class InstrumentIdentityService:
                 item["symbol"] for item in ambiguous_symbols
             }),
             "ambiguous_symbols": ambiguous_symbols,
+            "ambiguous_existing_symbol_aliases": ambiguous_existing_symbol_aliases,
             "alias_conflicts": alias_conflicts,
             "company_links_created": 0,
             "instrument_type_inferred": False,
