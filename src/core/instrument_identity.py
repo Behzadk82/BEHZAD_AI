@@ -2,8 +2,9 @@ from __future__ import annotations
 
 import hashlib
 import json
-import sqlite3
 from datetime import datetime, timezone
+
+from src.core.database import Database
 
 
 class IdentityError(ValueError):
@@ -32,89 +33,34 @@ class InstrumentIdentityService:
     """
 
     def __init__(self, database_path):
-        self.database_path = str(database_path)
+        self.database = Database(database_path)
+        self.database_path = str(self.database.path)
         self._initialize()
 
     def _connect(self):
-        conn = sqlite3.connect(self.database_path)
-        conn.row_factory = sqlite3.Row
-        conn.execute("PRAGMA foreign_keys=ON")
-        return conn
+        """Use the central SQLite gateway; schema ownership belongs to migrations."""
+        return self.database.connect()
 
     def _initialize(self):
+        required = {
+            "instrument_identity_registry",
+            "instrument_identity_aliases",
+            "company_identity_registry",
+            "instrument_company_links",
+            "identity_resolution_audit",
+        }
         with self._connect() as conn:
-            conn.executescript("""
-            CREATE TABLE IF NOT EXISTS instrument_identity_registry (
-                instrument_id TEXT PRIMARY KEY,
-                instrument_type TEXT,
-                canonical_symbol TEXT,
-                canonical_name TEXT,
-                exchange_code TEXT,
-                country_code TEXT,
-                currency_code TEXT,
-                identity_status TEXT NOT NULL
-                    CHECK(identity_status IN ('verified','provisional','inactive')),
-                evidence_json TEXT NOT NULL,
-                created_at TEXT NOT NULL,
-                updated_at TEXT NOT NULL
-            );
-
-            CREATE TABLE IF NOT EXISTS instrument_identity_aliases (
-                alias_id INTEGER PRIMARY KEY AUTOINCREMENT,
-                instrument_id TEXT NOT NULL,
-                namespace TEXT NOT NULL,
-                alias_value TEXT NOT NULL,
-                evidence_json TEXT NOT NULL,
-                created_at TEXT NOT NULL,
-                UNIQUE(namespace, alias_value),
-                FOREIGN KEY(instrument_id)
-                    REFERENCES instrument_identity_registry(instrument_id)
-            );
-
-            CREATE INDEX IF NOT EXISTS idx_identity_alias_lookup
-            ON instrument_identity_aliases(namespace, alias_value);
-
-            CREATE TABLE IF NOT EXISTS company_identity_registry (
-                company_id TEXT PRIMARY KEY,
-                canonical_name TEXT,
-                national_id TEXT,
-                registration_id TEXT,
-                country_code TEXT,
-                identity_status TEXT NOT NULL
-                    CHECK(identity_status IN ('verified','provisional','inactive')),
-                evidence_json TEXT NOT NULL,
-                created_at TEXT NOT NULL,
-                updated_at TEXT NOT NULL
-            );
-
-            CREATE TABLE IF NOT EXISTS instrument_company_links (
-                link_id INTEGER PRIMARY KEY AUTOINCREMENT,
-                instrument_id TEXT NOT NULL,
-                company_id TEXT NOT NULL,
-                relationship_type TEXT NOT NULL,
-                valid_from TEXT,
-                valid_to TEXT,
-                evidence_json TEXT NOT NULL,
-                created_at TEXT NOT NULL,
-                UNIQUE(instrument_id, company_id, relationship_type, valid_from),
-                FOREIGN KEY(instrument_id)
-                    REFERENCES instrument_identity_registry(instrument_id),
-                FOREIGN KEY(company_id)
-                    REFERENCES company_identity_registry(company_id)
-            );
-
-            CREATE TABLE IF NOT EXISTS identity_resolution_audit (
-                audit_id INTEGER PRIMARY KEY AUTOINCREMENT,
-                entity_type TEXT NOT NULL,
-                supplied_namespace TEXT,
-                supplied_value TEXT,
-                resolution_status TEXT NOT NULL,
-                resolved_id TEXT,
-                candidates_json TEXT NOT NULL,
-                details_json TEXT NOT NULL,
-                created_at TEXT NOT NULL
-            );
-            """)
+            existing = {
+                row["name"] for row in conn.execute(
+                    "SELECT name FROM sqlite_master WHERE type='table'"
+                )
+            }
+        missing = sorted(required - existing)
+        if missing:
+            raise IdentityError(
+                "Identity schema is not installed; apply database migrations first. "
+                f"Missing tables: {', '.join(missing)}"
+            )
 
     def register_instrument(
         self,
@@ -381,8 +327,7 @@ class InstrumentIdentityService:
 
         backup_path = None
         if apply:
-            from src.core.database import Database
-            backup_path = str(Database(self.database_path).backup(backup_dir))
+            backup_path = str(self.database.backup(backup_dir))
 
         with self._connect() as conn:
             tables = {

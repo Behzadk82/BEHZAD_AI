@@ -2,18 +2,24 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from src.core.database import Database
 from src.core.instrument_identity import (
     IdentityError,
     InstrumentIdentityService,
 )
 
 
+ROOT = Path(__file__).resolve().parents[1]
+MIGRATIONS = ROOT / "database" / "schema"
+
+
 class InstrumentIdentityTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        self.service = InstrumentIdentityService(
-            Path(self.tmp.name) / "identity.sqlite3"
-        )
+        self.database_path = Path(self.tmp.name) / "identity.sqlite3"
+        self.database = Database(self.database_path)
+        self.database.initialize(MIGRATIONS)
+        self.service = InstrumentIdentityService(self.database_path)
 
     def tearDown(self):
         self.tmp.cleanup()
