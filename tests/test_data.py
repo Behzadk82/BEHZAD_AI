@@ -44,7 +44,7 @@ class DataTests(unittest.TestCase):
     def tearDown(self): self.tmp.cleanup()
     def test_migration_adds_tables_to_same_database(self):
         names={r["name"] for r in self.db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-        self.assertTrue({"data_sources","instruments","market_observations","company_documents","ingestion_runs","data_quality_issues"}.issubset(names))
+        self.assertTrue({"data_sources","instruments","market_observations","company_documents","ingestion_runs","data_quality_issues","market_history_records"}.issubset(names))
         self.assertEqual(self.db.health_check()["migration_count"], len(list((Path(__file__).resolve().parents[1]/"database"/"schema").glob("*.sql"))))
     def test_market_watch_persists_instrument(self):
         result=self.svc.collect_market_watch(); self.assertEqual(result["saved"],1)
@@ -55,6 +55,18 @@ class DataTests(unittest.TestCase):
         self.svc.collect_market_watch()
         first=self.svc.collect_symbol_history("1001"); second=self.svc.collect_symbol_history("1001")
         self.assertGreater(first["saved"],0); self.assertGreater(second["duplicates"],0)
+        self.assertEqual(first["daily_history"]["inserted"], 1)
+        self.assertEqual(second["daily_history"]["duplicates"], 1)
+        bars = self.db.execute(
+            "SELECT source_date_raw, source_calendar, observation_time, close_price, "
+            "quality_status FROM market_history_records WHERE instrument_id='1001'"
+        )
+        self.assertEqual(len(bars), 1)
+        self.assertEqual(bars[0]["source_date_raw"], "14050101")
+        self.assertIsNone(bars[0]["source_calendar"])
+        self.assertIsNone(bars[0]["observation_time"])
+        self.assertEqual(bars[0]["close_price"], 1200)
+        self.assertEqual(bars[0]["quality_status"], "incomplete")
     def test_unknown_active_state_is_not_falsely_marked_inactive(self):
         self.svc.collect_market_watch()
         row=self.db.execute("SELECT active FROM instruments WHERE instrument_id='1001'")[0]

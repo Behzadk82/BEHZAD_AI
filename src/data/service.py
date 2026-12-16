@@ -413,6 +413,203 @@ class DataService:
             )
             return cursor.rowcount == 1
 
+
+    def _persist_daily_history_records(self, instrument_id: str, rows: list):
+        """Persist source-native daily bars without guessing calendar or timezone."""
+        import math
+
+        source_id = TsetmcProvider.SOURCE_ID
+        with closing(self.db.connect()) as conn, conn:
+            table = conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='market_history_records'"
+            ).fetchone()
+            if not table:
+                raise RuntimeError(
+                    "market_history_records is missing; apply database migration 0030 first"
+                )
+            instrument = conn.execute(
+                "SELECT symbol FROM instruments WHERE instrument_id=?",
+                (str(instrument_id),),
+            ).fetchone()
+            if not instrument:
+                raise ValueError("Instrument is not registered in the central database")
+
+            started = now_iso()
+            metadata = {
+                "provider": source_id,
+                "dataset": "daily_history",
+                "source_date_semantics": "source-native raw date; calendar not inferred",
+                "timezone_inference": False,
+                "normalization_version": "tsetmc_daily_history_v1",
+            }
+            batch_cursor = conn.execute(
+                """INSERT INTO market_data_batches
+                   (source_id,dataset_type,started_at,status,metadata_json)
+                   VALUES(?, 'daily_history', ?, 'running', ?)""",
+                (source_id, started, canonical(metadata)),
+            )
+            batch_id = batch_cursor.lastrowid
+            inserted = duplicates = rejected = 0
+
+            field_map = {
+                "open_price": ("priceFirst", "pFirst", "open"),
+                "high_price": ("priceMax", "pMax", "high"),
+                "low_price": ("priceMin", "pMin", "low"),
+                "close_price": ("pClosing", "closingPrice", "close", "pDrCotVal"),
+                "previous_close": ("priceYesterday", "yClose", "pYesterday"),
+                "volume": ("qTotTran5J", "volume"),
+                "value": ("qTotCap", "value"),
+                "trade_count": ("zTotTran", "tradeCount"),
+            }
+
+            for index, raw in enumerate(rows):
+                if not isinstance(raw, dict):
+                    rejected += 1
+                    conn.execute(
+                        """INSERT INTO market_data_quality_issues
+                           (record_id,batch_id,instrument_id,issue_code,severity,
+                            field_name,details_json,detected_at)
+                           VALUES(NULL,?,?, 'INVALID_DAILY_HISTORY_ROW','error',
+                                  NULL,?,?)""",
+                        (batch_id, str(instrument_id),
+                         canonical({"row_index": index, "type": type(raw).__name__}),
+                         now_iso()),
+                    )
+                    continue
+
+                source_date_value = pick(raw, "dEven", "date", "dateValue")
+                source_date_raw = (
+                    str(source_date_value).strip()
+                    if source_date_value is not None else None
+                )
+                date_valid = bool(
+                    source_date_raw
+                    and len(source_date_raw) == 8
+                    and source_date_raw.isdigit()
+                )
+
+                normalized_values = {}
+                invalid_fields = []
+                for output, keys in field_map.items():
+                    value = pick(raw, *keys)
+                    if value is None:
+                        normalized_values[output] = None
+                        continue
+                    if isinstance(value, bool):
+                        normalized_values[output] = None
+                        invalid_fields.append(output)
+                        continue
+                    try:
+                        number = float(value)
+                        if not math.isfinite(number) or number < 0:
+                            raise ValueError
+                        normalized_values[output] = (
+                            int(number) if number.is_integer() else number
+                        )
+                    except (TypeError, ValueError, OverflowError):
+                        normalized_values[output] = None
+                        invalid_fields.append(output)
+
+                required = ("open_price", "high_price", "low_price", "close_price", "volume")
+                missing_fields = [
+                    name for name in required if normalized_values[name] is None
+                ]
+                quality_status = (
+                    "valid"
+                    if date_valid and not missing_fields and not invalid_fields
+                    else "incomplete"
+                )
+                normalized = {
+                    "instrument_id": str(instrument_id),
+                    "symbol": instrument["symbol"],
+                    "source_date_raw": source_date_raw,
+                    "source_calendar": None,
+                    "observation_time": None,
+                    **normalized_values,
+                    "adjustment_status": "unknown",
+                    "normalization_version": "tsetmc_daily_history_v1",
+                }
+                raw_json = canonical(raw)
+                normalized_json = canonical(normalized)
+                content_hash = digest({
+                    "source_id": source_id,
+                    "dataset_type": "daily_history",
+                    "instrument_id": str(instrument_id),
+                    "raw": raw,
+                })
+                cursor = conn.execute(
+                    """INSERT OR IGNORE INTO market_history_records
+                       (instrument_id,symbol,source_id,source_record_id,
+                        source_date_raw,source_calendar,open_price,high_price,
+                        low_price,close_price,previous_close,volume,value,
+                        trade_count,price_unit,volume_unit,currency,
+                        adjustment_status,raw_json,normalized_json,
+                        content_hash,quality_status,batch_id,fetched_at)
+                       VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                    (
+                        str(instrument_id), instrument["symbol"], source_id,
+                        f"{instrument_id}:{source_date_raw}" if source_date_raw else None,
+                        source_date_raw, None,
+                        normalized_values["open_price"], normalized_values["high_price"],
+                        normalized_values["low_price"], normalized_values["close_price"],
+                        normalized_values["previous_close"], normalized_values["volume"],
+                        normalized_values["value"], normalized_values["trade_count"],
+                        None, None, None, "unknown", raw_json, normalized_json,
+                        content_hash, quality_status, batch_id, now_iso(),
+                    ),
+                )
+                if cursor.rowcount == 0:
+                    duplicates += 1
+                    continue
+                inserted += 1
+                record_id = cursor.lastrowid
+
+                issues = []
+                if not date_valid:
+                    issues.append((
+                        "SOURCE_DATE_MISSING_OR_INVALID", "source_date_raw",
+                        {"source_date_raw": source_date_raw},
+                    ))
+                if missing_fields:
+                    issues.append((
+                        "DAILY_BAR_FIELDS_MISSING", "normalized_json",
+                        {"missing_fields": missing_fields},
+                    ))
+                if invalid_fields:
+                    issues.append((
+                        "DAILY_BAR_FIELDS_INVALID", "normalized_json",
+                        {"invalid_fields": invalid_fields},
+                    ))
+                for code, field, details in issues:
+                    conn.execute(
+                        """INSERT INTO market_data_quality_issues
+                           (record_id,batch_id,instrument_id,issue_code,severity,
+                            field_name,details_json,detected_at)
+                           VALUES(?,?,?,?, 'warning',?,?,?)""",
+                        (record_id, batch_id, str(instrument_id), code,
+                         field, canonical(details), now_iso()),
+                    )
+
+            status = "partial" if rejected else "completed"
+            conn.execute(
+                """UPDATE market_data_batches
+                   SET completed_at=?,record_count=?,inserted_count=?,
+                       duplicate_count=?,rejected_count=?,status=?
+                   WHERE batch_id=?""",
+                (now_iso(), len(rows), inserted, duplicates, rejected, status, batch_id),
+            )
+
+        return {
+            "batch_id": batch_id,
+            "seen": len(rows),
+            "inserted": inserted,
+            "duplicates": duplicates,
+            "rejected": rejected,
+            "status": status,
+            "source_calendar_inferred": False,
+            "timezone_inferred": False,
+        }
+
     def collect_market_watch(self):
         source_id = TsetmcProvider.SOURCE_ID
         rid = self._run_start(source_id, "market_watch")
@@ -496,31 +693,93 @@ class DataService:
         return {"results":rows,"saved_to_central_database":saved,"errors":errors}
 
     def collect_symbol_history(self, ins_code: str, top: int = 0):
-        """Fetch quote, daily history, individual/legal client types and major holders."""
-        sid = TsetmcProvider.SOURCE_ID; rid=self._run_start(sid,"symbol_history")
-        seen=saved=duplicates=0; errors=[]
+        """Fetch quote/history/client-type/shareholder data and persist daily bars."""
+        sid = TsetmcProvider.SOURCE_ID
+        rid = self._run_start(sid, "symbol_history")
+        seen = saved = duplicates = 0
+        errors = []
+        daily_history_rows = []
+        daily_history_result = {
+            "seen": 0, "inserted": 0, "duplicates": 0,
+            "rejected": 0, "status": "not_fetched",
+        }
         try:
-            with closing(self.db.connect()) as c, c:
-                exists=c.execute("SELECT 1 FROM instruments WHERE instrument_id=?",(str(ins_code),)).fetchone()
+            with closing(self.db.connect()) as conn:
+                exists = conn.execute(
+                    "SELECT 1 FROM instruments WHERE instrument_id=?",
+                    (str(ins_code),),
+                ).fetchone()
             if not exists:
-                # Resolve only by a search result if exact code was not collected yet.
-                raise ValueError("Instrument not in central instruments table. Run market-watch collection first or add the symbol from a verified search result.")
-            for kind, loader in (("instrument_info",lambda:self.tsetmc.instrument_info(ins_code)),("quote",lambda:self.tsetmc.quote(ins_code)),("daily_history",lambda:self.tsetmc.daily_history(ins_code,top)),("client_type",lambda:self.tsetmc.client_type(ins_code)),("shareholders",lambda:self.tsetmc.shareholders(ins_code))):
+                raise ValueError(
+                    "Instrument not in central instruments table. "
+                    "Run market-watch collection first or add the symbol "
+                    "from a verified search result."
+                )
+
+            loaders = (
+                ("instrument_info", lambda: self.tsetmc.instrument_info(ins_code)),
+                ("quote", lambda: self.tsetmc.quote(ins_code)),
+                ("daily_history", lambda: self.tsetmc.daily_history(ins_code, top)),
+                ("client_type", lambda: self.tsetmc.client_type(ins_code)),
+                ("shareholders", lambda: self.tsetmc.shareholders(ins_code)),
+            )
+            for kind, loader in loaders:
                 try:
-                    payload=loader(); items=payload if isinstance(payload,list) else [payload]
+                    payload = loader()
+                    items = payload if isinstance(payload, list) else [payload]
+                    if kind == "daily_history":
+                        daily_history_rows = [item for item in items if item is not None]
                     for item in items:
-                        if item is None: continue
-                        seen += 1; h=digest(item); oid=str(uuid.uuid4())
-                        with closing(self.db.connect()) as c, c:
-                            cur=c.execute("""INSERT OR IGNORE INTO market_observations(observation_id,instrument_id,observation_type,observed_at,fetched_at,source_id,currency_unit,payload_json,payload_hash)
-                                VALUES(?,?,?,?,?,?,?,?,?)""",(oid,str(ins_code),kind,pick(item,"dEven","date","time"),now_iso(),sid,None,canonical(item),h))
-                            if cur.rowcount: saved += 1
-                            else: duplicates += 1
-                except Exception as exc: errors.append({"type":kind,"error":str(exc)})
-            self._run_finish(rid,"partial" if errors else "success",seen,saved,duplicates,errors)
-            return {"run_id":rid,"seen":seen,"saved":saved,"duplicates":duplicates,"errors":errors}
+                        if item is None:
+                            continue
+                        seen += 1
+                        payload_hash = digest(item)
+                        with closing(self.db.connect()) as conn, conn:
+                            cursor = conn.execute(
+                                """INSERT OR IGNORE INTO market_observations
+                                   (observation_id,instrument_id,observation_type,
+                                    observed_at,fetched_at,source_id,currency_unit,
+                                    payload_json,payload_hash)
+                                   VALUES(?,?,?,?,?,?,?,?,?)""",
+                                (
+                                    str(uuid.uuid4()), str(ins_code), kind,
+                                    pick(item, "dEven", "date", "time"),
+                                    now_iso(), sid, None, canonical(item), payload_hash,
+                                ),
+                            )
+                            if cursor.rowcount:
+                                saved += 1
+                            else:
+                                duplicates += 1
+                except Exception as exc:
+                    errors.append({"type": kind, "error": str(exc)})
+
+            if daily_history_rows:
+                try:
+                    daily_history_result = self._persist_daily_history_records(
+                        str(ins_code), daily_history_rows
+                    )
+                except Exception as exc:
+                    errors.append({"type": "daily_history_persistence", "error": str(exc)})
+            elif not any(item.get("type") == "daily_history" for item in errors):
+                daily_history_result = {
+                    "seen": 0, "inserted": 0, "duplicates": 0,
+                    "rejected": 0, "status": "empty_source_response",
+                }
+
+            status = "partial" if errors else "success"
+            self._run_finish(rid, status, seen, saved, duplicates, errors)
+            return {
+                "run_id": rid,
+                "seen": seen,
+                "saved": saved,
+                "duplicates": duplicates,
+                "daily_history": daily_history_result,
+                "errors": errors,
+            }
         except Exception as exc:
-            self._run_finish(rid,"failed",seen,saved,duplicates,[str(exc)]); raise
+            self._run_finish(rid, "failed", seen, saved, duplicates, [str(exc)])
+            raise
 
     def _resolve_codal_document_identity(self, doc, source_id, document_hash):
         """Resolve only exact source identifiers; never infer identity from a symbol/name."""
