@@ -6,6 +6,7 @@
 - جلوگیری از پذیرش تاریخچه ناقص: batch دارای OHLCV ناقص یا مقدار عددی نامعتبر، partial می‌ماند و checkpoint تکمیل نمی‌شود.
 - محدودکردن دریافت DB-05 به ابزارهای متعلق به منبع TSETMC.
 - CI commit `ef71637c`: Python 3.11/3.12/3.13 هرکدام 548 passed و 3 skipped؛ dashboard/API build و container smoke PASS.
+- CI commit `a5cc72e1`: Python 3.11/3.12/3.13 هرکدام 549 passed و 3 skipped؛ API/dashboard image، Compose validation و container smoke PASS.
 - اجرای نسخه‌های جدید روی SQLite گوشی هنوز انجام نشده است؛ پذیرش داده زنده و دانلود کامل تاریخچه باز است.
 
 

@@ -13,7 +13,7 @@
 | هسته مرکزی و SQLite gateway | CODE_VERIFIED | migration، backup، health check و آزمون‌ها |
 | CI Python 3.11 | PASS | اجرای GitHub Actions |
 | CI Python 3.12 | PASS | اجرای GitHub Actions |
-| CI Python 3.13 | PASS | اجرای GitHub Actions؛ 548 passed، 3 skipped |
+| CI Python 3.13 | PASS | اجرای GitHub Actions؛ 549 passed، 3 skipped |
 | DB-01 | PARTIALLY_ACCEPTED | integrity ok، FK violations=0؛ تکمیل عملیاتی هنوز اثبات نشده |
 | DB-02 | IN_PROGRESS | reconciliation روی SQLite اصلی اجرا شد؛ migration 0033 و Database gateway در GitHub آزمون شدند؛ هویت‌ها provisional و issuer/company باز است؛ اعمال migration جدید روی گوشی در انتظار همگام‌سازی است |
 | DB-03 | IN_PROGRESS | دریافت خام و provenance نیازمند تکمیل و آزمون منبع واقعی |
@@ -47,3 +47,6 @@ DB-05 به checkpoint پایدار برای دریافت تاریخچه هر ا�
 در commit `ef71637c6ce7d3ef2e8b6dc9810761cbc8f23c7a` مسیر ذخیره market-watch و quote در `market_data_records` اضافه شد. فیلدهای canonical قیمت، حجم، ارزش و تعداد معاملات از aliasهای شناخته‌شده TSETMC استخراج می‌شوند؛ زمان مشاهده و واحد/ارز تا زمان تأیید منبع NULL/unknown می‌مانند. آزمون‌های CI برای هر سه نسخه Python: 548 passed و 3 skipped؛ dashboard/API و container smoke نیز PASS. این commit هنوز روی SQLite گوشی اعمال نشده است.
 
 DB-05 commit `a5cc72e1` را به منبع TSETMC محدود می‌کند تا ابزارهای providerهای دیگر به endpoint نامرتبط ارسال نشوند؛ CI آن هنوز در حال اجراست.
+
+
+CI نهایی commit `a5cc72e1`: هر سه نسخه Python، 549 passed و 3 skipped؛ build دو image، Compose validation و smoke test کانتینرها PASS. این نتیجه پذیرش منبع یا اجرای SQLite گوشی محسوب نمی‌شود.

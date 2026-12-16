@@ -23,7 +23,7 @@
 | Python 3.11 | PASS |
 | Python 3.12 | PASS |
 | Python 3.13 | PASS |
-| آخرین مجموعه آزمون تأییدشده | 548 passed، 3 skipped در هر نسخه |
+| آخرین مجموعه آزمون تأییدشده | 549 passed، 3 skipped در هر نسخه |
 | کامپایل src و tests | PASS |
 | ساخت React dashboard | PASS |
 | ساخت Docker image برای API پایدار | PASS |
@@ -74,3 +74,6 @@
 - CI commit فوق: Python 3.11/3.12/3.13 هرکدام 548 passed و 3 skipped؛ dashboard build، API image و smoke test کانتینر PASS.
 - `a5cc72e1`: دریافت DB-05 فقط برای instrumentهای متعلق به source_id مربوط به TSETMC؛ آزمون CI این commit در انتظار نتیجه است.
 - SQLite گوشی هنوز تغییر نکرده و باید پس از تثبیت کد با backup و migration کنترل‌شده همگام شود.
+
+
+CI commit `a5cc72e1` با 549 passed و 3 skipped در Python 3.11/3.12/3.13 و PASS کامل API/dashboard/Compose/container smoke تأیید شد. مسیر DB-03/DB-04 و فیلتر منبع DB-05 در GitHub آزمون شده‌اند؛ اعمال آن‌ها روی SQLite گوشی و پذیرش داده زنده هنوز باز است.
