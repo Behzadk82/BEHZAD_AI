@@ -221,12 +221,31 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
             try:
                 raw_state = provider.instrument_state(instrument_id, state_date)
                 state = _state_row(raw_state, instrument_id)
-                if state:
-                    counts["state_fetched"] += 1
             except (AttributeError, NotImplementedError):
                 pass
             except Exception as exc:
                 endpoint_errors.append({"endpoint": "GetInstrumentState", "error": str(exc)[:300]})
+
+            # ClosingPriceInfo embeds the current InstrumentState and is a
+            # second source-backed route when the date-specific state feed is empty.
+            if not state:
+                try:
+                    quote_payload = provider.quote(instrument_id)
+                    if isinstance(quote_payload, dict):
+                        quote_code = quote_payload.get("insCode") or quote_payload.get("inscode")
+                        if quote_code not in (None, "") and str(quote_code).strip() != instrument_id:
+                            raise ValueError(
+                                f"GetClosingPriceInfo identity mismatch: expected {instrument_id}, received {quote_code}"
+                            )
+                        nested_state = quote_payload.get("instrumentState")
+                        if isinstance(nested_state, (dict, list)):
+                            state = _state_row(nested_state, instrument_id)
+                except (AttributeError, NotImplementedError):
+                    pass
+                except Exception as exc:
+                    endpoint_errors.append({"endpoint": "GetClosingPriceInfo.instrumentState", "error": str(exc)[:300]})
+            if state:
+                counts["state_fetched"] += 1
 
             if not info and not identity:
                 counts["not_found"] += 1
