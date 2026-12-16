@@ -1,0 +1,1760 @@
+{
+  "stage": 8,
+  "total": 211,
+  "summary": {
+    "MANUAL_CHECK": 20,
+    "INSTALLED": 8,
+    "MISSING": 177,
+    "EXTERNAL_OR_REFERENCE": 6
+  },
+  "components": [
+    {
+      "id": "AI08-01-001",
+      "name": "Python (3.8–3.10)",
+      "type": "development_tooling",
+      "pip_distribution": null,
+      "installation_state": "MANUAL_CHECK",
+      "version": null
+    },
+    {
+      "id": "AI08-01-002",
+      "name": "Conda",
+      "type": "development_tooling",
+      "pip_distribution": null,
+      "installation_state": "MANUAL_CHECK",
+      "version": null
+    },
+    {
+      "id": "AI08-01-003",
+      "name": "Miniconda",
+      "type": "development_tooling",
+      "pip_distribution": null,
+      "installation_state": "MANUAL_CHECK",
+      "version": null
+    },
+    {
+      "id": "AI08-01-004",
+      "name": "Anaconda",
+      "type": "development_tooling",
+      "pip_distribution": null,
+      "installation_state": "MANUAL_CHECK",
+      "version": null
+    },
+    {
+      "id": "AI08-01-005",
+      "name": "Git",
+      "type": "development_tooling",
+      "pip_distribution": null,
+      "installation_state": "INSTALLED",
+      "version": null
+    },
+    {
+      "id": "AI08-01-006",
+      "name": "VS Code",
+      "type": "development_tooling",
+      "pip_distribution": null,
+      "installation_state": "MANUAL_CHECK",
+      "version": null
+    },
+    {
+      "id": "AI08-01-007",
+      "name": "PyCharm",
+      "type": "development_tooling",
+      "pip_distribution": null,
+      "installation_state": "MANUAL_CHECK",
+      "version": null
+    },
+    {
+      "id": "AI08-01-008",
+      "name": "Jupyter Notebook",
+      "type": "development_tooling",
+      "pip_distribution": "notebook",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-01-009",
+      "name": "JupyterLab",
+      "type": "development_tooling",
+      "pip_distribution": "jupyterlab",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-01-010",
+      "name": "NVIDIA CUDA Toolkit",
+      "type": "gpu_accelerated",
+      "pip_distribution": null,
+      "installation_state": "MANUAL_CHECK",
+      "version": null
+    },
+    {
+      "id": "AI08-01-011",
+      "name": "cuDNN",
+      "type": "gpu_accelerated",
+      "pip_distribution": null,
+      "installation_state": "MANUAL_CHECK",
+      "version": null
+    },
+    {
+      "id": "AI08-01-012",
+      "name": "NVIDIA GPU Driver",
+      "type": "gpu_accelerated",
+      "pip_distribution": null,
+      "installation_state": "MANUAL_CHECK",
+      "version": null
+    },
+    {
+      "id": "AI08-02-001",
+      "name": "NumPy",
+      "type": "python_library",
+      "pip_distribution": "numpy",
+      "installation_state": "INSTALLED",
+      "version": "2.5.5"
+    },
+    {
+      "id": "AI08-02-002",
+      "name": "pandas",
+      "type": "python_library",
+      "pip_distribution": "pandas",
+      "installation_state": "INSTALLED",
+      "version": "3.1.2"
+    },
+    {
+      "id": "AI08-02-003",
+      "name": "SciPy",
+      "type": "python_library",
+      "pip_distribution": "scipy",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-02-004",
+      "name": "Polars",
+      "type": "python_library",
+      "pip_distribution": "polars",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-02-005",
+      "name": "DuckDB",
+      "type": "python_library",
+      "pip_distribution": "duckdb",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-02-006",
+      "name": "PySpark",
+      "type": "platform_or_native_dependency",
+      "pip_distribution": "pyspark",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-02-007",
+      "name": "Dask",
+      "type": "python_library",
+      "pip_distribution": "dask[complete]",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-02-008",
+      "name": "cuDF (RAPIDS)",
+      "type": "gpu_accelerated",
+      "pip_distribution": "cudf-cu12",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-02-009",
+      "name": "NetworkX",
+      "type": "python_library",
+      "pip_distribution": "networkx",
+      "installation_state": "INSTALLED",
+      "version": "3.7",
+      "verification_evidence": "import networkx: PASS; version verified during final integration",
+      "verified_environment": "/data/data/com.termux/files/home/.behzad_ai/venvs/stage08_package03/bin/python",
+      "import_or_binary_check": "PASS"
+    },
+    {
+      "id": "AI08-02-010",
+      "name": "Zarr",
+      "type": "python_library",
+      "pip_distribution": "zarr",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-02-011",
+      "name": "Apache Arrow",
+      "type": "python_library",
+      "pip_distribution": "pyarrow",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-03-001",
+      "name": "scikit-learn",
+      "type": "python_library",
+      "pip_distribution": "scikit-learn",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-03-002",
+      "name": "XGBoost",
+      "type": "python_library",
+      "pip_distribution": "xgboost",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-03-003",
+      "name": "LightGBM",
+      "type": "python_library",
+      "pip_distribution": "lightgbm",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-03-004",
+      "name": "CatBoost",
+      "type": "python_library",
+      "pip_distribution": "catboost",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-03-005",
+      "name": "H2O",
+      "type": "python_library",
+      "pip_distribution": "h2o",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-03-006",
+      "name": "Vowpal Wabbit",
+      "type": "python_library",
+      "pip_distribution": "vowpalwabbit",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-03-007",
+      "name": "River",
+      "type": "python_library",
+      "pip_distribution": "river",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-03-008",
+      "name": "RAPIDS cuML",
+      "type": "gpu_accelerated",
+      "pip_distribution": "cuml-cu12",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-03-009",
+      "name": "MLlib",
+      "type": "platform_or_native_dependency",
+      "pip_distribution": "pyspark",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-04-001",
+      "name": "PyTorch",
+      "type": "python_library",
+      "pip_distribution": "torch",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-04-002",
+      "name": "TensorFlow",
+      "type": "python_library",
+      "pip_distribution": "tensorflow",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-04-003",
+      "name": "Keras",
+      "type": "python_library",
+      "pip_distribution": "keras",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-04-004",
+      "name": "JAX",
+      "type": "python_library",
+      "pip_distribution": "jax",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-04-005",
+      "name": "Flax",
+      "type": "python_library",
+      "pip_distribution": "flax",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-04-006",
+      "name": "dm-haiku",
+      "type": "python_library",
+      "pip_distribution": "dm-haiku",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-04-007",
+      "name": "Equinox",
+      "type": "python_library",
+      "pip_distribution": "equinox",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-04-008",
+      "name": "PaddlePaddle",
+      "type": "platform_or_native_dependency",
+      "pip_distribution": "paddlepaddle",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-04-009",
+      "name": "tinygrad",
+      "type": "python_library",
+      "pip_distribution": "tinygrad",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-04-010",
+      "name": "PyTorch Lightning",
+      "type": "python_library",
+      "pip_distribution": "lightning",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-05-001",
+      "name": "Triton",
+      "type": "python_library",
+      "pip_distribution": "triton",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-05-002",
+      "name": "ONNX",
+      "type": "python_library",
+      "pip_distribution": "onnx",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-05-003",
+      "name": "ONNX Runtime",
+      "type": "python_library",
+      "pip_distribution": "onnxruntime",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-05-004",
+      "name": "OpenVINO",
+      "type": "platform_or_native_dependency",
+      "pip_distribution": "openvino",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-05-005",
+      "name": "TensorRT",
+      "type": "gpu_accelerated",
+      "pip_distribution": "tensorrt",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-05-006",
+      "name": "oneDNN",
+      "type": "python_library",
+      "pip_distribution": null,
+      "installation_state": "MANUAL_CHECK",
+      "version": null
+    },
+    {
+      "id": "AI08-05-007",
+      "name": "GGML",
+      "type": "python_library",
+      "pip_distribution": null,
+      "installation_state": "MANUAL_CHECK",
+      "version": null
+    },
+    {
+      "id": "AI08-05-008",
+      "name": "DeepSpeed",
+      "type": "gpu_accelerated",
+      "pip_distribution": "deepspeed",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-05-009",
+      "name": "Megatron-LM",
+      "type": "gpu_accelerated",
+      "pip_distribution": "megatron-core",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-05-010",
+      "name": "Ray Tune",
+      "type": "python_library",
+      "pip_distribution": "ray[tune]",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-05-011",
+      "name": "Optuna",
+      "type": "python_library",
+      "pip_distribution": "optuna",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-05-012",
+      "name": "Hyperopt",
+      "type": "python_library",
+      "pip_distribution": "hyperopt",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-06-001",
+      "name": "Hugging Face Transformers",
+      "type": "python_library",
+      "pip_distribution": "transformers",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-06-002",
+      "name": "spaCy",
+      "type": "python_library",
+      "pip_distribution": "spacy",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-06-003",
+      "name": "NLTK",
+      "type": "python_library",
+      "pip_distribution": "nltk",
+      "installation_state": "INSTALLED",
+      "version": "3.9.2",
+      "verification_evidence": "import nltk: PASS; version verified during final integration",
+      "verified_environment": "/data/data/com.termux/files/home/.behzad_ai/venvs/stage08_package03/bin/python",
+      "import_or_binary_check": "FAIL"
+    },
+    {
+      "id": "AI08-06-004",
+      "name": "sentence-transformers",
+      "type": "python_library",
+      "pip_distribution": "sentence-transformers",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-06-005",
+      "name": "tokenizers",
+      "type": "python_library",
+      "pip_distribution": "tokenizers",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-06-006",
+      "name": "fairseq2",
+      "type": "platform_or_native_dependency",
+      "pip_distribution": "fairseq2",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-06-007",
+      "name": "LibreTranslate",
+      "type": "python_library",
+      "pip_distribution": "libretranslate",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-06-008",
+      "name": "Stanza",
+      "type": "python_library",
+      "pip_distribution": "stanza",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-07-001",
+      "name": "OpenCV",
+      "type": "python_library",
+      "pip_distribution": "opencv-python-headless",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-07-002",
+      "name": "scikit-image",
+      "type": "python_library",
+      "pip_distribution": "scikit-image",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-07-003",
+      "name": "Kornia",
+      "type": "python_library",
+      "pip_distribution": "kornia",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-07-004",
+      "name": "Albumentations",
+      "type": "python_library",
+      "pip_distribution": "albumentations",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-07-005",
+      "name": "timm",
+      "type": "python_library",
+      "pip_distribution": "timm",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-07-006",
+      "name": "Ultralytics (YOLO)",
+      "type": "python_library",
+      "pip_distribution": "ultralytics",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-07-007",
+      "name": "Detectron2",
+      "type": "platform_or_native_dependency",
+      "pip_distribution": "detectron2",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-07-008",
+      "name": "MMDetection",
+      "type": "platform_or_native_dependency",
+      "pip_distribution": "mmdet",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-07-009",
+      "name": "Segment Anything (SAM)",
+      "type": "python_library",
+      "pip_distribution": "segment-anything",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-07-010",
+      "name": "Mask2Former",
+      "type": "python_library",
+      "pip_distribution": null,
+      "installation_state": "MANUAL_CHECK",
+      "version": null
+    },
+    {
+      "id": "AI08-07-011",
+      "name": "PaddleOCR",
+      "type": "platform_or_native_dependency",
+      "pip_distribution": "paddleocr",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-07-012",
+      "name": "Tesseract",
+      "type": "python_library",
+      "pip_distribution": "pytesseract",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-07-013",
+      "name": "EasyOCR",
+      "type": "python_library",
+      "pip_distribution": "easyocr",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-07-014",
+      "name": "MediaPipe",
+      "type": "platform_or_native_dependency",
+      "pip_distribution": "mediapipe",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-07-015",
+      "name": "InsightFace",
+      "type": "platform_or_native_dependency",
+      "pip_distribution": "insightface",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-07-016",
+      "name": "DeepFace",
+      "type": "python_library",
+      "pip_distribution": "deepface",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-07-017",
+      "name": "MMAction2",
+      "type": "platform_or_native_dependency",
+      "pip_distribution": "mmaction2",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-07-018",
+      "name": "ByteTrack",
+      "type": "python_library",
+      "pip_distribution": null,
+      "installation_state": "MANUAL_CHECK",
+      "version": null
+    },
+    {
+      "id": "AI08-08-001",
+      "name": "Gymnasium",
+      "type": "python_library",
+      "pip_distribution": null,
+      "installation_state": "INSTALLED",
+      "version": "1.4.0",
+      "verification_evidence": "import gymnasium: PASS; version verified during final integration",
+      "verified_environment": "/data/data/com.termux/files/home/.behzad_ai/venvs/stage08_package03/bin/python",
+      "import_or_binary_check": "PASS"
+    },
+    {
+      "id": "AI08-08-002",
+      "name": "Stable-Baselines3",
+      "type": "python_library",
+      "pip_distribution": "stable-baselines3",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-08-003",
+      "name": "OpenRLHF",
+      "type": "python_library",
+      "pip_distribution": "openrlhf",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-08-004",
+      "name": "RecBole",
+      "type": "python_library",
+      "pip_distribution": "recbole",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-08-005",
+      "name": "TensorFlow Recommenders",
+      "type": "python_library",
+      "pip_distribution": "tensorflow-recommenders",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-08-006",
+      "name": "NVIDIA Merlin",
+      "type": "gpu_accelerated",
+      "pip_distribution": "merlin",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-08-007",
+      "name": "Surprise",
+      "type": "python_library",
+      "pip_distribution": "scikit-surprise",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-08-008",
+      "name": "LightFM",
+      "type": "python_library",
+      "pip_distribution": "lightfm",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-08-009",
+      "name": "Implicit",
+      "type": "python_library",
+      "pip_distribution": "implicit",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-08-010",
+      "name": "Darts",
+      "type": "python_library",
+      "pip_distribution": "u8darts",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-08-011",
+      "name": "sktime",
+      "type": "python_library",
+      "pip_distribution": "sktime",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-08-012",
+      "name": "GluonTS",
+      "type": "python_library",
+      "pip_distribution": "gluonts",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-08-013",
+      "name": "Prophet",
+      "type": "python_library",
+      "pip_distribution": "prophet",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-08-014",
+      "name": "NeuralForecast",
+      "type": "python_library",
+      "pip_distribution": "neuralforecast",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-08-015",
+      "name": "StatsForecast",
+      "type": "python_library",
+      "pip_distribution": "statsforecast",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-08-016",
+      "name": "tsai",
+      "type": "python_library",
+      "pip_distribution": "tsai",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-08-017",
+      "name": "Kats",
+      "type": "python_library",
+      "pip_distribution": "kats",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-08-018",
+      "name": "PyTorch Forecasting",
+      "type": "python_library",
+      "pip_distribution": "pytorch-forecasting",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-08-019",
+      "name": "Merlion",
+      "type": "python_library",
+      "pip_distribution": "salesforce-merlion",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-08-020",
+      "name": "TimesFM",
+      "type": "python_library",
+      "pip_distribution": "timesfm",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-08-021",
+      "name": "PyOD",
+      "type": "python_library",
+      "pip_distribution": "pyod",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-08-022",
+      "name": "Alibi Detect",
+      "type": "python_library",
+      "pip_distribution": "alibi-detect",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-08-023",
+      "name": "Anomalib",
+      "type": "python_library",
+      "pip_distribution": "anomalib",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-08-024",
+      "name": "ADTK",
+      "type": "python_library",
+      "pip_distribution": "adtk",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-08-025",
+      "name": "PyTorch Geometric",
+      "type": "platform_or_native_dependency",
+      "pip_distribution": "torch-geometric",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-08-026",
+      "name": "DGL",
+      "type": "platform_or_native_dependency",
+      "pip_distribution": "dgl",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-08-027",
+      "name": "cuGraph",
+      "type": "gpu_accelerated",
+      "pip_distribution": "cugraph-cu12",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-09-001",
+      "name": "AutoGluon",
+      "type": "python_library",
+      "pip_distribution": "autogluon",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-09-002",
+      "name": "auto-sklearn",
+      "type": "platform_or_native_dependency",
+      "pip_distribution": "auto-sklearn",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-09-003",
+      "name": "FLAML",
+      "type": "python_library",
+      "pip_distribution": "flaml",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-09-004",
+      "name": "TPOT",
+      "type": "python_library",
+      "pip_distribution": "tpot",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-09-005",
+      "name": "AutoKeras",
+      "type": "python_library",
+      "pip_distribution": "autokeras",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-09-006",
+      "name": "NNI",
+      "type": "python_library",
+      "pip_distribution": "nni",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-09-007",
+      "name": "PyCaret",
+      "type": "python_library",
+      "pip_distribution": "pycaret",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-09-008",
+      "name": "H2O AutoML",
+      "type": "python_library",
+      "pip_distribution": "h2o",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-09-009",
+      "name": "BOHB",
+      "type": "python_library",
+      "pip_distribution": "hpbandster",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-10-001",
+      "name": "LangChain",
+      "type": "python_library",
+      "pip_distribution": "langchain",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-10-002",
+      "name": "LangGraph",
+      "type": "python_library",
+      "pip_distribution": "langgraph",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-10-003",
+      "name": "LlamaIndex",
+      "type": "python_library",
+      "pip_distribution": "llama-index",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-10-004",
+      "name": "CrewAI",
+      "type": "python_library",
+      "pip_distribution": "crewai",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-10-005",
+      "name": "AutoGen",
+      "type": "python_library",
+      "pip_distribution": "autogen-agentchat",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-10-006",
+      "name": "OpenHands",
+      "type": "platform_or_native_dependency",
+      "pip_distribution": "openhands-ai",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-10-007",
+      "name": "PydanticAI",
+      "type": "python_library",
+      "pip_distribution": "pydantic-ai",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-10-008",
+      "name": "browser-use",
+      "type": "python_library",
+      "pip_distribution": "browser-use",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-10-009",
+      "name": "Mem0",
+      "type": "python_library",
+      "pip_distribution": "mem0ai",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-10-010",
+      "name": "RAGFlow",
+      "type": "service_or_native_runtime",
+      "pip_distribution": "ragflow",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-10-011",
+      "name": "Cognita",
+      "type": "python_library",
+      "pip_distribution": "cognita",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-10-012",
+      "name": "Langroid",
+      "type": "python_library",
+      "pip_distribution": "langroid",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-10-013",
+      "name": "ScrapeGraphAI",
+      "type": "python_library",
+      "pip_distribution": "scrapegraphai",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-10-014",
+      "name": "Model Context Protocol (MCP)",
+      "type": "python_library",
+      "pip_distribution": "mcp",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-11-001",
+      "name": "FAISS",
+      "type": "python_library",
+      "pip_distribution": "faiss-cpu",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-11-002",
+      "name": "Qdrant",
+      "type": "service_or_native_runtime",
+      "pip_distribution": "qdrant-client",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-11-003",
+      "name": "Weaviate",
+      "type": "service_or_native_runtime",
+      "pip_distribution": "weaviate-client",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-11-004",
+      "name": "Milvus",
+      "type": "service_or_native_runtime",
+      "pip_distribution": "pymilvus",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-11-005",
+      "name": "Chroma",
+      "type": "python_library",
+      "pip_distribution": "chromadb",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-11-006",
+      "name": "Pinecone",
+      "type": "cloud_or_managed_service",
+      "pip_distribution": "pinecone",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-11-007",
+      "name": "pgvector",
+      "type": "python_library",
+      "pip_distribution": "pgvector",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-11-008",
+      "name": "LanceDB",
+      "type": "python_library",
+      "pip_distribution": "lancedb",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-11-009",
+      "name": "Deep Lake",
+      "type": "python_library",
+      "pip_distribution": "deeplake",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-12-001",
+      "name": "MLflow",
+      "type": "python_library",
+      "pip_distribution": "mlflow",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-12-002",
+      "name": "Weights & Biases",
+      "type": "cloud_or_managed_service",
+      "pip_distribution": "wandb",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-12-003",
+      "name": "DVC",
+      "type": "python_library",
+      "pip_distribution": "dvc",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-12-004",
+      "name": "Oxen",
+      "type": "python_library",
+      "pip_distribution": "oxenai",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-12-005",
+      "name": "Kubeflow Pipelines",
+      "type": "platform_or_native_dependency",
+      "pip_distribution": "kfp",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-12-006",
+      "name": "Apache Airflow",
+      "type": "platform_or_native_dependency",
+      "pip_distribution": "apache-airflow",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-12-007",
+      "name": "Flyte",
+      "type": "platform_or_native_dependency",
+      "pip_distribution": "flytekit",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-12-008",
+      "name": "Prefect",
+      "type": "python_library",
+      "pip_distribution": "prefect",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-12-009",
+      "name": "Dagster",
+      "type": "python_library",
+      "pip_distribution": "dagster",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-12-010",
+      "name": "FastAPI",
+      "type": "python_library",
+      "pip_distribution": "fastapi",
+      "installation_state": "INSTALLED",
+      "version": "0.99.1"
+    },
+    {
+      "id": "AI08-12-011",
+      "name": "vLLM",
+      "type": "gpu_accelerated",
+      "pip_distribution": "vllm",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-12-012",
+      "name": "KServe",
+      "type": "platform_or_native_dependency",
+      "pip_distribution": "kserve",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-12-013",
+      "name": "Triton Inference Server",
+      "type": "gpu_accelerated",
+      "pip_distribution": "tritonclient[all]",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-12-014",
+      "name": "BentoML",
+      "type": "python_library",
+      "pip_distribution": "bentoml",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-12-015",
+      "name": "TorchServe",
+      "type": "python_library",
+      "pip_distribution": "torchserve",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-12-016",
+      "name": "TensorFlow Serving",
+      "type": "platform_or_native_dependency",
+      "pip_distribution": null,
+      "installation_state": "MANUAL_CHECK",
+      "version": null
+    },
+    {
+      "id": "AI08-12-017",
+      "name": "OpenLLM",
+      "type": "python_library",
+      "pip_distribution": "openllm",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-12-018",
+      "name": "Text Generation Inference (TGI)",
+      "type": "python_library",
+      "pip_distribution": "text-generation",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-12-019",
+      "name": "Evidently",
+      "type": "python_library",
+      "pip_distribution": "evidently",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-12-020",
+      "name": "WhyLabs",
+      "type": "cloud_or_managed_service",
+      "pip_distribution": "whylabs-client",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-12-021",
+      "name": "Arize",
+      "type": "cloud_or_managed_service",
+      "pip_distribution": "arize",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-13-001",
+      "name": "llama.cpp",
+      "type": "service_or_native_runtime",
+      "pip_distribution": null,
+      "installation_state": "MANUAL_CHECK",
+      "version": null
+    },
+    {
+      "id": "AI08-13-002",
+      "name": "Ollama",
+      "type": "service_or_native_runtime",
+      "pip_distribution": null,
+      "installation_state": "MANUAL_CHECK",
+      "version": null
+    },
+    {
+      "id": "AI08-13-003",
+      "name": "ExecuTorch",
+      "type": "python_library",
+      "pip_distribution": "executorch",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-13-004",
+      "name": "LiteRT (TFLite)",
+      "type": "python_library",
+      "pip_distribution": "ai-edge-litert",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-13-005",
+      "name": "ONNX Runtime",
+      "type": "python_library",
+      "pip_distribution": "onnxruntime",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-13-006",
+      "name": "MLC LLM",
+      "type": "python_library",
+      "pip_distribution": "mlc-llm",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-13-007",
+      "name": "TinyChatEngine",
+      "type": "python_library",
+      "pip_distribution": null,
+      "installation_state": "MANUAL_CHECK",
+      "version": null
+    },
+    {
+      "id": "AI08-13-008",
+      "name": "Edge Impulse",
+      "type": "python_library",
+      "pip_distribution": "edge-impulse-linux",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-13-009",
+      "name": "microTVM",
+      "type": "python_library",
+      "pip_distribution": null,
+      "installation_state": "MANUAL_CHECK",
+      "version": null
+    },
+    {
+      "id": "AI08-14-001",
+      "name": "Matplotlib",
+      "type": "python_library",
+      "pip_distribution": "matplotlib",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-14-002",
+      "name": "Seaborn",
+      "type": "python_library",
+      "pip_distribution": "seaborn",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-14-003",
+      "name": "Plotly",
+      "type": "python_library",
+      "pip_distribution": "plotly",
+      "installation_state": "INSTALLED",
+      "version": "6.5.0",
+      "verification_evidence": "import plotly: PASS; version verified during final integration",
+      "verified_environment": "/data/data/com.termux/files/home/.behzad_ai/venvs/stage08_package03/bin/python",
+      "import_or_binary_check": "PASS"
+    },
+    {
+      "id": "AI08-14-004",
+      "name": "Bokeh",
+      "type": "python_library",
+      "pip_distribution": "bokeh",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-14-005",
+      "name": "Altair",
+      "type": "python_library",
+      "pip_distribution": "altair",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-14-006",
+      "name": "Streamlit",
+      "type": "python_library",
+      "pip_distribution": "streamlit",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-14-007",
+      "name": "Gradio",
+      "type": "python_library",
+      "pip_distribution": "gradio",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-14-008",
+      "name": "Panel",
+      "type": "python_library",
+      "pip_distribution": "panel",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-14-009",
+      "name": "SHAP",
+      "type": "python_library",
+      "pip_distribution": "shap",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-14-010",
+      "name": "LIME",
+      "type": "python_library",
+      "pip_distribution": "lime",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-14-011",
+      "name": "omni-eda",
+      "type": "python_library",
+      "pip_distribution": "omni-eda",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-14-012",
+      "name": "Datashader",
+      "type": "python_library",
+      "pip_distribution": "datashader",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-15-001",
+      "name": "Statsmodels",
+      "type": "python_library",
+      "pip_distribution": "statsmodels",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-15-002",
+      "name": "PyMC",
+      "type": "python_library",
+      "pip_distribution": "pymc",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-15-003",
+      "name": "ArviZ",
+      "type": "python_library",
+      "pip_distribution": "arviz",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-15-004",
+      "name": "Pyro",
+      "type": "python_library",
+      "pip_distribution": "pyro-ppl",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-15-005",
+      "name": "NumPyro",
+      "type": "python_library",
+      "pip_distribution": "numpyro",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-15-006",
+      "name": "Stan",
+      "type": "platform_or_native_dependency",
+      "pip_distribution": "pystan",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-15-007",
+      "name": "Edward2",
+      "type": "python_library",
+      "pip_distribution": "edward2",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-16-001",
+      "name": "TorchMetrics",
+      "type": "python_library",
+      "pip_distribution": "torchmetrics",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-16-002",
+      "name": "Evaluate (Hugging Face)",
+      "type": "python_library",
+      "pip_distribution": "evaluate",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-16-003",
+      "name": "MMLU",
+      "type": "framework_or_benchmark",
+      "pip_distribution": null,
+      "installation_state": "EXTERNAL_OR_REFERENCE",
+      "version": null
+    },
+    {
+      "id": "AI08-16-004",
+      "name": "HumanEval",
+      "type": "framework_or_benchmark",
+      "pip_distribution": null,
+      "installation_state": "EXTERNAL_OR_REFERENCE",
+      "version": null
+    },
+    {
+      "id": "AI08-16-005",
+      "name": "SWE-bench",
+      "type": "framework_or_benchmark",
+      "pip_distribution": null,
+      "installation_state": "EXTERNAL_OR_REFERENCE",
+      "version": null
+    },
+    {
+      "id": "AI08-16-006",
+      "name": "Guidance",
+      "type": "python_library",
+      "pip_distribution": "guidance",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-16-007",
+      "name": "Guardrails AI",
+      "type": "python_library",
+      "pip_distribution": "guardrails-ai",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-16-008",
+      "name": "NeMo Guardrails",
+      "type": "python_library",
+      "pip_distribution": "nemoguardrails",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-16-009",
+      "name": "Langtrace",
+      "type": "python_library",
+      "pip_distribution": "langtrace-python-sdk",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-16-010",
+      "name": "EU AI Act",
+      "type": "framework_or_benchmark",
+      "pip_distribution": null,
+      "installation_state": "EXTERNAL_OR_REFERENCE",
+      "version": null
+    },
+    {
+      "id": "AI08-16-011",
+      "name": "NIST AI RMF",
+      "type": "framework_or_benchmark",
+      "pip_distribution": null,
+      "installation_state": "EXTERNAL_OR_REFERENCE",
+      "version": null
+    },
+    {
+      "id": "AI08-16-012",
+      "name": "ISO 42001",
+      "type": "framework_or_benchmark",
+      "pip_distribution": null,
+      "installation_state": "EXTERNAL_OR_REFERENCE",
+      "version": null
+    },
+    {
+      "id": "AI08-17-001",
+      "name": "AWS SageMaker",
+      "type": "cloud_or_managed_service",
+      "pip_distribution": "sagemaker",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-17-002",
+      "name": "Google Vertex AI",
+      "type": "cloud_or_managed_service",
+      "pip_distribution": "google-cloud-aiplatform",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-17-003",
+      "name": "Azure Machine Learning",
+      "type": "cloud_or_managed_service",
+      "pip_distribution": "azure-ai-ml",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-17-004",
+      "name": "Databricks",
+      "type": "cloud_or_managed_service",
+      "pip_distribution": "databricks-sdk",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-17-005",
+      "name": "Modal",
+      "type": "cloud_or_managed_service",
+      "pip_distribution": "modal",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-17-006",
+      "name": "Replicate",
+      "type": "cloud_or_managed_service",
+      "pip_distribution": "replicate",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-18-001",
+      "name": "Diffusers",
+      "type": "python_library",
+      "pip_distribution": "diffusers",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-18-002",
+      "name": "ComfyUI",
+      "type": "service_or_native_runtime",
+      "pip_distribution": "comfyui",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-18-003",
+      "name": "Stable Diffusion WebUI",
+      "type": "service_or_native_runtime",
+      "pip_distribution": null,
+      "installation_state": "MANUAL_CHECK",
+      "version": null
+    },
+    {
+      "id": "AI08-18-004",
+      "name": "FLUX.1",
+      "type": "python_library",
+      "pip_distribution": "diffusers",
+      "installation_state": "MISSING",
+      "version": null
+    },
+    {
+      "id": "AI08-18-005",
+      "name": "Dify",
+      "type": "service_or_native_runtime",
+      "pip_distribution": null,
+      "installation_state": "MANUAL_CHECK",
+      "version": null
+    }
+  ],
+  "evidence_note": "Only successful imports are INSTALLED. NLTK remains AWAITING_SOURCE while regex is unavailable.",
+  "updated_by_package": "PACKAGE_08_UNIFIED",
+  "runtime_dependencies": {
+    "networkx": {
+      "state": "INSTALLED",
+      "version": "3.7",
+      "import": "PASS",
+      "smoke_test": "PASS"
+    },
+    "gymnasium": {
+      "state": "INSTALLED",
+      "version": "1.4.0",
+      "import": "PASS",
+      "smoke_test": "PASS"
+    },
+    "plotly": {
+      "state": "INSTALLED",
+      "version": "6.5.0",
+      "import": "PASS",
+      "smoke_test": "PASS"
+    },
+    "nltk": {
+      "state": "INSTALLED",
+      "version": "3.9.2",
+      "import": "PASS",
+      "smoke_test": "PASS"
+    },
+    "regex": {
+      "state": "INSTALLED",
+      "version": "2026.12.10",
+      "import": "PASS",
+      "smoke_test": "PASS"
+    },
+    "joblib": {
+      "state": "INSTALLED",
+      "version": "1.6.0",
+      "import": "PASS",
+      "smoke_test": "PASS"
+    },
+    "tqdm": {
+      "state": "INSTALLED",
+      "version": "4.70.1",
+      "import": "PASS",
+      "smoke_test": "PASS"
+    }
+  },
+  "last_verified_at_utc": "2026-12-13T18:17:50.473218+00:00",
+  "final_integration_report": "/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/STAGE08_UPDATE_INTEGRATION_REPORT.json"
+}
