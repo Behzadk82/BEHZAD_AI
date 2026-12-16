@@ -394,7 +394,8 @@ class DataService:
                     "SELECT name FROM instruments WHERE instrument_id=?", (code,)
                 ).fetchone()
             name = (existing_name["name"] if existing_name and existing_name["name"] else symbol)
-        isin_value = pick(row,"cIsin","isin","ISIN")
+        # TSETMC instrumentID is the instrument ISIN; cIsin is a separate issuer/company identifier.
+        isin_value = pick(row,"instrumentID","isin","ISIN")
         market_value = pick(row,"flowTitle","market","marketName")
         instrument_type_value = pick(row,"instrumentType","type")
         isin = str(isin_value).strip() if isin_value not in (None, "") else None
