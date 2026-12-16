@@ -344,6 +344,22 @@ class DataTests(unittest.TestCase):
         self.assertEqual(len(self.db.execute("SELECT event_id FROM market_events")), 0)
 
 
+    def test_history_coverage_excludes_records_from_other_providers(self):
+        self.svc.collect_market_watch()
+        self.svc.collect_symbol_history("1001")
+        # A record attributed to another provider must not count toward TSETMC coverage.
+        self.db.execute(
+            "UPDATE market_history_records SET source_id='codal_search_unofficial' "
+            "WHERE instrument_id='1001'"
+        )
+        coverage = collect_history_coverage(self.db, 1)
+        self.assertEqual(coverage["source_id"], "tsetmc_cdn_unofficial")
+        self.assertEqual(coverage["target_instruments"], 1)
+        self.assertEqual(coverage["records"], 0)
+        self.assertEqual(coverage["instruments_with_history"], 0)
+        self.assertEqual(coverage["instruments_without_history"], 1)
+        self.assertEqual(coverage["instrument_coverage_pct"], 0.0)
+
     def test_database_quality_snapshot_is_read_only_and_reports_real_coverage(self):
         self.svc.collect_market_watch()
         self.svc.collect_symbol_history("1001")
