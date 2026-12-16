@@ -74,7 +74,9 @@ def safe_for_git(rel: str) -> bool:
     p = Path(rel)
     if not safe_path(rel):
         return False
-    if p.suffix.lower() in {".sqlite", ".sqlite3", ".db", ".sqlite-wal", ".sqlite-shm", ".db-wal", ".db-shm"}:
+    if p.suffix.lower() in {".sqlite", ".sqlite3", ".db", ".sqlite-wal", ".sqlite-shm", ".sqlite3-wal", ".sqlite3-shm", ".db-wal", ".db-shm"}:
+        return False
+    if p.name.lower().endswith(("-wal", "-shm")):
         return False
     if "backups" in {part.lower() for part in p.parts}:
         return False
@@ -200,13 +202,18 @@ def build_encrypted_snapshot(recipient: str):
 
     # Split into GitHub-compatible chunks; replace stale chunk set atomically
     # at the working-tree level. The source archive remains encrypted.
-    data = enc_path.read_bytes()
     chunks = []
-    for i in range(0, len(data), PART_SIZE):
-        name = f"BEHZAD_AI_FULL.age.part{i // PART_SIZE:03d}"
-        target = SNAPSHOT_DIR / name
-        target.write_bytes(data[i:i + PART_SIZE])
-        chunks.append({"file": name, "bytes": target.stat().st_size, "sha256": sha256(target)})
+    with enc_path.open("rb") as source:
+        index = 0
+        while True:
+            block = source.read(PART_SIZE)
+            if not block:
+                break
+            name = f"BEHZAD_AI_FULL.age.part{index:03d}"
+            target = SNAPSHOT_DIR / name
+            target.write_bytes(block)
+            chunks.append({"file": name, "bytes": target.stat().st_size, "sha256": sha256(target)})
+            index += 1
     enc_path.unlink(missing_ok=True)
     keep = {x["file"] for x in chunks}
     for old in SNAPSHOT_DIR.glob("BEHZAD_AI_FULL.age.part*"):
@@ -253,6 +260,61 @@ def sync_once():
     }, ensure_ascii=False, indent=2))
 
 
+
+def restore_to_staging():
+    if not MANIFEST.exists():
+        raise RuntimeError("No encrypted snapshot manifest found in the repository.")
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    STATE.mkdir(parents=True, exist_ok=True)
+    encrypted = STATE / "restore.age"
+    plaintext = STATE / "restore.tar.gz"
+    with encrypted.open("wb") as target:
+        for chunk in manifest.get("chunks", []):
+            part = SNAPSHOT_DIR / chunk["file"]
+            if not part.is_file() or sha256(part) != chunk["sha256"]:
+                raise RuntimeError(f"Snapshot chunk missing or checksum mismatch: {part.name}")
+            with part.open("rb") as source:
+                shutil.copyfileobj(source, target, 1024 * 1024)
+    if sha256(encrypted) != manifest.get("encrypted_archive_sha256"):
+        raise RuntimeError("Encrypted archive checksum mismatch.")
+    run(["age", "-d", "-i", IDENTITY, "-o", plaintext, encrypted])
+    if sha256(plaintext) != manifest.get("plaintext_archive_sha256"):
+        raise RuntimeError("Decrypted archive checksum mismatch.")
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    destination = HOME / f"BEHZAD_AI_RESTORE_{stamp}"
+    destination.mkdir(parents=True, exist_ok=False)
+    with tarfile.open(plaintext, "r:gz") as archive:
+        members = archive.getmembers()
+        for member in members:
+            member_path = Path(member.name)
+            if member_path.is_absolute() or ".." in member_path.parts or member.issym() or member.islnk():
+                raise RuntimeError(f"Unsafe archive member rejected: {member.name}")
+        archive.extractall(destination, members=members)
+    plaintext.unlink(missing_ok=True)
+    encrypted.unlink(missing_ok=True)
+
+    import sqlite3
+    databases = sorted(p for p in destination.rglob("*")
+                       if p.is_file() and p.suffix.lower() in {".sqlite", ".sqlite3", ".db"})
+    checks = []
+    for db_path in databases:
+        conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, timeout=10)
+        try:
+            integrity = conn.execute("PRAGMA integrity_check").fetchone()[0]
+            fk = conn.execute("PRAGMA foreign_key_check").fetchall()
+            checks.append({"path": str(db_path.relative_to(destination)),
+                           "integrity": integrity, "foreign_key_violations": len(fk)})
+        finally:
+            conn.close()
+    failed = [x for x in checks if x["integrity"] != "ok" or x["foreign_key_violations"]]
+    result = {"status": "VALIDATED" if not failed else "VALIDATION_FAILED",
+              "restore_directory": str(destination), "file_count": manifest.get("file_count"),
+              "sqlite_files_checked": len(checks), "sqlite_checks": checks}
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    if failed:
+        raise RuntimeError("One or more restored SQLite files failed validation; active project was not changed.")
+
+
 def install():
     ensure_repo()
     ensure_identity()
@@ -276,13 +338,15 @@ def install():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("install", "sync", "daemon"))
+    parser.add_argument("command", choices=("install", "sync", "daemon", "restore"))
     parser.add_argument("--interval", type=int, default=300)
     args = parser.parse_args()
     if args.command == "install":
         install()
     elif args.command == "sync":
         sync_once()
+    elif args.command == "restore":
+        restore_to_staging()
     else:
         while True:
             try:
