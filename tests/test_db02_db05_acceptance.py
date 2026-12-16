@@ -136,6 +136,41 @@ class HistoryDataQualityAcceptanceTests(unittest.TestCase):
         self.assertFalse(history_data_quality_acceptance(coverage))
 
 
+    def test_invalid_ohlc_order_is_persisted_as_incomplete(self):
+        temp = tempfile.TemporaryDirectory()
+        try:
+            db = Database(Path(temp.name) / "market.sqlite3")
+            db.initialize(Path(__file__).resolve().parents[1] / "database" / "schema")
+            service = DataService(db=db)
+            service.register_default_sources()
+            service._upsert_instrument(
+                {"insCode": "INS-OHLC", "lva": "OHLC", "lvc": "OHLC Test"},
+                "tsetmc_cdn_unofficial",
+            )
+            result = service._persist_daily_history_records("INS-OHLC", [{
+                "dEven": "14030101",
+                "priceFirst": 100,
+                "priceMax": 99,
+                "priceMin": 90,
+                "pClosing": 105,
+                "qTotTran5J": 1000,
+            }])
+            self.assertEqual(result["inserted"], 1)
+            self.assertEqual(result["incomplete"], 1)
+            self.assertEqual(result["status"], "partial")
+            row = db.execute(
+                "SELECT quality_status FROM market_history_records "
+                "WHERE instrument_id='INS-OHLC'"
+            )[0]
+            self.assertEqual(row["quality_status"], "incomplete")
+            issue = db.execute(
+                "SELECT issue_code FROM market_data_quality_issues "
+                "WHERE issue_code='DAILY_BAR_OHLC_INCONSISTENT'"
+            )[0]
+            self.assertEqual(issue["issue_code"], "DAILY_BAR_OHLC_INCONSISTENT")
+        finally:
+            temp.cleanup()
+
 class HistoryCandidateSelectionTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

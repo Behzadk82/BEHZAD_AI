@@ -656,6 +656,20 @@ class DataService:
                 missing_fields = [
                     name for name in required if normalized_values[name] is None
                 ]
+                ohlc_values = [
+                    normalized_values[name]
+                    for name in ("open_price", "high_price", "low_price", "close_price")
+                ]
+                ohlc_inconsistent = False
+                if all(value is not None for value in ohlc_values):
+                    open_price, high_price, low_price, close_price = ohlc_values
+                    ohlc_inconsistent = (
+                        min(ohlc_values) <= 0
+                        or high_price < max(open_price, low_price, close_price)
+                        or low_price > min(open_price, high_price, close_price)
+                    )
+                if ohlc_inconsistent:
+                    invalid_fields.append("ohlc_consistency")
                 quality_status = (
                     "valid"
                     if date_valid and not missing_fields and not invalid_fields
@@ -723,6 +737,16 @@ class DataService:
                     issues.append((
                         "DAILY_BAR_FIELDS_INVALID", "normalized_json",
                         {"invalid_fields": invalid_fields},
+                    ))
+                if ohlc_inconsistent:
+                    issues.append((
+                        "DAILY_BAR_OHLC_INCONSISTENT", "normalized_json",
+                        {
+                            "open_price": normalized_values["open_price"],
+                            "high_price": normalized_values["high_price"],
+                            "low_price": normalized_values["low_price"],
+                            "close_price": normalized_values["close_price"],
+                        },
                     ))
                 for code, field, details in issues:
                     conn.execute(
