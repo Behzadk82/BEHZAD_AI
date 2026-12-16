@@ -64,9 +64,9 @@ class Database:
                     escaped_checksum = checksum.replace("'", "''")
                     escaped_applied_at = applied_at.replace("'", "''")
                     conn.executescript(
-                        "BEGIN IMMEDIATE;\\n"
+                        "BEGIN IMMEDIATE;\n"
                         + sql
-                        + "\\n"
+                        + "\n"
                         + "INSERT INTO schema_migrations(version, checksum, applied_at) "
                         + "VALUES ('"
                         + escaped_version
@@ -74,7 +74,7 @@ class Database:
                         + escaped_checksum
                         + "', '"
                         + escaped_applied_at
-                        + "');\\nCOMMIT;"
+                        + "');\nCOMMIT;"
                     )
                     applied_now.append(migration.name)
                 except sqlite3.Error as exc:
