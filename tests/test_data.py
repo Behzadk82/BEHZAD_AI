@@ -405,6 +405,11 @@ class DataTests(unittest.TestCase):
         self.assertEqual(snapshot["market_history"]["instruments_with_history"], 1)
         self.assertEqual(snapshot["market_history"]["unknown_units"], 1)
         self.assertEqual(snapshot["market_data_records"]["records"], 2)
+        self.assertEqual(snapshot["tables"]["codal_extracted_statements"], 0)
+        self.assertEqual(snapshot["tables"]["codal_extracted_statement_rows"], 0)
+        self.assertEqual(snapshot["codal_extraction"]["statements"]["total"], 0)
+        self.assertEqual(snapshot["codal_extraction"]["canonical_concepts"], 0)
+        self.assertEqual(snapshot["codal_extraction"]["label_mappings"]["total"], 0)
         self.assertEqual(snapshot["identity"]["registry_records"], 0)
         checkpoint = snapshot["history_ingestion"]["sources"]["tsetmc_cdn_unofficial"]["profiles"]["tsetmc_daily_top_0_v1"]
         self.assertEqual(checkpoint["completed_instruments"], 1)
