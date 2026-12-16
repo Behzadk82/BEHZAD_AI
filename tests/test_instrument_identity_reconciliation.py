@@ -35,10 +35,11 @@ class InstrumentIdentityReconciliationTests(unittest.TestCase):
         with self.db.connect() as conn:
             conn.execute(
                 """INSERT INTO data_sources
-                   (source_id, display_name, source_type, trust_level, enabled,
-                    notes, created_at, updated_at)
+                   (source_id, display_name, source_type, base_url, trust_level,
+                    enabled, notes, created_at, updated_at)
                    VALUES ('other_source', 'Other source', 'market_data',
-                           'unofficial', 1, '', '2026-01-01', '2026-01-01')"""
+                           'https://other.example.invalid', 'unofficial',
+                           1, '', '2026-01-01', '2026-01-01')"""
             )
         self.data._upsert_instrument({
             "insCode": "INS-OTHER", "lva": "OTHER", "lvc": "Other source instrument",
