@@ -6,7 +6,7 @@
 - DB-05: پایلوت تاریخچه برای 5 ابزار؛ 3,133 رکورد درج‌شده؛ rejected=0، duplicates=0، errors=0؛ integrity=ok و FK violations=0.
 - DB-02 از حالت «اجرای محلی باز است» خارج شد، اما پذیرش کامل هویت و لینک issuer/company همچنان باز است.
 - DB-05 همچنان IN_PROGRESS است تا پوشش 4,655 ابزار، کیفیت و عمق تاریخچه، تاریخ‌های مفقود و بازیابی داده روی SQLite اصلی بررسی شود.
-- منبع شواهد: `PROJECT_CONTROL/DB_AUDITS/DB02_DB05_OPERATIONAL_SYNC_20261216T083419Z.json` (گزارش محلی گوشی؛ هنوز به GitHub منتقل نشده است).
+- منبع شواهد: `PROJECT_CONTROL/DB_AUDITS/DB02_DB05_OPERATIONAL_SYNC_20261216T083419Z.json` (اکنون در GitHub ثبت شده؛ SQLite فقط در آرشیو رمزگذاری‌شده نگهداری می‌شود).
 
 | شناسه | وظیفه | وضعیت |
 |---|---|---|
@@ -18,10 +18,10 @@
 | TEST-001 | آزمون‌های CI | PASS؛ Python 3.11/3.12/3.13؛ 536 passed، 3 skipped در هر نسخه |
 | TERMUX-001 | اجرای نهایی روی Termux و SQLite واقعی | AWAITING_DEVICE |
 | DB-01 | پذیرش جامع زیرساخت و حفاظت | PARTIALLY_ACCEPTED |
-| DB-02 | تطبیق هویت 4,655 ابزار با رجیستری 4,372تایی | IN_PROGRESS؛ reconciliation محدود به منبع TSETMC، محافظ هویت verified و backup gate؛ اجرای محلی باز است |
+| DB-02 | تطبیق هویت 4,655 ابزار | IN_PROGRESS؛ reconciliation محلی PASS و رجیستری 4,655 ردیف؛ هویت‌ها provisional، لینک issuer/company و اعتبارسنجی مستقل باز است |
 | DB-03 | دریافت خام، ذخیره، provenance و replay | IN_PROGRESS |
 | DB-04 | داده جاری بازار و صحت‌سنجی | IN_PROGRESS |
-| DB-05 | تاریخچه بازار | IN_PROGRESS؛ migration 0030، ذخیره روزانه ساخت‌یافته و dedup در CI PASS؛ اجرای محلی/پوشش واقعی باز |
+| DB-05 | تاریخچه بازار | IN_PROGRESS؛ پایلوت SQLite واقعی برای 5 ابزار، 3,133 رکورد، بدون رد/خطا؛ پوشش 4,650 ابزار دیگر و ارزیابی عمق/کیفیت باز است |
 | DB-06 | حقیقی/حقوقی و سهامداران | AWAITING_SOURCE برای بخش‌های فاقد feed معتبر |
 | DB-07 | اسناد کدال | IN_PROGRESS |
 | DB-08 | صورت‌های مالی ساختاریافته | IN_PROGRESS |
