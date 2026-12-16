@@ -226,6 +226,7 @@ def build_encrypted_snapshot(recipient: str):
             entries.append(rel)
     digest = sha256(tar_path)
     temp_enc = enc_path.with_suffix(enc_path.suffix + ".tmp")
+    temp_enc.unlink(missing_ok=True)
     run(["age", "-r", recipient, "-o", temp_enc, tar_path])
     tar_path.unlink(missing_ok=True)
     encrypted_digest = sha256(temp_enc)
@@ -299,6 +300,8 @@ def restore_to_staging():
     STATE.mkdir(parents=True, exist_ok=True)
     encrypted = STATE / "restore.age"
     plaintext = STATE / "restore.tar.gz"
+    encrypted.unlink(missing_ok=True)
+    plaintext.unlink(missing_ok=True)
     with encrypted.open("wb") as target:
         for chunk in manifest.get("chunks", []):
             part = SNAPSHOT_DIR / chunk["file"]
@@ -363,7 +366,7 @@ def install():
     os.chmod(BOOT, 0o700)
     print(f"Installed. Boot poller: {BOOT}")
     print("Termux:Boot app must be installed and opened once to enable automatic startup.")
-    print("Run 'python scripts/behzad_sync.py sync' once now to verify the first encrypted snapshot.")
+    print("Initial source and encrypted-data sync completed during installation.")
 
 
 def main():
