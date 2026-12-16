@@ -2,9 +2,9 @@
 
 ## آخرین شواهد عملیاتی DB-02/DB-05
 
-گزارش محلی `DB02_DB05_OPERATIONAL_SYNC_20261216T083419Z.json`: DB-02 با 4,655 ابزار، 283 رجیستری جدید و 566 alias بدون ابهام اجرا شد. DB-05 در پایلوت 5 ابزار، 3,133 رکورد تاریخچه درج کرد؛ rejected=0، duplicates=0 و errors=0. Backup verification و SQLite integrity هر دو PASS و FK violations=0.
+گزارش عملیاتی `DB02_DB05_OPERATIONAL_SYNC_20261216T083419Z.json` (به مخزن منتقل و در همگام‌سازی رمزگذاری‌شده نیز پشتیبان‌گیری شد): DB-02 با 4,655 ابزار، 283 رجیستری جدید و 566 alias بدون ابهام اجرا شد. DB-05 در پایلوت 5 ابزار، 3,133 رکورد تاریخچه درج کرد؛ rejected=0، duplicates=0 و errors=0. Backup verification و SQLite integrity هر دو PASS و FK violations=0.
 
-وضعیت DB-02 به‌روزرسانی شد: اجرای reconciliation روی SQLite اصلی موفق است؛ تکمیل لینک شرکت/ناشر و پذیرش هویت‌های فاقد شواهد همچنان باز است. DB-05: پایلوت عملیاتی PASS؛ پوشش کل ابزارها و کنترل کیفیت تاریخچه همچنان IN_PROGRESS. این گزارش فقط در گوشی تولید شده و به معنای انتقال دیتابیس به GitHub نیست.
+وضعیت DB-02 به‌روزرسانی شد: اجرای reconciliation روی SQLite اصلی موفق است؛ تکمیل لینک شرکت/ناشر و پذیرش هویت‌های فاقد شواهد همچنان باز است. DB-05: پایلوت عملیاتی PASS؛ پوشش کل ابزارها و کنترل کیفیت تاریخچه همچنان IN_PROGRESS. گزارش JSON عملیاتی اکنون در GitHub ثبت شده است؛ خود SQLite فقط در آرشیو رمزگذاری‌شده منتقل می‌شود.
 
 ## وضعیت اجرایی
 
@@ -15,10 +15,10 @@
 | CI Python 3.12 | PASS | اجرای GitHub Actions |
 | CI Python 3.13 | PASS | اجرای GitHub Actions؛ 536 passed، 3 skipped |
 | DB-01 | PARTIALLY_ACCEPTED | integrity ok، FK violations=0؛ تکمیل عملیاتی هنوز اثبات نشده |
-| DB-02 | IN_PROGRESS | reconciliation فقط TSETMC، backup-gated و محافظ هویت verified؛ اجرای apply روی SQLite اصلی AWAITING_DEVICE؛ اختلاف snapshot 4,655 در برابر 4,372 |
+| DB-02 | IN_PROGRESS | reconciliation روی SQLite اصلی با 4,655 ابزار اجرا شد؛ رجیستری 4,655 ردیف، بدون ابهام و بدون لینک ساختگی شرکت؛ تکمیل issuer/company و راستی‌آزمایی هویت‌ها باز است |
 | DB-03 | IN_PROGRESS | دریافت خام و provenance نیازمند تکمیل و آزمون منبع واقعی |
 | DB-04 | IN_PROGRESS | 11,269 market_data_records در snapshot؛ 7,340 observation_time خالی در snapshot اولیه |
-| DB-05 | IN_PROGRESS | migrationهای 0030/0031 و API بازیابی در CI PASS؛ اسکریپت یکپارچه اجرای محلی اضافه؛ اجرای واقعی روی SQLite گوشی و پوشش تاریخی AWAITING_DEVICE |
+| DB-05 | IN_PROGRESS | اجرای واقعی روی SQLite گوشی موفق: پایلوت 5 ابزار و 3,133 رکورد؛ rejected=0، errors=0؛ پوشش باقی‌مانده 4,650 ابزار و کیفیت/عمق تاریخچه باز است |
 | Stage 8 AI/ML | IN_PROGRESS | بسته‌ها و آزمون کد موفق؛ SOURCE_ACCEPTANCE و INFRASTRUCTURE_ACCEPTANCE هنوز AWAITING |
 | Stage 2–7 و 9–12، 14–19 | طبق وابستگی‌های سند مادر | هیچ‌کدام صرفاً بر اساس وجود فایل Completed نمی‌شوند |
 | Stage 13 مدیریت ریسک | RESERVED_FOR_FINAL_PHASE | مطابق تصمیم مالک پروژه |
