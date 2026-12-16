@@ -1018,6 +1018,42 @@ class DataService:
                         errors.append({"type": kind, "status": "empty_source_response"})
                         continue
                     source_outcomes[kind] = "received"
+                    if kind == "instrument_info" and isinstance(payload, dict):
+                        reported_code = pick(
+                            payload, "insCode", "inscode", "instrumentId",
+                            "instrumentID", "instrument_id", "insID", "insId", "id",
+                        )
+                        if reported_code is not None and str(reported_code).strip() != str(ins_code):
+                            source_outcomes[kind] = "identity_mismatch"
+                            errors.append({
+                                "type": "instrument_info_identity",
+                                "requested_instrument_id": str(ins_code),
+                                "reported_instrument_id": str(reported_code),
+                                "status": "source_identity_mismatch",
+                            })
+                        else:
+                            info_row = dict(payload)
+                            info_row.setdefault("insCode", str(ins_code))
+                            with closing(self.db.connect()) as info_conn:
+                                existing_instrument = info_conn.execute(
+                                    "SELECT symbol,name FROM instruments WHERE instrument_id=?",
+                                    (str(ins_code),),
+                                ).fetchone()
+                            if existing_instrument:
+                                if not pick(info_row, "lva", "lVa", "LVA", "lVal18AFC",
+                                            "symbol", "ticker", "Symbol", "shortName",
+                                            "shortname", "instrumentName"):
+                                    info_row["lVal18AFC"] = existing_instrument["symbol"]
+                                if not pick(info_row, "lvc", "lVc", "LVC", "lVal30",
+                                            "name", "companyName", "longName"):
+                                    info_row["lVal30"] = existing_instrument["name"]
+                            updated, detail = self._upsert_instrument(info_row, sid)
+                            if not updated:
+                                errors.append({
+                                    "type": "instrument_info_identity_persistence",
+                                    "instrument_id": str(ins_code),
+                                    "status": detail,
+                                })
                     if kind == "daily_history":
                         daily_history_rows = nonempty
                     if kind == "quote" and isinstance(payload, dict):

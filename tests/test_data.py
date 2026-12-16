@@ -14,7 +14,7 @@ class FakeTsetmc:
     def market_watch(self):
         return [{"insCode":"1001","lVal18AFC":"نمادآزمایی","lVal30":"شرکت آزمایشی","flowTitle":"بورس"}]
     def search_instruments(self,q): return [{"insCode":"1002","lVal18AFC":"جستجو","lVal30":"شرکت جستجو"}]
-    def instrument_info(self,c): return {"insCode":c,"zTitad":1000,"floatShares":250}
+    def instrument_info(self,c): return {"insCode":c,"lVal18AFC":"نمادآزمایی","lVal30":"شرکت آزمایشی","cIsin":"IR1234567890","flowTitle":"بورس","instrumentType":"stock","status":"active","active":True,"zTitad":1000,"floatShares":250}
     def quote(self,c): return {"insCode":c,"pClosing":1234,"qTotTran5J":100,"qTotCap":123400}
     def daily_history(self,c,top): return [{"dEven":14050101,"pClosing":1200,"last":1180,"pDrCotVal":1185}]
     def client_type(self,c): return {"buy_I_Volume":10,"buy_N_Volume":20}
@@ -101,6 +101,15 @@ class DataTests(unittest.TestCase):
         first=self.svc.collect_symbol_history("1001"); second=self.svc.collect_symbol_history("1001")
         self.assertGreater(first["saved"],0); self.assertGreater(second["duplicates"],0)
         self.assertEqual(first["daily_history"]["inserted"], 1)
+        instrument = self.db.execute(
+            "SELECT isin,market,instrument_type,status,active FROM instruments "
+            "WHERE instrument_id='1001'"
+        )[0]
+        self.assertEqual(instrument["isin"], "IR1234567890")
+        self.assertEqual(instrument["market"], "بورس")
+        self.assertEqual(instrument["instrument_type"], "stock")
+        self.assertEqual(instrument["status"], "active")
+        self.assertEqual(instrument["active"], 1)
         quote_rows = self.db.execute(
             "SELECT dataset_type,quality_status,normalized_json FROM market_data_records WHERE dataset_type='quote'"
         )
