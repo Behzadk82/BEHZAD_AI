@@ -113,16 +113,37 @@ def _validate_source_identity(payload, instrument_id, endpoint):
 def run(database: Database, service: DataService, provider: TsetmcProvider,
         *, limit: int, delay_seconds: float, apply: bool) -> dict:
     with database.connect() as conn:
-        targets = conn.execute(
-            """SELECT instrument_id,symbol,name,isin,market,instrument_type,status,active
-               FROM instruments
-               WHERE source_id=?
-                 AND (isin IS NULL OR trim(isin)=''
-                      OR instrument_type IS NULL OR trim(instrument_type)=''
-                      OR status IS NULL OR lower(trim(status)) IN ('','unknown'))
-               ORDER BY instrument_id LIMIT ?""",
-            (SOURCE_ID, limit),
+        source_rows = conn.execute(
+            """SELECT instrument_id,symbol,name,isin,market,instrument_type,status,active,raw_json
+               FROM instruments WHERE source_id=? ORDER BY instrument_id""",
+            (SOURCE_ID,),
         ).fetchall()
+
+    # Include incomplete rows and rows whose previous cIsin -> isin mapping
+    # disagrees with TSETMC's instrumentID field. Do not rely on field presence alone.
+    targets = []
+    for row in source_rows:
+        try:
+            raw_payload = json.loads(row["raw_json"] or "{}")
+        except (TypeError, ValueError):
+            raw_payload = {}
+        source_instrument_isin = (
+            raw_payload.get("instrumentID") if isinstance(raw_payload, dict) else None
+        )
+        needs_enrichment = (
+            row["isin"] in (None, "")
+            or row["instrument_type"] in (None, "")
+            or row["status"] is None
+            or str(row["status"]).strip().lower() in ("", "unknown")
+            or (
+                source_instrument_isin not in (None, "")
+                and str(row["isin"] or "").strip().upper()
+                    != str(source_instrument_isin).strip().upper()
+            )
+        )
+        if needs_enrichment:
+            targets.append(row)
+    targets = targets[:limit]
 
     type_dictionary = {}
     source_warnings = []
