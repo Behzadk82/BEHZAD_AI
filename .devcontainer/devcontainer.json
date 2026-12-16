@@ -1,0 +1,31 @@
+{
+  "name": "BEHZAD_AI Development",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.13-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "lts",
+      "nodeGypDependencies": true
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/setup-codespaces.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-toolsai.jupyter",
+        "dbaeumer.vscode-eslint"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": ".venv/bin/python",
+        "python.terminal.activateEnvironment": true
+      }
+    }
+  },
+  "forwardPorts": [8000, 8888, 8080],
+  "portsAttributes": {
+    "8000": { "label": "BEHZAD_AI API", "onAutoForward": "notify" },
+    "8888": { "label": "JupyterLab", "onAutoForward": "notify" },
+    "8080": { "label": "code-server", "onAutoForward": "notify" }
+  }
+}
