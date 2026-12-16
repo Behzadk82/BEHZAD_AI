@@ -9,7 +9,9 @@ records without inferring calendar, timezone, price units, or volume units.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import sqlite3
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -99,6 +101,36 @@ def main() -> int:
     else:
         backup_path = db.backup(backup_dir)
         report["backup_path"] = str(backup_path)
+
+        # Verify the physical SQLite backup before the first schema/data write.
+        if not backup_path.is_file() or backup_path.stat().st_size <= 0:
+            raise RuntimeError("SQLite backup is missing or empty; database was not modified.")
+        backup_conn = sqlite3.connect(str(backup_path))
+        try:
+            backup_integrity = backup_conn.execute("PRAGMA integrity_check").fetchone()[0]
+            backup_fk_violations = backup_conn.execute("PRAGMA foreign_key_check").fetchall()
+            backup_tables = backup_conn.execute(
+                "SELECT COUNT(*) FROM sqlite_master WHERE type='table'"
+            ).fetchone()[0]
+        finally:
+            backup_conn.close()
+        if backup_integrity != "ok" or backup_fk_violations:
+            raise RuntimeError(
+                "SQLite backup verification failed; database was not modified "
+                f"(integrity={backup_integrity}, foreign_key_violations={len(backup_fk_violations)})."
+            )
+        backup_hash = hashlib.sha256()
+        with backup_path.open("rb") as backup_file:
+            for chunk in iter(lambda: backup_file.read(1024 * 1024), b""):
+                backup_hash.update(chunk)
+        report["backup_verification"] = {
+            "status": "PASS",
+            "size_bytes": backup_path.stat().st_size,
+            "sha256": backup_hash.hexdigest(),
+            "integrity_check": backup_integrity,
+            "foreign_key_violations": len(backup_fk_violations),
+            "table_count": backup_tables,
+        }
 
         report["migrations_applied"] = db.initialize(project_root / "database" / "schema")
         service.register_default_sources()
