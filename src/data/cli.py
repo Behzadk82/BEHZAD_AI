@@ -13,7 +13,8 @@ def main(argv=None):
     sub.add_parser("market-watch",help="Fetch TSETMC market watch into central DB")
     s=sub.add_parser("search",help="Search TSETMC instruments"); s.add_argument("query")
     h=sub.add_parser("history",help="Fetch quote/history/client type/shareholders"); h.add_argument("ins_code"); h.add_argument("--top",type=int,default=0)
-    q=sub.add_parser("quality",help="Run data quality checks"); q.add_argument("--stale-minutes",type=int,default=60)
+    q=sub.add_parser("quality",help="Run and update operational data quality checks"); q.add_argument("--stale-minutes",type=int,default=60)
+    sub.add_parser("quality-snapshot",help="Read-only DB-11 coverage, completeness and integrity snapshot")
     c=sub.add_parser("codal-search",help="Search Codal using explicit query parameters"); c.add_argument("--params",required=True,help='JSON object, e.g. {"Symbol":"..."}'); c.add_argument("--document-type",default="codal_disclosure",choices=["codal_disclosure","financial_report","capital_increase","dividend","corporate_action"])
     r=sub.add_parser("rss",help="Collect an operator-configured RSS/Atom feed"); r.add_argument("category",choices=["company_news","industry_news","economic_news","global_news"]); r.add_argument("url")
     args=p.parse_args(argv); svc=DataService()
@@ -25,6 +26,7 @@ def main(argv=None):
         elif args.cmd=="search": out=svc.search_symbols(args.query)
         elif args.cmd=="history": out=svc.collect_symbol_history(args.ins_code,args.top)
         elif args.cmd=="quality": out=svc.quality_report(args.stale_minutes)
+        elif args.cmd=="quality-snapshot": out=svc.database_quality_snapshot()
         elif args.cmd=="codal-search":
             svc.register_default_sources(); out=svc.collect_codal_search(json.loads(args.params),args.document_type)
         elif args.cmd=="rss":
