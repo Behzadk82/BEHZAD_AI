@@ -1312,6 +1312,8 @@ class DataService:
                         "document_detail": {
                             "url": detail["url"],
                             "fetch_metadata": detail["fetch_metadata"],
+                            "raw_html": fetched["html"],
+                            "raw_html_sha256": extracted["source_hash"],
                             "financial_tables": detail["financial_tables"],
                             "financial_metadata": detail["financial_metadata"],
                             "attachment_links": detail["links"],
