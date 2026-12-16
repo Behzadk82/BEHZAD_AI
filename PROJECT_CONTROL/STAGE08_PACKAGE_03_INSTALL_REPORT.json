@@ -1,0 +1,29 @@
+{
+  "package": "PACKAGE_08_03",
+  "status": "PASS",
+  "python": "3.13.13 (main, Apr 10 2026, 13:09:22) [Clang 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f0",
+  "architecture": "aarch64",
+  "environment": "/data/data/com.termux/files/home/.behzad_ai/venvs/stage08_package03",
+  "components": [
+    {
+      "id": "AI08-02-009",
+      "name": "NetworkX",
+      "version": "3.7",
+      "installation_state": "INSTALLED",
+      "verification": "IMPORT_AND_SMOKE_TEST_PASS"
+    },
+    {
+      "id": "AI08-08-001",
+      "name": "Gymnasium",
+      "version": "1.4.0",
+      "installation_state": "INSTALLED",
+      "verification": "IMPORT_AND_SMOKE_TEST_PASS"
+    }
+  ],
+  "database_modified": false,
+  "global_python_modified": false,
+  "tests": {
+    "networkx_shortest_path": "PASS",
+    "gymnasium_cartpole_reset_step": "PASS"
+  }
+}
