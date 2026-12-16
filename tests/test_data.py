@@ -3,6 +3,7 @@ import json, tempfile, unittest
 from pathlib import Path
 from src.core.database import Database
 from src.data.service import DataService
+from scripts.db02_db05_operational_sync import collect_history_coverage
 
 class FakeTsetmc:
     SOURCE_ID="tsetmc_cdn_unofficial"
@@ -72,6 +73,13 @@ class DataTests(unittest.TestCase):
         self.assertEqual(retrieved["count"], 1)
         self.assertEqual(retrieved["records"][0]["normalized"]["last_price"], 1180)
         self.assertFalse(retrieved["calendar_inferred"])
+        coverage = collect_history_coverage(self.db, target_instrument_count=1)
+        self.assertEqual(coverage["instruments_with_history"], 1)
+        self.assertEqual(coverage["instrument_coverage_pct"], 100.0)
+        self.assertEqual(coverage["duplicate_instrument_date_groups"], 0)
+        self.assertEqual(coverage["invalid_source_date_rows"], 0)
+        self.assertEqual(coverage["unknown_unit_rows"], 1)
+        self.assertEqual(coverage["trading_calendar_gap_analysis"], "AWAITING_VERIFIED_CALENDAR")
         with self.assertRaises(ValueError):
             self.svc.get_daily_history("1001", start_date="1405/01/01")
     def test_unknown_active_state_is_not_falsely_marked_inactive(self):
