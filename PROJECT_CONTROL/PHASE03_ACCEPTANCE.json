@@ -1,0 +1,20 @@
+{
+  "stage": 3,
+  "package": "PACKAGE_03_TECHNICAL_ANALYSIS",
+  "status": "In_progress",
+  "capability_count": 30,
+  "migration": null,
+  "database_schema_changes": false,
+  "acceptance": {
+    "P03-034": "implemented_unit_tested",
+    "P03-035": "controlled_fixture_tested_real_data_pending",
+    "P03-036": "controlled_fixture_tested_real_data_pending",
+    "P03-037": "controlled_fixture_tested_real_data_pending",
+    "P03-038": "controlled_fixture_tested_real_data_pending",
+    "P03-039": "implemented_unit_tested",
+    "P03-040": "awaiting_source"
+  },
+  "live_data_connection": "deferred_until_project_completion",
+  "real_market_data_fixture_included": false,
+  "trading_signals_generated": false
+}
