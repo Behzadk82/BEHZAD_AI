@@ -14,7 +14,7 @@ class FakeTsetmc:
     def market_watch(self):
         return [{"insCode":"1001","lVal18AFC":"نمادآزمایی","lVal30":"شرکت آزمایشی","flowTitle":"بورس"}]
     def search_instruments(self,q): return [{"insCode":"1002","lVal18AFC":"جستجو","lVal30":"شرکت جستجو"}]
-    def instrument_info(self,c): return {"insCode":c,"lVal18AFC":"نمادآزمایی","lVal30":"شرکت آزمایشی","cIsin":"IR1234567890","flowTitle":"بورس","instrumentType":"stock","status":"active","active":True,"zTitad":1000,"floatShares":250}
+    def instrument_info(self,c): return {"insCode":c,"lVal18AFC":"نمادآزمایی","lVal30":"شرکت آزمایشی","instrumentID":"IR1234567890","cIsin":"IRCOMPANY123456","flowTitle":"بورس","instrumentType":"stock","status":"active","active":True,"zTitad":1000,"floatShares":250}
     def quote(self,c): return {"insCode":c,"pClosing":1234,"qTotTran5J":100,"qTotCap":123400}
     def daily_history(self,c,top): return [{"dEven":14050101,"pClosing":1200,"last":1180,"pDrCotVal":1185}]
     def client_type(self,c): return {"buy_I_Volume":10,"buy_N_Volume":20}
@@ -59,7 +59,8 @@ class DataTests(unittest.TestCase):
             "insCode": "PRESERVE-1",
             "lVal18AFC": "نمادحفظ",
             "lVal30": "شرکت حفظ",
-            "cIsin": "IR1234567890",
+            "instrumentID": "IR1234567890",
+            "cIsin": "IRCOMPANY123456",
             "flowTitle": "بورس",
             "instrumentType": "stock",
             "status": "active",
