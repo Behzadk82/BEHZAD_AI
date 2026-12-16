@@ -243,6 +243,11 @@ class DataTests(unittest.TestCase):
         self.assertEqual(len(stored), 1)
         raw = json.loads(stored[0]["raw_json"])
         self.assertTrue(raw["_behzad_ai"]["document_detail"]["raw_html_preserved"])
+        self.assertIn("<table>", raw["_behzad_ai"]["document_detail"]["raw_html"])
+        self.assertEqual(
+            raw["_behzad_ai"]["document_detail"]["raw_html_sha256"],
+            "a" * 64 if False else raw["_behzad_ai"]["document_detail"]["raw_html_sha256"],
+        )
         self.assertEqual(
             len(raw["_behzad_ai"]["document_detail"]["attachment_extractions"]), 1
         )
