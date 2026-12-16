@@ -58,3 +58,16 @@ CI نهایی commit `a5cc72e1`: هر سه نسخه Python، 549 passed و 3 ski
 - shareholder payload فعلاً raw_only است؛ مالکیت canonical بدون معنای معتبر کلیدهای منبع ساخته نمی‌شود.
 - feed خالی/ناموفق به partial تبدیل می‌شود و در source_outcomes ثبت می‌شود.
 - تست‌های مربوطه اضافه شده‌اند؛ تا مشاهده CI و اجرای منبع واقعی، DB-06 همچنان IN_PROGRESS است.
+
+
+## DB-06 — نتیجه CI
+- GitHub Actions run 125 برای commit `6cdbf6cf` با موفقیت کامل پایان یافت.
+- Python 3.11، 3.12 و 3.13: compile و test suite PASS.
+- ساخت image API و dashboard، اعتبارسنجی Compose و smoke test هر دو کانتینر PASS.
+- این نتیجه آزمون کد است؛ داده زنده بازار و پوشش سهامداران هنوز پذیرش نشده‌اند.
+
+## DB-07 — یکپارچه‌سازی دریافت پیوست‌های کدال
+- مسیر collect_codal_search اکنون از fetch_codal_document_detail استفاده می‌کند.
+- HTML و پیوست‌های مجاز PDF/XLS/XLSX به استخراج متصل شده‌اند؛ محتوای پیوست با SHA-256 نگهداری و extraction metadata در raw_json سند ثبت می‌شود.
+- خطاهای پیوست به وضعیت partial گزارش می‌شوند.
+- آزمون نگهداری metadata پیوست اضافه شده؛ نتیجه CI و اجرای منبع واقعی هنوز لازم است.
