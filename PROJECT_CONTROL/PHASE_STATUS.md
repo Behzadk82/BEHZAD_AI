@@ -90,3 +90,11 @@ CI نهایی commit `a5cc72e1`: هر سه نسخه Python، 549 passed و 3 ski
 - DB-10: اعتبارسنجی URL و DNS برای RSS/Atom و کنترل redirect به مقصدهای غیرعمومی در commit `866c7247bfb652a5794ec499d2aed5dfeb17c389` افزوده شد؛ تست‌های امنیتی در commit `7418581280f490d4773f2d56701c4838bebf8ece` اضافه/اصلاح شدند.
 - CI run `49804942216` (run 162) در زمان ثبت این وضعیت در حال اجرای تست‌های Python 3.11/3.12/3.13 بود؛ تا نتیجه نهایی DB-10 code verification قطعی اعلام نمی‌شود.
 - دریافت خبر واقعی، پوشش منابع، تأیید ناشر، اتصال خبر به نماد و تحلیل احساسات فارسی همچنان نیازمند آزمون منبع واقعی است؛ در نبود منبع/شواهد، وضعیت AWAITING_SOURCE باقی می‌ماند.
+
+## DB-05 — checkpoint و CI نهایی، 2026-12-16
+
+- شروع مجدد دریافت هر ابزار، زمان تکمیل قبلی را پاک می‌کند؛ ابزار ناقص یا interrupted در صف دریافت باقی می‌ماند.
+- dry-run اکنون پوشش checkpoint را به تفکیک source و fetch profile گزارش می‌کند: total/completed/pending/percentage/status counts.
+- تست‌ها تأیید می‌کنند تاریخچه جزئی به‌تنهایی تکمیل محسوب نمی‌شود و شروع مجدد checkpoint را به `in_progress` برمی‌گرداند.
+- CI run `49809113351` (run 175)، commit `29a68a1a23567c67e858e0158d0ed644e0d16cbe`: Python 3.11/3.12/3.13 هرکدام 572 passed و 3 skipped؛ API/dashboard builds، Compose validation و container smoke tests همگی PASS.
+- دریافت کامل روی گوشی همچنان نیازمند گزارش نهایی PID `9631` است؛ تا آن زمان DB-05 از نظر داده واقعی `IN_PROGRESS/AWAITING_DEVICE` می‌ماند.
