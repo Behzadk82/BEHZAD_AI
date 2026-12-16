@@ -168,19 +168,29 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
             except Exception as exc:
                 endpoint_errors.append({"endpoint": "GetInstrumentInfo", "error": str(exc)[:300]})
 
-            try:
-                raw_identity = provider.instrument_identity(instrument_id)
-                identity = _unwrap(raw_identity, "instrumentIdentity")
-                if isinstance(identity, dict) and identity:
-                    _validate_source_identity(identity, instrument_id, "GetInstrumentIdentity")
-                    counts["identity_fetched"] += 1
-                else:
-                    identity = {}
-            except Exception as exc:
-                # The identity endpoint is documented as intermittently empty.
-                # GetInstrumentInfo remains independently validated and usable.
-                endpoint_errors.append({"endpoint": "GetInstrumentIdentity", "error": str(exc)[:300]})
+            info_has_identity = (
+                _has_value(info, "cIsin", "isin", "ISIN")
+                and isinstance(info.get("sector"), dict)
+                and isinstance(info.get("subSector"), dict)
+            )
+            if info_has_identity:
+                # GetInstrumentInfo already carries ISIN and sector identity;
+                # avoid a second endpoint known to return empty/mismatched rows.
                 identity = {}
+            else:
+                try:
+                    raw_identity = provider.instrument_identity(instrument_id)
+                    identity = _unwrap(raw_identity, "instrumentIdentity")
+                    if isinstance(identity, dict) and identity:
+                        _validate_source_identity(identity, instrument_id, "GetInstrumentIdentity")
+                        counts["identity_fetched"] += 1
+                    else:
+                        identity = {}
+                except Exception as exc:
+                    # This endpoint is documented as intermittently empty.
+                    # A valid GetInstrumentInfo response remains independently usable.
+                    endpoint_errors.append({"endpoint": "GetInstrumentIdentity", "error": str(exc)[:300]})
+                    identity = {}
 
             state = {}
             try:
