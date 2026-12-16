@@ -35,3 +35,9 @@
 - محافظت از تمام فیلدها و evidence هویت verified در برابر refresh با داده provisional؛ افزودن آزمون‌های regression برای ابزار و شرکت.
 - افزودن `scripts/db02_reconcile_instrument_identity.py` برای اجرای کنترل‌شده و تولید گزارش JSON؛ اجرای apply روی SQLite اصلی هنوز انجام نشده است.
 - CI نهایی commit d8cb4066beeaa3937250fe0c40508585ee734266: Python 3.11/3.12/3.13 هرکدام 535 passed و 3 skipped؛ React build، API/dashboard image، Compose config و container smoke همگی PASS.
+
+- اصلاح DB-02: reconciliation فقط رکوردهایی را وارد رجیستری provisional می‌کند که source_id آن‌ها در فهرست منابع TSETMC مجاز باشد؛ رکورد سایر منابع در گزارش skipped شمرده می‌شود. fixture تست نیز با قرارداد کامل data_sources سازگار شد.
+- افزودن migration 0030 برای مدیریت جداول دریافت بازار در نصب تازه و ایجاد `market_history_records` برای تاریخچه روزانه ساخت‌یافته.
+- اتصال `DataService.collect_symbol_history` به ذخیره روزانه OHLCV؛ حفظ تاریخ منبع به شکل خام، بدون حدس تقویم/منطقه زمانی؛ نگهداری raw و normalized payload و hash؛ dedup idempotent و ثبت هشدار برای تاریخ/فیلدهای ناقص.
+- آزمون یکپارچه موجود `test_history_and_duplicate_detection` گسترش یافت؛ تست جدید جداگانه یا ممیزی تکراری اضافه نشد.
+- CI commit 267f11776156ad3969c5b19e745df8964f106501: Python 3.11/3.12/3.13 هرکدام 536 passed و 3 skipped؛ API image و dashboard build نیز PASS. این CI از SQLite موقت استفاده می‌کند و جایگزین پذیرش روی SQLite گوشی یا دریافت واقعی تاریخچه نیست.
