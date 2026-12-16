@@ -47,6 +47,8 @@ jobs:
         run: docker build --file Dockerfile.ml --tag behzad-ai-stage08:ci .
       - name: Build dashboard image
         run: docker build --file frontend/Dockerfile --tag behzad-ai-stage08-dashboard:ci .
+      - name: Validate Compose deployment definition
+        run: docker compose --file deployment/docker-compose.ml.yml config --quiet
 
   frontend-build:
     name: Stage 08 dashboard build
