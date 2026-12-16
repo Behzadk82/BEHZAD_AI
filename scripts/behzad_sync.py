@@ -72,6 +72,8 @@ def safe_path(rel: str) -> bool:
 def safe_for_git(rel: str) -> bool:
     """Never place plaintext databases or backup trees in Git."""
     p = Path(rel)
+    if rel.startswith("PROJECT_CONTROL/TRANSFER/SNAPSHOTS/"):
+        return p.name == "manifest.json" or (p.name.startswith("BEHZAD_AI_FULL.age.part") and p.is_file() if p.exists() else p.name.startswith("BEHZAD_AI_FULL.age.part"))
     if not safe_path(rel):
         return False
     if p.suffix.lower() in {".sqlite", ".sqlite3", ".db", ".sqlite-wal", ".sqlite-shm", ".sqlite3-wal", ".sqlite3-shm", ".db-wal", ".db-shm"}:
