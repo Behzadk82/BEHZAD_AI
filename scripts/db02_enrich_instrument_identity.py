@@ -317,7 +317,10 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
             merged["insCode"] = instrument_id
             state_title = state.get("cEtavalTitle") or state.get("statusTitle")
             state_code = state.get("cEtaval")
+            if state_code not in (None, ""):
+                merged["cEtaval"] = str(state_code).strip()
             if state_title not in (None, ""):
+                merged["cEtavalTitle"] = str(state_title).strip()
                 merged["status"] = str(state_title).strip()
             elif state_code not in (None, ""):
                 merged["status"] = str(state_code).strip()
