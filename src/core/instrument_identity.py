@@ -339,3 +339,184 @@ class InstrumentIdentityService:
                     WHERE instrument_id=? ORDER BY link_id
                 """, (instrument_id,))
             ]
+
+    def reconcile_from_instruments(
+        self, *, apply=False, backup_dir=None,
+        tsetmc_source_ids=("tsetmc_cdn_unofficial",),
+    ):
+        """Reconcile the identity registry from existing instrument rows only.
+
+        No issuer links, exchange/country/currency codes, or instrument types
+        are inferred. TSETMC symbol aliases are created only when unique.
+        Applying changes requires a pre-change SQLite backup.
+        """
+        if not isinstance(apply, bool):
+            raise IdentityError("apply must be boolean")
+        if apply and not backup_dir:
+            raise IdentityError("backup_dir is required when apply=True")
+
+        backup_path = None
+        if apply:
+            from src.core.database import Database
+            backup_path = str(Database(self.database_path).backup(backup_dir))
+
+        with self._connect() as conn:
+            tables = {
+                row["name"] for row in conn.execute(
+                    "SELECT name FROM sqlite_master WHERE type='table'"
+                )
+            }
+            if "instruments" not in tables:
+                raise IdentityError("Central instruments table is missing")
+            rows = conn.execute("""
+                SELECT instrument_id, symbol, name, instrument_type, source_id
+                FROM instruments
+                ORDER BY instrument_id
+            """).fetchall()
+
+            existing_ids = {
+                row["instrument_id"] for row in conn.execute(
+                    "SELECT instrument_id FROM instrument_identity_registry"
+                )
+            }
+            existing_aliases = {
+                (row["namespace"], row["alias_value"]): row["instrument_id"]
+                for row in conn.execute("""
+                    SELECT namespace, alias_value, instrument_id
+                    FROM instrument_identity_aliases
+                """)
+            }
+
+            tsetmc_ids = set(tsetmc_source_ids)
+            symbol_owners = {}
+            for row in rows:
+                if row["source_id"] in tsetmc_ids and row["symbol"]:
+                    symbol_owners.setdefault(row["symbol"].strip(), []).append(
+                        row["instrument_id"]
+                    )
+
+            planned_aliases = []
+            ambiguous_symbols = []
+            alias_conflicts = []
+            for row in rows:
+                instrument_id = str(row["instrument_id"])
+                if row["source_id"] not in tsetmc_ids:
+                    continue
+
+                candidates = [
+                    ("tsetmc_ins_code", instrument_id, "instrument_id"),
+                ]
+                symbol = (row["symbol"] or "").strip()
+                if symbol and len(symbol_owners.get(symbol, [])) == 1:
+                    candidates.append(("tsetmc_symbol", symbol, "symbol"))
+                elif symbol and len(symbol_owners.get(symbol, [])) > 1:
+                    ambiguous_symbols.append({
+                        "symbol": symbol,
+                        "instrument_ids": sorted(symbol_owners[symbol]),
+                    })
+
+                for namespace, value, alias_kind in candidates:
+                    owner = existing_aliases.get((namespace, value))
+                    if owner and owner != instrument_id:
+                        alias_conflicts.append({
+                            "namespace": namespace,
+                            "alias_value": value,
+                            "existing_instrument_id": owner,
+                            "candidate_instrument_id": instrument_id,
+                        })
+                    elif not owner:
+                        planned_aliases.append({
+                            "instrument_id": instrument_id,
+                            "namespace": namespace,
+                            "alias_value": value,
+                            "alias_kind": alias_kind,
+                            "source_id": row["source_id"],
+                        })
+
+            new_registry_rows = sum(
+                1 for row in rows if row["instrument_id"] not in existing_ids
+            )
+            applied_registry_rows = 0
+            applied_aliases = 0
+
+            if apply:
+                now = _now()
+                for row in rows:
+                    instrument_id = str(row["instrument_id"])
+                    evidence = _json({
+                        "source_table": "instruments",
+                        "source_id": row["source_id"],
+                        "reconciliation": "source-backed provisional identity",
+                    })
+                    cursor = conn.execute("""
+                        INSERT INTO instrument_identity_registry(
+                            instrument_id, instrument_type, canonical_symbol,
+                            canonical_name, exchange_code, country_code,
+                            currency_code, identity_status, evidence_json,
+                            created_at, updated_at
+                        ) VALUES(?,?,?,?,NULL,NULL,NULL,'provisional',?,?,?)
+                        ON CONFLICT(instrument_id) DO UPDATE SET
+                            instrument_type=COALESCE(
+                                excluded.instrument_type,
+                                instrument_identity_registry.instrument_type
+                            ),
+                            canonical_symbol=COALESCE(
+                                excluded.canonical_symbol,
+                                instrument_identity_registry.canonical_symbol
+                            ),
+                            canonical_name=COALESCE(
+                                excluded.canonical_name,
+                                instrument_identity_registry.canonical_name
+                            ),
+                            identity_status=CASE
+                                WHEN instrument_identity_registry.identity_status='verified'
+                                THEN 'verified'
+                                ELSE instrument_identity_registry.identity_status
+                            END,
+                            updated_at=excluded.updated_at
+                    """, (
+                        instrument_id, row["instrument_type"], row["symbol"],
+                        row["name"], evidence, now, now
+                    ))
+                    if cursor.rowcount:
+                        applied_registry_rows += 1
+
+                for alias in planned_aliases:
+                    cursor = conn.execute("""
+                        INSERT OR IGNORE INTO instrument_identity_aliases(
+                            instrument_id, namespace, alias_value,
+                            evidence_json, created_at
+                        ) VALUES(?,?,?,?,?)
+                    """, (
+                        alias["instrument_id"], alias["namespace"],
+                        alias["alias_value"],
+                        _json({
+                            "source_id": alias["source_id"],
+                            "source_table": "instruments",
+                            "alias_kind": alias["alias_kind"],
+                        }),
+                        now,
+                    ))
+                    if cursor.rowcount:
+                        applied_aliases += 1
+
+        return {
+            "status": "APPLIED" if apply else "DRY_RUN",
+            "records_scanned": len(rows),
+            "new_registry_rows": new_registry_rows,
+            "registry_rows_after": len(existing_ids) + (
+                new_registry_rows if apply else 0
+            ),
+            "planned_tsetmc_aliases": len(planned_aliases),
+            "applied_tsetmc_aliases": applied_aliases,
+            "ambiguous_symbol_values": len({
+                item["symbol"] for item in ambiguous_symbols
+            }),
+            "ambiguous_symbols": ambiguous_symbols,
+            "alias_conflicts": alias_conflicts,
+            "company_links_created": 0,
+            "instrument_type_inferred": False,
+            "exchange_country_currency_inferred": False,
+            "synthetic_data_used": False,
+            "backup_path": backup_path,
+        }
