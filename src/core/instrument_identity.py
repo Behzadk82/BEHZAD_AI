@@ -468,15 +468,19 @@ class InstrumentIdentityService:
                             "source_id": row["source_id"],
                         })
 
+            eligible_rows = [
+                row for row in rows if row["source_id"] in tsetmc_ids
+            ]
             new_registry_rows = sum(
-                1 for row in rows if row["instrument_id"] not in existing_ids
+                1 for row in eligible_rows
+                if row["instrument_id"] not in existing_ids
             )
             applied_registry_rows = 0
             applied_aliases = 0
 
             if apply:
                 now = _now()
-                for row in rows:
+                for row in eligible_rows:
                     instrument_id = str(row["instrument_id"])
                     evidence = _json({
                         "source_table": "instruments",
@@ -529,6 +533,8 @@ class InstrumentIdentityService:
         return {
             "status": "APPLIED" if apply else "DRY_RUN",
             "records_scanned": len(rows),
+            "eligible_tsetmc_records": len(eligible_rows),
+            "skipped_other_source_records": len(rows) - len(eligible_rows),
             "new_registry_rows": new_registry_rows,
             "registry_rows_after": len(existing_ids) + (
                 new_registry_rows if apply else 0

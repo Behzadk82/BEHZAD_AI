@@ -32,6 +32,17 @@ class InstrumentIdentityReconciliationTests(unittest.TestCase):
         self.data._upsert_instrument({
             "insCode": "INS-C", "lva": "AAA", "lvc": "Company C",
         }, "tsetmc_cdn_unofficial")
+        with self.db.connect() as conn:
+            conn.execute(
+                """INSERT INTO data_sources
+                   (source_id, display_name, source_type, trust_level, enabled,
+                    notes, created_at, updated_at)
+                   VALUES ('other_source', 'Other source', 'market_data',
+                           'unofficial', 1, '', '2026-01-01', '2026-01-01')"""
+            )
+        self.data._upsert_instrument({
+            "insCode": "INS-OTHER", "lva": "OTHER", "lvc": "Other source instrument",
+        }, "other_source")
 
         self.identity.register_instrument(
             "INS-A", canonical_symbol="AAA", canonical_name="Verified Company A",
@@ -60,7 +71,9 @@ class InstrumentIdentityReconciliationTests(unittest.TestCase):
             )[0]["n"],
         }
         self.assertEqual(result["status"], "DRY_RUN")
-        self.assertEqual(result["records_scanned"], 3)
+        self.assertEqual(result["records_scanned"], 4)
+        self.assertEqual(result["eligible_tsetmc_records"], 3)
+        self.assertEqual(result["skipped_other_source_records"], 1)
         self.assertEqual(result["new_registry_rows"], 2)
         self.assertEqual(result["planned_tsetmc_aliases"], 4)
         self.assertEqual(result["ambiguous_symbol_values"], 1)
@@ -92,7 +105,10 @@ class InstrumentIdentityReconciliationTests(unittest.TestCase):
         )
         self.assertEqual(result["status"], "APPLIED")
         self.assertEqual(result["new_registry_rows"], 2)
+        self.assertEqual(result["eligible_tsetmc_records"], 3)
+        self.assertEqual(result["skipped_other_source_records"], 1)
         self.assertEqual(result["applied_tsetmc_aliases"], 4)
+        self.assertIsNone(self.identity.get_instrument("INS-OTHER"))
         self.assertTrue(Path(result["backup_path"]).is_file())
 
         verified = self.identity.get_instrument("INS-A")
