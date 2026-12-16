@@ -34,6 +34,99 @@ def utc_stamp() -> str:
     return datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
 
+
+HISTORY_FETCH_PROFILE = "tsetmc_daily_full_v1"
+
+
+def select_history_candidates(db: Database, fetch_profile: str = HISTORY_FETCH_PROFILE) -> list[str]:
+    """Select instruments without a successful full-history checkpoint."""
+    with db.connect() as conn:
+        has_state = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='market_history_ingestion_state'"
+        ).fetchone() is not None
+        if not has_state:
+            rows = conn.execute("SELECT instrument_id FROM instruments ORDER BY instrument_id").fetchall()
+        else:
+            rows = conn.execute(
+                """SELECT i.instrument_id FROM instruments i
+                   LEFT JOIN market_history_ingestion_state s
+                     ON s.instrument_id=i.instrument_id AND s.source_id=?
+                    AND s.fetch_profile=? AND s.status='completed'
+                   WHERE s.instrument_id IS NULL ORDER BY i.instrument_id""",
+                (TsetmcProvider.SOURCE_ID, fetch_profile),
+            ).fetchall()
+    return [str(row["instrument_id"]) for row in rows]
+
+
+def start_history_checkpoint(db: Database, instrument_id: str,
+                             fetch_profile: str = HISTORY_FETCH_PROFILE) -> None:
+    now = datetime.now(timezone.utc).isoformat()
+    with db.connect() as conn, conn:
+        conn.execute(
+            """INSERT INTO market_history_ingestion_state
+               (instrument_id,source_id,fetch_profile,status,attempt_count,
+                started_at,last_attempt_at,updated_at)
+               VALUES(?,?,?,'in_progress',1,?,?,?)
+               ON CONFLICT(instrument_id,source_id,fetch_profile) DO UPDATE SET
+                 status='in_progress',
+                 attempt_count=market_history_ingestion_state.attempt_count+1,
+                 started_at=COALESCE(market_history_ingestion_state.started_at,excluded.started_at),
+                 last_attempt_at=excluded.last_attempt_at,last_error=NULL,
+                 updated_at=excluded.updated_at""",
+            (str(instrument_id), TsetmcProvider.SOURCE_ID, fetch_profile, now, now, now),
+        )
+
+
+def finish_history_checkpoint(db: Database, instrument_id: str, *, status: str,
+                              records_received: int = 0, records_inserted: int = 0,
+                              records_duplicates: int = 0, records_rejected: int = 0,
+                              source_dates: list[str] | None = None,
+                              error: str | None = None,
+                              fetch_profile: str = HISTORY_FETCH_PROFILE) -> None:
+    if status not in {"completed", "partial", "empty", "failed"}:
+        raise ValueError("Invalid history checkpoint status")
+    dates = sorted(v for v in (source_dates or []) if len(str(v)) == 8 and str(v).isdigit())
+    now = datetime.now(timezone.utc).isoformat()
+    with db.connect() as conn, conn:
+        conn.execute(
+            """UPDATE market_history_ingestion_state
+               SET status=?,records_received=?,records_inserted=?,records_duplicates=?,
+                   records_rejected=?,source_date_min=?,source_date_max=?,completed_at=?,
+                   last_error=?,updated_at=?
+               WHERE instrument_id=? AND source_id=? AND fetch_profile=?""",
+            (status, int(records_received), int(records_inserted), int(records_duplicates),
+             int(records_rejected), dates[0] if dates else None, dates[-1] if dates else None,
+             now if status == "completed" else None, error, now, str(instrument_id),
+             TsetmcProvider.SOURCE_ID, fetch_profile),
+        )
+
+
+def history_checkpoint_coverage(db: Database, fetch_profile: str = HISTORY_FETCH_PROFILE) -> dict:
+    with db.connect() as conn:
+        total = int(conn.execute("SELECT COUNT(*) FROM instruments").fetchone()[0])
+        has_state = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='market_history_ingestion_state'"
+        ).fetchone() is not None
+        if not has_state:
+            completed, counts = 0, {}
+        else:
+            completed = int(conn.execute(
+                """SELECT COUNT(*) FROM market_history_ingestion_state
+                   WHERE source_id=? AND fetch_profile=? AND status='completed'""",
+                (TsetmcProvider.SOURCE_ID, fetch_profile),
+            ).fetchone()[0])
+            rows = conn.execute(
+                """SELECT status,COUNT(*) AS n FROM market_history_ingestion_state
+                   WHERE source_id=? AND fetch_profile=? GROUP BY status""",
+                (TsetmcProvider.SOURCE_ID, fetch_profile),
+            ).fetchall()
+            counts = {row["status"]: int(row["n"]) for row in rows}
+    return {"fetch_profile": fetch_profile, "total_instruments": total,
+            "completed_instruments": completed, "pending_instruments": max(0,total-completed),
+            "completion_pct": round(completed/total*100,4) if total else 0.0,
+            "status_counts": counts}
+
+
 def collect_history_coverage(db: Database, target_instrument_count: int | None = None) -> dict:
     """Return daily-history coverage without inventing a trading calendar."""
     with db.connect() as conn:
@@ -187,19 +280,10 @@ def main() -> int:
         )
 
         with db.connect() as conn:
-            rows = conn.execute(
-                """SELECT i.instrument_id
-                   FROM instruments i
-                   LEFT JOIN market_history_records h
-                     ON h.instrument_id = i.instrument_id
-                   GROUP BY i.instrument_id
-                   HAVING COUNT(h.history_id) = 0
-                   ORDER BY i.instrument_id"""
-            ).fetchall()
-        candidates = [str(row["instrument_id"]) for row in rows]
+            candidates = select_history_candidates(db)
         if args.max_symbols:
             candidates = candidates[:args.max_symbols]
-        report["history"]["eligible"] = len(rows)
+        report["history"]["eligible"] = len(candidates)
         provider = service.tsetmc
 
         for index, instrument_id in enumerate(candidates, start=1):
@@ -207,6 +291,7 @@ def main() -> int:
             last_error = None
             completed = False
             for attempt in range(1, args.retry_attempts + 1):
+                start_history_checkpoint(db, instrument_id)
                 try:
                     payload = provider.daily_history(instrument_id, args.history_top)
                     bars = payload if isinstance(payload, list) else [payload]
@@ -214,27 +299,45 @@ def main() -> int:
                     if not bars:
                         last_error = {"status": "empty_source_response"}
                         report["history"]["empty_responses"] += 1
+                        finish_history_checkpoint(db, instrument_id, status="empty",
+                                                  error=json.dumps(last_error))
                     else:
+                        source_dates = [
+                            str(item.get("dEven", item.get("date", item.get("dateValue", "")))).strip()
+                            for item in bars
+                        ]
+                        valid_dates = [v for v in source_dates if len(v) == 8 and v.isdigit()]
                         result = service._persist_daily_history_records(instrument_id, bars)
                         for key in ("inserted", "duplicates", "rejected"):
                             report["history"][key] += int(result.get(key, 0))
-                        if int(result.get("rejected", 0)) == 0:
+                        if int(result.get("rejected", 0)) == 0 and len(valid_dates) == len(bars):
                             completed = True
                             report["history"]["completed_instruments"] += 1
                             last_error = None
+                            finish_history_checkpoint(
+                                db, instrument_id, status="completed", records_received=len(bars),
+                                records_inserted=int(result.get("inserted", 0)),
+                                records_duplicates=int(result.get("duplicates", 0)),
+                                records_rejected=int(result.get("rejected", 0)),
+                                source_dates=valid_dates)
                             break
-                        last_error = {
-                            "status": "source_rows_rejected",
-                            "rejected": int(result.get("rejected", 0)),
-                        }
+                        last_error = {"status": "source_rows_rejected_or_invalid_date",
+                                      "rejected": int(result.get("rejected", 0)),
+                                      "invalid_date_rows": len(bars)-len(valid_dates)}
+                        finish_history_checkpoint(
+                            db, instrument_id, status="partial", records_received=len(bars),
+                            records_inserted=int(result.get("inserted", 0)),
+                            records_duplicates=int(result.get("duplicates", 0)),
+                            records_rejected=int(result.get("rejected", 0)),
+                            source_dates=valid_dates,
+                            error=json.dumps(last_error, ensure_ascii=False))
                     if attempt < args.retry_attempts:
                         report["history"]["retry_attempts"] += 1
                         time.sleep(args.retry_backoff_seconds * (2 ** (attempt - 1)))
                 except Exception as exc:
-                    last_error = {
-                        "error_type": type(exc).__name__,
-                        "error": str(exc),
-                    }
+                    last_error = {"error_type": type(exc).__name__, "error": str(exc)}
+                    finish_history_checkpoint(db, instrument_id, status="failed",
+                                              error=json.dumps(last_error, ensure_ascii=False))
                     if attempt < args.retry_attempts:
                         report["history"]["retry_attempts"] += 1
                         time.sleep(args.retry_backoff_seconds * (2 ** (attempt - 1)))
@@ -271,6 +374,7 @@ def main() -> int:
             "instruments_with_history": history_instruments,
         }
         report["history_coverage"] = collect_history_coverage(db, instrument_count)
+        report["history_checkpoint_coverage"] = history_checkpoint_coverage(db)
         report["acceptance"] = (
             "PASS_CODE_AND_LOCAL_DB_CHECKS"
             if health.get("ok")
@@ -279,6 +383,7 @@ def main() -> int:
             and report["history"]["completed_instruments"] == report["history"]["eligible"]
             and not report["history"]["errors"]
             and report["history"]["rejected"] == 0
+            and report["history_checkpoint_coverage"]["completed_instruments"] == instrument_count
             else "PARTIAL_REQUIRES_REMEDIATION"
         )
 

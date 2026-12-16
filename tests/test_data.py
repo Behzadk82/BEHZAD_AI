@@ -3,7 +3,10 @@ import json, tempfile, unittest
 from pathlib import Path
 from src.core.database import Database
 from src.data.service import DataService
-from scripts.db02_db05_operational_sync import collect_history_coverage
+from scripts.db02_db05_operational_sync import (
+    collect_history_coverage, select_history_candidates,
+    start_history_checkpoint, finish_history_checkpoint,
+)
 
 class FakeTsetmc:
     SOURCE_ID="tsetmc_cdn_unofficial"
@@ -82,6 +85,29 @@ class DataTests(unittest.TestCase):
         self.assertEqual(coverage["trading_calendar_gap_analysis"], "AWAITING_VERIFIED_CALENDAR")
         with self.assertRaises(ValueError):
             self.svc.get_daily_history("1001", start_date="1405/01/01")
+    def test_full_history_checkpoint_does_not_skip_partial_existing_history(self):
+        self.svc.collect_market_watch()
+        self.svc._persist_daily_history_records("1001", [
+            {"dEven": 14050101, "pClosing": 1200, "last": 1180,
+             "priceFirst": 1190, "priceMax": 1210, "priceMin": 1180,
+             "qTotTran5J": 100}
+        ])
+        self.assertEqual(select_history_candidates(self.db), ["1001"])
+        start_history_checkpoint(self.db, "1001")
+        finish_history_checkpoint(
+            self.db, "1001", status="completed", records_received=1,
+            records_inserted=1, source_dates=["14050101"]
+        )
+        self.assertEqual(select_history_candidates(self.db), [])
+        state = self.db.execute(
+            "SELECT status,attempt_count,source_date_min,source_date_max "
+            "FROM market_history_ingestion_state WHERE instrument_id='1001'"
+        )[0]
+        self.assertEqual(state["status"], "completed")
+        self.assertEqual(state["attempt_count"], 1)
+        self.assertEqual(state["source_date_min"], "14050101")
+        self.assertEqual(state["source_date_max"], "14050101")
+
     def test_unknown_active_state_is_not_falsely_marked_inactive(self):
         self.svc.collect_market_watch()
         row=self.db.execute("SELECT active FROM instruments WHERE instrument_id='1001'")[0]
