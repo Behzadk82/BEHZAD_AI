@@ -363,6 +363,11 @@ class DataTests(unittest.TestCase):
     def test_database_quality_snapshot_is_read_only_and_reports_real_coverage(self):
         self.svc.collect_market_watch()
         self.svc.collect_symbol_history("1001")
+        start_history_checkpoint(self.db, "1001")
+        finish_history_checkpoint(
+            self.db, "1001", status="completed", records_received=1,
+            records_inserted=1, source_dates=["14050101"]
+        )
         before = self.db.execute("SELECT COUNT(*) AS n FROM data_quality_issues")[0]["n"]
         snapshot = self.svc.database_quality_snapshot()
         after = self.db.execute("SELECT COUNT(*) AS n FROM data_quality_issues")[0]["n"]
@@ -374,6 +379,10 @@ class DataTests(unittest.TestCase):
         self.assertEqual(snapshot["market_history"]["unknown_units"], 1)
         self.assertEqual(snapshot["market_data_records"]["records"], 2)
         self.assertEqual(snapshot["identity"]["registry_records"], 0)
+        checkpoint = snapshot["history_ingestion"]["sources"]["tsetmc_cdn_unofficial"]["profiles"]["tsetmc_daily_top_0_v1"]
+        self.assertEqual(checkpoint["completed_instruments"], 1)
+        self.assertEqual(checkpoint["pending_instruments"], 0)
+        self.assertEqual(checkpoint["records_received"], 1)
         self.assertTrue(snapshot["physical_integrity"]["ok"])
         self.assertEqual(snapshot["physical_integrity"]["foreign_key_violations"], 0)
         self.assertEqual(snapshot["acceptance"], "PASS_PHYSICAL_INTEGRITY_ONLY")
