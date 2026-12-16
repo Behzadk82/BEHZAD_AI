@@ -175,9 +175,11 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
         )
         needs_enrichment = (
             not source_info
-            or source_instrument_isin in (None, "")
-            or str(row["isin"] or "").strip().upper()
-                != str(source_instrument_isin or "").strip().upper()
+            or (
+                source_instrument_isin not in (None, "")
+                and str(row["isin"] or "").strip().upper()
+                    != str(source_instrument_isin).strip().upper()
+            )
             or (
                 row["instrument_type"] in (None, "")
                 and source_type_value is not None
