@@ -30,7 +30,7 @@ class MarketDataServiceQualityLinkTests(unittest.TestCase):
                 );
                 CREATE TABLE market_data_records (
                     record_id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    instrument_id TEXT, symbol TEXT, dataset_type TEXT NOT NULL,
+                    instrument_id TEXT, symbol TEXT NOT NULL, dataset_type TEXT NOT NULL,
                     observation_time TEXT, received_at TEXT NOT NULL,
                     source_id TEXT NOT NULL, source_record_id TEXT,
                     raw_json TEXT NOT NULL, normalized_json TEXT NOT NULL,
@@ -52,6 +52,21 @@ class MarketDataServiceQualityLinkTests(unittest.TestCase):
 
     def tearDown(self):
         self.temp.cleanup()
+
+    def test_constraint_failure_is_not_misclassified_as_duplicate(self):
+        result = self.service.ingest("src", "daily", [{
+            "instrument_id": "INS-BAD", "symbol": None,
+            "observation_time": "2026-12-16T10:00:00+03:30",
+            "source_record_id": "raw-bad",
+        }])
+        self.assertEqual(result["inserted"], 0)
+        self.assertEqual(result["duplicates"], 0)
+        self.assertEqual(result["rejected"], 1)
+        with sqlite3.connect(self.db_path) as conn:
+            issue = conn.execute(
+                "SELECT issue_code, severity FROM market_data_quality_issues"
+            ).fetchone()
+        self.assertEqual(issue, ("INSERT_CONSTRAINT_VIOLATION", "error"))
 
     def test_duplicate_incomplete_record_does_not_attach_issue_to_next_record(self):
         incomplete = {
