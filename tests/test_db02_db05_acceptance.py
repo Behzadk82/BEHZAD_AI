@@ -1,6 +1,15 @@
+import tempfile
 import unittest
+from pathlib import Path
 
-from scripts.db02_db05_operational_sync import history_ingestion_acceptance
+from scripts.db02_db05_operational_sync import (
+    finish_history_checkpoint,
+    history_ingestion_acceptance,
+    select_history_candidates,
+    start_history_checkpoint,
+)
+from src.core.database import Database
+from src.data.service import DataService
 
 
 class HistoryIngestionAcceptanceTests(unittest.TestCase):
@@ -85,6 +94,58 @@ class HistoryIngestionAcceptanceTests(unittest.TestCase):
             True, 1, history, self.complete_checkpoint_coverage(),
             self.INSTRUMENTS, coverage,
         ))
+
+
+class HistoryCandidateSelectionTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.db = Database(self.root / "behzad.sqlite3")
+        self.db.initialize(Path(__file__).resolve().parents[1] / "database" / "schema")
+        self.data = DataService(db=self.db)
+        self.data.register_default_sources()
+        for ins_code, symbol in (("INS-A", "AAA"), ("INS-B", "BBB")):
+            self.data._upsert_instrument(
+                {"insCode": ins_code, "lva": symbol, "lvc": f"Company {symbol}"},
+                "tsetmc_cdn_unofficial",
+            )
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def checkpoint_completed(self, instrument_id):
+        start_history_checkpoint(self.db, instrument_id)
+        finish_history_checkpoint(
+            self.db, instrument_id, status="completed",
+            records_received=1, source_dates=["14030101"],
+        )
+
+    def test_completed_checkpoint_without_persisted_history_is_retried(self):
+        self.checkpoint_completed("INS-A")
+        self.assertEqual(
+            select_history_candidates(self.db), ["INS-A", "INS-B"]
+        )
+
+    def test_only_completed_checkpoint_with_persisted_history_is_skipped(self):
+        self.data._persist_daily_history_records("INS-A", [{
+            "dEven": "14030101",
+            "priceFirst": 100,
+            "priceMax": 110,
+            "priceMin": 95,
+            "pClosing": 105,
+            "qTotTran5J": 1000,
+        }])
+        self.checkpoint_completed("INS-A")
+        self.checkpoint_completed("INS-B")
+        # Remove the persisted row for INS-B while leaving its stale checkpoint.
+        with self.db.connect() as conn, conn:
+            conn.execute(
+                "DELETE FROM market_history_records WHERE instrument_id=?",
+                ("INS-B",),
+            )
+        self.assertEqual(
+            select_history_candidates(self.db), ["INS-B"]
+        )
 
 
 if __name__ == "__main__":
