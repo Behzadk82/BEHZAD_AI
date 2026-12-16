@@ -41,13 +41,21 @@ def _has_value(row, *keys):
 
 
 def _valid_status(row):
-    for key in ("status", "statusTitle", "instrumentState", "state"):
+    for key in ("status", "statusTitle", "instrumentState", "state", "cEtavalTitle", "cEtaval"):
         value = row.get(key)
         if value not in (None, "") and str(value).strip().lower() not in {
             "unknown", "none", "null", "n/a"
         }:
             return True
     return False
+
+
+# Only codes consistently documented across the TSETMC references are mapped here.
+# Ambiguous codes remain NULL until an authoritative source dictionary resolves them.
+_TSETMC_YVAL_LABELS = {
+    "300": "سهام",
+    "301": "حق‌تقدم",
+}
 
 
 def _instrument_type_value(row, type_dictionary):
@@ -57,8 +65,33 @@ def _instrument_type_value(row, type_dictionary):
             return str(value).strip()
     yval = row.get("yVal")
     if yval not in (None, ""):
-        return type_dictionary.get(str(yval).strip())
+        code = str(yval).strip()
+        return type_dictionary.get(code) or _TSETMC_YVAL_LABELS.get(code)
     return None
+
+
+def _state_row(payload, instrument_id):
+    """Select the state row belonging to this exact instrument from TSETMC's response."""
+    value = _unwrap(payload, "instrumentState")
+    if isinstance(value, dict):
+        observed = value.get("insCode") or value.get("inscode")
+        if observed not in (None, "") and str(observed).strip() != str(instrument_id):
+            raise ValueError(
+                f"GetInstrumentState identity mismatch: expected {instrument_id}, received {observed}"
+            )
+        return value
+    if isinstance(value, list):
+        matching = []
+        for item in value:
+            if not isinstance(item, dict):
+                continue
+            observed = item.get("insCode") or item.get("inscode")
+            if observed in (None, "") or str(observed).strip() == str(instrument_id):
+                matching.append(item)
+        if not matching:
+            return {}
+        return max(matching, key=lambda item: str(item.get("dEven", "")))
+    return {}
 
 
 def _validate_source_identity(payload, instrument_id, endpoint):
@@ -87,6 +120,7 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
 
     type_dictionary = {}
     source_warnings = []
+    state_date = datetime.now(timezone.utc).strftime("%Y%m%d")
     try:
         static_rows = provider.static_data()
         if isinstance(static_rows, dict):
@@ -98,7 +132,7 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
                 kind = str(item.get("type", "")).strip().lower()
                 code = item.get("code")
                 label = item.get("name") or item.get("title")
-                if kind in {"papertype", "yval", "assettype"} and code not in (None, "") and label:
+                if kind == "yval" and code not in (None, "") and label:
                     type_dictionary[str(code).strip()] = str(label).strip()
     except Exception as exc:
         source_warnings.append({"endpoint": "StaticData/GetStaticData", "error": str(exc)[:300]})
@@ -108,7 +142,7 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
         "info_fetched": 0, "persisted": 0, "not_found": 0,
         "invalid_payload": 0, "errors": 0, "isin_filled": 0,
         "instrument_type_filled": 0, "type_dictionary_entries": len(type_dictionary),
-        "type_code_unmapped": 0, "status_filled": 0,
+        "type_code_unmapped": 0, "status_filled": 0, "state_fetched": 0,
     }
     failures = []
     for index, target in enumerate(targets):
@@ -137,7 +171,21 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
                 else:
                     identity = {}
             except Exception as exc:
+                # The identity endpoint is documented as intermittently empty.
+                # GetInstrumentInfo remains independently validated and usable.
                 endpoint_errors.append({"endpoint": "GetInstrumentIdentity", "error": str(exc)[:300]})
+                identity = {}
+
+            state = {}
+            try:
+                raw_state = provider.instrument_state(instrument_id, state_date)
+                state = _state_row(raw_state, instrument_id)
+                if state:
+                    counts["state_fetched"] += 1
+            except (AttributeError, NotImplementedError):
+                pass
+            except Exception as exc:
+                endpoint_errors.append({"endpoint": "GetInstrumentState", "error": str(exc)[:300]})
 
             if not info and not identity:
                 counts["not_found"] += 1
@@ -151,7 +199,14 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
             merged.update(info)
             merged["_behzad_ai_identity"] = identity
             merged["_behzad_ai_instrument_info"] = info
+            merged["_behzad_ai_instrument_state"] = state
             merged["insCode"] = instrument_id
+            state_title = state.get("cEtavalTitle") or state.get("statusTitle")
+            state_code = state.get("cEtaval")
+            if state_title not in (None, ""):
+                merged["status"] = str(state_title).strip()
+            elif state_code not in (None, ""):
+                merged["status"] = str(state_code).strip()
             if not _has_value(merged, "instrumentType", "type"):
                 mapped_type = _instrument_type_value(merged, type_dictionary)
                 if mapped_type:
@@ -165,7 +220,7 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
                 ("isin", ("cIsin", "isin", "ISIN")),
                 ("market", ("flowTitle", "market", "marketName", "marketCode")),
                 ("instrument_type", ("instrumentType", "type")),
-                ("status", ("status", "statusTitle", "instrumentState", "state")),
+                ("status", ("status", "statusTitle", "instrumentState", "state", "cEtavalTitle", "cEtaval")),
             ):
                 source_has_value = (
                     _valid_status(merged) if column == "status"
