@@ -71,7 +71,7 @@ def test_pull_source_never_stashes_or_pops(monkeypatch):
     assert calls == [("fetch", "origin", "main"), ("pull", "--rebase", "origin", "main")]
 
 
-def test_age_identity_generation_uses_output_file(monkeypatch, tmp_path):
+def test_termux_identity_generation_uses_openssh_not_age_keygen(monkeypatch, tmp_path):
     from scripts import behzad_sync
 
     state = tmp_path / "state"
@@ -83,18 +83,22 @@ def test_age_identity_generation_uses_output_file(monkeypatch, tmp_path):
     monkeypatch.setattr(behzad_sync.shutil, "which", lambda name: "/usr/bin/" + name)
 
     calls = []
+    public = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIexample"
     def fake_run(args, **kwargs):
-        calls.append(args)
-        if args[0] == "age-keygen" and "-o" in args:
-            Path(args[args.index("-o") + 1]).write_text(
-                "# created: test\\n# public key: age1examplepublicrecipient\\nAGE-SECRET-KEY-EXAMPLE\\n",
-                encoding="utf-8",
-            )
-        return type("Result", (), {"stdout": "age1examplepublicrecipient\\n" if "-y" in args else ""})()
+        calls.append([str(x) for x in args])
+        if args[0] == "ssh-keygen" and "-t" in args:
+            key_path = Path(args[args.index("-f") + 1])
+            key_path.write_text("OPENSSH PRIVATE KEY TEST", encoding="utf-8")
+            Path(str(key_path) + ".pub").write_text(public + " behzad-ai-sync\\n", encoding="utf-8")
+        elif args[0] == "ssh-keygen" and "-y" in args:
+            return type("Result", (), {"stdout": public + " behzad-ai-sync\\n"})()
+        return type("Result", (), {"stdout": ""})()
+
     monkeypatch.setattr(behzad_sync, "run", fake_run)
     monkeypatch.setattr(behzad_sync, "git", lambda *args, **kwargs: None)
 
-    assert behzad_sync.ensure_identity() == "age1examplepublicrecipient"
+    assert behzad_sync.ensure_identity() == public
     assert identity.exists()
-    assert recipient_file.read_text(encoding="utf-8").strip() == "age1examplepublicrecipient"
-    assert calls[0][0:2] == ["age-keygen", "-o"]
+    assert recipient_file.read_text(encoding="utf-8").strip() == public
+    assert any(call[0] == "ssh-keygen" and "-t" in call for call in calls)
+    assert not any(call[0] == "age-keygen" for call in calls)
