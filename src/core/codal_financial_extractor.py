@@ -64,9 +64,9 @@ def parse_numeric(value: Any):
     # A displayed reporting date is not a financial amount. Keep its raw
     # representation in the extracted row, but never coerce 1404/09/30
     # into the misleading numeric value 14040930.
-    if re.fullmatch(r"(?:13|14|15)\\d{2}[/-](?:0?[1-9]|1[0-2])[/-](?:0?[1-9]|[12]\\d|3[01])", text):
+    if re.fullmatch(r"(?:13|14|15)\d{2}[/-](?:0?[1-9]|1[0-2])[/-](?:0?[1-9]|[12]\d|3[01])", text):
         return None
-    if re.fullmatch(r"20\\d{2}[/-](?:0?[1-9]|1[0-2])[/-](?:0?[1-9]|[12]\\d|3[01])", text):
+    if re.fullmatch(r"20\d{2}[/-](?:0?[1-9]|1[0-2])[/-](?:0?[1-9]|[12]\d|3[01])", text):
         return None
 
     text = text.replace("٬", "").replace(",", "").replace("،", "")
