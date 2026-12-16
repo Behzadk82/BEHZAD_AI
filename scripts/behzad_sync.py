@@ -140,11 +140,13 @@ def ensure_repo():
 def pull_source():
     # Preserve dirty edits without touching ignored SQLite files. A conflict
     # leaves the stash available and stops; never reset or force-push.
+    before = git("stash", "list", capture=True).stdout.splitlines()
     git("stash", "push", "--include-untracked", "-m", "BEHZAD_AI automatic sync")
+    after = git("stash", "list", capture=True).stdout.splitlines()
+    created_stash = after and (not before or after[0] != before[0])
     git("fetch", REMOTE, "main")
     git("pull", "--rebase", REMOTE, "main")
-    stash_list = git("stash", "list", capture=True).stdout
-    if "BEHZAD_AI automatic sync" in stash_list:
+    if created_stash:
         git("stash", "pop")
 
 
