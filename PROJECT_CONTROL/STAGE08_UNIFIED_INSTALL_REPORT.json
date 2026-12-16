@@ -1,0 +1,107 @@
+{
+  "package": "PACKAGE_08_UNIFIED",
+  "stage": 8,
+  "installed_at_utc": "2026-12-13T13:07:20.551786+00:00",
+  "project_root": "/storage/emulated/0/Download/BEHZAD_AI",
+  "catalog_components": 211,
+  "categories": 18,
+  "roadmap_items": 22,
+  "platform": "Android-13-aarch64-64bit-ELF",
+  "python": "/data/data/com.termux/files/home/.behzad_ai/venvs/stage08_package03/bin/python",
+  "backup_directory": "/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage08_unified_20261213T130713Z",
+  "database_backup": "/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage08_unified_20261213T130713Z/behzad_ai_before_stage08_unified.sqlite3",
+  "database_modified": false,
+  "migrations_applied": [],
+  "files_copied": [
+    "PROJECT_CONTROL/PHASE08_STATUS.md",
+    "PROJECT_CONTROL/STAGE08_EXISTING_EXECUTION_EVIDENCE.json",
+    "PROJECT_CONTROL/STAGE08_LOCAL_INSTALL_STATUS.json",
+    "deployment/README.md",
+    "tests/test_stage08_ai_ecosystem.py",
+    "tests/test_stage08_unified.py"
+  ],
+  "files_unchanged": [
+    "PROJECT_CONTROL/SESSION_LOG/PHASE08.md",
+    "deployment/docker-compose.ml.yml",
+    "docs/PHASE08_AI_ML_ECOSYSTEM_CATALOG.md",
+    "frontend_stage08/src/ModelHealthDashboard.tsx",
+    "frontend_stage08/src/model-health.css",
+    "requirements/requirements-ml-linux-cpu-full.txt",
+    "requirements/requirements-ml-linux-cpu.txt",
+    "requirements/requirements-ml-linux-gpu-full.txt",
+    "requirements/requirements-ml-linux-gpu.NOTES.txt",
+    "requirements/requirements-ml-linux-gpu.txt",
+    "requirements/requirements-ml-linux-nlp.txt",
+    "requirements/requirements-ml-linux-ops.txt",
+    "requirements/requirements-ml-linux-vision.txt",
+    "requirements/requirements-ml-server.txt",
+    "requirements/requirements-ml-termux-core.txt",
+    "src/ai_ecosystem/__init__.py",
+    "src/ai_ecosystem/capabilities.py",
+    "src/ai_ecosystem/catalog.json",
+    "src/ai_ecosystem/catalog.py",
+    "src/ai_ecosystem/evaluation/__init__.py",
+    "src/ai_ecosystem/evaluation/drift.py",
+    "src/ai_ecosystem/evaluation/metrics.py",
+    "src/ai_ecosystem/evaluation/monitoring.py",
+    "src/ai_ecosystem/evaluation/regimes.py",
+    "src/ai_ecosystem/evaluation/splits.py",
+    "src/ai_ecosystem/features/__init__.py",
+    "src/ai_ecosystem/features/selection.py",
+    "src/ai_ecosystem/installation.py",
+    "src/ai_ecosystem/integrations/__init__.py",
+    "src/ai_ecosystem/integrations/automl.py",
+    "src/ai_ecosystem/integrations/explainability.py",
+    "src/ai_ecosystem/integrations/optuna_tuning.py",
+    "src/ai_ecosystem/modeling.py",
+    "src/ai_ecosystem/models/__init__.py",
+    "src/ai_ecosystem/models/classical.py",
+    "src/ai_ecosystem/models/deep_learning.py",
+    "src/ai_ecosystem/models/reinforcement.py",
+    "src/ai_ecosystem/serving/README.md",
+    "src/ai_ecosystem/serving/__init__.py",
+    "src/ai_ecosystem/serving/app.py",
+    "src/ai_ecosystem/serving/registry.py",
+    "src/ai_ecosystem/workflows.py"
+  ],
+  "files_backed_up": [
+    "PROJECT_CONTROL/PHASE08_STATUS.md",
+    "PROJECT_CONTROL/STAGE08_LOCAL_INSTALL_STATUS.json",
+    "tests/test_stage08_ai_ecosystem.py"
+  ],
+  "runtime_component_probe": {
+    "AI08-02-009": {
+      "state": "INSTALLED",
+      "version": "3.7",
+      "import": "PASS"
+    },
+    "AI08-08-001": {
+      "state": "INSTALLED",
+      "version": "1.4.0",
+      "import": "PASS"
+    },
+    "AI08-14-003": {
+      "state": "INSTALLED",
+      "version": "6.5.0",
+      "import": "PASS"
+    },
+    "AI08-06-003": {
+      "state": "AWAITING_SOURCE",
+      "version": "3.9.2",
+      "import": "FAIL",
+      "error": "ModuleNotFoundError: No module named 'regex'"
+    }
+  },
+  "inventory_probe": {
+    "returncode": 0,
+    "output": "inventory: PASS\n"
+  },
+  "tests": {
+    "state": "PASS",
+    "returncode": 0,
+    "output": ".........                                                                [100%]\n9 passed in 0.93s\n\n"
+  },
+  "source_acceptance": "AWAITING_SOURCE",
+  "infrastructure_acceptance": "AWAITING_INFRASTRUCTURE",
+  "stage_status": "IN_PROGRESS"
+}
