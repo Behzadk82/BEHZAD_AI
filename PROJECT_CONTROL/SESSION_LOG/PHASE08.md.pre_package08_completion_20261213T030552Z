@@ -1,0 +1,1 @@
+2026-12-13 — Completion package prepared. Inventory preserved at 211 components / 18 categories. Per-component evidence tracking and Termux/Linux CPU/Linux GPU profiles added. Stage 08 remains IN_PROGRESS; no claim of full installation.
