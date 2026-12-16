@@ -61,16 +61,45 @@ def safe_path(rel: str) -> bool:
         return False
     if p.suffix in {".pyc", ".pyo"}:
         return False
-    # SQLite and backups are included only inside the encrypted snapshot,
-    # never staged as plaintext Git objects.
     return True
+
+
+def safe_for_git(rel: str) -> bool:
+    """Never place plaintext databases or backup trees in Git."""
+    p = Path(rel)
+    if not safe_path(rel):
+        return False
+    if p.suffix.lower() in {".sqlite", ".sqlite3", ".db", ".sqlite-wal", ".sqlite-shm", ".db-wal", ".db-shm"}:
+        return False
+    if "backups" in {part.lower() for part in p.parts}:
+        return False
+    return True
+
+
+def content_tree_digest():
+    h = hashlib.sha256()
+    for path in sorted(ROOT.rglob("*")):
+        if not path.is_file() or path.is_symlink():
+            continue
+        rel = path.relative_to(ROOT).as_posix()
+        if rel.startswith(".git/") or rel.startswith("PROJECT_CONTROL/TRANSFER/"):
+            continue
+        if not safe_path(rel):
+            continue
+        h.update(rel.encode("utf-8") + b"\\0")
+        h.update(sha256(path).encode("ascii") + b"\\n")
+    return h.hexdigest()
 
 
 def ensure_identity():
     STATE.mkdir(parents=True, exist_ok=True)
     os.chmod(STATE, 0o700)
     if not shutil.which("age") or not shutil.which("age-keygen"):
-        raise RuntimeError("age/age-keygen missing. Run: pkg install age")
+        pkg = shutil.which("pkg")
+        if pkg:
+            run([pkg, "install", "-y", "age", "git", "python"])
+        if not shutil.which("age") or not shutil.which("age-keygen"):
+            raise RuntimeError("age/age-keygen missing. Install the Termux package 'age'.")
     if not IDENTITY.exists():
         generated = run(["age-keygen"], cwd=STATE, capture=True).stdout
         public = next((line.split(":", 1)[1].strip() for line in generated.splitlines()
@@ -111,7 +140,7 @@ def pull_source():
 def commit_local_source():
     git("add", "-A")
     staged = git("diff", "--cached", "--name-only", capture=True).stdout.splitlines()
-    unsafe = [p for p in staged if not safe_path(p)]
+    unsafe = [p for p in staged if not safe_for_git(p)]
     if unsafe:
         git("reset", "--", *unsafe)
     staged = git("diff", "--cached", "--name-only", capture=True).stdout.splitlines()
@@ -123,6 +152,14 @@ def commit_local_source():
 
 def build_encrypted_snapshot(recipient: str):
     SNAPSHOT_DIR.mkdir(parents=True, exist_ok=True)
+    tree_digest = content_tree_digest()
+    if MANIFEST.exists():
+        try:
+            previous = json.loads(MANIFEST.read_text(encoding="utf-8"))
+            if previous.get("content_tree_sha256") == tree_digest:
+                return previous
+        except (OSError, ValueError):
+            pass
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     tar_path = STATE / f"behzad_ai_{stamp}.tar.gz"
     enc_path = SNAPSHOT_DIR / "BEHZAD_AI_FULL.tar.gz.age"
@@ -163,7 +200,7 @@ def build_encrypted_snapshot(recipient: str):
         if old.name not in keep:
             old.unlink()
     manifest = {
-        "format": 1, "created_utc": stamp, "repository": REPO,
+        "format": 1, "created_utc": stamp, "repository": REPO, "content_tree_sha256": tree_digest,
         "encryption": "age-recipient", "plaintext_archive_sha256": digest,
         "encrypted_archive_sha256": encrypted_digest, "encrypted_bytes": sum(x["bytes"] for x in chunks),
         "file_count": len(entries), "chunk_size_bytes": PART_SIZE, "chunks": chunks,
@@ -206,6 +243,7 @@ def sync_once():
 def install():
     ensure_repo()
     ensure_identity()
+    sync_once()
     BOOT.parent.mkdir(parents=True, exist_ok=True)
     BOOT.write_text(
         "#!/data/data/com.termux/files/usr/bin/sh\n"
