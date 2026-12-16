@@ -69,14 +69,15 @@ class MarketDataService:
                 symbol=item.get("symbol")
                 obs=item.get("observation_time")
                 quality="valid"
+                record_issues=[]
                 if not iid and not symbol:
                     quality="incomplete"
-                    issues.append((None,iid,"MISSING_INSTRUMENT_ID","warning",
-                                   "instrument_id",{}))
+                    record_issues.append((None,None,"MISSING_INSTRUMENT_ID","warning",
+                                          "instrument_id",{}))
                 if not obs:
                     quality="incomplete"
-                    issues.append((None,iid,"MISSING_OBSERVATION_TIME","warning",
-                                   "observation_time",{}))
+                    record_issues.append((None,iid,"MISSING_OBSERVATION_TIME","warning",
+                                          "observation_time",{}))
                 digest=_digest(_dump({"source":source_id,
                     "dataset":dataset_type,"record":item}))
                 try:
@@ -92,9 +93,9 @@ class MarketDataService:
                      _dump(item.get("unit_metadata",{})),batch))
                     inserted+=1
                     record_id=cur.lastrowid
-                    issues=[(record_id if x[0] is None and x[2] in
-                        ("MISSING_INSTRUMENT_ID","MISSING_OBSERVATION_TIME") else x[0],
-                        *x[1:]) for x in issues]
+                    issues.extend(
+                        (record_id, *issue[1:]) for issue in record_issues
+                    )
                 except sqlite3.IntegrityError:
                     duplicates+=1
                     issues.append((None,iid,"DUPLICATE_RECORD","info",None,
