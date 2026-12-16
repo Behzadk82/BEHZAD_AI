@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "created_utc": "20261216T103848Z",
+  "repository": "Behzadk82/BEHZAD_AI",
+  "content_tree_sha256": "ebe07d9b3071ddd3efb8a018bd48afc0592eb3602013f938c9185289a1a7849c",
+  "encryption": "age-recipient",
+  "plaintext_archive_sha256": "fa5ab38f528e3579a675d8bae503db9bb9a7683cd8f7eccc99fb39c0e70d798e",
+  "encrypted_archive_sha256": "3670fde364d60f6c6ed29b8771cc99640b0638826077503ce4bc4a745013c883",
+  "encrypted_bytes": 106647340,
+  "file_count": 1989,
+  "chunk_size_bytes": 47185920,
+  "chunks": [
+    {
+      "file": "BEHZAD_AI_FULL.age.part000",
+      "bytes": 47185920,
+      "sha256": "6d2fb8b03e53ea1475fe8259209e82aeaddcb6b5234ec6320476aae420c0eab2"
+    },
+    {
+      "file": "BEHZAD_AI_FULL.age.part001",
+      "bytes": 47185920,
+      "sha256": "428f4fab89dcde64d092f6bbf8cafc0662a6750e0a1720649869475616b7b73a"
+    },
+    {
+      "file": "BEHZAD_AI_FULL.age.part002",
+      "bytes": 12275500,
+      "sha256": "7601e48e265847c76938ec2aa510afe034e5e9cd19dcdfb7afeb14045e004b89"
+    }
+  ],
+  "database_policy": "All SQLite databases and backups are included only inside this encrypted snapshot.",
+  "restore_policy": "Never overwrite the active project automatically; restore into a staging directory and validate first."
+}
