@@ -4,8 +4,8 @@
 - The Termux device is the execution endpoint and owns the active SQLite database.
 - Source changes made locally are committed and pushed to private GitHub.
 - Source changes pushed to GitHub are fetched and rebased onto the phone's local branch.
-- SQLite databases and every database backup are excluded from plaintext Git commits. They are packed into a complete project snapshot and encrypted locally with age before upload.
-- The private age identity stays under `~/.config/behzad-ai-sync/` on the device (mode 0600). Only the public recipient is committed.
+- SQLite databases, every database backup, and project secrets are excluded from plaintext Git commits. They are packed into the complete project snapshot; each SQLite file is captured through SQLite's online backup API, then the archive is encrypted locally with age before upload.
+- Project secrets are included only inside the encrypted snapshot. The private age identity stays under `~/.config/behzad-ai-sync/` on the device (mode 0600). Only the public recipient is committed.
 - Snapshot restore is available with `python scripts/behzad_sync.py restore`. It decrypts into a separate staging folder and validates every SQLite file with `integrity_check` and `foreign_key_check`; it never overwrites the active project.
 - Conflicts stop without reset/force-push/data deletion. Resolve the conflict, then the next cycle resumes.
 
