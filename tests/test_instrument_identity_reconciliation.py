@@ -33,7 +33,7 @@ class InstrumentIdentityReconciliationTests(unittest.TestCase):
         }, "tsetmc_cdn_unofficial")
         self.data._upsert_instrument({
             "insCode": "INS-C", "lva": "AAA", "lvc": "Company C",
-            "cIsin": "IR-SHARED",
+            "instrumentID": "IR-SHARED",
         }, "tsetmc_cdn_unofficial")
         with self.db.connect() as conn:
             conn.execute(
