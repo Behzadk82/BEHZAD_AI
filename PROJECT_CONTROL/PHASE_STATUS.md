@@ -9,7 +9,7 @@
 | CI Python 3.12 | PASS | اجرای GitHub Actions |
 | CI Python 3.13 | PASS | اجرای GitHub Actions؛ 531 passed، 3 skipped |
 | DB-01 | PARTIALLY_ACCEPTED | integrity ok، FK violations=0؛ تکمیل عملیاتی هنوز اثبات نشده |
-| DB-02 | IN_PROGRESS | 4,655 ابزار در instruments در برابر 4,372 رکورد identity registry؛ تطبیق مستند لازم است |
+| DB-02 | IN_PROGRESS | ابزار reconciliation امن و backup-gated اضافه شد؛ اجرای apply روی SQLite اصلی هنوز AWAITING_DEVICE است؛ اختلاف snapshot: 4,655 در برابر 4,372 |
 | DB-03 | IN_PROGRESS | دریافت خام و provenance نیازمند تکمیل و آزمون منبع واقعی |
 | DB-04 | IN_PROGRESS | 11,269 market_data_records؛ 7,340 observation_time خالی در snapshot |
 | Stage 8 AI/ML | IN_PROGRESS | بسته‌ها و آزمون کد موفق؛ SOURCE_ACCEPTANCE و INFRASTRUCTURE_ACCEPTANCE هنوز AWAITING |

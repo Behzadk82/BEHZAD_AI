@@ -10,7 +10,7 @@
 | TEST-001 | آزمون‌های CI | PASS؛ Python 3.11/3.12/3.13؛ 531 passed، 3 skipped در هر نسخه |
 | TERMUX-001 | اجرای نهایی روی Termux و SQLite واقعی | AWAITING_DEVICE |
 | DB-01 | پذیرش جامع زیرساخت و حفاظت | PARTIALLY_ACCEPTED |
-| DB-02 | تطبیق هویت 4,655 ابزار با رجیستری 4,372تایی | IN_PROGRESS |
+| DB-02 | تطبیق هویت 4,655 ابزار با رجیستری 4,372تایی | IN_PROGRESS؛ ابزار dry-run/apply و backup gate اضافه شد؛ اجرای محلی باز است |
 | DB-03 | دریافت خام، ذخیره، provenance و replay | IN_PROGRESS |
 | DB-04 | داده جاری بازار و صحت‌سنجی | IN_PROGRESS |
 | DB-05 | تاریخچه بازار | IN_PROGRESS |

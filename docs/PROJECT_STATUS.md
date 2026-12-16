@@ -16,6 +16,7 @@
 | اعتبارسنجی Docker Compose | PASS |
 | اجرای end-to-end API و dashboard با SQLite موقت | PASS |
 | آزمون اتمیک‌بودن migration و rollback | PASS |
+| آزمون DB-02 reconciliation با backup و حفاظت از هویت تأییدشده | PASS |
 | آزمون حفظ هویت تأییدشده در refresh موقت | اضافه و در CI تأییدشده |
 | آزمون ذخیره خام market-watch و idempotency | PASS در CI
 | آزمون اتصال درست quality issue و تفکیک duplicate از constraint error | PASS در CI |

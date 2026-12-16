@@ -31,3 +31,7 @@
 - اجرای end-to-end Docker Compose در GitHub Actions با SQLite موقت و فقط schema: API health=ok، /models پاسخ داد، dashboard HTML و مسیر proxy شده /models پاسخ موفق داد؛ کانتینرها پس از آزمون پاک‌سازی شدند.
 - CI نهایی commit c911ccafcbd1eb3f6d616298cc2fee8cca8fd7ce: Python 3.11/3.12/3.13 هرکدام 533 passed و 3 skipped؛ React build، API/dashboard image، nginx -t، Compose config و container smoke همگی PASS.
 - این آزمون هیچ داده بازار مصنوعی تولید نکرد و به SQLite خصوصی گوشی متصل نشد؛ پذیرش منبع واقعی و استقرار روی محیط اصلی همچنان باز است.
+- افزودن `reconcile_from_instruments` برای DB-02: dry-run پیش‌فرض، backup اجباری در apply، درج هویت provisional از ردیف‌های واقعی instruments، alias شناسه TSETMC، alias نماد فقط در صورت یکتا بودن، و عدم ایجاد issuer/company links یا حدس نوع/بازار/واحد.
+- محافظت از تمام فیلدها و evidence هویت verified در برابر refresh با داده provisional؛ افزودن آزمون‌های regression برای ابزار و شرکت.
+- افزودن `scripts/db02_reconcile_instrument_identity.py` برای اجرای کنترل‌شده و تولید گزارش JSON؛ اجرای apply روی SQLite اصلی هنوز انجام نشده است.
+- CI نهایی commit d8cb4066beeaa3937250fe0c40508585ee734266: Python 3.11/3.12/3.13 هرکدام 535 passed و 3 skipped؛ React build، API/dashboard image، Compose config و container smoke همگی PASS.
