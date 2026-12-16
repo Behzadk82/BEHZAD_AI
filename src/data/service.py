@@ -1377,6 +1377,7 @@ class DataService:
                 "invalid_records": invalid_rows,
                 "financial_extractions": extraction_results,
                 "financial_extraction_errors": extraction_errors,
+                "status": status,
                 **stored
             }
         except Exception as exc:
