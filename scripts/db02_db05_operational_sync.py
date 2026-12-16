@@ -74,7 +74,7 @@ def start_history_checkpoint(db: Database, instrument_id: str,
                  status='in_progress',
                  attempt_count=market_history_ingestion_state.attempt_count+1,
                  started_at=COALESCE(market_history_ingestion_state.started_at,excluded.started_at),
-                 last_attempt_at=excluded.last_attempt_at,last_error=NULL,
+                 last_attempt_at=excluded.last_attempt_at,completed_at=NULL,last_error=NULL,
                  updated_at=excluded.updated_at""",
             (str(instrument_id), TsetmcProvider.SOURCE_ID, fetch_profile, now, now, now),
         )
