@@ -75,7 +75,7 @@ checkpoint فقط وقتی `completed` می‌شود که پاسخ غیرخال�
 ## DB-07 — یکپارچه‌سازی سند و پیوست کدال
 - `collect_codal_search` اکنون از `fetch_codal_document_detail` استفاده می‌کند؛ دریافت HTML، استخراج جدول‌ها و metadata، کشف پیوندها و تلاش برای دریافت PDF/XLS/XLSX در همان جریان انجام می‌شود.
 - بایت خام پیوست با SHA-256 در `data/raw/codal_attachments` نگهداری می‌شود؛ نوع فایل بر اساس signature باینری بررسی می‌شود، نه صرفاً پسوند.
-- نتیجه استخراج و خطای هر پیوست در metadata همان `company_documents.raw_json` ذخیره می‌شود.
+- HTML کامل دریافت‌شده، SHA-256 آن، نتیجه استخراج و خطای هر پیوست در metadata همان `company_documents.raw_json` ذخیره می‌شود؛ بایت خام PDF/XLS/XLSX نیز در مسیر hash-addressed نگهداری می‌شود.
 - شناسه سند استخراجی از `TracingNo/letter_code` استفاده می‌کند و در نبود آن از hash URL نهایی؛ `CompanyCode` به‌تنهایی شناسه نامه نیست.
 - استخراج PDF فاقد text layer یا وابستگی لازم و فایل XLS قدیمی با وضعیت dependency/limitation گزارش می‌شود؛ هیچ مقدار مالی یا واحدی از این وضعیت‌ها حدس زده نمی‌شود.
 - آزمون regression برای پیوند metadata پیوست اضافه شده است. تا پایان CI و اجرای زنده روی Codal، DB-07 همچنان IN_PROGRESS است.
