@@ -140,3 +140,28 @@ def test_extraction_preserves_source_column_headers():
     assert values[1]["column_header"] == "دوره قبل"
     assert values[0]["display_value"] == "۱۲۵۰۰"
     assert values[0]["numeric_value"] == 12500.0
+
+
+def test_unit_is_not_inferred_from_financial_row_labels():
+    html = """
+    <p>صورت وضعیت مالی</p>
+    <table>
+      <tr><th>شرح</th><th>مبلغ</th></tr>
+      <tr><td>تعداد سهام</td><td>۱۰۰۰</td></tr>
+      <tr><td>درصد مالکیت</td><td>۲۵</td></tr>
+    </table>
+    """
+    result = mod.extract_document(html, "DOC-UNIT-UNKNOWN", {"title": "صورت وضعیت مالی"})
+    assert result["statements"][0]["unit_label"] is None
+
+
+def test_explicit_statement_unit_is_preserved_without_conversion():
+    html = """
+    <p>ارقام به میلیون ریال</p>
+    <table><tr><th>شرح</th><th>مبلغ</th></tr>
+    <tr><td>درآمد عملیاتی</td><td>۱۲۵۰۰</td></tr></table>
+    """
+    result = mod.extract_document(html, "DOC-UNIT-EXPLICIT", {"title": "صورت سود و زیان"})
+    statement = result["statements"][0]
+    assert statement["unit_label"] == "میلیون ریال"
+    assert statement["rows"][0]["values"][0]["numeric_value"] == 12500.0
