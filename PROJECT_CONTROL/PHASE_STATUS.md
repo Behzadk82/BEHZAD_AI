@@ -1,6 +1,27 @@
-# وضعیت مراحل
+# وضعیت مراحل — 2026-12-16
 
-- بخش ۱ / ZIP اول: کد و بسته آماده؛ تست محلی سازنده باید اجرا شود؛ Termux کاربر تأییدنشده.
-- بخش ۱ / ZIP دوم: شروع‌نشده.
-- سایر بخش‌ها: شروع‌نشده.
-- بخش رمزارز: طبق دستور کاربر در انتهای برنامه.
+## وضعیت اجرایی
+
+| حوزه | وضعیت | شواهد / مانع |
+|---|---|---|
+| هسته مرکزی و SQLite gateway | CODE_VERIFIED | migration، backup، health check و آزمون‌ها |
+| CI Python 3.11 | PASS | اجرای GitHub Actions |
+| CI Python 3.12 | PASS | اجرای GitHub Actions |
+| CI Python 3.13 | PASS | اجرای GitHub Actions؛ 529 passed، 3 skipped |
+| DB-01 | PARTIALLY_ACCEPTED | integrity ok، FK violations=0؛ تکمیل عملیاتی هنوز اثبات نشده |
+| DB-02 | IN_PROGRESS | 4,655 ابزار در instruments در برابر 4,372 رکورد identity registry؛ تطبیق مستند لازم است |
+| DB-03 | IN_PROGRESS | دریافت خام و provenance نیازمند تکمیل و آزمون منبع واقعی |
+| DB-04 | IN_PROGRESS | 11,269 market_data_records؛ 7,340 observation_time خالی در snapshot |
+| Stage 8 AI/ML | IN_PROGRESS | بسته‌ها و آزمون کد موفق؛ SOURCE_ACCEPTANCE و INFRASTRUCTURE_ACCEPTANCE هنوز AWAITING |
+| Stage 2–7 و 9–12، 14–19 | طبق وابستگی‌های سند مادر | هیچ‌کدام صرفاً بر اساس وجود فایل Completed نمی‌شوند |
+| Stage 13 مدیریت ریسک | RESERVED_FOR_FINAL_PHASE | مطابق تصمیم مالک پروژه |
+| فاز رمزارز | NOT_STARTED | پس از پذیرش بازار سرمایه ایران |
+
+## قواعد وضعیت
+- COMPLETED: فقط پس از آزمون یکپارچه و عملیاتی موفق با شواهد واقعی.
+- IN_PROGRESS: کار کد/یکپارچه‌سازی یا آزمون هنوز ادامه دارد.
+- AWAITING_SOURCE: منبع واقعی/معتبر موجود یا قابل دسترس نیست.
+- AWAITING_DEVICE: آزمون نهایی نیازمند اجرای محلی روی SQLite/Termux است.
+- FAILED: آزمون یا معیار پذیرش با شواهد شکست خورده است.
+
+SQLite گوشی حفظ می‌شود؛ هر تغییر داده یا schema محلی نیازمند backup و migration کنترل‌شده است.
