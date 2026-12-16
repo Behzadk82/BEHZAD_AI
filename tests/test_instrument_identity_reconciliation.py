@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 from src.core.database import Database
-from src.core.instrument_identity import InstrumentIdentityService
+from src.core.instrument_identity import IdentityError, InstrumentIdentityService
 from src.data.service import DataService
 
 
@@ -67,7 +67,7 @@ class InstrumentIdentityReconciliationTests(unittest.TestCase):
         self.assertEqual(before, after)
 
     def test_apply_requires_backup_and_is_idempotent(self):
-        with self.assertRaises(Exception):
+        with self.assertRaises(IdentityError):
             self.identity.reconcile_from_instruments(apply=True)
         result = self.identity.reconcile_from_instruments(
             apply=True, backup_dir=self.backup_dir
