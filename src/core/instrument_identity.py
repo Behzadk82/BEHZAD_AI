@@ -488,9 +488,9 @@ class InstrumentIdentityService:
                             created_at, updated_at
                         ) VALUES(?,?,?,?,NULL,NULL,NULL,'provisional',?,?,?)
                         ON CONFLICT(instrument_id) DO UPDATE SET
-                            instrument_type=CASE WHEN instrument_identity_registry.identity_status='verified' THEN instrument_identity_registry.instrument_type ELSE COALESCE(excluded.instrument_type, instrument_identity_registry.instrument_type) END,
-                            canonical_symbol=CASE WHEN instrument_identity_registry.identity_status='verified' THEN instrument_identity_registry.canonical_symbol ELSE COALESCE(excluded.canonical_symbol, instrument_identity_registry.canonical_symbol) END,
-                            canonical_name=CASE WHEN instrument_identity_registry.identity_status='verified' THEN instrument_identity_registry.canonical_name ELSE COALESCE(excluded.canonical_name, instrument_identity_registry.canonical_name) END,
+                            instrument_type=CASE WHEN instrument_identity_registry.identity_status='verified' THEN instrument_identity_registry.instrument_type ELSE COALESCE(NULLIF(trim(excluded.instrument_type), ''), instrument_identity_registry.instrument_type) END,
+                            canonical_symbol=CASE WHEN instrument_identity_registry.identity_status='verified' THEN instrument_identity_registry.canonical_symbol ELSE COALESCE(NULLIF(trim(excluded.canonical_symbol), ''), instrument_identity_registry.canonical_symbol) END,
+                            canonical_name=CASE WHEN instrument_identity_registry.identity_status='verified' THEN instrument_identity_registry.canonical_name ELSE COALESCE(NULLIF(trim(excluded.canonical_name), ''), instrument_identity_registry.canonical_name) END,
                             identity_status=CASE
                                 WHEN instrument_identity_registry.identity_status='verified'
                                 THEN 'verified'
