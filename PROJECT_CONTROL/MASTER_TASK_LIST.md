@@ -20,7 +20,7 @@
 | DB-09 | رویدادها، شاخص‌ها و مرجع | IN_PROGRESS |
 | DB-10 | اخبار، مشتقات و داده تخصصی | AWAITING_SOURCE برحسب feed |
 | DB-11 | کیفیت و آزمون جامع | IN_PROGRESS |
-| STAGE-08 | AI/ML | IN_PROGRESS؛ build و CI زیرساخت PASS؛ پذیرش منبع/استقرار واقعی باز |
+| STAGE-08 | AI/ML | IN_PROGRESS؛ 533 آزمون، dashboard/API build و container smoke PASS؛ پذیرش منبع و استقرار واقعی باز |
 | STAGE-13 | مدیریت ریسک | RESERVED_FOR_FINAL_PHASE |
 | CRYPTO-001 | فاز رمزارز مبتنی بر CMC | NOT_STARTED؛ پس از پذیرش بازار ایران |
 

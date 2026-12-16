@@ -28,3 +28,6 @@
 - افزودن Nginx dashboard container و proxy هم‌مبدأ به API؛ حل DNS سرویس Docker در runtime و اعتبارسنجی پیکربندی Nginx هنگام build.
 - CI نهایی commit fa4e707862093daa7b917dd8a5f8b832d7bc94b2: Python 3.11/3.12/3.13 هرکدام 533 passed و 3 skipped؛ React build، API image، dashboard image، nginx -t و Docker Compose config همگی PASS.
 - استقرار روی سرور واقعی و آزمون با فایل SQLite اصلی هنوز AWAITING_INFRASTRUCTURE است؛ دریافت داده واقعی و آموزش مدل Stage 08 همچنان AWAITING_SOURCE است.
+- اجرای end-to-end Docker Compose در GitHub Actions با SQLite موقت و فقط schema: API health=ok، /models پاسخ داد، dashboard HTML و مسیر proxy شده /models پاسخ موفق داد؛ کانتینرها پس از آزمون پاک‌سازی شدند.
+- CI نهایی commit c911ccafcbd1eb3f6d616298cc2fee8cca8fd7ce: Python 3.11/3.12/3.13 هرکدام 533 passed و 3 skipped؛ React build، API/dashboard image، nginx -t، Compose config و container smoke همگی PASS.
+- این آزمون هیچ داده بازار مصنوعی تولید نکرد و به SQLite خصوصی گوشی متصل نشد؛ پذیرش منبع واقعی و استقرار روی محیط اصلی همچنان باز است.
