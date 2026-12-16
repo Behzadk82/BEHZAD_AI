@@ -61,6 +61,14 @@ def parse_numeric(value: Any):
     if not text:
         return None
 
+    # A displayed reporting date is not a financial amount. Keep its raw
+    # representation in the extracted row, but never coerce 1404/09/30
+    # into the misleading numeric value 14040930.
+    if re.fullmatch(r"(?:13|14|15)\\d{2}[/-](?:0?[1-9]|1[0-2])[/-](?:0?[1-9]|[12]\\d|3[01])", text):
+        return None
+    if re.fullmatch(r"20\\d{2}[/-](?:0?[1-9]|1[0-2])[/-](?:0?[1-9]|[12]\\d|3[01])", text):
+        return None
+
     text = text.replace("٬", "").replace(",", "").replace("،", "")
     text = text.replace("−", "-").replace("٫", ".")
     text = text.replace(" ", "")
@@ -213,7 +221,9 @@ def _row_records(table):
         }
         return first in header_terms
 
-    first_data_index = 1 if is_header_row(table[0]) else 0
+    has_header = is_header_row(table[0])
+    first_data_index = 1 if has_header else 0
+    header_cells = [raw_display(cell) for cell in table[0]] if has_header else []
 
     for index, row in enumerate(table[first_data_index:], start=first_data_index):
         raw_cells = [raw_display(cell) for cell in row]
@@ -226,6 +236,10 @@ def _row_records(table):
         for col_index, raw_value in enumerate(raw_cells[1:], start=1):
             values.append({
                 "column_index": col_index,
+                "column_header": (
+                    header_cells[col_index]
+                    if col_index < len(header_cells) else None
+                ),
                 "display_value": raw_value,
                 "numeric_value": parse_numeric(raw_value),
             })
