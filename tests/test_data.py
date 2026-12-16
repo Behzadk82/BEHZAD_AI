@@ -360,6 +360,25 @@ class DataTests(unittest.TestCase):
         self.assertEqual(coverage["instruments_without_history"], 1)
         self.assertEqual(coverage["instrument_coverage_pct"], 0.0)
 
+    def test_history_candidates_resume_partial_and_skip_only_completed(self):
+        self.svc.collect_market_watch()
+        # A partial daily-history row is not a full-history completion signal.
+        self.svc.collect_symbol_history("1001")
+        self.assertIn("1001", select_history_candidates(self.db))
+        start_history_checkpoint(self.db, "1001")
+        finish_history_checkpoint(
+            self.db, "1001", status="partial", records_received=1,
+            records_inserted=1, records_rejected=0, source_dates=["14050101"],
+            error="partial_source_history",
+        )
+        self.assertIn("1001", select_history_candidates(self.db))
+        start_history_checkpoint(self.db, "1001")
+        finish_history_checkpoint(
+            self.db, "1001", status="completed", records_received=1,
+            records_inserted=1, source_dates=["14050101"],
+        )
+        self.assertNotIn("1001", select_history_candidates(self.db))
+
     def test_database_quality_snapshot_is_read_only_and_reports_real_coverage(self):
         self.svc.collect_market_watch()
         self.svc.collect_symbol_history("1001")
