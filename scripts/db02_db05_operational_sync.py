@@ -75,10 +75,12 @@ def main() -> int:
     parser.add_argument("--apply", action="store_true", help="Back up and apply migrations, identity reconciliation, and history ingestion.")
     parser.add_argument("--max-symbols", type=int, default=0, help="Maximum missing-history instruments; 0 means all.")
     parser.add_argument("--delay-seconds", type=float, default=0.25, help="Delay between TSETMC history requests.")
-    parser.add_argument("--history-top", type=int, default=0, help="TSETMC daily-history endpoint top parameter.")
+    parser.add_argument("--history-top", type=int, default=0, help="TSETMC daily-history endpoint top parameter (0 requests provider default/full available history).")
+    parser.add_argument("--retry-attempts", type=int, default=3, help="Attempts per instrument for transient errors or empty responses.")
+    parser.add_argument("--retry-backoff-seconds", type=float, default=2.0, help="Exponential retry base delay.")
     args = parser.parse_args()
 
-    if args.max_symbols < 0 or args.delay_seconds < 0 or args.history_top < 0:
+    if args.max_symbols < 0 or args.delay_seconds < 0 or args.history_top < 0 or args.retry_attempts < 1 or args.retry_backoff_seconds < 0:
         parser.error("--max-symbols, --delay-seconds and --history-top cannot be negative.")
 
     settings = load_settings(args.project_root)
@@ -112,7 +114,8 @@ def main() -> int:
         "migrations_applied": [],
         "identity_reconciliation": None,
         "history": {"eligible": 0, "attempted": 0, "inserted": 0, "duplicates": 0,
-                    "rejected": 0, "empty_responses": 0, "errors": []},
+                    "rejected": 0, "empty_responses": 0, "retry_attempts": 0,
+                    "completed_instruments": 0, "errors": []},
         "database_health": None,
     }
 
@@ -201,26 +204,56 @@ def main() -> int:
 
         for index, instrument_id in enumerate(candidates, start=1):
             report["history"]["attempted"] += 1
-            try:
-                payload = provider.daily_history(instrument_id, args.history_top)
-                bars = payload if isinstance(payload, list) else [payload]
-                bars = [item for item in bars if isinstance(item, dict)]
-                if not bars:
-                    report["history"]["empty_responses"] += 1
-                    report["history"]["errors"].append({
-                        "instrument_id": instrument_id,
-                        "status": "empty_source_response",
-                    })
-                else:
-                    result = service._persist_daily_history_records(instrument_id, bars)
-                    for key in ("inserted", "duplicates", "rejected"):
-                        report["history"][key] += int(result.get(key, 0))
-            except Exception as exc:
+            last_error = None
+            completed = False
+            for attempt in range(1, args.retry_attempts + 1):
+                try:
+                    payload = provider.daily_history(instrument_id, args.history_top)
+                    bars = payload if isinstance(payload, list) else [payload]
+                    bars = [item for item in bars if isinstance(item, dict)]
+                    if not bars:
+                        last_error = {"status": "empty_source_response"}
+                        report["history"]["empty_responses"] += 1
+                    else:
+                        result = service._persist_daily_history_records(instrument_id, bars)
+                        for key in ("inserted", "duplicates", "rejected"):
+                            report["history"][key] += int(result.get(key, 0))
+                        if int(result.get("rejected", 0)) == 0:
+                            completed = True
+                            report["history"]["completed_instruments"] += 1
+                            last_error = None
+                            break
+                        last_error = {
+                            "status": "source_rows_rejected",
+                            "rejected": int(result.get("rejected", 0)),
+                        }
+                    if attempt < args.retry_attempts:
+                        report["history"]["retry_attempts"] += 1
+                        time.sleep(args.retry_backoff_seconds * (2 ** (attempt - 1)))
+                except Exception as exc:
+                    last_error = {
+                        "error_type": type(exc).__name__,
+                        "error": str(exc),
+                    }
+                    if attempt < args.retry_attempts:
+                        report["history"]["retry_attempts"] += 1
+                        time.sleep(args.retry_backoff_seconds * (2 ** (attempt - 1)))
+            if not completed:
                 report["history"]["errors"].append({
                     "instrument_id": instrument_id,
-                    "error_type": type(exc).__name__,
-                    "error": str(exc),
+                    **(last_error or {"status": "not_completed"}),
                 })
+            if index % 25 == 0 or index == len(candidates):
+                print(
+                    json.dumps({
+                        "progress": index,
+                        "total": len(candidates),
+                        "completed_instruments": report["history"]["completed_instruments"],
+                        "inserted_records": report["history"]["inserted"],
+                        "errors": len(report["history"]["errors"]),
+                    }, ensure_ascii=False),
+                    flush=True,
+                )
             if args.delay_seconds and index < len(candidates):
                 time.sleep(args.delay_seconds)
 
@@ -240,7 +273,12 @@ def main() -> int:
         report["history_coverage"] = collect_history_coverage(db, instrument_count)
         report["acceptance"] = (
             "PASS_CODE_AND_LOCAL_DB_CHECKS"
-            if health.get("ok") and not fk_violations and not report["history"]["errors"]
+            if health.get("ok")
+            and not fk_violations
+            and report["history"]["attempted"] == report["history"]["eligible"]
+            and report["history"]["completed_instruments"] == report["history"]["eligible"]
+            and not report["history"]["errors"]
+            and report["history"]["rejected"] == 0
             else "PARTIAL_REQUIRES_REMEDIATION"
         )
 
