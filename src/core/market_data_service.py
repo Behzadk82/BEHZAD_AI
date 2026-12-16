@@ -115,15 +115,30 @@ class MarketDataService:
                  field_name,details_json,detected_at)
                 VALUES(?,?,?,?,?,?,?,?)""",
                 (rid,batch,iid,code,severity,field,_dump(details),_now()))
+            batch_status = (
+                "completed" if rejected == 0
+                else ("partial" if inserted or duplicates else "failed")
+            )
+            completed_at = _now()
+            last_success_at = (
+                completed_at if batch_status in ("completed", "partial") else None
+            )
+            last_error = (
+                None if batch_status == "completed"
+                else f"{rejected} rejected rows"
+            )
             c.execute("""UPDATE market_data_batches SET completed_at=?,
             record_count=?,inserted_count=?,duplicate_count=?,rejected_count=?,
-            status='completed' WHERE batch_id=?""",
-            (_now(),len(records),inserted,duplicates,rejected,batch))
+            status=? WHERE batch_id=?""",
+            (completed_at,len(records),inserted,duplicates,rejected,
+             batch_status,batch))
             c.execute("""UPDATE market_data_source_status SET
-            last_attempt_at=?,last_success_at=?,last_status='success',
-            last_error=NULL WHERE source_id=?""",(_now(),_now(),source_id))
+            last_attempt_at=?,last_success_at=COALESCE(?,last_success_at),
+            last_status=?,last_error=? WHERE source_id=?""",
+            (completed_at,last_success_at,batch_status,last_error,source_id))
         return {"batch_id":batch,"received":len(records),
-                "inserted":inserted,"duplicates":duplicates,"rejected":rejected}
+                "inserted":inserted,"duplicates":duplicates,"rejected":rejected,
+                "status":batch_status}
 
     def quality_report(self,batch_id=None):
         with self._db() as c:

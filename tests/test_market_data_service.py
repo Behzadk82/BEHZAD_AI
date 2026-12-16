@@ -67,6 +67,19 @@ class MarketDataServiceQualityLinkTests(unittest.TestCase):
                 "SELECT issue_code, severity FROM market_data_quality_issues"
             ).fetchone()
         self.assertEqual(issue, ("INSERT_CONSTRAINT_VIOLATION", "error"))
+        with sqlite3.connect(self.db_path) as conn:
+            batch_status = conn.execute(
+                "SELECT status FROM market_data_batches"
+            ).fetchone()[0]
+            source_status = conn.execute(
+                "SELECT last_status, last_success_at, last_error "
+                "FROM market_data_source_status WHERE source_id='src'"
+            ).fetchone()
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(batch_status, "failed")
+        self.assertEqual(source_status[0], "failed")
+        self.assertIsNone(source_status[1])
+        self.assertIn("1 rejected rows", source_status[2])
 
     def test_duplicate_incomplete_record_does_not_attach_issue_to_next_record(self):
         incomplete = {
