@@ -65,6 +65,28 @@ class UnknownStatusProvider(FakeIdentityProvider):
         return {"instrumentState": []}
 
 
+class EmptyIdentityEndpointProvider(FakeIdentityProvider):
+    def instrument_identity(self, instrument_id):
+        return {
+            "insCode": "0",
+            "cIsin": "IR1234567890",
+        }
+
+
+class QuoteStateFallbackProvider(FakeIdentityProvider):
+    def instrument_state(self, instrument_id, date):
+        return {"instrumentState": []}
+
+    def quote(self, instrument_id):
+        return {
+            "insCode": instrument_id,
+            "instrumentState": {
+                "cEtaval": "A",
+                "cEtavalTitle": "مجاز",
+            },
+        }
+
+
 class DB02IdentityEnrichmentTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -121,6 +143,29 @@ class DB02IdentityEnrichmentTests(unittest.TestCase):
         self.assertEqual(row["status"], "مجاز")
         self.assertEqual(result["counts"]["state_fetched"], 1)
         self.assertFalse(result["synthetic_data_used"])
+
+    def test_zero_identity_endpoint_response_does_not_discard_valid_info(self):
+        result = run(
+            self.db, self.service, EmptyIdentityEndpointProvider(),
+            limit=10, delay_seconds=0, apply=False,
+        )
+        self.assertEqual(result["counts"]["info_fetched"], 1)
+        self.assertEqual(result["counts"]["identity_fetched"], 0)
+        self.assertEqual(result["counts"]["fetched"], 1)
+        self.assertEqual(result["counts"]["errors"], 0)
+        self.assertTrue(any(
+            warning.get("endpoint") == "GetInstrumentIdentity"
+            for item in result["failures"]
+            for warning in item.get("endpoint_warnings", [])
+        ))
+
+    def test_quote_embedded_state_is_used_when_date_state_is_empty(self):
+        result = run(
+            self.db, self.service, QuoteStateFallbackProvider(),
+            limit=10, delay_seconds=0, apply=False,
+        )
+        self.assertEqual(result["counts"]["state_fetched"], 1)
+        self.assertEqual(result["counts"]["status_filled"], 1)
 
     def test_unknown_status_is_never_counted_as_filled(self):
         result = run(
