@@ -117,14 +117,23 @@ def history_checkpoint_coverage(db: Database, fetch_profile: str = HISTORY_FETCH
             completed, counts = 0, {}
         else:
             completed = int(conn.execute(
-                """SELECT COUNT(*) FROM market_history_ingestion_state
-                   WHERE source_id=? AND fetch_profile=? AND status='completed'""",
-                (TsetmcProvider.SOURCE_ID, fetch_profile),
+                """SELECT COUNT(*) FROM market_history_ingestion_state s
+                   JOIN instruments i ON i.instrument_id=s.instrument_id
+                   WHERE s.source_id=? AND i.source_id=? AND s.fetch_profile=?
+                     AND s.status='completed' AND s.records_received>0
+                     AND s.records_rejected=0
+                     AND EXISTS (
+                       SELECT 1 FROM market_history_records h
+                       WHERE h.instrument_id=s.instrument_id AND h.source_id=s.source_id
+                     )""",
+                (TsetmcProvider.SOURCE_ID, TsetmcProvider.SOURCE_ID, fetch_profile),
             ).fetchone()[0])
             rows = conn.execute(
-                """SELECT status,COUNT(*) AS n FROM market_history_ingestion_state
-                   WHERE source_id=? AND fetch_profile=? GROUP BY status""",
-                (TsetmcProvider.SOURCE_ID, fetch_profile),
+                """SELECT s.status,COUNT(*) AS n FROM market_history_ingestion_state s
+                   JOIN instruments i ON i.instrument_id=s.instrument_id
+                   WHERE s.source_id=? AND i.source_id=? AND s.fetch_profile=?
+                   GROUP BY s.status""",
+                (TsetmcProvider.SOURCE_ID, TsetmcProvider.SOURCE_ID, fetch_profile),
             ).fetchall()
             counts = {row["status"]: int(row["n"]) for row in rows}
     return {"fetch_profile": fetch_profile, "total_instruments": total,
@@ -226,7 +235,7 @@ def collect_history_coverage(db: Database, target_instrument_count: int | None =
 
 def history_ingestion_acceptance(health_ok: bool, foreign_key_violations: int,
                                 history: dict, checkpoint_coverage: dict,
-                                instrument_count: int) -> bool:
+                                instrument_count: int, history_coverage: dict) -> bool:
     """Accept only when every TSETMC instrument has a completed checkpoint.
 
     A limited run may be successful as an execution, but it is never global
@@ -249,8 +258,16 @@ def history_ingestion_acceptance(health_ok: bool, foreign_key_violations: int,
         and not history.get("errors")
         and int(history.get("rejected", 0)) == 0
         and int(history.get("incomplete", 0)) == 0
+        and int(instrument_count) > 0
+        and int(checkpoint_coverage.get("total_instruments", -1)) == int(instrument_count)
         and checkpoint_completed == int(instrument_count)
         and checkpoint_pending == 0
+        and int(history_coverage.get("target_instruments", -1)) == int(instrument_count)
+        and int(history_coverage.get("instruments_with_history", 0)) == int(instrument_count)
+        and int(history_coverage.get("instruments_without_history", instrument_count)) == 0
+        and int(history_coverage.get("records", 0)) > 0
+        and int(history_coverage.get("invalid_source_date_rows", 0)) == 0
+        and int(history_coverage.get("duplicate_instrument_date_groups", 0)) == 0
     )
 
 
@@ -490,6 +507,7 @@ def main() -> int:
                 history=report["history"],
                 checkpoint_coverage=report["history_checkpoint_coverage"],
                 instrument_count=instrument_count,
+                history_coverage=report["history_coverage"],
             )
             else "PARTIAL_REQUIRES_REMEDIATION"
         )
