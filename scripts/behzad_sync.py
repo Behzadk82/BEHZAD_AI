@@ -57,13 +57,6 @@ def safe_path(rel: str) -> bool:
         return False
     if any(rel.startswith(prefix) for prefix in EXCLUDED_PREFIXES):
         return False
-    name = p.name.lower()
-    if name in SECRET_NAMES or name.startswith(".env") or name.endswith((".pem", ".key")):
-        return False
-    if any(term in name for term in ("credential", "secret", "token")):
-        return False
-    if any(part.lower() in {"secrets", "credentials"} for part in p.parts):
-        return False
     if p.suffix in {".pyc", ".pyo"}:
         return False
     return True
@@ -75,6 +68,13 @@ def safe_for_git(rel: str) -> bool:
     if rel.startswith("PROJECT_CONTROL/TRANSFER/SNAPSHOTS/"):
         return p.name == "manifest.json" or p.name.startswith("BEHZAD_AI_FULL.age.part")
     if not safe_path(rel):
+        return False
+    name = p.name.lower()
+    if name in SECRET_NAMES or name.startswith(".env") or name.endswith((".pem", ".key")):
+        return False
+    if any(term in name for term in ("credential", "secret", "token")):
+        return False
+    if any(part.lower() in {"secrets", "credentials"} for part in p.parts):
         return False
     if p.suffix.lower() in {".sqlite", ".sqlite3", ".db", ".sqlite-wal", ".sqlite-shm", ".sqlite3-wal", ".sqlite3-shm", ".db-wal", ".db-shm"}:
         return False
