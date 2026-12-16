@@ -455,7 +455,8 @@ class DataService:
                 "open_price": ("priceFirst", "pFirst", "open"),
                 "high_price": ("priceMax", "pMax", "high"),
                 "low_price": ("priceMin", "pMin", "low"),
-                "close_price": ("pClosing", "closingPrice", "close", "pDrCotVal"),
+                "close_price": ("pClosing", "closingPrice", "close"),
+                "last_price": ("last", "pDrCotVal", "lastPrice"),
                 "previous_close": ("priceYesterday", "yClose", "pYesterday"),
                 "volume": ("qTotTran5J", "volume"),
                 "value": ("qTotCap", "value"),
@@ -541,18 +542,18 @@ class DataService:
                     """INSERT OR IGNORE INTO market_history_records
                        (instrument_id,symbol,source_id,source_record_id,
                         source_date_raw,source_calendar,open_price,high_price,
-                        low_price,close_price,previous_close,volume,value,
+                        low_price,close_price,last_price,previous_close,volume,value,
                         trade_count,price_unit,volume_unit,currency,
                         adjustment_status,raw_json,normalized_json,
                         content_hash,quality_status,batch_id,fetched_at)
-                       VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                       VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                     (
                         str(instrument_id), instrument["symbol"], source_id,
                         f"{instrument_id}:{source_date_raw}" if source_date_raw else None,
                         source_date_raw, None,
                         normalized_values["open_price"], normalized_values["high_price"],
                         normalized_values["low_price"], normalized_values["close_price"],
-                        normalized_values["previous_close"], normalized_values["volume"],
+                        normalized_values["last_price"], normalized_values["previous_close"], normalized_values["volume"],
                         normalized_values["value"], normalized_values["trade_count"],
                         None, None, None, "unknown", raw_json, normalized_json,
                         content_hash, quality_status, batch_id, now_iso(),
@@ -608,6 +609,53 @@ class DataService:
             "status": status,
             "source_calendar_inferred": False,
             "timezone_inferred": False,
+        }
+
+
+    def get_daily_history(
+        self, instrument_id: str, start_date: str | None = None,
+        end_date: str | None = None, limit: int = 1000,
+    ) -> dict:
+        """Read stored daily bars using untouched source-native date keys."""
+        if not 1 <= int(limit) <= 10000:
+            raise ValueError("limit must be between 1 and 10000")
+        for label, value in (("start_date", start_date), ("end_date", end_date)):
+            if value is not None and (len(str(value)) != 8 or not str(value).isdigit()):
+                raise ValueError(f"{label} must be an 8-digit source-native date")
+        clauses = ["instrument_id = ?"]
+        params = [str(instrument_id)]
+        if start_date is not None:
+            clauses.append("source_date_raw >= ?")
+            params.append(str(start_date))
+        if end_date is not None:
+            clauses.append("source_date_raw <= ?")
+            params.append(str(end_date))
+        params.append(int(limit))
+        with closing(self.db.connect()) as conn:
+            rows = conn.execute(
+                """SELECT history_id, instrument_id, symbol, source_id,
+                          source_record_id, source_date_raw, source_calendar,
+                          open_price, high_price, low_price, close_price,
+                          last_price, previous_close, volume, value, trade_count,
+                          price_unit, volume_unit, currency, adjustment_status,
+                          raw_json, normalized_json, quality_status, batch_id, fetched_at
+                   FROM market_history_records
+                   WHERE """ + " AND ".join(clauses) + """
+                   ORDER BY source_date_raw DESC, history_id DESC LIMIT ?""",
+                tuple(params),
+            ).fetchall()
+        records = []
+        for row in rows:
+            item = dict(row)
+            item["raw"] = json.loads(item.pop("raw_json"))
+            item["normalized"] = json.loads(item.pop("normalized_json"))
+            records.append(item)
+        return {
+            "instrument_id": str(instrument_id),
+            "records": records,
+            "count": len(records),
+            "source_date_semantics": "source-native; no calendar conversion",
+            "calendar_inferred": False,
         }
 
     def collect_market_watch(self):
