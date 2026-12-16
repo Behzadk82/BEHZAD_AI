@@ -1,4 +1,5 @@
 import sqlite3
+from pathlib import Path
 
 from scripts.behzad_sync import safe_for_git, safe_path, sqlite_consistent_copy
 
@@ -68,3 +69,32 @@ def test_pull_source_never_stashes_or_pops(monkeypatch):
     behzad_sync.pull_source()
 
     assert calls == [("fetch", "origin", "main"), ("pull", "--rebase", "origin", "main")]
+
+
+def test_age_identity_generation_uses_output_file(monkeypatch, tmp_path):
+    from scripts import behzad_sync
+
+    state = tmp_path / "state"
+    identity = state / "age-identity.txt"
+    recipient_file = tmp_path / ".sync" / "age-recipient.txt"
+    monkeypatch.setattr(behzad_sync, "STATE", state)
+    monkeypatch.setattr(behzad_sync, "IDENTITY", identity)
+    monkeypatch.setattr(behzad_sync, "RECIPIENT_FILE", recipient_file)
+    monkeypatch.setattr(behzad_sync.shutil, "which", lambda name: "/usr/bin/" + name)
+
+    calls = []
+    def fake_run(args, **kwargs):
+        calls.append(args)
+        if args[0] == "age-keygen":
+            Path(args[args.index("-o") + 1]).write_text(
+                "# created: test\\n# public key: age1examplepublicrecipient\\nAGE-SECRET-KEY-EXAMPLE\\n",
+                encoding="utf-8",
+            )
+        return type("Result", (), {"stdout": ""})()
+    monkeypatch.setattr(behzad_sync, "run", fake_run)
+    monkeypatch.setattr(behzad_sync, "git", lambda *args, **kwargs: None)
+
+    assert behzad_sync.ensure_identity() == "age1examplepublicrecipient"
+    assert identity.exists()
+    assert recipient_file.read_text(encoding="utf-8").strip() == "age1examplepublicrecipient"
+    assert calls[0][0:2] == ["age-keygen", "-o"]
