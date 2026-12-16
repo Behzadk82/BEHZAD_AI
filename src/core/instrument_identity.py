@@ -242,6 +242,7 @@ class InstrumentIdentityService:
 
             ids = sorted({row["instrument_id"] for row in rows})
             source_candidates = []
+            source_registry_available = False
             source_column = {
                 "tsetmc_symbol": "symbol",
                 "tsetmc_isin": "isin",
@@ -252,6 +253,7 @@ class InstrumentIdentityService:
                     "SELECT 1 FROM sqlite_master WHERE type='table' AND name='instruments'"
                 ).fetchone()
                 if table_exists:
+                    source_registry_available = True
                     if source_column == "isin":
                         source_candidates = sorted({
                             row["instrument_id"] for row in conn.execute(
@@ -284,6 +286,11 @@ class InstrumentIdentityService:
                 result = None
                 status = "unresolved"
                 resolved_id = None
+            elif source_registry_available and not source_candidates:
+                # A legacy alias cannot resolve an identifier absent from the current source registry.
+                result = None
+                status = "unresolved"
+                resolved_id = None
             elif len(ids) == 1:
                 result = dict(rows[0])
                 status = "resolved"
@@ -309,6 +316,7 @@ class InstrumentIdentityService:
                     "candidate_count": len(ids),
                     "source_registry_ambiguity": source_ambiguity,
                     "source_registry_mismatch": source_mismatch,
+                    "source_registry_available": source_registry_available,
                 }), _now()
             ))
 
