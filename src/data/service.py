@@ -398,6 +398,21 @@ class DataService:
             (code,symbol,name,isin,market,pick(row,"instrumentType","type"),status,active,source_id,pick(row,"lastDate","updatedAt"),now_iso(),canonical(row)))
         return True, code
 
+    def _persist_market_watch_observation(self, instrument_id: str, row: dict) -> bool:
+        """Persist the exact raw market-watch row; its source date is unavailable."""
+        payload = canonical(row)
+        payload_hash = hashlib.sha256(payload.encode("utf-8")).hexdigest()
+        with closing(self.db.connect()) as conn, conn:
+            cursor = conn.execute(
+                """INSERT OR IGNORE INTO market_observations
+                (observation_id, instrument_id, observation_type, observed_at,
+                 fetched_at, source_id, currency_unit, payload_json, payload_hash)
+                VALUES (?, ?, 'market_watch', NULL, ?, ?, NULL, ?, ?)""",
+                (str(uuid.uuid4()), str(instrument_id), now_iso(),
+                 TsetmcProvider.SOURCE_ID, payload, payload_hash),
+            )
+            return cursor.rowcount == 1
+
     def collect_market_watch(self):
         source_id = TsetmcProvider.SOURCE_ID
         rid = self._run_start(source_id, "market_watch")
@@ -407,6 +422,7 @@ class DataService:
                 raise TypeError("Market-watch response must be a list")
 
             saved = duplicates = 0
+            observations_saved = observations_duplicates = 0
             errors = []
             seen_codes = set()
 
@@ -443,6 +459,10 @@ class DataService:
                         duplicates += 1
                     else:
                         saved += 1
+                    if self._persist_market_watch_observation(code, row):
+                        observations_saved += 1
+                    else:
+                        observations_duplicates += 1
                 else:
                     errors.append(result)
 
@@ -455,6 +475,8 @@ class DataService:
                 "seen": len(rows),
                 "saved": saved,
                 "duplicates": duplicates,
+                "observations_saved": observations_saved,
+                "observations_duplicates": observations_duplicates,
                 "errors": errors,
                 "raw_response_type": type(getattr(self.tsetmc, "last_market_watch_raw", None)).__name__,
                 "raw_response_keys": sorted(getattr(self.tsetmc, "last_market_watch_raw", {}).keys()) if isinstance(getattr(self.tsetmc, "last_market_watch_raw", None), dict) else [],
