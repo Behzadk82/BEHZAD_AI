@@ -1,0 +1,18 @@
+{
+  "package": "PACKAGE_07_QUANTITATIVE",
+  "status": "PASS",
+  "stage_status": "In_progress",
+  "source_acceptance": "Awaiting_source",
+  "started_at": "2026-12-13T01:56:33.294157+00:00",
+  "pytest_exit_code": 0,
+  "pytest_output": "........................................................................ [ 18%]\n........................................................................ [ 36%]\n........................................................................ [ 54%]\n..........................................................s............. [ 72%]\n........................................................................ [ 90%]\n.....................................                                    [100%]\n396 passed, 1 skipped in 88.91s (0:01:28)\n\n",
+  "installer_result": "PACKAGE_07_INSTALL: PASS",
+  "database_backup": "/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_package07_20261213T015633Z/behzad_ai_before_package07.sqlite3",
+  "migrations_applied": [
+    "0014_quantitative_model_runs.sql"
+  ],
+  "migration_count": 14,
+  "database_integrity": "ok",
+  "foreign_key_violations": 0,
+  "finished_at": "2026-12-13T01:58:04.343484+00:00"
+}
