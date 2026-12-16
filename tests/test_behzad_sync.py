@@ -27,6 +27,8 @@ def test_secrets_are_excluded_from_both_git_and_snapshot():
 def test_source_files_remain_syncable():
     assert safe_for_git("src/core/database.py")
     assert safe_path("src/core/database.py")
+    assert not safe_for_git("scripts/service.py.local-backup")
+    assert not safe_for_git("scripts/service.py.local-20261216.bak")
 
 
 def test_sqlite_consistent_copy_preserves_database_rows(tmp_path):
