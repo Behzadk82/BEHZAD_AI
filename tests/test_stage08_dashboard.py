@@ -1,0 +1,60 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from src.core.database import Database
+from src.ai_ecosystem.project_integration import Stage08ProjectIntegration
+from src.ai_ecosystem.project_dashboard import dashboard_snapshot
+
+
+ROOT = Path(__file__).resolve().parents[1]
+MIGRATIONS = ROOT / "database" / "schema"
+
+
+class Stage08DashboardTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.db_path = Path(self.temp.name) / "stage08.sqlite3"
+        db = Database(self.db_path)
+        db.initialize(MIGRATIONS)
+        self.integration = Stage08ProjectIntegration(
+            database_path=self.db_path, project_root=ROOT
+        )
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def test_dashboard_uses_latest_persisted_monitoring_alerts(self):
+        self.integration.service.save("ai", "model-alpha", "ml_model_run", {
+            "model_name": "model-alpha",
+            "model_version": "1.0.0",
+            "status": "chronological_holdout_evaluated",
+            "metrics": {"rmse": 12.5},
+            "dataset": {"dataset_hash": "abc123"},
+            "run_id": "run-1",
+        })
+        self.integration.service.save("ai", "model-alpha", "ml_monitoring", {
+            "model_name": "model-alpha",
+            "observed_at": "2026-12-16T10:00:00+00:00",
+            "assessment": {
+                "alert_count": 1,
+                "checks": {
+                    "rmse": {"status": "alert"},
+                    "r2": {"status": "ok"},
+                },
+            },
+        })
+        snapshot = dashboard_snapshot(self.integration)
+        self.assertEqual(snapshot["model_count"], 1)
+        model = snapshot["models"][0]
+        self.assertEqual(model["modelId"], "model-alpha")
+        self.assertEqual(model["alerts"], [{
+            "type": "metric_degradation",
+            "severity": "warning",
+            "feature": "rmse",
+        }])
+        self.assertEqual(model["lastMonitoredAt"], "2026-12-16T10:00:00+00:00")
+
+
+if __name__ == "__main__":
+    unittest.main()
