@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Enrich existing TSETMC instrument identities from the provider's instrument-info endpoint.
+"""Enrich TSETMC instrument identities from separate info and identity endpoints.
 
 No synthetic values are generated. Unknown fields remain unknown. --apply creates
 and verifies a SQLite backup before persisting source payloads through DataService.
@@ -22,13 +22,12 @@ from src.core.database import Database
 from src.data.providers import TsetmcProvider
 from src.data.service import DataService
 
-
 SOURCE_ID = TsetmcProvider.SOURCE_ID
 
 
-def _unwrap(payload):
+def _unwrap(payload, *envelopes):
     if isinstance(payload, dict):
-        for key in ("instrumentInfo", "instrumentinfo", "data", "result"):
+        for key in (*envelopes, "instrumentInfo", "instrumentIdentity", "instrumentinfo", "data", "result"):
             value = payload.get(key)
             if isinstance(value, dict):
                 return value
@@ -39,6 +38,23 @@ def _unwrap(payload):
 
 def _has_value(row, *keys):
     return any(row.get(key) not in (None, "") for key in keys)
+
+
+def _valid_status(row):
+    return _has_value(row, "status", "statusTitle", "instrumentState", "state") and str(
+        next(row[k] for k in ("status", "statusTitle", "instrumentState", "state")
+             if row.get(k) not in (None, ""))
+    ).strip().lower() not in {"unknown", "none", "null", "n/a"}
+
+
+def _validate_source_identity(payload, instrument_id, endpoint):
+    if not isinstance(payload, dict):
+        return
+    observed = payload.get("insCode") or payload.get("inscode")
+    if observed not in (None, "") and str(observed).strip() != str(instrument_id):
+        raise ValueError(
+            f"{endpoint} identity mismatch: expected {instrument_id}, received {observed}"
+        )
 
 
 def run(database: Database, service: DataService, provider: TsetmcProvider,
@@ -56,35 +72,75 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
         ).fetchall()
 
     counts = {
-        "targeted": len(targets), "fetched": 0, "persisted": 0,
-        "not_found": 0, "invalid_payload": 0, "errors": 0,
-        "isin_filled": 0, "instrument_type_filled": 0, "status_filled": 0,
+        "targeted": len(targets), "fetched": 0, "identity_fetched": 0,
+        "info_fetched": 0, "persisted": 0, "not_found": 0,
+        "invalid_payload": 0, "errors": 0, "isin_filled": 0,
+        "instrument_type_filled": 0, "status_filled": 0,
     }
     failures = []
     for index, target in enumerate(targets):
         instrument_id = str(target["instrument_id"])
+        endpoint_errors = []
         try:
-            payload = _unwrap(provider.instrument_info(instrument_id))
-            counts["fetched"] += 1
-            if not isinstance(payload, dict) or not payload:
+            info = {}
+            identity = {}
+            try:
+                raw_info = provider.instrument_info(instrument_id)
+                info = _unwrap(raw_info, "instrumentInfo")
+                if isinstance(info, dict) and info:
+                    _validate_source_identity(info, instrument_id, "GetInstrumentInfo")
+                    counts["info_fetched"] += 1
+                else:
+                    info = {}
+            except Exception as exc:
+                endpoint_errors.append({"endpoint": "GetInstrumentInfo", "error": str(exc)[:300]})
+
+            try:
+                raw_identity = provider.instrument_identity(instrument_id)
+                identity = _unwrap(raw_identity, "instrumentIdentity")
+                if isinstance(identity, dict) and identity:
+                    _validate_source_identity(identity, instrument_id, "GetInstrumentIdentity")
+                    counts["identity_fetched"] += 1
+                else:
+                    identity = {}
+            except Exception as exc:
+                endpoint_errors.append({"endpoint": "GetInstrumentIdentity", "error": str(exc)[:300]})
+
+            if not info and not identity:
                 counts["not_found"] += 1
+                if endpoint_errors:
+                    counts["errors"] += 1
+                    failures.append({"instrument_id": instrument_id, "endpoint_errors": endpoint_errors})
                 continue
 
-            # Preserve the already-registered stable key and known source values.
-            merged = dict(payload)
-            merged.setdefault("insCode", instrument_id)
+            counts["fetched"] += 1
+            merged = dict(identity)
+            merged.update(info)
+            merged["_behzad_ai_identity"] = identity
+            merged["_behzad_ai_instrument_info"] = info
+            merged["insCode"] = instrument_id
+
             for column, aliases in (
-                ("symbol", ("lva", "lVa", "LVA", "lVal18AFC", "symbol", "ticker")),
-                ("name", ("lvc", "lVc", "LVC", "lVal30", "name", "companyName")),
+                ("symbol", ("lVal18AFC", "lva", "lVa", "LVA", "symbol", "ticker")),
+                ("name", ("lVal30", "lvc", "lVc", "LVC", "name", "companyName")),
                 ("isin", ("cIsin", "isin", "ISIN")),
                 ("market", ("flowTitle", "market", "marketName", "marketCode")),
                 ("instrument_type", ("instrumentType", "type")),
                 ("status", ("status", "statusTitle", "instrumentState", "state")),
             ):
-                if not _has_value(merged, *aliases) and target[column] not in (None, ""):
-                    merged[aliases[0]] = target[column]
+                source_has_value = (
+                    _valid_status(merged) if column == "status"
+                    else _has_value(merged, *aliases)
+                )
+                target_value = target[column]
+                target_is_valid = (
+                    target_value not in (None, "") and str(target_value).strip().lower() != "unknown"
+                    if column == "status" else target_value not in (None, "")
+                )
+                if not source_has_value and target_is_valid:
+                    merged[aliases[0]] = target_value
 
-            if not _has_value(merged, "lva", "lVa", "LVA", "lVal18AFC", "symbol", "ticker"):
+            if not _has_value(merged, "lVal18AFC", "lva", "lVa", "LVA", "symbol", "ticker"):
                 counts["invalid_payload"] += 1
                 failures.append({"instrument_id": instrument_id, "error": "symbol_missing_in_source_and_database"})
                 continue
@@ -104,8 +160,10 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
                 target["instrument_type"] in (None, "") and _has_value(merged, "instrumentType", "type")
             )
             counts["status_filled"] += int(
-                target["status"] in (None, "", "unknown") and _has_value(merged, "status", "statusTitle", "instrumentState", "state")
+                target["status"] in (None, "", "unknown") and _valid_status(merged)
             )
+            if endpoint_errors:
+                failures.append({"instrument_id": instrument_id, "endpoint_warnings": endpoint_errors})
         except Exception as exc:
             counts["errors"] += 1
             failures.append({"instrument_id": instrument_id, "error": str(exc)[:500]})
@@ -127,7 +185,7 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--limit", type=int, default=100)
-    parser.add_argument("--delay-seconds", type=float, default=0.25)
+    parser.add_argument("--delay-seconds", type=float, default=0.5)
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("--database", type=Path)
     args = parser.parse_args()

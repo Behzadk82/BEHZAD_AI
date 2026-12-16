@@ -17,10 +17,24 @@ class FakeIdentityProvider:
             "insCode": instrument_id,
             "lVal18AFC": "نمادآزمایی",
             "lVal30": "شرکت آزمایشی",
-            "cIsin": "IR1234567890",
             "instrumentType": "stock",
             "status": "active",
         }
+
+    def instrument_identity(self, instrument_id):
+        return {
+            "insCode": instrument_id,
+            "cIsin": "IR1234567890",
+            "sector": {"cSecVal": "01", "lSecVal": "آزمایشی"},
+            "subSector": {"cSoSecVal": 101, "lSoSecVal": "زیر‌بخش آزمایشی"},
+        }
+
+
+class UnknownStatusProvider(FakeIdentityProvider):
+    def instrument_info(self, instrument_id):
+        row = super().instrument_info(instrument_id)
+        row["status"] = "unknown"
+        return row
 
 
 class DB02IdentityEnrichmentTests(unittest.TestCase):
@@ -38,7 +52,7 @@ class DB02IdentityEnrichmentTests(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
-    def test_dry_run_fetches_source_data_without_mutating_database(self):
+    def test_dry_run_fetches_identity_and_info_without_mutating_database(self):
         before = self.db.execute(
             "SELECT isin,instrument_type,status FROM instruments WHERE instrument_id='INS-1'"
         )[0]
@@ -51,6 +65,7 @@ class DB02IdentityEnrichmentTests(unittest.TestCase):
         )[0]
         self.assertEqual(result["mode"], "dry_run")
         self.assertEqual(result["counts"]["fetched"], 1)
+        self.assertEqual(result["counts"]["identity_fetched"], 1)
         self.assertEqual(result["counts"]["isin_filled"], 1)
         self.assertEqual(dict(before), dict(after))
 
@@ -67,6 +82,13 @@ class DB02IdentityEnrichmentTests(unittest.TestCase):
         self.assertEqual(row["instrument_type"], "stock")
         self.assertEqual(row["status"], "active")
         self.assertFalse(result["synthetic_data_used"])
+
+    def test_unknown_status_is_never_counted_as_filled(self):
+        result = run(
+            self.db, self.service, UnknownStatusProvider(),
+            limit=10, delay_seconds=0, apply=False,
+        )
+        self.assertEqual(result["counts"]["status_filled"], 0)
 
 
 if __name__ == "__main__":

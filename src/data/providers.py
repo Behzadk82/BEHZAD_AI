@@ -59,6 +59,10 @@ class TsetmcProvider:
     def instrument_info(self, ins_code: str):
         data = self._get(f"Instrument/GetInstrumentInfo/{quote(str(ins_code), safe='')}")
         return data.get("instrumentInfo", data) if isinstance(data, dict) else data
+    def instrument_identity(self, ins_code: str):
+        """Fetch source-backed identity, sector and sub-sector metadata."""
+        data = self._get(f"Instrument/GetInstrumentIdentity/{quote(str(ins_code), safe='')}")
+        return data.get("instrumentIdentity", data) if isinstance(data, dict) else data
     def quote(self, ins_code: str):
         data = self._get(f"ClosingPrice/GetClosingPriceInfo/{quote(str(ins_code), safe='')}")
         return data.get("closingPriceInfo", data) if isinstance(data, dict) else data
