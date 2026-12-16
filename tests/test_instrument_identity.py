@@ -123,5 +123,48 @@ class InstrumentIdentityTests(unittest.TestCase):
         self.assertEqual(result["status"], "resolved")
 
 
+    def test_blank_provisional_instrument_refresh_preserves_known_fields(self):
+        self.service.register_instrument(
+            "INS-PROVISIONAL", instrument_type="common_stock",
+            canonical_symbol="AAA", canonical_name="Known Company",
+            exchange_code="TSE", country_code="IR", currency_code="IRR",
+            identity_status="provisional", evidence={"source": "known"},
+        )
+        self.service.register_instrument(
+            "INS-PROVISIONAL", instrument_type=" ", canonical_symbol="",
+            canonical_name="  ", exchange_code="", country_code=" ",
+            currency_code="", identity_status="provisional",
+        )
+        saved = self.service.get_instrument("INS-PROVISIONAL")
+        self.assertEqual(saved["instrument_type"], "common_stock")
+        self.assertEqual(saved["canonical_symbol"], "AAA")
+        self.assertEqual(saved["canonical_name"], "Known Company")
+        self.assertEqual(saved["exchange_code"], "TSE")
+        self.assertEqual(saved["country_code"], "IR")
+        self.assertEqual(saved["currency_code"], "IRR")
+
+    def test_blank_provisional_company_refresh_preserves_known_fields(self):
+        self.service.register_company(
+            "CO-PROVISIONAL", canonical_name="Known Issuer",
+            national_id="1234567890", registration_id="REG-123",
+            country_code="IR", identity_status="provisional",
+            evidence={"source": "known"},
+        )
+        self.service.register_company(
+            "CO-PROVISIONAL", canonical_name=" ", national_id="",
+            registration_id="  ", country_code="",
+            identity_status="provisional",
+        )
+        with self.service._connect() as conn:
+            saved = conn.execute(
+                "SELECT * FROM company_identity_registry WHERE company_id=?",
+                ("CO-PROVISIONAL",),
+            ).fetchone()
+        self.assertEqual(saved["canonical_name"], "Known Issuer")
+        self.assertEqual(saved["national_id"], "1234567890")
+        self.assertEqual(saved["registration_id"], "REG-123")
+        self.assertEqual(saved["country_code"], "IR")
+
+
 if __name__ == "__main__":
     unittest.main()

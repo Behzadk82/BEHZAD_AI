@@ -89,12 +89,12 @@ class InstrumentIdentityService:
                     created_at, updated_at
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(instrument_id) DO UPDATE SET
-                    instrument_type=CASE WHEN instrument_identity_registry.identity_status='verified' AND excluded.identity_status='provisional' THEN instrument_identity_registry.instrument_type ELSE COALESCE(excluded.instrument_type, instrument_identity_registry.instrument_type) END,
-                    canonical_symbol=CASE WHEN instrument_identity_registry.identity_status='verified' AND excluded.identity_status='provisional' THEN instrument_identity_registry.canonical_symbol ELSE COALESCE(excluded.canonical_symbol, instrument_identity_registry.canonical_symbol) END,
-                    canonical_name=CASE WHEN instrument_identity_registry.identity_status='verified' AND excluded.identity_status='provisional' THEN instrument_identity_registry.canonical_name ELSE COALESCE(excluded.canonical_name, instrument_identity_registry.canonical_name) END,
-                    exchange_code=CASE WHEN instrument_identity_registry.identity_status='verified' AND excluded.identity_status='provisional' THEN instrument_identity_registry.exchange_code ELSE COALESCE(excluded.exchange_code, instrument_identity_registry.exchange_code) END,
-                    country_code=CASE WHEN instrument_identity_registry.identity_status='verified' AND excluded.identity_status='provisional' THEN instrument_identity_registry.country_code ELSE COALESCE(excluded.country_code, instrument_identity_registry.country_code) END,
-                    currency_code=CASE WHEN instrument_identity_registry.identity_status='verified' AND excluded.identity_status='provisional' THEN instrument_identity_registry.currency_code ELSE COALESCE(excluded.currency_code, instrument_identity_registry.currency_code) END,
+                    instrument_type=CASE WHEN instrument_identity_registry.identity_status='verified' AND excluded.identity_status='provisional' THEN instrument_identity_registry.instrument_type ELSE COALESCE(NULLIF(trim(excluded.instrument_type), ''), instrument_identity_registry.instrument_type) END,
+                    canonical_symbol=CASE WHEN instrument_identity_registry.identity_status='verified' AND excluded.identity_status='provisional' THEN instrument_identity_registry.canonical_symbol ELSE COALESCE(NULLIF(trim(excluded.canonical_symbol), ''), instrument_identity_registry.canonical_symbol) END,
+                    canonical_name=CASE WHEN instrument_identity_registry.identity_status='verified' AND excluded.identity_status='provisional' THEN instrument_identity_registry.canonical_name ELSE COALESCE(NULLIF(trim(excluded.canonical_name), ''), instrument_identity_registry.canonical_name) END,
+                    exchange_code=CASE WHEN instrument_identity_registry.identity_status='verified' AND excluded.identity_status='provisional' THEN instrument_identity_registry.exchange_code ELSE COALESCE(NULLIF(trim(excluded.exchange_code), ''), instrument_identity_registry.exchange_code) END,
+                    country_code=CASE WHEN instrument_identity_registry.identity_status='verified' AND excluded.identity_status='provisional' THEN instrument_identity_registry.country_code ELSE COALESCE(NULLIF(trim(excluded.country_code), ''), instrument_identity_registry.country_code) END,
+                    currency_code=CASE WHEN instrument_identity_registry.identity_status='verified' AND excluded.identity_status='provisional' THEN instrument_identity_registry.currency_code ELSE COALESCE(NULLIF(trim(excluded.currency_code), ''), instrument_identity_registry.currency_code) END,
                     identity_status=CASE
                         WHEN instrument_identity_registry.identity_status='verified'
                              AND excluded.identity_status='provisional'
@@ -138,10 +138,10 @@ class InstrumentIdentityService:
                     created_at, updated_at
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(company_id) DO UPDATE SET
-                    canonical_name=CASE WHEN company_identity_registry.identity_status='verified' AND excluded.identity_status='provisional' THEN company_identity_registry.canonical_name ELSE COALESCE(excluded.canonical_name, company_identity_registry.canonical_name) END,
-                    national_id=CASE WHEN company_identity_registry.identity_status='verified' AND excluded.identity_status='provisional' THEN company_identity_registry.national_id ELSE COALESCE(excluded.national_id, company_identity_registry.national_id) END,
-                    registration_id=CASE WHEN company_identity_registry.identity_status='verified' AND excluded.identity_status='provisional' THEN company_identity_registry.registration_id ELSE COALESCE(excluded.registration_id, company_identity_registry.registration_id) END,
-                    country_code=CASE WHEN company_identity_registry.identity_status='verified' AND excluded.identity_status='provisional' THEN company_identity_registry.country_code ELSE COALESCE(excluded.country_code, company_identity_registry.country_code) END,
+                    canonical_name=CASE WHEN company_identity_registry.identity_status='verified' AND excluded.identity_status='provisional' THEN company_identity_registry.canonical_name ELSE COALESCE(NULLIF(trim(excluded.canonical_name), ''), company_identity_registry.canonical_name) END,
+                    national_id=CASE WHEN company_identity_registry.identity_status='verified' AND excluded.identity_status='provisional' THEN company_identity_registry.national_id ELSE COALESCE(NULLIF(trim(excluded.national_id), ''), company_identity_registry.national_id) END,
+                    registration_id=CASE WHEN company_identity_registry.identity_status='verified' AND excluded.identity_status='provisional' THEN company_identity_registry.registration_id ELSE COALESCE(NULLIF(trim(excluded.registration_id), ''), company_identity_registry.registration_id) END,
+                    country_code=CASE WHEN company_identity_registry.identity_status='verified' AND excluded.identity_status='provisional' THEN company_identity_registry.country_code ELSE COALESCE(NULLIF(trim(excluded.country_code), ''), company_identity_registry.country_code) END,
                     identity_status=CASE
                         WHEN company_identity_registry.identity_status='verified'
                              AND excluded.identity_status='provisional'
