@@ -287,4 +287,60 @@ class DataTests(unittest.TestCase):
             1,
         )
 
+
+    def test_codal_corporate_events_are_persisted_with_source_timestamp_and_provenance(self):
+        documents = [{
+            "title": "آگهی دعوت به مجمع عمومی",
+            "url": "https://www.codal.ir/Reports/LetterView.aspx?LetterId=123",
+            "_behzad_ai": {
+                "classification": ["assembly"],
+                "metadata": {
+                    "company_code": "123456",
+                    "published_at": "۱۴۰۴/۰۹/۳۰ ۱۰:۱۵:۰۰",
+                    "letter_code": "LETTER-123",
+                },
+            },
+        }]
+        first = self.svc._persist_codal_market_events(
+            documents, "codal_search_unofficial"
+        )
+        self.assertEqual(first["inserted"], 1)
+        self.assertFalse(first["timestamps_inferred"])
+        self.assertFalse(first["synthetic_values_used"])
+        second = self.svc._persist_codal_market_events(
+            documents, "codal_search_unofficial"
+        )
+        self.assertEqual(second["duplicates"], 1)
+        rows = self.db.execute(
+            "SELECT subject_key,event_type,event_timestamp,source_quality,"
+            "expected_value,actual_value,payload_json FROM market_events"
+        )
+        self.assertEqual(len(rows), 1)
+        event = rows[0]
+        self.assertEqual(event["subject_key"], "codal_company_code:123456")
+        self.assertEqual(event["event_type"], "assembly")
+        self.assertEqual(event["event_timestamp"], "۱۴۰۴/۰۹/۳۰ ۱۰:۱۵:۰۰")
+        self.assertEqual(event["source_quality"], "unverified_source_metadata")
+        self.assertIsNone(event["expected_value"])
+        self.assertIsNone(event["actual_value"])
+        payload = json.loads(event["payload_json"])
+        self.assertTrue(payload["timestamp_preserved_as_reported"])
+        self.assertFalse(payload["values_inferred"])
+
+    def test_codal_events_without_identity_or_timestamp_are_not_fabricated(self):
+        documents = [{
+            "title": "افزایش سرمایه",
+            "_behzad_ai": {
+                "classification": ["capital_increase"],
+                "metadata": {},
+            },
+        }]
+        result = self.svc._persist_codal_market_events(
+            documents, "codal_search_unofficial"
+        )
+        self.assertEqual(result["inserted"], 0)
+        self.assertEqual(result["skipped"], 1)
+        self.assertEqual(result["skipped_reasons"]["source_identity_missing"], 1)
+        self.assertEqual(len(self.db.execute("SELECT event_id FROM market_events")), 0)
+
 if __name__=="__main__": unittest.main()
