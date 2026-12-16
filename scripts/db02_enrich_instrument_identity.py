@@ -72,7 +72,13 @@ def _instrument_type_value(row, type_dictionary):
 
 def _state_row(payload, instrument_id):
     """Select the state row belonging to this exact instrument from TSETMC's response."""
-    value = _unwrap(payload, "instrumentState")
+    value = payload
+    if isinstance(value, dict):
+        for key in ("instrumentState", "data", "result"):
+            nested = value.get(key)
+            if isinstance(nested, (dict, list)):
+                value = nested
+                break
     if isinstance(value, dict):
         observed = value.get("insCode") or value.get("inscode")
         if observed not in (None, "") and str(observed).strip() != str(instrument_id):
