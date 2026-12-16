@@ -59,10 +59,6 @@ class Database:
                     # Put the migration and its ledger row in the same explicit
                     # transaction so a failed DDL statement cannot leave a
                     # partially-applied schema without a migration record.
-                    ledger_sql = (
-                        "INSERT INTO schema_migrations(version, checksum, applied_at) "
-                        "VALUES (?, ?, ?)"
-                    )
                     applied_at = datetime.now(timezone.utc).isoformat()
                     escaped_version = migration.name.replace("'", "''")
                     escaped_checksum = checksum.replace("'", "''")
