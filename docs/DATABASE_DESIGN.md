@@ -91,3 +91,11 @@ create or resolve quality issues and does not change source data.
 Its acceptance value is deliberately limited to
 `PASS_PHYSICAL_INTEGRITY_ONLY`; this does not certify source authenticity,
 market coverage, historical completeness, or semantic correctness.
+
+## DB-10 — ایمن‌سازی دریافت RSS/Atom
+
+- دریافت RSS/Atom همچنان محدود به اندازه پاسخ و تعداد آیتم است و هویت ناشر تا زمان تأیید اپراتور `operator_configured` باقی می‌ماند.
+- پیش از اتصال، URL از نظر scheme، credential، hostname محلی و IPهای غیرعمومی بررسی می‌شود؛ همه پاسخ‌های DNS باید IP عمومی باشند.
+- redirectها با handler اختصاصی اعتبارسنجی می‌شوند تا redirect به loopback، شبکه خصوصی، link-local یا آدرس رزروشده رد شود.
+- این کنترل، ریسک SSRF را کاهش می‌دهد؛ به‌تنهایی تضمین اتصال به IP pin‌شده در برابر DNS rebinding نیست. برای منابع خبری باید allowlist دامنه‌های تأییدشده و محدودیت شبکه خروجی نیز در استقرار اعمال شود.
+- تست‌های امنیت URL/DNS در `tests/test_rss_provider_security.py` اضافه شده‌اند. CI run `49804942216` هنگام ثبت این تغییرات در حال اجرا بود.
