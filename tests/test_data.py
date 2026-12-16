@@ -170,7 +170,7 @@ class DataTests(unittest.TestCase):
     def test_client_type_and_shareholders_are_persisted_with_raw_provenance(self):
         self.svc.collect_market_watch()
         result = self.svc.collect_symbol_history("1001")
-        self.assertEqual(result["status"], "success")
+        self.assertEqual(result["status"], "partial")  # fixture daily bar is intentionally incomplete
         self.assertEqual(result["participant_persistence"]["client_type"]["saved"], 1)
         self.assertEqual(result["participant_persistence"]["shareholders"]["saved"], 1)
         rows = self.db.execute(
