@@ -203,11 +203,20 @@ def classify_statement(table, surrounding_text=""):
 
 
 def _find_unit(text):
+    """Return a statement unit only when the source explicitly declares it.
+
+    A row label such as «تعداد سهام» or «درصد مالکیت» is not a
+    statement-wide unit declaration and must not be used to infer one.
+    """
     normalized = normalize_text(text)
-    for unit in sorted(UNIT_TERMS, key=len, reverse=True):
-        if unit in normalized:
-            return unit
-    return None
+    units = sorted(UNIT_TERMS, key=len, reverse=True)
+    unit_pattern = "|".join(re.escape(unit) for unit in units)
+    declaration = re.compile(
+        rf"(?:مبالغ|ارقام|واحد|تمام\s*ارقام|ارقام\s*مالی)"
+        rf"\s*(?:به|:|=)\s*({unit_pattern})(?![\w])"
+    )
+    match = declaration.search(normalized)
+    return match.group(1) if match else None
 
 
 def _find_dates(text):
