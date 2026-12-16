@@ -305,6 +305,7 @@ def main() -> int:
         ]
         report["history"]["eligible"] = len(select_history_candidates(db, fetch_profile))
         report["history_coverage"] = collect_history_coverage(db, instrument_count)
+        report["history_checkpoint_coverage"] = history_checkpoint_coverage(db, fetch_profile)
     else:
         backup_path = db.backup(backup_dir)
         report["backup_path"] = str(backup_path)
