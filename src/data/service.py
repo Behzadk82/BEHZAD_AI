@@ -1721,6 +1721,74 @@ class DataService:
                     "quality_status_counts": {r["quality_status"]: int(r["count"]) for r in quality},
                 }
 
+            if "market_history_ingestion_state" in names:
+                source_totals = conn.execute("""
+                    SELECT source_id, COUNT(*) AS instrument_count
+                    FROM instruments GROUP BY source_id
+                """).fetchall()
+                source_counts = {
+                    row["source_id"]: int(row["instrument_count"])
+                    for row in source_totals
+                }
+                checkpoint_rows = conn.execute("""
+                    SELECT source_id, fetch_profile, status,
+                           COUNT(*) AS instrument_count,
+                           SUM(attempt_count) AS attempts,
+                           SUM(records_received) AS records_received,
+                           SUM(records_inserted) AS records_inserted,
+                           SUM(records_duplicates) AS records_duplicates,
+                           SUM(records_rejected) AS records_rejected,
+                           MIN(source_date_min) AS source_date_min,
+                           MAX(source_date_max) AS source_date_max
+                    FROM market_history_ingestion_state
+                    GROUP BY source_id, fetch_profile, status
+                    ORDER BY source_id, fetch_profile, status
+                """).fetchall()
+                sources = {}
+                for row in checkpoint_rows:
+                    source_id = row["source_id"]
+                    profile = row["fetch_profile"]
+                    source = sources.setdefault(source_id, {
+                        "eligible_instruments": source_counts.get(source_id, 0),
+                        "profiles": {},
+                    })
+                    item = source["profiles"].setdefault(profile, {
+                        "tracked_instruments": 0,
+                        "completed_instruments": 0,
+                        "pending_instruments": 0,
+                        "attempts": 0,
+                        "records_received": 0,
+                        "records_inserted": 0,
+                        "records_duplicates": 0,
+                        "records_rejected": 0,
+                        "status_counts": {},
+                        "source_date_raw_min": None,
+                        "source_date_raw_max": None,
+                    })
+                    count = int(row["instrument_count"] or 0)
+                    item["tracked_instruments"] += count
+                    item["status_counts"][row["status"]] = count
+                    if row["status"] == "completed":
+                        item["completed_instruments"] += count
+                    for key in ("attempts", "records_received", "records_inserted",
+                                "records_duplicates", "records_rejected"):
+                        item[key] += int(row[key] or 0)
+                    if row["source_date_min"] is not None:
+                        current = item["source_date_raw_min"]
+                        item["source_date_raw_min"] = min(current, row["source_date_min"]) if current else row["source_date_min"]
+                    if row["source_date_max"] is not None:
+                        current = item["source_date_raw_max"]
+                        item["source_date_raw_max"] = max(current, row["source_date_max"]) if current else row["source_date_max"]
+                for source in sources.values():
+                    for item in source["profiles"].values():
+                        item["pending_instruments"] = max(
+                            0, source["eligible_instruments"] - item["completed_instruments"]
+                        )
+                snapshot["history_ingestion"] = {
+                    "checkpoint_table_available": True,
+                    "sources": sources,
+                }
+
             if "market_data_records" in names:
                 row = conn.execute("""
                     SELECT COUNT(*) AS total,
