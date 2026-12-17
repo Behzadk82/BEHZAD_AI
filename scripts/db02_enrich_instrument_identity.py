@@ -178,7 +178,7 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
         source_instrument_isin = (
             source_info.get("instrumentID") or raw_payload.get("instrumentID")
         )
-            company_id = str(
+        company_id = str(
             source_info.get("cIsin") or raw_payload.get("cIsin") or ""
         ).strip().upper()
         company_name = str(
