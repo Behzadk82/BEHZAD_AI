@@ -105,10 +105,29 @@ def _validate_source_identity(payload, instrument_id, endpoint):
     if not isinstance(payload, dict):
         return
     observed = payload.get("insCode") or payload.get("inscode")
-    if observed not in (None, "") and str(observed).strip() != str(instrument_id):
-        raise ValueError(
-            f"{endpoint} identity mismatch: expected {instrument_id}, received {observed}"
-        )
+    # TSETMC sometimes returns "0" as a sentinel for an unavailable insCode.
+    # Treat it as missing, never as a valid instrument identifier.
+    if observed not in (None, "", 0, "0"):
+        if str(observed).strip() != str(instrument_id):
+            raise ValueError(
+                f"{endpoint} identity mismatch: expected {instrument_id}, received {observed}"
+            )
+
+
+def _identity_matches_instrument_info(identity, info):
+    """Corroborate an identity payload whose insCode is the TSETMC zero sentinel."""
+    if not isinstance(identity, dict) or not isinstance(info, dict):
+        return False
+    comparable = ("instrumentID", "cIsin", "lVal18AFC", "lVal30")
+    matches = [
+        key for key in comparable
+        if identity.get(key) not in (None, "")
+        and info.get(key) not in (None, "")
+        and str(identity.get(key)).strip().upper()
+            == str(info.get(key)).strip().upper()
+    ]
+    # Require two independent stable identifiers to avoid accepting a generic row.
+    return len(matches) >= 2
 
 
 def run(database: Database, service: DataService, provider: TsetmcProvider,
@@ -262,7 +281,15 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
                     raw_identity = provider.instrument_identity(instrument_id)
                     identity = _unwrap(raw_identity, "instrumentIdentity")
                     if isinstance(identity, dict) and identity:
-                        _validate_source_identity(identity, instrument_id, "GetInstrumentIdentity")
+                        identity_code = identity.get("insCode") or identity.get("inscode")
+                        if str(identity_code or "").strip() == "0":
+                            if not _identity_matches_instrument_info(identity, info):
+                                raise ValueError(
+                                    "GetInstrumentIdentity returned insCode=0 and could not be "
+                                    "corroborate its identity against GetInstrumentInfo"
+                                )
+                        else:
+                            _validate_source_identity(identity, instrument_id, "GetInstrumentIdentity")
                         counts["identity_fetched"] += 1
                     else:
                         identity = {}
@@ -288,12 +315,24 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
                     quote_payload = provider.quote(instrument_id)
                     if isinstance(quote_payload, dict):
                         quote_code = quote_payload.get("insCode") or quote_payload.get("inscode")
-                        if quote_code not in (None, "") and str(quote_code).strip() != instrument_id:
+                        quote_code_value = str(quote_code or "").strip()
+                        if quote_code_value not in ("", "0") and quote_code_value != instrument_id:
                             raise ValueError(
                                 f"GetClosingPriceInfo identity mismatch: expected {instrument_id}, received {quote_code}"
                             )
                         nested_state = quote_payload.get("instrumentState")
-                        if isinstance(nested_state, (dict, list)):
+                        # A zero outer insCode plus a nested state with no insCode
+                        # is an uncorroborated TSETMC placeholder; do not assign it
+                        # to this instrument merely because it came from this URL.
+                        nested_code = (
+                            nested_state.get("insCode") or nested_state.get("inscode")
+                            if isinstance(nested_state, dict) else None
+                        )
+                        quote_is_correlated = (
+                            quote_code_value == instrument_id
+                            or str(nested_code or "").strip() == instrument_id
+                        )
+                        if quote_is_correlated and isinstance(nested_state, (dict, list)):
                             state = _state_row(nested_state, instrument_id)
                 except (AttributeError, NotImplementedError):
                     pass
