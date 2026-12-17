@@ -87,6 +87,33 @@ class QuoteStateFallbackProvider(FakeIdentityProvider):
         }
 
 
+class ZeroSentinelCorroboratedIdentityProvider(FakeIdentityProvider):
+    def instrument_info(self, instrument_id):
+        row = super().instrument_info(instrument_id)
+        row["cIsin"] = "IR1234567890"
+        return row
+
+    def instrument_identity(self, instrument_id):
+        row = super().instrument_identity(instrument_id)
+        row["insCode"] = "0"
+        return row
+
+
+class ZeroSentinelQuotePlaceholderProvider(FakeIdentityProvider):
+    def instrument_state(self, instrument_id, date):
+        return {"instrumentState": []}
+
+    def quote(self, instrument_id):
+        return {
+            "insCode": "0",
+            "instrumentState": {
+                "insCode": None,
+                "cEtaval": "A",
+                "cEtavalTitle": "مجاز",
+            },
+        }
+
+
 class DB02IdentityEnrichmentTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -169,6 +196,23 @@ class DB02IdentityEnrichmentTests(unittest.TestCase):
             for item in result["failures"]
             for warning in item.get("endpoint_warnings", [])
         ))
+
+    def test_zero_sentinel_identity_is_accepted_only_when_correlated_with_info(self):
+        result = run(
+            self.db, self.service, ZeroSentinelCorroboratedIdentityProvider(),
+            limit=10, delay_seconds=0, apply=False,
+        )
+        self.assertEqual(result["counts"]["identity_fetched"], 1)
+        self.assertEqual(result["counts"]["fetched"], 1)
+        self.assertEqual(result["counts"]["errors"], 0)
+
+    def test_zero_sentinel_quote_placeholder_is_not_assigned_to_instrument(self):
+        result = run(
+            self.db, self.service, ZeroSentinelQuotePlaceholderProvider(),
+            limit=10, delay_seconds=0, apply=False,
+        )
+        self.assertEqual(result["counts"]["state_fetched"], 0)
+        self.assertEqual(result["counts"]["status_filled"], 0)
 
     def test_quote_embedded_state_is_used_when_date_state_is_empty(self):
         result = run(
