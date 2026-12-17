@@ -26,7 +26,10 @@ class FakeIdentityProvider:
     def instrument_identity(self, instrument_id):
         return {
             "insCode": instrument_id,
+            "instrumentID": "IR0987654321",
             "cIsin": "IR1234567890",
+            "lVal18AFC": "نمادآزمایی",
+            "lVal30": "شرکت آزمایشی",
             "sector": {"cSecVal": "01", "lSecVal": "آزمایشی"},
             "subSector": {"cSoSecVal": 101, "lSoSecVal": "زیر‌بخش آزمایشی"},
         }
@@ -100,6 +103,11 @@ class ZeroSentinelCorroboratedIdentityProvider(FakeIdentityProvider):
 
 
 class ZeroSentinelQuotePlaceholderProvider(FakeIdentityProvider):
+    def instrument_info(self, instrument_id):
+        row = super().instrument_info(instrument_id)
+        row["status"] = "unknown"
+        return row
+
     def instrument_state(self, instrument_id, date):
         return {"instrumentState": []}
 
