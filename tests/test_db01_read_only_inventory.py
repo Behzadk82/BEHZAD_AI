@@ -40,7 +40,7 @@ def test_inventory_reports_tables_columns_rows_foreign_keys_and_indexes(tmp_path
 def test_inventory_identifies_empty_tables_and_missing_primary_keys(tmp_path):
     db_path = tmp_path / "sample.sqlite3"
     conn = sqlite3.connect(db_path)
-    conn.executescript("CREATE TABLE empty_table (value TEXT); CREATE TABLE populated (id INTEGER PRIMARY KEY);")
+    conn.executescript("CREATE TABLE empty_table (value TEXT); CREATE TABLE populated (id INTEGER PRIMARY KEY); INSERT INTO populated DEFAULT VALUES;")
     conn.commit()
     conn.close()
 
