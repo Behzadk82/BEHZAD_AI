@@ -178,12 +178,7 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
         source_instrument_isin = (
             source_info.get("instrumentID") or raw_payload.get("instrumentID")
         )
-        source_type_value = _instrument_type_value(source_info or raw_payload, {})
-        source_status_value = (
-            source_state.get("cEtavalTitle") or source_state.get("cEtaval")
-            or source_info.get("status") or source_info.get("statusTitle")
-        )
-        company_id = str(
+            company_id = str(
             source_info.get("cIsin") or raw_payload.get("cIsin") or ""
         ).strip().upper()
         company_name = str(
@@ -200,13 +195,14 @@ def run(database: Database, service: DataService, provider: TsetmcProvider,
                 and str(row["isin"] or "").strip().upper()
                     != str(source_instrument_isin).strip().upper()
             )
+            # Missing canonical fields remain actionable even when the last
+            # stored source payload did not contain them. Otherwise a previous
+            # partial enrichment permanently removes these instruments from
+            # future retries (the observed targeted=0 failure).
+            or row["instrument_type"] in (None, "")
             or (
-                row["instrument_type"] in (None, "")
-                and source_type_value is not None
-            )
-            or (
-                (row["status"] is None or str(row["status"]).strip().lower() in ("", "unknown"))
-                and source_status_value not in (None, "")
+                row["status"] is None
+                or str(row["status"]).strip().lower() in ("", "unknown")
             )
             or row["instrument_id"] not in registry_ids
             or (
