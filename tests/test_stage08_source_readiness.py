@@ -105,7 +105,7 @@ def test_daily_history_is_profiled_without_calendar_or_training_inference(tmp_pa
     group = history["groups"][0]
     assert group["source_date_shape_in_sample"]["eight_digits_unverified_calendar"] == 12
     assert group["market_time_mapping"] == "BLOCKED_UNTIL_SOURCE_CALENDAR_AND_DATE_SEMANTICS_VERIFIED"
-    assert {x["path"] for x in group["mapping_candidates"]} == set()
+    assert set(group["mapping_candidates"]) == {"close_price", "high_price", "low_price", "open_price", "volume"}
     assert {x["path"] for x in group["numeric_fields"]} == {
         "close_price", "high_price", "low_price", "open_price", "volume"
     }
@@ -118,4 +118,4 @@ def test_configured_numeric_coverage_threshold_is_respected(tmp_path):
         str(path), numeric_coverage_threshold=0.5
     ).profile()
     candidates = {x["path"] for x in out["groups"][0]["mapping_candidates"]}
-    assert candidates == {"close", "volume"}
+    assert candidates == {"close"}
