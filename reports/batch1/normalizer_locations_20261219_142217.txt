@@ -1,0 +1,2 @@
+/storage/emulated/0/Download/BEHZAD_AI/src/data/service.py:731:                        normalized_values["last_price"], normalized_values["previous_close"], normalized_values["volume"],
+/storage/emulated/0/Download/BEHZAD_AI/src/data/service.py:756:                        "DAILY_BAR_FIELDS_INVALID", "normalized_json",

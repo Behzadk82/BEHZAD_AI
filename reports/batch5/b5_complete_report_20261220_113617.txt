@@ -1,0 +1,54 @@
+═══ B5-COMPLETE — 20261220_113617 ═══
+  process: ✓
+
+【۱】 Schema check
+  run_id               INTEGER    null  PK
+  instrument_id        TEXT       null  
+  symbol               TEXT       null  
+  reference_id         TEXT       NOT NULL  
+  calculation_key      TEXT       NOT NULL  
+  parameters_json      TEXT       NOT NULL  
+  input_hash           TEXT       NOT NULL  
+  result_json          TEXT       NOT NULL  
+  calculated_at        TEXT       NOT NULL  
+  quality_status       TEXT       NOT NULL  
+  idx idx_indicator_runs_symbol unique=0 cols=['symbol', 'reference_id', 'calculated_at']
+
+【۲】 Definitions
+  total: 204
+  SMA        → IND-SMA
+  EMA        → IND-DEMA
+  RSI        → IND-CONNORS_RSI
+  ATR        → IND-ALPHATREND
+  MACD       → IND-IMPULSE_MACD
+  BB         → IND-BOLLINGER
+  STOCH      → IND-STOCHASTIC
+  VOL_MA     → IND-VOLUME_SMA
+
+【۴】 Stocks
+  stocks: 1205
+
+【۶】 Computing...
+  100/1205 runs=0 points=0
+  200/1205 runs=0 points=0
+  300/1205 runs=0 points=0
+  400/1205 runs=0 points=0
+  500/1205 runs=0 points=0
+  600/1205 runs=0 points=0
+  700/1205 runs=0 points=0
+  800/1205 runs=0 points=0
+  900/1205 runs=0 points=0
+  1000/1205 runs=0 points=0
+  1100/1205 runs=0 points=0
+  1200/1205 runs=0 points=0
+
+  runs: 0
+  points: 0
+  failed: 0
+  table: 0
+
+  نمونه:
+
+  توزیع بر اساس prefix:
+
+  SHA main: 2f3d29c574c8ed018490fca47121cb3579cc526608455a2becf3502d5e5ac22e

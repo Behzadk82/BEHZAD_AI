@@ -1,0 +1,54 @@
+DB-05 AUDIT — 20261219_105525
+
+### market_history_records
+  total: 4512043
+  unique instruments: 4655
+  coverage: 100.0%
+  date range (source_date_raw): 20010325 → 20261215
+
+### توزیع رکورد (buckets)
+  100-500       686 instrument
+  1000+         1234 instrument
+  500-1000      475 instrument
+  <100          2260 instrument
+
+### top 20 instrument بر اساس رکورد
+      5971  59486059679335017
+      5961  25514780181345713
+      5945  65883838195688438
+      5927  2328862017676109
+      5918  26824673819862694
+      5907  25336820825905643
+      5901  7711282667602555
+      5894  13937270451301973
+      5865  44891482026867833
+      5857  7385624172574740
+      5856  2944500421562364
+      5854  33406621820337161
+      5851  70474983732269112
+      5839  57944184894703821
+      5837  22667016906590506
+      5804  30829203706095076
+      5798  70934270174405743
+      5792  27308217070238237
+      5781  14073782708315535
+      5777  2589887561569709
+
+### market_data_quality_issues: 4523595 رکورد
+  توزیع بر اساس issue_code:
+       4512043  DAILY_BAR_FIELDS_INVALID
+          7340  SOURCE_TIME_NOT_CANONICALIZED
+          3929  SOURCE_DATE_UNAVAILABLE
+           283  INSTRUMENT_NOT_REGISTERED
+
+### نمونه ۳ history
+  {'history_id': 1, 'instrument_id': '10000395078956639', 'symbol': 'طسپا1153', 'source_id': 'tsetmc_cdn_unofficial', 'source_record_id': '10000395078956639:20261215', 'source_date_raw': '20261215', 'source_calendar': None, 'open_price': 0.0, 'high_price': 0.0, 'low_price': 0.0, 'close_price': 1.0, 'previous_close': 1.0, 'volume': 0.0, 'value': 0.0, 'trade_count': 0.0, 'price_unit': None, 'volume_unit': None, 'currency': None, 'adjustment_status': 'unknown', 'raw_json': '{"dEven":20261215,"hEven":61039,"iClose":false,"id":0,"insCode":"10000395078956639","last":false,"pClosing":1.0,"pDrCotVal":1.0,"priceChange":0.0,"priceFirst":0.0,"priceMax":0.0,"priceMin":0.0,"priceYesterday":1.0,"qTotCap":0.0,"qTotTran5J":0.0,"yClose":true,"zTotTran":0.0}', 'normalized_json': '{"adjustment_status":"unknown","close_price":1,"high_price":0,"instrument_id":"10000395078956639","last_price":null,"low_price":0,"normalization_version":"tsetmc_daily_history_v1","observation_time":null,"open_price":0,"previous_close":1,"source_calendar":null,"source_date_raw":"20261215","symbol":"طسپا1153","trade_count":0,"value":0,"volume":0}', 'content_hash': 'beb080341395895468849891f36ed216677151e70fb418dc34d77e1863ba3bf3', 'quality_status': 'incomplete', 'batch_id': 4, 'fetched_at': '2026-12-16T08:34:22.563877+00:00', 'last_price': None}
+  {'history_id': 2, 'instrument_id': '10000395078956639', 'symbol': 'طسپا1153', 'source_id': 'tsetmc_cdn_unofficial', 'source_record_id': '10000395078956639:20261214', 'source_date_raw': '20261214', 'source_calendar': None, 'open_price': 0.0, 'high_price': 0.0, 'low_price': 0.0, 'close_price': 1.0, 'previous_close': 1.0, 'volume': 0.0, 'value': 0.0, 'trade_count': 0.0, 'price_unit': None, 'volume_unit': None, 'currency': None, 'adjustment_status': 'unknown', 'raw_json': '{"dEven":20261214,"hEven":61058,"iClose":false,"id":0,"insCode":"10000395078956639","last":false,"pClosing":1.0,"pDrCotVal":1.0,"priceChange":0.0,"priceFirst":0.0,"priceMax":0.0,"priceMin":0.0,"priceYesterday":1.0,"qTotCap":0.0,"qTotTran5J":0.0,"yClose":true,"zTotTran":0.0}', 'normalized_json': '{"adjustment_status":"unknown","close_price":1,"high_price":0,"instrument_id":"10000395078956639","last_price":null,"low_price":0,"normalization_version":"tsetmc_daily_history_v1","observation_time":null,"open_price":0,"previous_close":1,"source_calendar":null,"source_date_raw":"20261214","symbol":"طسپا1153","trade_count":0,"value":0,"volume":0}', 'content_hash': '864ed5c3cf5b3bd91c58527f6fe7eec5b0f3f2f5fa6f43235d5cde6b021f9b7f', 'quality_status': 'incomplete', 'batch_id': 4, 'fetched_at': '2026-12-16T08:34:22.568178+00:00', 'last_price': None}
+  {'history_id': 3, 'instrument_id': '10000395078956639', 'symbol': 'طسپا1153', 'source_id': 'tsetmc_cdn_unofficial', 'source_record_id': '10000395078956639:20261213', 'source_date_raw': '20261213', 'source_calendar': None, 'open_price': 0.0, 'high_price': 0.0, 'low_price': 0.0, 'close_price': 1.0, 'previous_close': 1.0, 'volume': 0.0, 'value': 0.0, 'trade_count': 0.0, 'price_unit': None, 'volume_unit': None, 'currency': None, 'adjustment_status': 'unknown', 'raw_json': '{"dEven":20261213,"hEven":61049,"iClose":false,"id":0,"insCode":"10000395078956639","last":false,"pClosing":1.0,"pDrCotVal":1.0,"priceChange":0.0,"priceFirst":0.0,"priceMax":0.0,"priceMin":0.0,"priceYesterday":1.0,"qTotCap":0.0,"qTotTran5J":0.0,"yClose":true,"zTotTran":0.0}', 'normalized_json': '{"adjustment_status":"unknown","close_price":1,"high_price":0,"instrument_id":"10000395078956639","last_price":null,"low_price":0,"normalization_version":"tsetmc_daily_history_v1","observation_time":null,"open_price":0,"previous_close":1,"source_calendar":null,"source_date_raw":"20261213","symbol":"طسپا1153","trade_count":0,"value":0,"volume":0}', 'content_hash': 'bb6d9a3885eb46ec07adff2f88516453a65dd355a15ffe7fb69ce490511afb94', 'quality_status': 'incomplete', 'batch_id': 4, 'fetched_at': '2026-12-16T08:34:22.569280+00:00', 'last_price': None}
+
+### نمونه ۵ quality issue
+  {'issue_id': 1, 'record_id': 1, 'batch_id': 1, 'instrument_id': '70160331666811226', 'issue_code': 'SOURCE_TIME_NOT_CANONICALIZED', 'severity': 'warning', 'field_name': 'observation_time', 'details_json': '{"reason":"Source timezone/format has not been verified; observation_time is intentionally NULL.","source_date":0,"source_time":122953}', 'detected_at': '2026-12-14T18:33:52.129315+00:00', 'resolved_at': None}
+  {'issue_id': 2, 'record_id': 2, 'batch_id': 1, 'instrument_id': '59046324684454732', 'issue_code': 'SOURCE_TIME_NOT_CANONICALIZED', 'severity': 'warning', 'field_name': 'observation_time', 'details_json': '{"reason":"Source timezone/format has not been verified; observation_time is intentionally NULL.","source_date":0,"source_time":124959}', 'detected_at': '2026-12-14T18:33:52.129640+00:00', 'resolved_at': None}
+  {'issue_id': 3, 'record_id': 3, 'batch_id': 1, 'instrument_id': '35875049744666675', 'issue_code': 'SOURCE_TIME_NOT_CANONICALIZED', 'severity': 'warning', 'field_name': 'observation_time', 'details_json': '{"reason":"Source timezone/format has not been verified; observation_time is intentionally NULL.","source_date":0,"source_time":122915}', 'detected_at': '2026-12-14T18:33:52.129720+00:00', 'resolved_at': None}
+  {'issue_id': 4, 'record_id': 4, 'batch_id': 1, 'instrument_id': '30478780967033891', 'issue_code': 'SOURCE_TIME_NOT_CANONICALIZED', 'severity': 'warning', 'field_name': 'observation_time', 'details_json': '{"reason":"Source timezone/format has not been verified; observation_time is intentionally NULL.","source_date":0,"source_time":122927}', 'detected_at': '2026-12-14T18:33:52.129765+00:00', 'resolved_at': None}
+  {'issue_id': 5, 'record_id': 5, 'batch_id': 1, 'instrument_id': '11786546204100821', 'issue_code': 'SOURCE_TIME_NOT_CANONICALIZED', 'severity': 'warning', 'field_name': 'observation_time', 'details_json': '{"reason":"Source timezone/format has not been verified; observation_time is intentionally NULL.","source_date":0,"source_time":123000}', 'detected_at': '2026-12-14T18:33:52.129802+00:00', 'resolved_at': None}

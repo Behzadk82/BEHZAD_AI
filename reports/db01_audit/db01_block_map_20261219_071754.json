@@ -1,0 +1,313 @@
+{
+  "timestamp": "20261219_071754",
+  "mapping": {
+    "UNCLASSIFIED": [
+      {
+        "table": "analyst_competency_evidence",
+        "rows": 0
+      },
+      {
+        "table": "analytical_reports",
+        "rows": 0
+      },
+      {
+        "table": "app_metadata",
+        "rows": 1
+      },
+      {
+        "table": "audit_log",
+        "rows": 0
+      },
+      {
+        "table": "backtest_runs",
+        "rows": 0
+      },
+      {
+        "table": "behavioral_evidence",
+        "rows": 0
+      },
+      {
+        "table": "indicator_calculation_runs",
+        "rows": 0
+      },
+      {
+        "table": "indicator_definitions",
+        "rows": 204
+      },
+      {
+        "table": "indicator_value_outputs",
+        "rows": 0
+      },
+      {
+        "table": "indicator_values",
+        "rows": 0
+      },
+      {
+        "table": "market_intelligence_artifacts",
+        "rows": 0
+      },
+      {
+        "table": "market_observations",
+        "rows": 68
+      },
+      {
+        "table": "mother_indicator_execution_registry",
+        "rows": 32
+      },
+      {
+        "table": "mother_indicator_references",
+        "rows": 222
+      },
+      {
+        "table": "mother_indicator_specs",
+        "rows": 9
+      },
+      {
+        "table": "paper_trading_fills",
+        "rows": 0
+      },
+      {
+        "table": "portfolio_asset_returns",
+        "rows": 0
+      },
+      {
+        "table": "portfolio_runs",
+        "rows": 0
+      },
+      {
+        "table": "quantitative_model_runs",
+        "rows": 0
+      },
+      {
+        "table": "report_schedules",
+        "rows": 0
+      },
+      {
+        "table": "risk_assessments",
+        "rows": 0
+      },
+      {
+        "table": "technical_analysis_runs",
+        "rows": 0
+      },
+      {
+        "table": "volatility_surface_points",
+        "rows": 0
+      }
+    ],
+    "DB-08 Financials": [
+      {
+        "table": "canonical_financial_concepts",
+        "rows": 0
+      },
+      {
+        "table": "financial_research_artifacts",
+        "rows": 0
+      },
+      {
+        "table": "market_sentiment_calibrations",
+        "rows": 0
+      },
+      {
+        "table": "schema_migrations",
+        "rows": 31
+      }
+    ],
+    "DB-07 Codal Docs": [
+      {
+        "table": "codal_extracted_statement_rows",
+        "rows": 0
+      },
+      {
+        "table": "codal_extracted_statements",
+        "rows": 0
+      },
+      {
+        "table": "codal_financial_concept_map",
+        "rows": 0
+      }
+    ],
+    "DB-02 Identity": [
+      {
+        "table": "company_documents",
+        "rows": 0
+      },
+      {
+        "table": "company_identity_registry",
+        "rows": 0
+      },
+      {
+        "table": "identity_resolution_audit",
+        "rows": 0
+      },
+      {
+        "table": "industry_company_observations",
+        "rows": 0
+      },
+      {
+        "table": "instrument_company_links",
+        "rows": 0
+      },
+      {
+        "table": "instrument_identity_aliases",
+        "rows": 13957
+      },
+      {
+        "table": "instrument_identity_registry",
+        "rows": 4655
+      },
+      {
+        "table": "instruments",
+        "rows": 4655
+      }
+    ],
+    "DB-11 Quality": [
+      {
+        "table": "data_contract_audits",
+        "rows": 0
+      },
+      {
+        "table": "data_quality_issues",
+        "rows": 4372
+      },
+      {
+        "table": "market_data_contract_audit_log",
+        "rows": 0
+      },
+      {
+        "table": "market_data_contract_records",
+        "rows": 0
+      },
+      {
+        "table": "market_data_quality_issues",
+        "rows": 4523595
+      }
+    ],
+    "DB-03 Raw Ingestion": [
+      {
+        "table": "data_sources",
+        "rows": 2
+      },
+      {
+        "table": "ingestion_runs",
+        "rows": 5
+      },
+      {
+        "table": "market_data_batches",
+        "rows": 4658
+      },
+      {
+        "table": "market_data_source_registry",
+        "rows": 0
+      },
+      {
+        "table": "market_data_source_status",
+        "rows": 1
+      },
+      {
+        "table": "market_sentiment_source_checks",
+        "rows": 0
+      },
+      {
+        "table": "market_sentiment_sources",
+        "rows": 1
+      },
+      {
+        "table": "microstructure_trade_batches",
+        "rows": 0
+      },
+      {
+        "table": "source_checkpoints",
+        "rows": 0
+      }
+    ],
+    "DB-10 News Derivatives": [
+      {
+        "table": "derivative_contracts",
+        "rows": 0
+      },
+      {
+        "table": "market_sentiment_entities",
+        "rows": 0
+      },
+      {
+        "table": "market_sentiment_items",
+        "rows": 0
+      },
+      {
+        "table": "market_sentiment_llm_execution_runs",
+        "rows": 0
+      },
+      {
+        "table": "market_sentiment_llm_runs",
+        "rows": 0
+      },
+      {
+        "table": "market_sentiment_observations",
+        "rows": 0
+      },
+      {
+        "table": "market_sentiment_quality_assessments",
+        "rows": 0
+      },
+      {
+        "table": "microstructure_calculation_runs",
+        "rows": 0
+      },
+      {
+        "table": "quant_ai_sentiment_artifacts",
+        "rows": 0
+      }
+    ],
+    "DB-04 Market Current": [
+      {
+        "table": "derivative_quotes",
+        "rows": 0
+      },
+      {
+        "table": "microstructure_order_book_snapshots",
+        "rows": 0
+      }
+    ],
+    "DB-09 Events Macro": [
+      {
+        "table": "event_reactions",
+        "rows": 0
+      },
+      {
+        "table": "industry_analysis_runs",
+        "rows": 0
+      },
+      {
+        "table": "macro_observations",
+        "rows": 0
+      },
+      {
+        "table": "macro_release_calendar",
+        "rows": 0
+      },
+      {
+        "table": "macro_series",
+        "rows": 0
+      },
+      {
+        "table": "macro_transmission_analyses",
+        "rows": 0
+      },
+      {
+        "table": "market_events",
+        "rows": 0
+      }
+    ],
+    "DB-05 Market History": [
+      {
+        "table": "market_data_records",
+        "rows": 11269
+      },
+      {
+        "table": "market_history_records",
+        "rows": 4512043
+      }
+    ]
+  }
+}

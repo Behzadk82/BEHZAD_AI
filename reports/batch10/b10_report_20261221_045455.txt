@@ -1,0 +1,18 @@
+B10 ALL TIMEFRAMES REPORT — 20261221_045455
+
+=== Sample stock timeframes ===
+  DAILY           5343 records
+  WEEKLY          1215 records
+  MONTHLY          299 records
+  QUARTERLY        103 records
+  SEMIANNUAL        52 records
+  YEARLY            26 records
+  HOURLY           106 records
+  30MIN            106 records
+  15MIN            106 records
+  5MIN             106 records
+  1MIN             106 records
+  REALTIME           0 records
+
+Intraday rows: 2095
+Realtime rows: 0

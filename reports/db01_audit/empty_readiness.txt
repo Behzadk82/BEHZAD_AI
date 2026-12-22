@@ -1,0 +1,54 @@
+=== جداول خالی: آمادگی برای دریافت داده ===
+  UNCLASSIFIED              analyst_competency_evidence              cols=12 idx=2 fk=0
+  UNCLASSIFIED              analytical_reports                       cols= 8 idx=2 fk=0
+  UNCLASSIFIED              audit_log                                cols= 5 idx=1 fk=0
+  UNCLASSIFIED              backtest_runs                            cols=12 idx=2 fk=0
+  UNCLASSIFIED              behavioral_evidence                      cols=10 idx=2 fk=0
+  DB-08 Financials          canonical_financial_concepts             cols= 7 idx=1 fk=0
+  DB-07 Codal Docs          codal_extracted_statement_rows           cols=10 idx=2 fk=1
+  DB-07 Codal Docs          codal_extracted_statements               cols=14 idx=5 fk=0
+  DB-07 Codal Docs          codal_financial_concept_map              cols=10 idx=2 fk=1
+  DB-02 Identity            company_documents                        cols=14 idx=5 fk=2
+  DB-02 Identity            company_identity_registry                cols= 9 idx=1 fk=0
+  DB-11 Quality             data_contract_audits                     cols= 8 idx=3 fk=2
+  DB-10 News Derivatives    derivative_contracts                     cols=11 idx=1 fk=0
+  DB-04 Market Current      derivative_quotes                        cols= 9 idx=2 fk=1
+  DB-09 Events Macro        event_reactions                          cols=10 idx=1 fk=1
+  DB-08 Financials          financial_research_artifacts             cols= 7 idx=3 fk=0
+  DB-02 Identity            identity_resolution_audit                cols= 9 idx=0 fk=0
+  UNCLASSIFIED              indicator_calculation_runs               cols=10 idx=1 fk=0
+  UNCLASSIFIED              indicator_value_outputs                  cols= 9 idx=3 fk=2
+  UNCLASSIFIED              indicator_values                         cols= 8 idx=3 fk=2
+  DB-09 Events Macro        industry_analysis_runs                   cols=10 idx=2 fk=0
+  DB-02 Identity            industry_company_observations            cols=13 idx=4 fk=0
+  DB-02 Identity            instrument_company_links                 cols= 8 idx=1 fk=2
+  DB-09 Events Macro        macro_observations                       cols=16 idx=4 fk=1
+  DB-09 Events Macro        macro_release_calendar                   cols=12 idx=3 fk=1
+  DB-09 Events Macro        macro_series                             cols=17 idx=4 fk=0
+  DB-09 Events Macro        macro_transmission_analyses              cols=12 idx=2 fk=0
+  DB-11 Quality             market_data_contract_audit_log           cols= 8 idx=0 fk=0
+  DB-11 Quality             market_data_contract_records             cols=21 idx=3 fk=0
+  DB-03 Raw Ingestion       market_data_source_registry              cols=11 idx=1 fk=0
+  DB-09 Events Macro        market_events                            cols=12 idx=2 fk=0
+  UNCLASSIFIED              market_intelligence_artifacts            cols= 7 idx=4 fk=0
+  DB-08 Financials          market_sentiment_calibrations            cols= 7 idx=1 fk=0
+  DB-10 News Derivatives    market_sentiment_entities                cols= 8 idx=2 fk=1
+  DB-10 News Derivatives    market_sentiment_items                   cols=13 idx=4 fk=1
+  DB-10 News Derivatives    market_sentiment_llm_execution_runs      cols=11 idx=3 fk=0
+  DB-10 News Derivatives    market_sentiment_llm_runs                cols=11 idx=2 fk=0
+  DB-10 News Derivatives    market_sentiment_observations            cols=12 idx=3 fk=2
+  DB-10 News Derivatives    market_sentiment_quality_assessments     cols= 9 idx=3 fk=1
+  DB-03 Raw Ingestion       market_sentiment_source_checks           cols=13 idx=3 fk=1
+  DB-10 News Derivatives    microstructure_calculation_runs          cols=10 idx=2 fk=2
+  DB-04 Market Current      microstructure_order_book_snapshots      cols=10 idx=3 fk=0
+  DB-03 Raw Ingestion       microstructure_trade_batches             cols= 9 idx=3 fk=0
+  UNCLASSIFIED              paper_trading_fills                      cols= 9 idx=1 fk=0
+  UNCLASSIFIED              portfolio_asset_returns                  cols= 7 idx=1 fk=0
+  UNCLASSIFIED              portfolio_runs                           cols=10 idx=1 fk=0
+  DB-10 News Derivatives    quant_ai_sentiment_artifacts             cols= 7 idx=3 fk=0
+  UNCLASSIFIED              quantitative_model_runs                  cols= 7 idx=1 fk=0
+  UNCLASSIFIED              report_schedules                         cols= 8 idx=2 fk=0
+  UNCLASSIFIED              risk_assessments                         cols= 8 idx=2 fk=0
+  DB-03 Raw Ingestion       source_checkpoints                       cols= 4 idx=1 fk=1
+  UNCLASSIFIED              technical_analysis_runs                  cols= 7 idx=3 fk=1
+  UNCLASSIFIED              volatility_surface_points                cols= 8 idx=2 fk=0

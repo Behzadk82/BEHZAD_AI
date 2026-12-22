@@ -1,0 +1,702 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# BEHZAD_AI phases 07-09 additive installer
+set -euo pipefail
+
+PROJECT="$HOME/storage/downloads/BEHZAD_AI"
+if [ ! -f "$PROJECT/main.py" ] || [ ! -f "$PROJECT/src/core/database.py" ] || [ ! -f "$PROJECT/src/core/config.py" ]; then
+  echo "ERROR: BEHZAD_AI central project not found at: $PROJECT" >&2
+  exit 2
+fi
+
+cd "$PROJECT"
+mkdir -p database/schema src/quant_ai_sentiment tests docs scripts PROJECT_CONTROL/SESSION_LOG
+
+# Backup before changes
+BACKUP_DIR="database/backups/pre_phase07_09_$(date +%Y%m%d_%H%M%S)"
+mkdir -p "$BACKUP_DIR"
+cp -a src tests docs PROJECT_CONTROL database/schema "$BACKUP_DIR/" 2>/dev/null || true
+
+cat > database/schema/0006_quant_ai_sentiment.sql <<'SQL'
+CREATE TABLE IF NOT EXISTS quant_ai_sentiment_artifacts (
+    artifact_id TEXT PRIMARY KEY,
+    domain TEXT NOT NULL CHECK(domain IN ('quant','ai','sentiment')),
+    subject_key TEXT NOT NULL,
+    artifact_type TEXT NOT NULL,
+    data_hash TEXT NOT NULL,
+    payload_json TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    UNIQUE(domain, subject_key, artifact_type, data_hash)
+);
+CREATE INDEX IF NOT EXISTS idx_qas_subject_created
+ON quant_ai_sentiment_artifacts(domain, subject_key, created_at);
+SQL
+
+cat > src/quant_ai_sentiment/engine.py <<'PY'
+"""Dependency-free quantitative, baseline ML and sentiment primitives."""
+from __future__ import annotations
+import math
+import re
+import statistics
+from collections import Counter
+
+
+def _nums(values):
+    out = [float(x) for x in values]
+    if not out or any(not math.isfinite(x) for x in out):
+        raise ValueError("values must be non-empty finite numbers")
+    return out
+
+
+def mean(values):
+    return statistics.fmean(_nums(values))
+
+
+def median(values):
+    return statistics.median(_nums(values))
+
+
+def variance(values, sample=True):
+    x = _nums(values)
+    if sample and len(x) < 2:
+        raise ValueError("sample variance needs at least 2 values")
+    return statistics.variance(x) if sample else statistics.pvariance(x)
+
+
+def stddev(values, sample=True):
+    return math.sqrt(variance(values, sample))
+
+
+def covariance(x, y):
+    a, b = _nums(x), _nums(y)
+    if len(a) != len(b) or len(a) < 2:
+        raise ValueError("equal arrays with >=2 values required")
+    ma, mb = mean(a), mean(b)
+    return sum((u-ma)*(v-mb) for u, v in zip(a, b))/(len(a)-1)
+
+
+def correlation(x, y):
+    sx, sy = stddev(x), stddev(y)
+    if sx == 0 or sy == 0:
+        return None
+    return covariance(x, y)/(sx*sy)
+
+
+def z_scores(values):
+    x = _nums(values)
+    s = stddev(x)
+    return [0.0 if s == 0 else (v-mean(x))/s for v in x]
+
+
+def percentile(values, p):
+    x = sorted(_nums(values))
+    if not 0 <= p <= 100:
+        raise ValueError("p must be 0..100")
+    k = (len(x)-1)*p/100
+    lo = int(k)
+    hi = min(lo+1, len(x)-1)
+    return x[lo]+(x[hi]-x[lo])*(k-lo)
+
+
+def rolling_mean(values, window):
+    x = _nums(values)
+    if not 1 <= window <= len(x):
+        raise ValueError("invalid window")
+    return [mean(x[i-window+1:i+1]) for i in range(window-1, len(x))]
+
+
+def rolling_volatility(values, window):
+    x = _nums(values)
+    if not 2 <= window <= len(x):
+        raise ValueError("window must be >=2")
+    return [stddev(x[i-window+1:i+1]) for i in range(window-1, len(x))]
+
+
+def returns(prices, log=False):
+    x = _nums(prices)
+    if len(x) < 2 or any(v <= 0 for v in x):
+        raise ValueError("positive prices and >=2 points required")
+    return [math.log(b/a) if log else b/a-1 for a, b in zip(x, x[1:])]
+
+
+def cumulative_returns(simple_returns):
+    r = _nums(simple_returns)
+    wealth = 1.0
+    out = []
+    for v in r:
+        if v < -1:
+            raise ValueError("simple return cannot be below -100%")
+        wealth *= 1+v
+        out.append(wealth-1)
+    return out
+
+
+def max_drawdown(equity_curve):
+    x = _nums(equity_curve)
+    peak = x[0]
+    worst = 0.0
+    for v in x:
+        peak = max(peak, v)
+        if peak > 0:
+            worst = min(worst, v/peak-1)
+    return worst
+
+
+def sharpe_ratio(returns_series, risk_free_per_period=0.0):
+    r = _nums(returns_series)
+    excess = [v-risk_free_per_period for v in r]
+    s = stddev(excess)
+    return None if s == 0 else mean(excess)/s*math.sqrt(len(r))
+
+
+def sortino_ratio(returns_series, target=0.0):
+    r = _nums(returns_series)
+    downside = [min(v-target, 0.0)**2 for v in r]
+    dd = math.sqrt(sum(downside)/len(downside))
+    return None if dd == 0 else (mean(r)-target)/dd*math.sqrt(len(r))
+
+
+def beta(asset_returns, benchmark_returns):
+    v = covariance(asset_returns, benchmark_returns)
+    b = variance(benchmark_returns)
+    return None if b == 0 else v/b
+
+
+def alpha(asset_returns, benchmark_returns, risk_free=0.0):
+    b = beta(asset_returns, benchmark_returns)
+    return None if b is None else mean(asset_returns)-(risk_free+b*(mean(benchmark_returns)-risk_free))
+
+
+def linear_regression(x, y):
+    a, b = _nums(x), _nums(y)
+    if len(a) != len(b) or len(a) < 2:
+        raise ValueError("equal arrays with >=2 values required")
+    vx = variance(a)
+    slope = 0.0 if vx == 0 else covariance(a, b)/vx
+    intercept = mean(b)-slope*mean(a)
+    fitted = [intercept+slope*t for t in a]
+    ss_res = sum((u-v)**2 for u, v in zip(b, fitted))
+    ss_tot = sum((v-mean(b))**2 for v in b)
+    return {
+        "slope": slope,
+        "intercept": intercept,
+        "r_squared": None if ss_tot == 0 else 1-ss_res/ss_tot,
+        "fitted": fitted
+    }
+
+
+def moving_average_forecast(values, window):
+    return rolling_mean(values, window)[-1]
+
+
+def exponential_smoothing(values, alpha_value):
+    x = _nums(values)
+    if not 0 < alpha_value <= 1:
+        raise ValueError("alpha must be in (0,1]")
+    level = x[0]
+    for v in x[1:]:
+        level = alpha_value*v+(1-alpha_value)*level
+    return level
+
+
+def time_split(data, test_fraction=0.2):
+    if not 0 < test_fraction < 1 or len(data) < 3:
+        raise ValueError("need >=3 rows and fraction in (0,1)")
+    cut = max(1, min(len(data)-1, int(len(data)*(1-test_fraction))))
+    return data[:cut], data[cut:]
+
+
+def mae(actual, predicted):
+    a, b = _nums(actual), _nums(predicted)
+    if len(a) != len(b):
+        raise ValueError("length mismatch")
+    return mean([abs(x-y) for x, y in zip(a, b)])
+
+
+def rmse(actual, predicted):
+    a, b = _nums(actual), _nums(predicted)
+    if len(a) != len(b):
+        raise ValueError("length mismatch")
+    return math.sqrt(mean([(x-y)**2 for x, y in zip(a, b)]))
+
+
+def confusion_matrix(actual, predicted, labels=None):
+    if len(actual) != len(predicted) or not actual:
+        raise ValueError("non-empty equal arrays required")
+    labs = list(labels) if labels is not None else sorted(set(actual)|set(predicted), key=str)
+    return {
+        str(a): {
+            str(p): sum(1 for x, y in zip(actual, predicted) if x == a and y == p)
+            for p in labs
+        }
+        for a in labs
+    }
+
+
+def classification_metrics(actual, predicted, positive=1):
+    if len(actual) != len(predicted) or not actual:
+        raise ValueError("non-empty equal arrays required")
+    tp = sum(a == positive and p == positive for a, p in zip(actual, predicted))
+    fp = sum(a != positive and p == positive for a, p in zip(actual, predicted))
+    fn = sum(a == positive and p != positive for a, p in zip(actual, predicted))
+    tn = len(actual)-tp-fp-fn
+    precision = tp/(tp+fp) if tp+fp else 0.0
+    recall = tp/(tp+fn) if tp+fn else 0.0
+    return {
+        "accuracy": sum(a == p for a, p in zip(actual, predicted))/len(actual),
+        "precision": precision,
+        "recall": recall,
+        "f1": 0.0 if precision+recall == 0 else 2*precision*recall/(precision+recall),
+        "tp": tp, "fp": fp, "tn": tn, "fn": fn
+    }
+
+
+def kmeans_1d(values, k=2, iterations=100):
+    x = _nums(values)
+    if not 1 <= k <= len(x):
+        raise ValueError("k must be 1..n")
+    centers = [percentile(x, 100*i/(k-1)) if k > 1 else mean(x) for i in range(k)]
+    labels = []
+    for _ in range(iterations):
+        labels = [min(range(k), key=lambda j: abs(v-centers[j])) for v in x]
+        new = [
+            mean([v for v, l in zip(x, labels) if l == j]) if j in labels else centers[j]
+            for j in range(k)
+        ]
+        if all(abs(a-b) < 1e-12 for a, b in zip(centers, new)):
+            break
+        centers = new
+    return {"centers": centers, "labels": labels}
+
+
+def detect_outliers_zscore(values, threshold=3.0):
+    if threshold <= 0:
+        raise ValueError("threshold must be positive")
+    return [i for i, z in enumerate(z_scores(values)) if abs(z) >= threshold]
+
+
+def monte_carlo_terminal_values(initial_value, returns_history, simulations=1000, horizon=20, seed=7):
+    import random
+    r = _nums(returns_history)
+    if initial_value <= 0 or simulations < 1 or horizon < 1:
+        raise ValueError("invalid simulation parameters")
+    rng = random.Random(seed)
+    out = []
+    for _ in range(simulations):
+        value = float(initial_value)
+        for _ in range(horizon):
+            value *= 1+rng.choice(r)
+        out.append(value)
+    return out
+
+
+def seasonal_average(values, period):
+    x = _nums(values)
+    if period < 1 or len(x) < period:
+        raise ValueError("invalid period")
+    groups = [[] for _ in range(period)]
+    for i, v in enumerate(x):
+        groups[i % period].append(v)
+    return [mean(g) for g in groups]
+
+
+def naive_bayes_text_fit(texts, labels):
+    if len(texts) != len(labels) or not texts:
+        raise ValueError("texts and labels must be non-empty and equal")
+    docs = {}
+    totals = Counter()
+    vocab = set()
+    for text, label in zip(texts, labels):
+        words = re.findall(r"[\w\u0600-\u06FF]+", str(text).lower())
+        totals[label] += 1
+        docs.setdefault(label, Counter()).update(words)
+        vocab.update(words)
+    return {
+        "docs": {str(k): dict(v) for k, v in docs.items()},
+        "totals": dict(totals),
+        "vocab": sorted(vocab),
+        "classes": [str(k) for k in totals]
+    }
+
+
+def naive_bayes_text_predict(model, text):
+    words = re.findall(r"[\w\u0600-\u06FF]+", str(text).lower())
+    vocab = model["vocab"]
+    scores = {}
+    for label in model["classes"]:
+        counts = model["docs"].get(label, {})
+        total = sum(counts.values())
+        prior = model["totals"][label]/sum(model["totals"].values())
+        score = math.log(prior)
+        for word in words:
+            score += math.log((counts.get(word, 0)+1)/(total+len(vocab)+1))
+        scores[label] = score
+    return max(scores, key=scores.get) if scores else None
+
+
+def sentiment_score(text, positive_words=None, negative_words=None):
+    pos = set(positive_words or [
+        "good", "positive", "growth", "profit", "strong",
+        "بهبود", "مثبت", "رشد", "سود", "قوی"
+    ])
+    neg = set(negative_words or [
+        "bad", "negative", "loss", "risk", "decline",
+        "ضعیف", "منفی", "زیان", "ریسک", "کاهش"
+    ])
+    tokens = re.findall(r"[\w\u0600-\u06FF]+", str(text).lower())
+    p = sum(t in pos for t in tokens)
+    n = sum(t in neg for t in tokens)
+    return {
+        "score": 0.0 if p+n == 0 else (p-n)/(p+n),
+        "positive_hits": p,
+        "negative_hits": n,
+        "token_count": len(tokens),
+        "method": "transparent_lexicon_baseline"
+    }
+
+
+def sentiment_batch(texts):
+    return [sentiment_score(t) for t in texts]
+
+
+def sentiment_trend(scores):
+    x = _nums(scores)
+    return {
+        "mean": mean(x),
+        "latest": x[-1],
+        "change": x[-1]-x[0],
+        "observations": len(x)
+    }
+
+
+def keyword_counts(texts, keywords):
+    joined = " ".join(str(t).lower() for t in texts)
+    return {
+        str(k): len(re.findall(re.escape(str(k).lower()), joined))
+        for k in keywords
+    }
+
+
+def classify_news_rule_based(text):
+    t = str(text).lower()
+    groups = {
+        "financial_report": ["financial statement", "eps", "revenue", "گزارش مالی", "سود هر سهم"],
+        "capital_action": ["capital increase", "dividend", "افزایش سرمایه", "تقسیم سود"],
+        "management": ["ceo", "board", "مدیرعامل", "هیئت مدیره"],
+        "contract": ["contract", "tender", "قرارداد", "مناقصه"]
+    }
+    hits = [name for name, terms in groups.items() if any(term in t for term in terms)]
+    return {"categories": hits or ["unclassified"], "method": "keyword_rules"}
+
+
+def rolling_correlation(x, y, window):
+    a, b = _nums(x), _nums(y)
+    if len(a) != len(b) or not 2 <= window <= len(a):
+        raise ValueError("invalid arrays/window")
+    return [
+        correlation(a[i-window+1:i+1], b[i-window+1:i+1])
+        for i in range(window-1, len(a))
+    ]
+
+
+def cointegration_spread_proxy(x, y):
+    reg = linear_regression(y, x)
+    spread = [
+        a-(reg["intercept"]+reg["slope"]*b)
+        for a, b in zip(_nums(x), _nums(y))
+    ]
+    return {
+        "hedge_ratio": reg["slope"],
+        "intercept": reg["intercept"],
+        "spread": spread,
+        "warning": "OLS spread proxy only; no cointegration test performed"
+    }
+
+
+def regime_by_volatility(values, window=5):
+    vols = rolling_volatility(values, window)
+    cutoff = median(vols)
+    return {
+        "volatility": vols,
+        "labels": ["high_volatility" if v > cutoff else "low_volatility" for v in vols],
+        "threshold": cutoff
+    }
+
+
+def bootstrap_mean(values, resamples=500, seed=11):
+    import random
+    x = _nums(values)
+    if resamples < 1:
+        raise ValueError("resamples must be positive")
+    rng = random.Random(seed)
+    draws = [mean([rng.choice(x) for _ in x]) for _ in range(resamples)]
+    return {
+        "estimate": mean(x),
+        "ci_2_5": percentile(draws, 2.5),
+        "ci_97_5": percentile(draws, 97.5),
+        "resamples": resamples
+    }
+
+
+def event_study_returns(asset_returns, event_indices, window=1):
+    r = _nums(asset_returns)
+    if window < 0:
+        raise ValueError("window must be non-negative")
+    result = []
+    for idx in event_indices:
+        if not 0 <= idx < len(r):
+            raise ValueError("event index out of range")
+        lo = max(0, idx-window)
+        hi = min(len(r), idx+window+1)
+        result.append({
+            "event_index": idx,
+            "window_return": sum(r[lo:hi]),
+            "observations": hi-lo
+        })
+    return result
+PY
+
+cat > src/quant_ai_sentiment/service.py <<'PY'
+"""Persistence adapter using the existing BEHZAD_AI central SQLite gateway."""
+import hashlib
+import json
+import uuid
+from datetime import datetime, timezone
+from contextlib import closing
+from src.core.database import Database
+from src.core.config import load_settings
+
+
+class QuantAISentimentService:
+    def __init__(self, db=None):
+        settings = load_settings()
+        self.db = db or Database(settings.database_path, settings.busy_timeout_ms)
+
+    def initialize(self):
+        settings = load_settings()
+        return self.db.initialize(settings.project_root/"database"/"schema")
+
+    def save(self, domain, subject_key, artifact_type, payload):
+        if domain not in {"quant", "ai", "sentiment"}:
+            raise ValueError("invalid domain")
+        if not subject_key or not artifact_type:
+            raise ValueError("subject_key and artifact_type required")
+        raw = json.dumps(
+            payload, ensure_ascii=False, sort_keys=True,
+            separators=(",", ":"), allow_nan=False
+        )
+        digest = hashlib.sha256(raw.encode("utf-8")).hexdigest()
+        with closing(self.db.connect()) as conn, conn:
+            conn.execute(
+                """INSERT INTO quant_ai_sentiment_artifacts
+                (artifact_id,domain,subject_key,artifact_type,data_hash,payload_json,created_at)
+                VALUES(?,?,?,?,?,?,?)
+                ON CONFLICT(domain,subject_key,artifact_type,data_hash) DO NOTHING""",
+                (
+                    str(uuid.uuid4()), domain, str(subject_key),
+                    str(artifact_type), digest, raw,
+                    datetime.now(timezone.utc).isoformat()
+                )
+            )
+        return {
+            "domain": domain,
+            "subject_key": str(subject_key),
+            "artifact_type": str(artifact_type),
+            "data_hash": digest
+        }
+
+    def history(self, domain, subject_key, limit=50):
+        if domain not in {"quant", "ai", "sentiment"}:
+            raise ValueError("invalid domain")
+        if not 1 <= int(limit) <= 500:
+            raise ValueError("limit must be 1..500")
+        rows = self.db.execute(
+            """SELECT artifact_id,domain,subject_key,artifact_type,
+            data_hash,payload_json,created_at
+            FROM quant_ai_sentiment_artifacts
+            WHERE domain=? AND subject_key=?
+            ORDER BY created_at DESC LIMIT ?""",
+            (domain, str(subject_key), int(limit))
+        )
+        for row in rows:
+            row["payload"] = json.loads(row.pop("payload_json"))
+        return rows
+PY
+
+cat > src/quant_ai_sentiment/__init__.py <<'PY'
+from . import engine
+from .service import QuantAISentimentService
+__all__ = ["engine", "QuantAISentimentService"]
+PY
+
+cat > tests/test_quant_ai_sentiment.py <<'PY'
+import tempfile
+import unittest
+from pathlib import Path
+from src.quant_ai_sentiment import engine as e
+from src.quant_ai_sentiment.service import QuantAISentimentService
+from src.core.database import Database
+
+
+class EngineTests(unittest.TestCase):
+    def test_statistics(self):
+        self.assertAlmostEqual(e.mean([1, 2, 3]), 2)
+        self.assertAlmostEqual(e.correlation([1, 2, 3], [2, 4, 6]), 1)
+        self.assertEqual(e.detect_outliers_zscore([1, 1, 1, 20], 1), [3])
+
+    def test_returns_and_risk(self):
+        r = e.returns([100, 110, 99])
+        self.assertAlmostEqual(r[0], .1)
+        self.assertLessEqual(e.max_drawdown([100, 120, 90]), -.24)
+        self.assertIsNotNone(e.sharpe_ratio([.01, .02, -.01]))
+
+    def test_regression_and_forecast(self):
+        model = e.linear_regression([1, 2, 3], [2, 4, 6])
+        self.assertAlmostEqual(model["slope"], 2)
+        self.assertAlmostEqual(model["r_squared"], 1)
+        self.assertAlmostEqual(e.moving_average_forecast([1, 2, 3, 4], 2), 3.5)
+
+    def test_time_split_and_metrics(self):
+        a, b = e.time_split(list(range(10)), .2)
+        self.assertEqual((len(a), len(b)), (8, 2))
+        self.assertAlmostEqual(e.rmse([1, 2], [1, 3]), 2**-.5)
+        self.assertEqual(e.classification_metrics([1, 0, 1], [1, 1, 0])["tp"], 1)
+
+    def test_clustering_and_bayes(self):
+        self.assertEqual(len(e.kmeans_1d([1, 2, 10, 11], 2)["labels"]), 4)
+        model = e.naive_bayes_text_fit(["good profit", "bad loss"], ["pos", "neg"])
+        self.assertEqual(e.naive_bayes_text_predict(model, "good profit"), "pos")
+
+    def test_sentiment(self):
+        self.assertGreater(e.sentiment_score("رشد مثبت و سود")["score"], 0)
+        self.assertEqual(
+            e.classify_news_rule_based("افزایش سرمایه شرکت")["categories"],
+            ["capital_action"]
+        )
+
+    def test_bootstrap_montecarlo(self):
+        self.assertEqual(len(e.monte_carlo_terminal_values(100, [.01, -.01], 20, 5)), 20)
+        self.assertIn("ci_2_5", e.bootstrap_mean([1, 2, 3], 100))
+
+    def test_more_quant_methods(self):
+        self.assertEqual(len(e.rolling_correlation([1, 2, 3], [2, 4, 6], 2)), 2)
+        self.assertEqual(len(e.seasonal_average([1, 2, 3, 4], 2)), 2)
+        self.assertEqual(len(e.event_study_returns([.1, .2, .1], [1], 1)), 1)
+        self.assertIn("warning", e.cointegration_spread_proxy([2, 4, 6], [1, 2, 3]))
+
+
+class PersistenceTests(unittest.TestCase):
+    def test_shared_database_migration_and_save(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root/"database/schema").mkdir(parents=True)
+            migration = Path(__file__).resolve().parents[1]/"database/schema/0006_quant_ai_sentiment.sql"
+            (root/"database/schema/0006_quant_ai_sentiment.sql").write_text(migration.read_text())
+            db = Database(root/"database/test.sqlite3")
+            db.initialize(root/"database/schema")
+            svc = QuantAISentimentService(db)
+            saved = svc.save("quant", "TEST", "summary", {"mean": 2})
+            self.assertEqual(saved["domain"], "quant")
+            self.assertEqual(svc.history("quant", "TEST")[0]["payload"], {"mean": 2})
+
+
+if __name__ == "__main__":
+    unittest.main()
+PY
+
+cat > scripts/install_phase07_09.sh <<'SH'
+#!/data/data/com.termux/files/usr/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+python -m unittest discover -s tests -v
+python main.py health
+SH
+chmod +x scripts/install_phase07_09.sh
+
+cat > docs/PHASE07_09_CATALOG.md <<'MD'
+# مراحل ۷ تا ۹ — کاتالوگ پیاده‌سازی افزایشی
+
+این بسته ۴۰ قابلیت/روش پایه را پوشش می‌دهد:
+آمار توصیفی (میانگین، میانه، واریانس، انحراف معیار، کوواریانس،
+همبستگی، Z-score، صدک)، سری زمانی (میانگین و نوسان غلتان،
+بازده ساده/لگاریتمی، بازده تجمعی، هموارسازی نمایی،
+پیش‌بینی میانگین متحرک، تفکیک زمانی)، ریسک و عملکرد
+(افت سرمایه، شارپ، سورتینو، بتا، آلفا)، رگرسیون خطی و R²،
+معیارهای خطای رگرسیون، ماتریس درهم‌ریختگی و معیارهای طبقه‌بندی،
+K-means یک‌بعدی، تشخیص ناهنجاری، مونت‌کارلو بازنمونه‌گیری تاریخی،
+تحلیل فصلی، Naive Bayes متنی، امتیاز احساسات واژگانی،
+روند احساسات، شمارش کلیدواژه، دسته‌بندی قاعده‌محور خبر،
+همبستگی غلتان، تقریب اسپرد هم‌انباشتگی، برچسب رژیم نوسان،
+Bootstrap و Event Study.
+
+## محدودیت‌های صریح
+- پیاده‌سازی‌ها فقط روی داده‌ای کار می‌کنند که فراخواننده ارائه کند؛
+  هیچ داده بازار یا خبر زنده دریافت نمی‌شود.
+- Naive Bayes و K-means نسخه‌های پایه و سبک هستند؛
+  XGBoost/LightGBM/CatBoost، شبکه عصبی، LSTM، Transformer
+  و RL در این بسته ادعای پیاده‌سازی ندارند.
+- تقریب اسپرد OLS آزمون هم‌انباشتگی رسمی نیست.
+- واژگان احساسات پیش‌فرض ساده‌اند و برای تصمیم معاملاتی یا زبان
+  تخصصی خبر کافی نیستند؛ واژگان قابل تزریق‌اند.
+- مونت‌کارلو از بازده‌های تاریخی نمونه‌برداری می‌کند و تضمین‌کننده
+  توزیع آینده نیست.
+- تمام داده‌ها باید از نظر ترتیب زمانی، تعدیل قیمت، فرکانس و
+  نشت اطلاعات توسط فراخواننده کنترل شوند.
+
+## داده و ذخیره‌سازی
+Migration افزایشی 0006 فقط جدول artifact جدید را در همان SQLite
+مرکزی می‌سازد. سرویس از تنظیمات و درگاه دیتابیس مرکزی پروژه استفاده می‌کند.
+MD
+
+cat > PROJECT_CONTROL/PHASE07_09_STATUS.md <<'MD'
+# وضعیت مراحل ۷ تا ۹
+- بسته: PHASE07_09
+- Migration: 0006_quant_ai_sentiment.sql (افزایشی)
+- پایگاه داده: همان database/behzad_ai.sqlite3 مرکزی
+- قابلیت‌ها: روش‌های پایه کمی، ML سبک و احساسات قاعده‌محور
+- داده زنده: ارائه نشده؛ دریافت داده زنده ادعا نمی‌شود.
+- مدل‌های سنگین: خارج از دامنه این بسته.
+- وضعیت نصب Termux پس از اجرای کاربر ثبت خواهد شد.
+MD
+
+cat > PROJECT_CONTROL/SESSION_LOG/PHASE07_09.md <<'MD'
+# Session: PHASE07_09
+افزوده شد: موتور کمی/آماری، مدل‌های پایه ML، ابزارهای احساسات
+و ذخیره artifact در دیتابیس مرکزی.
+Migration جدید 0006 است و migrations قبلی نباید تغییر کنند.
+MD
+
+# Update legacy test expectations affected by additive migration 0006.
+python - <<'PATCHTESTS'
+from pathlib import Path
+import re
+
+root = Path("tests")
+for name in (
+    "test_core.py",
+    "test_data.py",
+    "test_indicators.py",
+    "test_indicators_advanced.py",
+):
+    p = root / name
+    text = p.read_text(encoding="utf-8")
+    text = re.sub(
+        r'(migration_count"\],\s*)5(\))',
+        r'\g<1>6\g<2>',
+        text
+    )
+    text = text.replace("migration_count'],5)", "migration_count'],6)")
+    text = text.replace("migration_count'], 5)", "migration_count'], 6)")
+    if name == "test_core.py":
+        old = '"0005_fundamental_valuation_macro.sql"])'
+        new = '"0005_fundamental_valuation_macro.sql", "0006_quant_ai_sentiment.sql"])'
+        text = text.replace(old, new)
+    p.write_text(text, encoding="utf-8")
+PATCHTESTS
+
+# Verify syntax and all tests.
+python -m compileall -q src tests
+python -c "from src.quant_ai_sentiment.service import QuantAISentimentService; print(QuantAISentimentService().initialize())"
+python -m unittest discover -s tests -v
+python main.py health
+
+echo "PHASE07_09_INSTALL_CHECKS_FINISHED"

@@ -1,0 +1,1333 @@
+
+==========================================================================================
+BEHZAD_AI FULL PROJECT AUDIT
+==========================================================================================
+AUDIT_TIME_UTC: 2026-12-11T11:06:13.867099+00:00
+PROJECT_PATH: /storage/emulated/0/Download/BEHZAD_AI
+REPORT_PATH: /storage/emulated/0/Download/BEHZAD_AI_FULL_AUDIT_20261211_143613.txt
+PYTHON_VERSION: 3.13.13 (main, Apr 10 2026, 13:09:22) [Clang 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f0
+PLATFORM: android
+
+==========================================================================================
+1. ROOT DIRECTORY AND PROJECT STRUCTURE
+==========================================================================================
+FILE  |          174 | .env.example
+FILE  |           36 | .gitignore
+DIR   |            0 | .pytest_cache
+FILE  |       100311 | BEHZAD_AI_BASELINE_MANIFEST_20261211T093738Z.json
+FILE  |        81891 | BEHZAD_AI_BASELINE_REPORT_20261211T093738Z.txt
+FILE  |        10241 | BEHZAD_AI_PROJECT_STRUCTURE.txt
+FILE  |       215149 | BEHZAD_AI_SOURCE_FOR_STAGES_01_05.zip
+FILE  |         5282 | BEHZAD_FULL_AUDIT.py
+FILE  |        16083 | INSTALL_PHASE034.py
+FILE  |        15694 | INSTALL_PHASE035.py
+FILE  |        17077 | INSTALL_PHASE036.py
+FILE  |        19867 | INSTALL_PHASE04.py
+DIR   |            0 | PROJECT_CONTROL
+FILE  |         3116 | README.md
+FILE  |          398 | RELEASE_MANIFEST.json
+FILE  |         1529 | SHA256SUMS.txt
+DIR   |            0 | backups
+FILE  |        21112 | behzad_phase11_15.py
+FILE  |          148 | config.py
+DIR   |            0 | database
+DIR   |            0 | docs
+FILE  |          151 | main.py
+FILE  |           86 | pytest.ini
+DIR   |            0 | reports
+FILE  |           62 | requirements.txt
+DIR   |            0 | scripts
+DIR   |            0 | src
+DIR   |            0 | tests
+
+==========================================================================================
+2. REQUIRED PATH VALIDATION
+==========================================================================================
+EXISTS | main.py
+EXISTS | config.py
+EXISTS | requirements.txt
+EXISTS | README.md
+EXISTS | database
+EXISTS | database/backups
+EXISTS | database/schema
+EXISTS | database/behzad_ai.sqlite3
+EXISTS | src
+EXISTS | src/core
+EXISTS | src/indicators
+EXISTS | src/market_intelligence
+EXISTS | src/backtest
+EXISTS | src/valuation
+EXISTS | src/macro
+EXISTS | src/quant_ai_sentiment
+EXISTS | src/risk
+EXISTS | src/portfolio
+EXISTS | src/derivatives
+EXISTS | src/behavioral_finance
+EXISTS | src/analyst_knowledge
+EXISTS | src/reporting
+EXISTS | tests
+EXISTS | PROJECT_CONTROL
+
+==========================================================================================
+3. COMPLETE FILE INVENTORY
+==========================================================================================
+.env.example | 174 bytes
+.gitignore | 36 bytes
+BEHZAD_AI_BASELINE_MANIFEST_20261211T093738Z.json | 100311 bytes
+BEHZAD_AI_BASELINE_REPORT_20261211T093738Z.txt | 81891 bytes
+BEHZAD_AI_PROJECT_STRUCTURE.txt | 10241 bytes
+BEHZAD_AI_SOURCE_FOR_STAGES_01_05.zip | 215149 bytes
+BEHZAD_FULL_AUDIT.py | 5282 bytes
+INSTALL_PHASE034.py | 16083 bytes
+INSTALL_PHASE035.py | 15694 bytes
+INSTALL_PHASE036.py | 17077 bytes
+INSTALL_PHASE04.py | 19867 bytes
+PROJECT_CONTROL/DECISIONS.md | 1058 bytes
+PROJECT_CONTROL/MASTER_TASK_LIST.md | 725 bytes
+PROJECT_CONTROL/MASTER_TASK_LIST_11_15.md | 14263 bytes
+PROJECT_CONTROL/MASTER_TASK_LIST_16_19.md | 1486 bytes
+PROJECT_CONTROL/PHASE01_ZIP02_STATUS.md | 1599 bytes
+PROJECT_CONTROL/PHASE02_ZIP01_STATUS.md | 435 bytes
+PROJECT_CONTROL/PHASE02_ZIP02_STATUS.md | 544 bytes
+PROJECT_CONTROL/PHASE03_STATUS.md | 415 bytes
+PROJECT_CONTROL/PHASE04_06_STATUS.md | 296 bytes
+PROJECT_CONTROL/PHASE07_09_STATUS.md | 550 bytes
+PROJECT_CONTROL/PHASE10_12_STATUS.md | 349 bytes
+PROJECT_CONTROL/PHASE_STATUS.md | 353 bytes
+PROJECT_CONTROL/PHASE_STATUS_11_15.md | 833 bytes
+PROJECT_CONTROL/PHASE_STATUS_16_19.md | 892 bytes
+PROJECT_CONTROL/SESSION_LOG/PHASE02_ZIP01.md | 357 bytes
+PROJECT_CONTROL/SESSION_LOG/PHASE02_ZIP02.md | 321 bytes
+PROJECT_CONTROL/SESSION_LOG/PHASE03.md | 342 bytes
+PROJECT_CONTROL/SESSION_LOG/PHASE04_06.md | 315 bytes
+PROJECT_CONTROL/SESSION_LOG/PHASE07_09.md | 275 bytes
+PROJECT_CONTROL/SESSION_LOG/PHASE10_12.md | 319 bytes
+PROJECT_CONTROL/SESSION_LOG/ZIP_01.md | 308 bytes
+PROJECT_CONTROL/SESSION_LOG/ZIP_02.md | 622 bytes
+README.md | 3116 bytes
+RELEASE_MANIFEST.json | 398 bytes
+SHA256SUMS.txt | 1529 bytes
+behzad_phase11_15.py | 21112 bytes
+config.py | 148 bytes
+database/backups/.gitkeep | 0 bytes
+database/backups/advanced_20261210_165639.py | 16049 bytes
+database/backups/behzad_ai_20261210T035410Z.sqlite3 | 290816 bytes
+database/backups/behzad_ai_20261211T072047Z.sqlite3 | 638976 bytes
+database/backups/code74_stage03_test.py | 3614 bytes
+database/backups/phase02_catalog_reconcile_20261210_164348.sqlite3 | 327680 bytes
+database/backups/pre_apply_migration_0009_20261211_085456/behzad_ai.sqlite3 | 360448 bytes
+database/backups/pre_codal_classification_20261210_221441/service.py | 13813 bytes
+database/backups/pre_codal_dates_lineitems_20261210_233232/service.py | 41877 bytes
+database/backups/pre_codal_detail_fetch_20261210_225741/providers.py | 4599 bytes
+database/backups/pre_codal_extraction_20261210_221901/service.py | 16701 bytes
+database/backups/pre_codal_extraction_fix_20261211_045606/service.py | 46223 bytes
+database/backups/pre_codal_financial_semantics_20261210_232846/service.py | 35663 bytes
+database/backups/pre_codal_identity_link_20261210_224815/service.py | 20719 bytes
+database/backups/pre_codal_import_fix_20261210_222623/service.py | 20658 bytes
+database/backups/pre_codal_link_extraction_20261210_225327/service.py | 23540 bytes
+database/backups/pre_codal_local_import_fix_20261210_225629/service.py | 25376 bytes
+database/backups/pre_codal_metadata_repair_20261210_225056/service.py | 20826 bytes
+database/backups/pre_codal_metadata_validation_20261210_225205/service.py | 21971 bytes
+database/backups/pre_codal_persistence_20261210_232020/service.py | 27038 bytes
+database/backups/pre_codal_pipeline_20261210_225830/service.py | 25423 bytes
+database/backups/pre_codal_structured_tables_20261210_232738/service.py | 29772 bytes
+database/backups/pre_codal_urljoin_fix_20261210_225433/service.py | 25343 bytes
+database/backups/pre_code47_codal_extraction_20261211_095559/behzad_ai.sqlite3 | 606208 bytes
+database/backups/pre_code48_20261211_095755/codal_financial_extractor.py | 10688 bytes
+database/backups/pre_code48_20261211_095755/test_code47_codal_extraction.py | 3256 bytes
+database/backups/pre_code49_20261211_095850/codal_financial_extractor.py | 11159 bytes
+database/backups/pre_code49_20261211_095850/test_code47_codal_extraction.py | 3256 bytes
+database/backups/pre_code52_20261211_102336/src/core/codal_financial_extractor.py | 11473 bytes
+database/backups/pre_code52_20261211_102336/tests/test_core.py | 2391 bytes
+database/backups/pre_code52_20261211_102336/tests/test_data.py | 3117 bytes
+database/backups/pre_code52_20261211_102336/tests/test_indicators.py | 2599 bytes
+database/backups/pre_code52_20261211_102336/tests/test_indicators_advanced.py | 4763 bytes
+database/backups/pre_code53_20261211_102601/src/core/codal_financial_extractor.py | 11473 bytes
+database/backups/pre_code53_20261211_102601/tests/test_core.py | 2391 bytes
+database/backups/pre_code53_20261211_102601/tests/test_data.py | 3117 bytes
+database/backups/pre_code53_20261211_102601/tests/test_indicators.py | 2599 bytes
+database/backups/pre_code53_20261211_102601/tests/test_indicators_advanced.py | 4763 bytes
+database/backups/pre_code54_20261211_103036/tests/test_indicators.py | 2599 bytes
+database/backups/pre_code54_20261211_103036/tests/test_indicators_advanced.py | 4763 bytes
+database/backups/pre_code57_20261211_105656/src/fundamentals/engine.py | 17101 bytes
+database/backups/pre_code58_20261211_110006/src/fundamentals/engine.py | 17101 bytes
+database/backups/pre_code59_20261211_110319/src/valuation/engine.py | 23724 bytes
+database/backups/pre_code60_20261211_110423/src/valuation/engine.py | 23724 bytes
+database/backups/pre_code61_20261211_110523/src/valuation/engine.py | 29190 bytes
+database/backups/pre_code62_20261211_110759/src/valuation/engine.py | 36085 bytes
+database/backups/pre_code63_20261211_110859/src/valuation/engine.py | 42646 bytes
+database/backups/pre_code64_20261211_111214/src/valuation/engine.py | 42646 bytes
+database/backups/pre_code65_20261211T074457Z/mother_execution.py | 18651 bytes
+database/backups/pre_code65_20261211T074457Z/test_mother_execution.py | 2704 bytes
+database/backups/pre_code66_20261211T074700Z/mother_execution.py | 18651 bytes
+database/backups/pre_code67_20261211T075239Z/mother_execution.py | 18651 bytes
+database/backups/pre_code68_20261211T075651Z/mother_execution.py | 18651 bytes
+database/backups/pre_code69_20261211T080440Z/mother_execution.py | 18651 bytes
+database/backups/pre_code69_20261211T080930Z/mother_execution.py | 21352 bytes
+database/backups/pre_code70_20261211T081102Z/mother_execution.py | 21352 bytes
+database/backups/pre_code71_20261211T081621Z/mother_execution.py | 25409 bytes
+database/backups/pre_code72_20261211T081932Z.py | 25766 bytes
+database/backups/pre_code73_20261211T082226Z.py | 25766 bytes
+database/backups/pre_code74_20261211T083546Z.py | 76174 bytes
+database/backups/pre_code76_stage03_20261211T085327Z.py | 76174 bytes
+database/backups/pre_code77_stage03_20261211T090704Z.py | 82151 bytes
+database/backups/pre_code78_stage03_20261211T090812Z.py | 91512 bytes
+database/backups/pre_code79_stage03_20261211T090953Z.py | 100732 bytes
+database/backups/pre_code80_stage04_20261211T091151Z.py | 29880 bytes
+database/backups/pre_code80_stage04_20261211T091238Z.py | 38169 bytes
+database/backups/pre_code81_stage04_20261211T091441Z.py | 38169 bytes
+database/backups/pre_code82_stage04_20261211T091608Z.py | 38330 bytes
+database/backups/pre_code83_stage04_20261211T091743Z.py | 47432 bytes
+database/backups/pre_code84_stage04_20261211T091940Z.py | 57786 bytes
+database/backups/pre_code85_stage05_20261211T092057Z.py | 42646 bytes
+database/backups/pre_code86_stage05_20261211T092207Z.py | 48195 bytes
+database/backups/pre_completion_01_05_20261211T104513Z/engine.py | 48195 bytes
+database/backups/pre_data_contracts_20261211_091338/behzad_ai.sqlite3 | 507904 bytes
+database/backups/pre_data_contracts_20261211_091450/behzad_ai.sqlite3 | 536576 bytes
+database/backups/pre_data_contracts_20261211_091450/market_data_contracts.py | 14496 bytes
+database/backups/pre_data_contracts_20261211_091450/test_market_data_contracts.py | 4156 bytes
+database/backups/pre_data_contracts_20261211_092015/behzad_ai.sqlite3 | 536576 bytes
+database/backups/pre_data_contracts_20261211_092015/market_data_contracts.py | 14496 bytes
+database/backups/pre_data_contracts_20261211_092015/test_market_data_contracts.py | 4156 bytes
+database/backups/pre_instrument_identity_20261211_092225/behzad_ai.sqlite3 | 536576 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/__init__.py | 644 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/advanced.py | 15590 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/advanced_cli.py | 1416 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/advanced_service.py | 8481 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/cli.py | 1231 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/composite.py | 12261 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/cycles.py | 8642 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/engine.py | 8183 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/iran_market.py | 3766 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/momentum.py | 16826 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/mother_catalog.py | 9345 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/orderflow.py | 10600 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/price_structure.py | 13544 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/registry.py | 2018 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/service.py | 557 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/statistical.py | 10593 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/trend.py | 18841 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/volatility.py | 13145 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/volume.py | 11917 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/__init__.py | 0 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_core.py | 2391 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_data.py | 3117 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_finance_bundle.py | 11426 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_finance_bundle.py.pre_04_20261210_195524 | 3223 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_finance_bundle.py.pre_05_20261210_195838 | 7056 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_indicators.py | 2599 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_indicators_advanced.py | 4763 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_market_intelligence.py | 5976 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_phase11_15.py | 2614 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_phase16_19.py | 1609 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_quant_ai_sentiment.py | 3266 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_technical_analysis.py | 16004 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_technical_analysis.py.pre_032_20261210_174813 | 2181 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_technical_analysis.py.pre_033_20261210_180114 | 4308 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_technical_analysis.py.pre_034_20261210_192613 | 7172 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_technical_analysis.py.pre_035_20261210_193657 | 9762 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_technical_analysis.py.pre_036_20261210_194100 | 12967 bytes
+database/backups/pre_mother_execution_20261211_093106/behzad_ai.sqlite3 | 581632 bytes
+database/backups/pre_phase01_active_flag_20261210_220745/service.py | 13696 bytes
+database/backups/pre_phase06_10_20261210_201645/src/macro/__init__.py | 108 bytes
+database/backups/pre_phase06_10_20261210_201645/src/macro/engine.py | 2031 bytes
+database/backups/pre_phase06_10_20261210_201645/src/market_intelligence/microstructure.py | 7773 bytes
+database/backups/pre_phase06_10_20261210_201645/src/quant_ai_sentiment/engine.py | 13059 bytes
+database/backups/pre_phase16_19_turnover_fix_20261210_214027/test_phase16_19.bak | 1609 bytes
+database/backups/pre_pytest_repair_20261211_091011/tests_init.py | 0 bytes
+database/backups/pre_quality_history_fix_20261211_083448/service.py | 48325 bytes
+database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0001_core.sql | 659 bytes
+database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0002_market_data.sql | 3462 bytes
+database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0003_indicators.sql | 951 bytes
+database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0004_technical_analysis.sql | 607 bytes
+database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0005_fundamental_valuation_macro.sql | 572 bytes
+database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0006_quant_ai_sentiment.sql | 495 bytes
+database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0007_market_industry_events.sql | 595 bytes
+database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0008_named_indicator_outputs.sql | 956 bytes
+database/backups/pre_stage01_02_completion_20261211_084644/src/core/database.py | 5302 bytes
+database/backups/pre_stage01_02_completion_20261211_084644/src/data/providers.py | 7448 bytes
+database/backups/pre_stage01_02_completion_20261211_084644/src/data/service.py | 53400 bytes
+database/backups/pre_stage01_02_completion_20261211_084644/src/indicators/advanced_service.py | 8314 bytes
+database/backups/pre_stage01_02_completion_20261211_084644/src/indicators/registry.py | 2018 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/behzad_ai.sqlite3 | 454656 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/core/__init__.py | 229 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/core/cli.py | 2245 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/core/config.py | 1501 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/core/database.py | 5302 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/core/orchestrator.py | 1214 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/__init__.py | 644 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/advanced.py | 15590 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/advanced_cli.py | 1416 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/advanced_service.py | 8481 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/cli.py | 1231 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/composite.py | 12261 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/cycles.py | 8642 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/engine.py | 8183 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/iran_market.py | 3766 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/market_calculation.py | 9811 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/momentum.py | 16826 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/mother_catalog.py | 9345 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/orderflow.py | 10600 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/price_structure.py | 13544 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/registry.py | 2018 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/service.py | 557 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/statistical.py | 10593 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/trend.py | 18841 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/volatility.py | 13145 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/volume.py | 11917 bytes
+database/backups/pre_stage01_02_test_alignment_20261211_085050/test_core.py.bak | 2391 bytes
+database/backups/pre_stage01_02_test_alignment_20261211_085050/test_data.py.bak | 3117 bytes
+database/backups/pre_stage01_02_test_alignment_20261211_085050/test_indicators.py.bak | 2599 bytes
+database/backups/pre_stage01_02_test_alignment_20261211_085050/test_indicators_advanced.py.bak | 4763 bytes
+database/backups/pre_stage06_10_20261211T105542Z/src/quant_ai_sentiment/engine.py | 19430 bytes
+database/backups/pre_stage06_10_20261211T105542Z/tests/test_completion_stage06_10.py.ABSENT | 0 bytes
+database/backups/pre_stage06_10_20261211T110001Z/src/quant_ai_sentiment/engine.py | 19585 bytes
+database/backups/pre_stage06_10_20261211T110001Z/tests/test_completion_stage06_10.py | 570 bytes
+database/backups/pre_stage11_15_20261211T105556Z/src/market_intelligence/events.py | 6057 bytes
+database/backups/pre_stage11_15_20261211T105556Z/tests/test_completion_stage11_15.py.ABSENT | 0 bytes
+database/backups/pre_stage11_15_20261211T110012Z/src/market_intelligence/events.py | 8037 bytes
+database/backups/pre_stage11_15_20261211T110012Z/tests/test_completion_stage11_15.py | 1275 bytes
+database/backups/pre_stage16_19_20261211T105610Z/src/analyst_knowledge/engine.py | 1916 bytes
+database/backups/pre_stage16_19_20261211T105610Z/tests/test_completion_stage16_19.py.ABSENT | 0 bytes
+database/backups/pre_stage16_19_20261211T110025Z/src/analyst_knowledge/engine.py | 4442 bytes
+database/backups/pre_stage16_19_20261211T110025Z/tests/test_completion_stage16_19.py | 608 bytes
+database/backups/pre_stages01_05_completion_20261211_105046/src/core/codal_financial_extractor.py | 11473 bytes
+database/backups/pre_stages01_05_completion_20261211_105046/src/data/service.py | 54694 bytes
+database/backups/pre_stages01_05_completion_20261211_105046/tests/test_core.py | 2391 bytes
+database/backups/pre_stages01_05_completion_20261211_105046/tests/test_data.py | 3117 bytes
+database/backups/pre_stages01_05_completion_20261211_105046/tests/test_indicators.py | 2599 bytes
+database/backups/pre_stages01_05_completion_20261211_105046/tests/test_indicators_advanced.py | 4763 bytes
+database/backups/registry_20261210_165639.py | 2018 bytes
+database/backups/test_file_backups/test_phase11_15_backup_20261210_211742.bak | 2615 bytes
+database/behzad_ai.sqlite3 | 638976 bytes
+database/schema/0001_core.sql | 659 bytes
+database/schema/0002_market_data.sql | 3462 bytes
+database/schema/0003_indicators.sql | 951 bytes
+database/schema/0004_technical_analysis.sql | 607 bytes
+database/schema/0005_fundamental_valuation_macro.sql | 572 bytes
+database/schema/0006_quant_ai_sentiment.sql | 495 bytes
+database/schema/0007_market_industry_events.sql | 595 bytes
+database/schema/0008_named_indicator_outputs.sql | 956 bytes
+database/schema/0009_stage01_02_reference_and_data_contracts.sql | 1314 bytes
+database/schema/0010_codal_structured_extraction.sql | 1351 bytes
+docs/CHANGELOG.md | 446 bytes
+docs/DATABASE_DESIGN.md | 1633 bytes
+docs/HANDOVER.md | 512 bytes
+docs/PHASE01_DATA_CATALOG.md | 4899 bytes
+docs/PHASE02_INDICATOR_CATALOG.md | 4348 bytes
+docs/PHASE02_ZIP02_ADVANCED_INDICATORS.md | 4048 bytes
+docs/PHASE03_TECHNICAL_ANALYSIS_CATALOG.md | 1208 bytes
+docs/PHASE04_06_CATALOG.md | 1559 bytes
+docs/PHASE07_09_CATALOG.md | 2614 bytes
+docs/PHASE10_12_CATALOG.md | 1633 bytes
+docs/PROJECT_STATUS.md | 942 bytes
+docs/ROADMAP.md | 583 bytes
+main.py | 151 bytes
+pytest.ini | 86 bytes
+reports/stage01_02_audit.json | 4774 bytes
+requirements.txt | 62 bytes
+scripts/install_phase01_zip02.sh | 555 bytes
+scripts/install_phase02_zip01.sh | 576 bytes
+scripts/install_phase02_zip02.sh | 633 bytes
+scripts/install_phase03.sh | 618 bytes
+scripts/install_phase04_06.sh | 619 bytes
+scripts/install_phase07_09.sh | 147 bytes
+scripts/install_termux.sh | 420 bytes
+scripts/verify.sh | 147 bytes
+src/__init__.py | 0 bytes
+src/analyst_knowledge/__init__.py | 22 bytes
+src/analyst_knowledge/engine.py | 4442 bytes
+src/backtest/__init__.py | 22 bytes
+src/backtest/engine.py | 4719 bytes
+src/behavioral_finance/__init__.py | 22 bytes
+src/behavioral_finance/engine.py | 1827 bytes
+src/core/__init__.py | 229 bytes
+src/core/cli.py | 2245 bytes
+src/core/codal_financial_extractor.py | 11893 bytes
+src/core/config.py | 1501 bytes
+src/core/database.py | 5302 bytes
+src/core/instrument_identity.py | 12511 bytes
+src/core/market_data_contracts.py | 14496 bytes
+src/core/market_data_service.py | 6932 bytes
+src/core/orchestrator.py | 1214 bytes
+src/data/__init__.py | 113 bytes
+src/data/cli.py | 2839 bytes
+src/data/contracts.py | 6128 bytes
+src/data/http.py | 2113 bytes
+src/data/providers.py | 7448 bytes
+src/data/service.py | 57835 bytes
+src/derivatives/__init__.py | 22 bytes
+src/derivatives/engine.py | 5446 bytes
+src/finance_bundle/__init__.py | 44 bytes
+src/finance_bundle/service.py | 1886 bytes
+src/fundamentals/__init__.py | 316 bytes
+src/fundamentals/__init__.py.pre_04_20261210_195524 | 100 bytes
+src/fundamentals/engine.py | 65676 bytes
+src/fundamentals/engine.py.pre_04_20261210_195524 | 2885 bytes
+src/indicators/__init__.py | 644 bytes
+src/indicators/advanced.py | 15590 bytes
+src/indicators/advanced_cli.py | 1416 bytes
+src/indicators/advanced_service.py | 8481 bytes
+src/indicators/cli.py | 1231 bytes
+src/indicators/composite.py | 12261 bytes
+src/indicators/cycles.py | 8642 bytes
+src/indicators/engine.py | 8183 bytes
+src/indicators/iran_market.py | 3766 bytes
+src/indicators/market_calculation.py | 9811 bytes
+src/indicators/momentum.py | 16826 bytes
+src/indicators/mother_catalog.py | 9345 bytes
+src/indicators/mother_engine.py | 6086 bytes
+src/indicators/mother_execution.py | 27957 bytes
+src/indicators/orderflow.py | 10600 bytes
+src/indicators/price_structure.py | 13544 bytes
+src/indicators/registry.py | 2018 bytes
+src/indicators/service.py | 557 bytes
+src/indicators/statistical.py | 10593 bytes
+src/indicators/trend.py | 18841 bytes
+src/indicators/volatility.py | 13145 bytes
+src/indicators/volume.py | 11917 bytes
+src/macro/__init__.py | 291 bytes
+src/macro/engine.py | 5576 bytes
+src/market_intelligence/__init__.py | 193 bytes
+src/market_intelligence/events.py | 8037 bytes
+src/market_intelligence/industry.py | 5716 bytes
+src/market_intelligence/microstructure.py | 12040 bytes
+src/market_intelligence/service.py | 2929 bytes
+src/portfolio/__init__.py | 22 bytes
+src/portfolio/engine.py | 4670 bytes
+src/quant_ai_sentiment/__init__.py | 114 bytes
+src/quant_ai_sentiment/engine.py | 19585 bytes
+src/quant_ai_sentiment/service.py | 2569 bytes
+src/reporting/__init__.py | 22 bytes
+src/reporting/engine.py | 2290 bytes
+src/risk/__init__.py | 22 bytes
+src/risk/engine.py | 3286 bytes
+src/technical_analysis/__init__.py | 1673 bytes
+src/technical_analysis/__init__.py.pre_032_20261210_174813 | 215 bytes
+src/technical_analysis/__init__.py.pre_033_20261210_180114 | 417 bytes
+src/technical_analysis/__init__.py.pre_034_20261210_192613 | 791 bytes
+src/technical_analysis/__init__.py.pre_035_20261210_193657 | 1145 bytes
+src/technical_analysis/__init__.py.pre_036_20261210_194100 | 1529 bytes
+src/technical_analysis/cli.py | 787 bytes
+src/technical_analysis/engine.py | 105172 bytes
+src/technical_analysis/engine.py.pre_032_20261210_174813 | 15892 bytes
+src/technical_analysis/engine.py.pre_033_20261210_180114 | 30027 bytes
+src/technical_analysis/engine.py.pre_034_20261210_192613 | 46281 bytes
+src/technical_analysis/engine.py.pre_035_20261210_193657 | 56869 bytes
+src/technical_analysis/engine.py.pre_036_20261210_194100 | 65711 bytes
+src/technical_analysis/engine.py.pre_036_marker_fix_20261210_194204 | 76172 bytes
+src/technical_analysis/service.py | 3117 bytes
+src/valuation/__init__.py | 643 bytes
+src/valuation/__init__.py.pre_05_20261210_195838 | 111 bytes
+src/valuation/engine.py | 53400 bytes
+src/valuation/engine.py.pre_05_20261210_195838 | 3204 bytes
+src/valuation/engine.py.pre_05_floatfix_20261210_200227 | 23713 bytes
+tests/__init__.py | 0 bytes
+tests/test_code47_codal_extraction.py | 3256 bytes
+tests/test_completion_stage06_10.py | 570 bytes
+tests/test_completion_stage11_15.py | 1275 bytes
+tests/test_completion_stage16_19.py | 608 bytes
+tests/test_core.py | 2433 bytes
+tests/test_data.py | 4593 bytes
+tests/test_finance_bundle.py | 11426 bytes
+tests/test_finance_bundle.py.pre_04_20261210_195524 | 3223 bytes
+tests/test_finance_bundle.py.pre_05_20261210_195838 | 7056 bytes
+tests/test_indicators.py | 2600 bytes
+tests/test_indicators_advanced.py | 4764 bytes
+tests/test_instrument_identity.py | 3288 bytes
+tests/test_market_calculation.py | 1488 bytes
+tests/test_market_data_contracts.py | 4156 bytes
+tests/test_market_intelligence.py | 5976 bytes
+tests/test_mother_execution.py | 2704 bytes
+tests/test_phase05_completion.py | 2667 bytes
+tests/test_phase11_15.py | 2614 bytes
+tests/test_phase16_19.py | 1609 bytes
+tests/test_quant_ai_sentiment.py | 3266 bytes
+tests/test_stage01_02_runtime.py | 2825 bytes
+tests/test_technical_analysis.py | 16004 bytes
+tests/test_technical_analysis.py.pre_032_20261210_174813 | 2181 bytes
+tests/test_technical_analysis.py.pre_033_20261210_180114 | 4308 bytes
+tests/test_technical_analysis.py.pre_034_20261210_192613 | 7172 bytes
+tests/test_technical_analysis.py.pre_035_20261210_193657 | 9762 bytes
+tests/test_technical_analysis.py.pre_036_20261210_194100 | 12967 bytes
+
+==========================================================================================
+4. PYTHON SOURCE COMPILATION
+==========================================================================================
+PYTHON_FILES: 101
+COMPILED_SUCCESSFULLY: 101
+COMPILE_ERRORS: 0
+
+==========================================================================================
+5. DATABASE FILES AND DUPLICATE DATABASE DETECTION
+==========================================================================================
+CENTRAL_DATABASE: /storage/emulated/0/Download/BEHZAD_AI/database/behzad_ai.sqlite3
+CENTRAL_DATABASE_EXISTS: True
+DATABASE | database/backups/behzad_ai_20261210T035410Z.sqlite3 | 290816 bytes | SHA256=aa72b1849c15d9f818b9fca0ebc70117dd2de8f2c23cf23e0f54150920cbc05f
+DATABASE | database/backups/behzad_ai_20261211T072047Z.sqlite3 | 638976 bytes | SHA256=a373bcb8a73e62a7c8a4f51f28ce49ce3511a7addb489344f2e3104923f96d65
+DATABASE | database/backups/phase02_catalog_reconcile_20261210_164348.sqlite3 | 327680 bytes | SHA256=722206e8ad332ed52ce748e16c94031a7d90c2b8ce54085a1236a7f0a9b8eb48
+DATABASE | database/backups/pre_apply_migration_0009_20261211_085456/behzad_ai.sqlite3 | 360448 bytes | SHA256=2446966df636aa856bf90964f64f0a114b17e84bf00cf408e766e7e1c17a2885
+DATABASE | database/backups/pre_code47_codal_extraction_20261211_095559/behzad_ai.sqlite3 | 606208 bytes | SHA256=a0d46e055640fba836f68eb882bd1d88071c2131595c2f45d6fab6f7b0e10c80
+DATABASE | database/backups/pre_data_contracts_20261211_091338/behzad_ai.sqlite3 | 507904 bytes | SHA256=bd59263eb5cb407cdd322b91fde5a843b32242044a553b9ca4f1d23b902023a3
+DATABASE | database/backups/pre_data_contracts_20261211_091450/behzad_ai.sqlite3 | 536576 bytes | SHA256=0798035eac04a59271b401433b8c585a396c1578d247676a7c6711119fdcc96e
+DATABASE | database/backups/pre_data_contracts_20261211_092015/behzad_ai.sqlite3 | 536576 bytes | SHA256=0798035eac04a59271b401433b8c585a396c1578d247676a7c6711119fdcc96e
+DATABASE | database/backups/pre_instrument_identity_20261211_092225/behzad_ai.sqlite3 | 536576 bytes | SHA256=0798035eac04a59271b401433b8c585a396c1578d247676a7c6711119fdcc96e
+DATABASE | database/backups/pre_mother_execution_20261211_093106/behzad_ai.sqlite3 | 581632 bytes | SHA256=f5063be950916499d676d0c4ad20bebad75c21b015d79b80aecf000e66a1ef92
+DATABASE | database/backups/pre_stage01_02_recovery_20261211_090852/behzad_ai.sqlite3 | 454656 bytes | SHA256=b09571941667ffc1e20d7cdb62e41ce2914cc1e699d676c94bde11af988e54dd
+DATABASE | database/behzad_ai.sqlite3 | 638976 bytes | SHA256=4f23d304cc160661acfd75e86e627ed687c910ad72691a1cdd163d98feefddb7
+NON_CENTRAL_DATABASES_OUTSIDE_BACKUPS:
+NONE_FOUND
+
+==========================================================================================
+6. CENTRAL SQLITE DATABASE INTEGRITY
+==========================================================================================
+INTEGRITY_CHECK: ['ok']
+FOREIGN_KEY_VIOLATIONS: 0
+TABLE_COUNT: 37
+TABLE: app_metadata
+  ROW_COUNT: 1
+TABLE: audit_log
+  ROW_COUNT: 0
+TABLE: codal_extracted_statement_rows
+  ROW_COUNT: 0
+TABLE: codal_extracted_statements
+  ROW_COUNT: 0
+TABLE: company_documents
+  ROW_COUNT: 0
+TABLE: company_identity_registry
+  ROW_COUNT: 0
+TABLE: data_contract_audits
+  ROW_COUNT: 0
+TABLE: data_quality_issues
+  ROW_COUNT: 0
+TABLE: data_sources
+  ROW_COUNT: 2
+TABLE: financial_research_artifacts
+  ROW_COUNT: 0
+TABLE: identity_resolution_audit
+  ROW_COUNT: 0
+TABLE: indicator_calculation_runs
+  ROW_COUNT: 0
+TABLE: indicator_definitions
+  ROW_COUNT: 204
+TABLE: indicator_value_outputs
+  ROW_COUNT: 0
+TABLE: indicator_values
+  ROW_COUNT: 0
+TABLE: ingestion_runs
+  ROW_COUNT: 1
+TABLE: instrument_company_links
+  ROW_COUNT: 0
+TABLE: instrument_identity_aliases
+  ROW_COUNT: 0
+TABLE: instrument_identity_registry
+  ROW_COUNT: 0
+TABLE: instruments
+  ROW_COUNT: 0
+TABLE: market_data_batches
+  ROW_COUNT: 0
+TABLE: market_data_contract_audit_log
+  ROW_COUNT: 0
+TABLE: market_data_contract_records
+  ROW_COUNT: 0
+TABLE: market_data_quality_issues
+  ROW_COUNT: 0
+TABLE: market_data_records
+  ROW_COUNT: 0
+TABLE: market_data_source_registry
+  ROW_COUNT: 0
+TABLE: market_data_source_status
+  ROW_COUNT: 0
+TABLE: market_intelligence_artifacts
+  ROW_COUNT: 0
+TABLE: market_observations
+  ROW_COUNT: 0
+TABLE: mother_indicator_execution_registry
+  ROW_COUNT: 32
+TABLE: mother_indicator_references
+  ROW_COUNT: 222
+TABLE: mother_indicator_specs
+  ROW_COUNT: 9
+TABLE: quant_ai_sentiment_artifacts
+  ROW_COUNT: 0
+TABLE: schema_migrations
+  ROW_COUNT: 10
+TABLE: source_checkpoints
+  ROW_COUNT: 0
+TABLE: sqlite_sequence
+  ROW_COUNT: 0
+TABLE: technical_analysis_runs
+  ROW_COUNT: 0
+MIGRATION_TABLE: schema_migrations
+MIGRATION_COLUMNS: ['version', 'checksum', 'applied_at']
+MIGRATION_COUNT: 10
+MIGRATION: {'version': '0001_core.sql', 'checksum': 'bd510e9f64ba5b11422eea8e45197509aa7cc027676b2802d6ed6ea88bdabdf6', 'applied_at': '2026-12-09T21:18:50.666690+00:00'}
+MIGRATION: {'version': '0002_market_data.sql', 'checksum': '01f12de8f9100b7b94ad0c0eb670ae1b272fca950258750d5af8c2ab0e109798', 'applied_at': '2026-12-09T21:28:39.418455+00:00'}
+MIGRATION: {'version': '0003_indicators.sql', 'checksum': '7ea31d5f7a02bdba9bf96129627a25799b1bc1dcfd4479b1bde600a7ebef934c', 'applied_at': '2026-12-09T21:33:39.920121+00:00'}
+MIGRATION: {'version': '0004_technical_analysis.sql', 'checksum': '65e75a32710b1096f34cc5a6d3ac0c852b34809659306cbdc6bf4a623afc8430', 'applied_at': '2026-12-09T21:44:53.756060+00:00'}
+MIGRATION: {'version': '0005_fundamental_valuation_macro.sql', 'checksum': '3e5abfa6be6d7ae9a72554fcd784506863fdaef544bdba0c93414180b8641a59', 'applied_at': '2026-12-09T21:48:45.713922+00:00'}
+MIGRATION: {'version': '0006_quant_ai_sentiment.sql', 'checksum': 'a7e8f0e95eb8ebf5d09f7e4d514fc4f3bf9d576bc584665445fea8fd8f02098f', 'applied_at': '2026-12-09T22:13:34.207109+00:00'}
+MIGRATION: {'version': '0007_market_industry_events.sql', 'checksum': '13c09c408d11f1370db54f7b442c36e1532dd5658e1e7750b5a2f7101c3451c7', 'applied_at': '2026-12-10T03:54:11.334053+00:00'}
+MIGRATION: {'version': '0008_named_indicator_outputs.sql', 'checksum': '582e95666a7eb6e604b78fc899284e687bad7e6790ce0ecb3a67817b65cd10e9', 'applied_at': '2026-12-10T10:04:22.217021+00:00'}
+MIGRATION: {'version': '0009_stage01_02_reference_and_data_contracts.sql', 'checksum': '0cd9fb79cf294641c63b0364a821fb5e1fcfefe06d480e2ac43bda14b0a73d66', 'applied_at': '2026-12-11T05:24:57.335299+00:00'}
+MIGRATION: {'version': '0010_codal_structured_extraction.sql', 'checksum': '945e871e9a85cb0ded42eb9d26504929fa4f55c4e0816e5572e2041427d01650', 'applied_at': '2026-12-11T07:20:47.899836+00:00'}
+
+==========================================================================================
+7. MIGRATION FILE INVENTORY
+==========================================================================================
+MIGRATION_SQL_FILE_COUNT: 10
+database/schema/0001_core.sql | 659 bytes | SHA256=bd510e9f64ba5b11422eea8e45197509aa7cc027676b2802d6ed6ea88bdabdf6
+database/schema/0002_market_data.sql | 3462 bytes | SHA256=01f12de8f9100b7b94ad0c0eb670ae1b272fca950258750d5af8c2ab0e109798
+database/schema/0003_indicators.sql | 951 bytes | SHA256=7ea31d5f7a02bdba9bf96129627a25799b1bc1dcfd4479b1bde600a7ebef934c
+database/schema/0004_technical_analysis.sql | 607 bytes | SHA256=65e75a32710b1096f34cc5a6d3ac0c852b34809659306cbdc6bf4a623afc8430
+database/schema/0005_fundamental_valuation_macro.sql | 572 bytes | SHA256=3e5abfa6be6d7ae9a72554fcd784506863fdaef544bdba0c93414180b8641a59
+database/schema/0006_quant_ai_sentiment.sql | 495 bytes | SHA256=a7e8f0e95eb8ebf5d09f7e4d514fc4f3bf9d576bc584665445fea8fd8f02098f
+database/schema/0007_market_industry_events.sql | 595 bytes | SHA256=13c09c408d11f1370db54f7b442c36e1532dd5658e1e7750b5a2f7101c3451c7
+database/schema/0008_named_indicator_outputs.sql | 956 bytes | SHA256=582e95666a7eb6e604b78fc899284e687bad7e6790ce0ecb3a67817b65cd10e9
+database/schema/0009_stage01_02_reference_and_data_contracts.sql | 1314 bytes | SHA256=0cd9fb79cf294641c63b0364a821fb5e1fcfefe06d480e2ac43bda14b0a73d66
+database/schema/0010_codal_structured_extraction.sql | 1351 bytes | SHA256=945e871e9a85cb0ded42eb9d26504929fa4f55c4e0816e5572e2041427d01650
+
+==========================================================================================
+8. BACKUP INVENTORY
+==========================================================================================
+BACKUP_FILE_COUNT: 258
+database/backups/pre_stage16_19_20261211T105610Z/tests/test_completion_stage16_19.py.ABSENT | 0 bytes
+database/backups/pre_stage16_19_20261211T110025Z/tests/test_completion_stage16_19.py | 608 bytes
+database/backups/pre_stage16_19_20261211T110025Z/src/analyst_knowledge/engine.py | 4442 bytes
+database/backups/pre_stage11_15_20261211T105556Z/tests/test_completion_stage11_15.py.ABSENT | 0 bytes
+database/backups/pre_stage11_15_20261211T110012Z/tests/test_completion_stage11_15.py | 1275 bytes
+database/backups/pre_stage11_15_20261211T110012Z/src/market_intelligence/events.py | 8037 bytes
+database/backups/pre_stage06_10_20261211T105542Z/tests/test_completion_stage06_10.py.ABSENT | 0 bytes
+database/backups/pre_stage06_10_20261211T110001Z/tests/test_completion_stage06_10.py | 570 bytes
+database/backups/pre_stage06_10_20261211T110001Z/src/quant_ai_sentiment/engine.py | 19585 bytes
+database/backups/pre_completion_01_05_20261211T104513Z/engine.py | 48195 bytes
+database/backups/pre_code86_stage05_20261211T092207Z.py | 48195 bytes
+database/backups/pre_code84_stage04_20261211T091940Z.py | 57786 bytes
+database/backups/pre_code83_stage04_20261211T091743Z.py | 47432 bytes
+database/backups/pre_code82_stage04_20261211T091608Z.py | 38330 bytes
+database/backups/pre_code80_stage04_20261211T091238Z.py | 38169 bytes
+database/backups/pre_code81_stage04_20261211T091441Z.py | 38169 bytes
+database/backups/pre_code79_stage03_20261211T090953Z.py | 100732 bytes
+database/backups/pre_code78_stage03_20261211T090812Z.py | 91512 bytes
+database/backups/pre_code77_stage03_20261211T090704Z.py | 82151 bytes
+database/backups/code74_stage03_test.py | 3614 bytes
+database/backups/pre_code72_20261211T081932Z.py | 25766 bytes
+database/backups/pre_code73_20261211T082226Z.py | 25766 bytes
+database/backups/pre_code71_20261211T081621Z/mother_execution.py | 25409 bytes
+database/backups/pre_code69_20261211T080930Z/mother_execution.py | 21352 bytes
+database/backups/pre_code70_20261211T081102Z/mother_execution.py | 21352 bytes
+database/backups/pre_code85_stage05_20261211T092057Z.py | 42646 bytes
+database/backups/pre_code64_20261211_111214/src/valuation/engine.py | 42646 bytes
+database/backups/pre_code63_20261211_110859/src/valuation/engine.py | 42646 bytes
+database/backups/pre_code62_20261211_110759/src/valuation/engine.py | 36085 bytes
+database/backups/pre_code61_20261211_110523/src/valuation/engine.py | 29190 bytes
+database/backups/pre_code80_stage04_20261211T091151Z.py | 29880 bytes
+database/backups/behzad_ai_20261211T072047Z.sqlite3 | 638976 bytes
+database/backups/pre_stages01_05_completion_20261211_105046/tests/test_indicators.py | 2599 bytes
+database/backups/pre_stages01_05_completion_20261211_105046/tests/test_indicators_advanced.py | 4763 bytes
+database/backups/pre_stages01_05_completion_20261211_105046/src/core/codal_financial_extractor.py | 11473 bytes
+database/backups/pre_code53_20261211_102601/src/core/codal_financial_extractor.py | 11473 bytes
+database/backups/pre_code52_20261211_102336/src/core/codal_financial_extractor.py | 11473 bytes
+database/backups/pre_code49_20261211_095850/codal_financial_extractor.py | 11159 bytes
+database/backups/pre_code48_20261211_095755/test_code47_codal_extraction.py | 3256 bytes
+database/backups/pre_code49_20261211_095850/test_code47_codal_extraction.py | 3256 bytes
+database/backups/pre_code48_20261211_095755/codal_financial_extractor.py | 10688 bytes
+database/backups/pre_code47_codal_extraction_20261211_095559/behzad_ai.sqlite3 | 606208 bytes
+database/backups/pre_code65_20261211T074457Z/test_mother_execution.py | 2704 bytes
+database/backups/pre_code65_20261211T074457Z/mother_execution.py | 18651 bytes
+database/backups/pre_code66_20261211T074700Z/mother_execution.py | 18651 bytes
+database/backups/pre_code67_20261211T075239Z/mother_execution.py | 18651 bytes
+database/backups/pre_code68_20261211T075651Z/mother_execution.py | 18651 bytes
+database/backups/pre_code69_20261211T080440Z/mother_execution.py | 18651 bytes
+database/backups/pre_mother_execution_20261211_093106/behzad_ai.sqlite3 | 581632 bytes
+database/backups/pre_data_contracts_20261211_092015/test_market_data_contracts.py | 4156 bytes
+database/backups/pre_data_contracts_20261211_092015/market_data_contracts.py | 14496 bytes
+database/backups/pre_data_contracts_20261211_091450/behzad_ai.sqlite3 | 536576 bytes
+database/backups/pre_data_contracts_20261211_092015/behzad_ai.sqlite3 | 536576 bytes
+database/backups/pre_instrument_identity_20261211_092225/behzad_ai.sqlite3 | 536576 bytes
+database/backups/pre_data_contracts_20261211_091450/test_market_data_contracts.py | 4156 bytes
+database/backups/pre_data_contracts_20261211_091450/market_data_contracts.py | 14496 bytes
+database/backups/pre_data_contracts_20261211_091338/behzad_ai.sqlite3 | 507904 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/__pycache__/market_calculation.cpython-313.pyc | 15429 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/market_calculation.py | 9811 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/behzad_ai.sqlite3 | 454656 bytes
+database/backups/pre_apply_migration_0009_20261211_085456/behzad_ai.sqlite3 | 360448 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/__pycache__/test_indicators_advanced.cpython-313-pytest-9.2.0.pyc | 11846 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/__pycache__/test_indicators_advanced.cpython-313.pyc | 11732 bytes
+database/backups/pre_code54_20261211_103036/tests/test_indicators_advanced.py | 4763 bytes
+database/backups/pre_code53_20261211_102601/tests/test_indicators_advanced.py | 4763 bytes
+database/backups/pre_code52_20261211_102336/tests/test_indicators_advanced.py | 4763 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_indicators_advanced.py | 4763 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/__pycache__/test_indicators.cpython-313-pytest-9.2.0.pyc | 7559 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/__pycache__/test_data.cpython-313-pytest-9.2.0.pyc | 7157 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/__pycache__/test_core.cpython-313-pytest-9.2.0.pyc | 5693 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/__pycache__/test_indicators.cpython-313.pyc | 7445 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/__pycache__/test_data.cpython-313.pyc | 7043 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/__pycache__/test_core.cpython-313.pyc | 5580 bytes
+database/backups/pre_stage01_02_test_alignment_20261211_085050/test_indicators.py.bak | 2599 bytes
+database/backups/pre_code54_20261211_103036/tests/test_indicators.py | 2599 bytes
+database/backups/pre_code53_20261211_102601/tests/test_indicators.py | 2599 bytes
+database/backups/pre_code52_20261211_102336/tests/test_indicators.py | 2599 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_indicators.py | 2599 bytes
+database/backups/pre_stage01_02_test_alignment_20261211_085050/test_data.py.bak | 3117 bytes
+database/backups/pre_stages01_05_completion_20261211_105046/tests/test_data.py | 3117 bytes
+database/backups/pre_code53_20261211_102601/tests/test_data.py | 3117 bytes
+database/backups/pre_code52_20261211_102336/tests/test_data.py | 3117 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_data.py | 3117 bytes
+database/backups/pre_stage01_02_test_alignment_20261211_085050/test_core.py.bak | 2391 bytes
+database/backups/pre_stages01_05_completion_20261211_105046/tests/test_core.py | 2391 bytes
+database/backups/pre_code53_20261211_102601/tests/test_core.py | 2391 bytes
+database/backups/pre_code52_20261211_102336/tests/test_core.py | 2391 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_core.py | 2391 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/__pycache__/mother_catalog.cpython-313.pyc | 9907 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/__pycache__/mother_catalog.cpython-313.pyc | 9907 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/__pycache__/advanced_service.cpython-313.pyc | 9492 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/__pycache__/advanced_service.cpython-313.pyc | 9492 bytes
+database/backups/pre_stages01_05_completion_20261211_105046/src/data/service.py | 54694 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/advanced_service.py | 8481 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/advanced_service.py | 8481 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/mother_catalog.py | 9345 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/mother_catalog.py | 9345 bytes
+database/backups/pre_stage01_02_completion_20261211_084644/src/data/service.py | 53400 bytes
+database/backups/pre_quality_history_fix_20261211_083448/service.py | 48325 bytes
+database/backups/pre_codal_extraction_fix_20261211_045606/service.py | 46223 bytes
+database/backups/pre_codal_dates_lineitems_20261210_233232/service.py | 41877 bytes
+database/backups/pre_codal_financial_semantics_20261210_232846/service.py | 35663 bytes
+database/backups/pre_codal_structured_tables_20261210_232738/service.py | 29772 bytes
+database/backups/pre_codal_persistence_20261210_232020/service.py | 27038 bytes
+database/backups/pre_stage01_02_completion_20261211_084644/src/data/providers.py | 7448 bytes
+database/backups/pre_codal_pipeline_20261210_225830/service.py | 25423 bytes
+database/backups/pre_codal_local_import_fix_20261210_225629/service.py | 25376 bytes
+database/backups/pre_codal_urljoin_fix_20261210_225433/service.py | 25343 bytes
+database/backups/pre_codal_link_extraction_20261210_225327/service.py | 23540 bytes
+database/backups/pre_codal_metadata_validation_20261210_225205/service.py | 21971 bytes
+database/backups/pre_codal_metadata_repair_20261210_225056/service.py | 20826 bytes
+database/backups/pre_codal_identity_link_20261210_224815/service.py | 20719 bytes
+database/backups/pre_codal_import_fix_20261210_222623/service.py | 20658 bytes
+database/backups/pre_codal_extraction_20261210_221901/service.py | 16701 bytes
+database/backups/pre_codal_classification_20261210_221441/service.py | 13813 bytes
+database/backups/pre_phase16_19_turnover_fix_20261210_214027/__pycache__/test_phase16_19.cpython-313-pytest-9.2.0.pyc | 8262 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/__pycache__/test_phase16_19.cpython-313-pytest-9.2.0.pyc | 8202 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/__pycache__/test_phase16_19.cpython-313.pyc | 3199 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_phase16_19.py | 1609 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/__pycache__/test_technical_analysis.cpython-313.pyc | 29600 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/__pycache__/test_quant_ai_sentiment.cpython-313.pyc | 7499 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/__pycache__/test_phase11_15.cpython-313.pyc | 5260 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/__pycache__/test_market_intelligence.cpython-313.pyc | 11195 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/__pycache__/cli.cpython-313.pyc | 2862 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/__pycache__/cli.cpython-313.pyc | 2862 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/__pycache__/advanced_cli.cpython-313.pyc | 3068 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/__pycache__/advanced_cli.cpython-313.pyc | 3068 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/core/__pycache__/cli.cpython-313.pyc | 3343 bytes
+database/backups/pre_phase16_19_turnover_fix_20261210_214027/test_phase16_19.bak | 1609 bytes
+database/backups/pre_stage16_19_20261211T105610Z/src/analyst_knowledge/engine.py | 1916 bytes
+database/backups/test_file_backups/__pycache__/test_phase11_15_backup_20261210_211742.cpython-313-pytest-9.2.0.pyc | 26660 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/__pycache__/test_phase11_15_backup_20261210_211742.cpython-313-pytest-9.2.0.pyc | 26631 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/__pycache__/test_phase11_15.cpython-313-pytest-9.2.0.pyc | 26603 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_phase11_15.py | 2614 bytes
+database/backups/test_file_backups/test_phase11_15_backup_20261210_211742.bak | 2615 bytes
+database/backups/pre_stage06_10_20261211T105542Z/src/quant_ai_sentiment/engine.py | 19430 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/__pycache__/test_finance_bundle.cpython-313.pyc | 21110 bytes
+database/backups/pre_code60_20261211_110423/src/valuation/engine.py | 23724 bytes
+database/backups/pre_code59_20261211_110319/src/valuation/engine.py | 23724 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/__pycache__/test_finance_bundle.cpython-313-pytest-9.2.0.pyc | 21263 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_finance_bundle.py | 11426 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_finance_bundle.py.pre_05_20261210_195838 | 7056 bytes
+database/backups/pre_code58_20261211_110006/src/fundamentals/engine.py | 17101 bytes
+database/backups/pre_code57_20261211_105656/src/fundamentals/engine.py | 17101 bytes
+database/backups/pre_code74_20261211T083546Z.py | 76174 bytes
+database/backups/pre_code76_stage03_20261211T085327Z.py | 76174 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/__pycache__/test_technical_analysis.cpython-313-pytest-9.2.0.pyc | 29752 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_technical_analysis.py | 16004 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_technical_analysis.py.pre_036_20261210_194100 | 12967 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_technical_analysis.py.pre_035_20261210_193657 | 9762 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_technical_analysis.py.pre_034_20261210_192613 | 7172 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_technical_analysis.py.pre_033_20261210_180114 | 4308 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_technical_analysis.py.pre_032_20261210_174813 | 2181 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/__pycache__/advanced.cpython-313.pyc | 33656 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/__pycache__/advanced.cpython-313.pyc | 33656 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/advanced.py | 15590 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/advanced.py | 15590 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/__pycache__/test_quant_ai_sentiment.cpython-313-pytest-9.2.0.pyc | 7651 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/__pycache__/test_market_intelligence.cpython-313-pytest-9.2.0.pyc | 11347 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/__pycache__/service.cpython-313.pyc | 1079 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/__pycache__/service.cpython-313.pyc | 1079 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/core/__pycache__/orchestrator.cpython-313.pyc | 2226 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/core/__pycache__/database.cpython-313.pyc | 8809 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/core/__pycache__/config.cpython-313.pyc | 2663 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/core/__pycache__/__init__.cpython-313.pyc | 415 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/__pycache__/__init__.cpython-313.pyc | 153 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/__pycache__/engine.cpython-313.pyc | 16009 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/__pycache__/engine.cpython-313.pyc | 16009 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/engine.py | 8183 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/engine.py | 8183 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/__pycache__/iran_market.cpython-313.pyc | 5679 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/__pycache__/iran_market.cpython-313.pyc | 5679 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/__pycache__/composite.cpython-313.pyc | 25025 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/__pycache__/composite.cpython-313.pyc | 25025 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/__pycache__/cycles.cpython-313.pyc | 16909 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/__pycache__/cycles.cpython-313.pyc | 16909 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/__pycache__/statistical.cpython-313.pyc | 22507 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/__pycache__/statistical.cpython-313.pyc | 22507 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/__pycache__/orderflow.cpython-313.pyc | 16740 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/__pycache__/orderflow.cpython-313.pyc | 16740 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/__pycache__/price_structure.cpython-313.pyc | 22285 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/__pycache__/price_structure.cpython-313.pyc | 22285 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/__pycache__/volume.cpython-313.pyc | 19978 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/__pycache__/volume.cpython-313.pyc | 19978 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/__pycache__/volatility.cpython-313.pyc | 23625 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/__pycache__/volatility.cpython-313.pyc | 23625 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/__pycache__/momentum.cpython-313.pyc | 29839 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/__pycache__/momentum.cpython-313.pyc | 29839 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/__pycache__/trend.cpython-313.pyc | 36044 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/__pycache__/trend.cpython-313.pyc | 36044 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/__pycache__/registry.cpython-313.pyc | 2724 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/__pycache__/registry.cpython-313.pyc | 2724 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/__pycache__/__init__.cpython-313.pyc | 1313 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/__pycache__/__init__.cpython-313.pyc | 1313 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/service.py | 557 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/service.py | 557 bytes
+database/backups/phase02_catalog_reconcile_20261210_164348.sqlite3 | 327680 bytes
+database/backups/registry_20261210_165639.py | 2018 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/registry.py | 2018 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/registry.py | 2018 bytes
+database/backups/pre_stage01_02_completion_20261211_084644/src/indicators/registry.py | 2018 bytes
+database/backups/pre_stage01_02_test_alignment_20261211_085050/test_indicators_advanced.py.bak | 4763 bytes
+database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0008_named_indicator_outputs.sql | 956 bytes
+database/backups/pre_stage01_02_completion_20261211_084644/src/indicators/advanced_service.py | 8314 bytes
+database/backups/advanced_20261210_165639.py | 16049 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/cycles.py | 8642 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/cycles.py | 8642 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/iran_market.py | 3766 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/iran_market.py | 3766 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/composite.py | 12261 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/composite.py | 12261 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/statistical.py | 10593 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/statistical.py | 10593 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/price_structure.py | 13544 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/price_structure.py | 13544 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/orderflow.py | 10600 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/orderflow.py | 10600 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/volume.py | 11917 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/volume.py | 11917 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/volatility.py | 13145 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/volatility.py | 13145 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/momentum.py | 16826 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/momentum.py | 16826 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/trend.py | 18841 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/trend.py | 18841 bytes
+database/backups/behzad_ai_20261210T035410Z.sqlite3 | 290816 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_market_intelligence.py | 5976 bytes
+database/backups/pre_stage11_15_20261211T105556Z/src/market_intelligence/events.py | 6057 bytes
+database/backups/pre_phase06_10_20261210_201645/src/market_intelligence/microstructure.py | 7773 bytes
+database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0007_market_industry_events.sql | 595 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_quant_ai_sentiment.py | 3266 bytes
+database/backups/pre_phase06_10_20261210_201645/src/quant_ai_sentiment/engine.py | 13059 bytes
+database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0006_quant_ai_sentiment.sql | 495 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/test_finance_bundle.py.pre_04_20261210_195524 | 3223 bytes
+database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0005_fundamental_valuation_macro.sql | 572 bytes
+database/backups/pre_phase06_10_20261210_201645/src/macro/engine.py | 2031 bytes
+database/backups/pre_phase06_10_20261210_201645/src/macro/__init__.py | 108 bytes
+database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0004_technical_analysis.sql | 607 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/advanced_cli.py | 1416 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/advanced_cli.py | 1416 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/__init__.py | 644 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/__init__.py | 644 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/indicators/cli.py | 1231 bytes
+database/backups/pre_market_calculation_20261211_090417/src/indicators/cli.py | 1231 bytes
+database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0003_indicators.sql | 951 bytes
+database/backups/pre_codal_detail_fetch_20261210_225741/providers.py | 4599 bytes
+database/backups/pre_phase01_active_flag_20261210_220745/service.py | 13696 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/core/database.py | 5302 bytes
+database/backups/pre_stage01_02_completion_20261211_084644/src/core/database.py | 5302 bytes
+database/backups/pre_pytest_repair_20261211_091011/tests_init.py | 0 bytes
+database/backups/pre_market_calculation_20261211_090417/tests/__init__.py | 0 bytes
+database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0002_market_data.sql | 3462 bytes
+database/backups/.gitkeep | 0 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/core/__init__.py | 229 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/core/cli.py | 2245 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/core/config.py | 1501 bytes
+database/backups/pre_stage01_02_recovery_20261211_090852/src/core/orchestrator.py | 1214 bytes
+database/backups/pre_stage01_02_completion_20261211_084644/database/schema/0001_core.sql | 659 bytes
+
+==========================================================================================
+9. PACKAGE AND INSTALLER RECORDS
+==========================================================================================
+FOUND | BEHZAD_AI_COMPLETION_01_05.zip | 17142 bytes | SHA256=4196e61e8ad6b77783dc2eedd2bee245ddf827541e5b46348292bcf7fa27405c
+NOT_FOUND_IN_DOWNLOADS | BEHZAD_AI_COMPLETION_02.zip
+NOT_FOUND_IN_DOWNLOADS | BEHZAD_AI_COMPLETION_03.zip
+NOT_FOUND_IN_DOWNLOADS | BEHZAD_AI_COMPLETION_04.zip
+FOUND | BEHZAD_AI_ALL_COMPLETION_PACKAGES.zip | 40794 bytes | SHA256=27edcd19f43e94fdd4dbb217c12c6a26ed0258a70d730606c1f357501010508c
+
+==========================================================================================
+10. PROJECT CONTROL DOCUMENTS
+==========================================================================================
+CONTROL_FILE: PROJECT_CONTROL/DECISIONS.md
+  SIZE_CHARS: 639
+  SHA256: 29afbb4dde7267811aaff78cdedb8dc248956b0ca532236a5e41d3b7c639cf54
+CONTROL_FILE: PROJECT_CONTROL/MASTER_TASK_LIST.md
+  SIZE_CHARS: 492
+  SHA256: 2fac9508acc47a403cd369ac80d546bb0c8123e9b5e52552d4b878c461a6b31c
+CONTROL_FILE: PROJECT_CONTROL/MASTER_TASK_LIST_11_15.md
+  SIZE_CHARS: 8460
+  SHA256: 1627a8612582ef58ccdbd07c0ea2397812c3ce8b901d3c11fa44711c6fdb9eb2
+CONTROL_FILE: PROJECT_CONTROL/MASTER_TASK_LIST_16_19.md
+  SIZE_CHARS: 1077
+  SHA256: 06d15efea10c28862dcb212eeb2f6124f135c9bc07faf45c000b4b6dc97e7f50
+CONTROL_FILE: PROJECT_CONTROL/PHASE01_ZIP02_STATUS.md
+  SIZE_CHARS: 1042
+  SHA256: 0e5567ba4453f8db938d460be71267ec902b42818f2fce5e0417948cac4f8243
+CONTROL_FILE: PROJECT_CONTROL/PHASE02_ZIP01_STATUS.md
+  SIZE_CHARS: 433
+  SHA256: 11bdadfcac0ecc39ba1abc94a5e2436cbec62a92bb016fd16d52016268503179
+CONTROL_FILE: PROJECT_CONTROL/PHASE02_ZIP02_STATUS.md
+  SIZE_CHARS: 542
+  SHA256: 6f852e1a636dc92b7a068bc0c13bb88f71c0b8f61249b2ddc56e644dccdc3a7a
+CONTROL_FILE: PROJECT_CONTROL/PHASE03_STATUS.md
+  SIZE_CHARS: 415
+  SHA256: add61fb76c29854604e3f48c429e16fa2c812667ae56c4be09d63e62f8e73b6e
+CONTROL_FILE: PROJECT_CONTROL/PHASE04_06_STATUS.md
+  SIZE_CHARS: 294
+  SHA256: e3378bddc026ed80025434599314772d38e45b47f6562475c2010b64030e1abd
+CONTROL_FILE: PROJECT_CONTROL/PHASE07_09_STATUS.md
+  SIZE_CHARS: 351
+  SHA256: 10b3ef76f3e533da5c0a8d407cba5cc8b44d601c0da8645997c721affe8a2fb1
+CONTROL_FILE: PROJECT_CONTROL/PHASE10_12_STATUS.md
+  SIZE_CHARS: 349
+  SHA256: 7c9357fde73ccf2b275af3375ac9f8995f98129be733ccb426fe61538554673f
+CONTROL_FILE: PROJECT_CONTROL/PHASE_STATUS.md
+  SIZE_CHARS: 210
+  SHA256: f2fd26eebd62aae5a37cc8aaccc77ef19a0279eac82161e1fbbc767a18a81684
+CONTROL_FILE: PROJECT_CONTROL/PHASE_STATUS_11_15.md
+  SIZE_CHARS: 506
+  SHA256: 6dd1cc451966f9553c5bd832dc3ca835da0daecdd81f46719687bb98c6f1c72f
+CONTROL_FILE: PROJECT_CONTROL/PHASE_STATUS_16_19.md
+  SIZE_CHARS: 552
+  SHA256: 6fa4776500156105679febd7e73f978ca3f1838b4441505a763d0a480074633b
+CONTROL_FILE: PROJECT_CONTROL/SESSION_LOG/PHASE02_ZIP01.md
+  SIZE_CHARS: 355
+  SHA256: 054eb871236cff31f98fc8332beb060c80325fcbdaeb79e62e2c060597838063
+CONTROL_FILE: PROJECT_CONTROL/SESSION_LOG/PHASE02_ZIP02.md
+  SIZE_CHARS: 319
+  SHA256: d44a490bc3707ca5d070aa7dd7c3d49f3b13f1e388d157b0e754438ceb634f5e
+CONTROL_FILE: PROJECT_CONTROL/SESSION_LOG/PHASE03.md
+  SIZE_CHARS: 342
+  SHA256: 6cf5d16c3f965f9259c8f429ce1a3cbd34514adc561165a82876eaf90aa99d09
+CONTROL_FILE: PROJECT_CONTROL/SESSION_LOG/PHASE04_06.md
+  SIZE_CHARS: 311
+  SHA256: 6ad973616812371a0343bbace47e07af35f14647771311e3738cc4b618042408
+CONTROL_FILE: PROJECT_CONTROL/SESSION_LOG/PHASE07_09.md
+  SIZE_CHARS: 179
+  SHA256: c1216641c548eea650bdfe44c56362a180bda9e46dfe1ac57012eabb1f2999d2
+CONTROL_FILE: PROJECT_CONTROL/SESSION_LOG/PHASE10_12.md
+  SIZE_CHARS: 319
+  SHA256: 71161d0d0f27d1de30bc5474f8c326811f343568fc877ee80651238416a54097
+CONTROL_FILE: PROJECT_CONTROL/SESSION_LOG/ZIP_01.md
+  SIZE_CHARS: 195
+  SHA256: 88e92e19539f5e766a99790c4f9d2dff2342b7b9de32dbdd84957beef34a847e
+CONTROL_FILE: PROJECT_CONTROL/SESSION_LOG/ZIP_02.md
+  SIZE_CHARS: 386
+  SHA256: f9db5ac83075504e2004d46fd19ec44f945c144b426cd115a86eb2a99a3371c4
+
+==========================================================================================
+11. SOURCE MODULE INVENTORY
+==========================================================================================
+MODULE: __pycache__ | PYTHON_FILES=0
+MODULE: analyst_knowledge | PYTHON_FILES=2
+MODULE: backtest | PYTHON_FILES=2
+MODULE: behavioral_finance | PYTHON_FILES=2
+MODULE: core | PYTHON_FILES=9
+MODULE: data | PYTHON_FILES=6
+MODULE: derivatives | PYTHON_FILES=2
+MODULE: finance_bundle | PYTHON_FILES=2
+MODULE: fundamentals | PYTHON_FILES=2
+MODULE: indicators | PYTHON_FILES=22
+MODULE: macro | PYTHON_FILES=2
+MODULE: market_intelligence | PYTHON_FILES=5
+MODULE: portfolio | PYTHON_FILES=2
+MODULE: quant_ai_sentiment | PYTHON_FILES=3
+MODULE: reporting | PYTHON_FILES=2
+MODULE: risk | PYTHON_FILES=2
+MODULE: technical_analysis | PYTHON_FILES=4
+MODULE: valuation | PYTHON_FILES=2
+
+==========================================================================================
+12. TEST FILE INVENTORY
+==========================================================================================
+TEST_FILE_COUNT: 20
+TEST: tests/test_code47_codal_extraction.py | 3256 bytes
+TEST: tests/test_completion_stage06_10.py | 570 bytes
+TEST: tests/test_completion_stage11_15.py | 1275 bytes
+TEST: tests/test_completion_stage16_19.py | 608 bytes
+TEST: tests/test_core.py | 2433 bytes
+TEST: tests/test_data.py | 4593 bytes
+TEST: tests/test_finance_bundle.py | 11426 bytes
+TEST: tests/test_indicators.py | 2600 bytes
+TEST: tests/test_indicators_advanced.py | 4764 bytes
+TEST: tests/test_instrument_identity.py | 3288 bytes
+TEST: tests/test_market_calculation.py | 1488 bytes
+TEST: tests/test_market_data_contracts.py | 4156 bytes
+TEST: tests/test_market_intelligence.py | 5976 bytes
+TEST: tests/test_mother_execution.py | 2704 bytes
+TEST: tests/test_phase05_completion.py | 2667 bytes
+TEST: tests/test_phase11_15.py | 2614 bytes
+TEST: tests/test_phase16_19.py | 1609 bytes
+TEST: tests/test_quant_ai_sentiment.py | 3266 bytes
+TEST: tests/test_stage01_02_runtime.py | 2825 bytes
+TEST: tests/test_technical_analysis.py | 16004 bytes
+
+==========================================================================================
+13. PYTEST VERSION
+==========================================================================================
+
+==========================================================================================
+PYTEST VERSION
+==========================================================================================
+COMMAND: /data/data/com.termux/files/usr/bin/python -m pytest --version
+pytest 9.2.0
+
+EXIT_CODE: 0
+DURATION_SECONDS: 0.51
+
+==========================================================================================
+14. PYTEST COLLECTION
+==========================================================================================
+
+==========================================================================================
+TEST COLLECTION
+==========================================================================================
+COMMAND: /data/data/com.termux/files/usr/bin/python -m pytest --collect-only -q --ignore=database/backups
+tests/test_code47_codal_extraction.py::test_persian_number_parsing_without_unit_conversion
+tests/test_code47_codal_extraction.py::test_html_table_extraction
+tests/test_code47_codal_extraction.py::test_statement_classification
+tests/test_code47_codal_extraction.py::test_document_extraction_preserves_raw_values
+tests/test_code47_codal_extraction.py::test_persistence_in_central_database
+tests/test_completion_stage06_10.py::test_standardize_fit_flag_and_reuse_training_parameters
+tests/test_completion_stage06_10.py::test_standardize_requires_means_and_scales_together
+tests/test_completion_stage11_15.py::test_event_tolerance_applies_and_subject_isolated
+tests/test_completion_stage11_15.py::test_event_timezones_normalize_to_utc
+tests/test_completion_stage11_15.py::test_event_metrics_reject_nonfinite
+tests/test_completion_stage11_15.py::test_mixed_timezone_awareness_is_rejected
+tests/test_completion_stage16_19.py::test_knowledge_catalog_has_twenty_independent_items
+tests/test_completion_stage16_19.py::test_competency_requires_traceable_evidence
+tests/test_core.py::DatabaseTests::test_backup_is_readable
+tests/test_core.py::DatabaseTests::test_core_tables_exist
+tests/test_core.py::DatabaseTests::test_health_before_init_is_false
+tests/test_core.py::DatabaseTests::test_initialize_creates_one_database_and_applies_migration
+tests/test_core.py::DatabaseTests::test_initialize_is_idempotent
+tests/test_core.py::DatabaseTests::test_orchestrator_reports_database
+tests/test_data.py::DataTests::test_codal_financial_search_fetches_and_extracts_actual_html
+tests/test_data.py::DataTests::test_document_deduplication
+tests/test_data.py::DataTests::test_history_and_duplicate_detection
+tests/test_data.py::DataTests::test_market_watch_persists_instrument
+tests/test_data.py::DataTests::test_migration_adds_tables_to_same_database
+tests/test_data.py::DataTests::test_search_stores_results
+tests/test_data.py::DataTests::test_unknown_active_state_is_not_falsely_marked_inactive
+tests/test_finance_bundle.py::FundamentalTests::test_bad_input
+tests/test_finance_bundle.py::FundamentalTests::test_missing
+tests/test_finance_bundle.py::FundamentalTests::test_ratios
+tests/test_finance_bundle.py::FundamentalTests::test_screen
+tests/test_finance_bundle.py::ValuationTests::test_dcf
+tests/test_finance_bundle.py::ValuationTests::test_dcf_bad
+tests/test_finance_bundle.py::ValuationTests::test_ddm
+tests/test_finance_bundle.py::ValuationTests::test_nav
+tests/test_finance_bundle.py::ValuationTests::test_relative
+tests/test_finance_bundle.py::ValuationTests::test_sensitivity
+tests/test_finance_bundle.py::MacroTests::test_bad_series
+tests/test_finance_bundle.py::MacroTests::test_beta
+tests/test_finance_bundle.py::MacroTests::test_corr
+tests/test_finance_bundle.py::MacroTests::test_real_rate
+tests/test_finance_bundle.py::MacroTests::test_roll
+tests/test_finance_bundle.py::MacroTests::test_yoy
+tests/test_finance_bundle.py::MacroTests::test_zero_base
+tests/test_finance_bundle.py::MigrationTests::test_migration
+tests/test_finance_bundle.py::Phase04AcceptanceTests::test_041_statements
+tests/test_finance_bundle.py::Phase04AcceptanceTests::test_042_position_and_ratios
+tests/test_finance_bundle.py::Phase04AcceptanceTests::test_043_missing_data_stays_missing
+tests/test_finance_bundle.py::Phase04AcceptanceTests::test_044_industry_missing_data
+tests/test_finance_bundle.py::Phase04AcceptanceTests::test_045_all_tasks_registered
+tests/test_finance_bundle.py::Phase04AcceptanceTests::test_045_duplicate_month_rejected
+tests/test_finance_bundle.py::Phase04AcceptanceTests::test_invalid_non_finite_data_rejected
+tests/test_finance_bundle.py::ValuationStage05Tests::test_asset_based
+tests/test_finance_bundle.py::ValuationStage05Tests::test_catalog_traceability
+tests/test_finance_bundle.py::ValuationStage05Tests::test_comparables
+tests/test_finance_bundle.py::ValuationStage05Tests::test_enterprise_value
+tests/test_finance_bundle.py::ValuationStage05Tests::test_eva
+tests/test_finance_bundle.py::ValuationStage05Tests::test_fcfe_dcf
+tests/test_finance_bundle.py::ValuationStage05Tests::test_fcff_dcf
+tests/test_finance_bundle.py::ValuationStage05Tests::test_gordon_growth
+tests/test_finance_bundle.py::ValuationStage05Tests::test_invalid_growth_rejected
+tests/test_finance_bundle.py::ValuationStage05Tests::test_liquidation
+tests/test_finance_bundle.py::ValuationStage05Tests::test_missing_data_is_not_fabricated
+tests/test_finance_bundle.py::ValuationStage05Tests::test_multiple
+tests/test_finance_bundle.py::ValuationStage05Tests::test_precedent_transactions
+tests/test_finance_bundle.py::ValuationStage05Tests::test_residual_income
+tests/test_finance_bundle.py::ValuationStage05Tests::test_scenarios
+tests/test_finance_bundle.py::ValuationStage05Tests::test_sensitivity
+tests/test_finance_bundle.py::ValuationStage05Tests::test_sotp
+tests/test_indicators.py::EngineTests::test_adl
+tests/test_indicators.py::EngineTests::test_atr
+tests/test_indicators.py::EngineTests::test_bollinger
+tests/test_indicators.py::EngineTests::test_ema_seed
+tests/test_indicators.py::EngineTests::test_macd_shape
+tests/test_indicators.py::EngineTests::test_no_nan
+tests/test_indicators.py::EngineTests::test_obv
+tests/test_indicators.py::EngineTests::test_reject_bad_period
+tests/test_indicators.py::EngineTests::test_reject_length_mismatch
+tests/test_indicators.py::EngineTests::test_roc
+tests/test_indicators.py::EngineTests::test_rsi_rising
+tests/test_indicators.py::EngineTests::test_sma
+tests/test_indicators.py::EngineTests::test_stochastic
+tests/test_indicators.py::EngineTests::test_support_resistance
+tests/test_indicators.py::EngineTests::test_wma
+tests/test_indicators.py::PersistenceTests::test_migration_catalog_and_single_db
+tests/test_indicators_advanced.py::AdvancedEngineTests::test_autocorrelation_and_cycle
+tests/test_indicators_advanced.py::AdvancedEngineTests::test_composite_outputs
+tests/test_indicators_advanced.py::AdvancedEngineTests::test_correlation_and_beta
+tests/test_indicators_advanced.py::AdvancedEngineTests::test_iran_market_outputs
+tests/test_indicators_advanced.py::AdvancedEngineTests::test_mfi_and_cmf_shapes
+tests/test_indicators_advanced.py::AdvancedEngineTests::test_reject_invalid_data
+tests/test_indicators_advanced.py::AdvancedEngineTests::test_vwap_and_rolling_vwap
+tests/test_indicators_advanced.py::AdvancedEngineTests::test_zscore_std_variance
+tests/test_indicators_advanced.py::AdvancedPersistenceTests::test_catalog_and_persistence_use_existing_database
+tests/test_indicators_advanced.py::AdvancedPersistenceTests::test_named_multi_output_persistence
+tests/test_instrument_identity.py::InstrumentIdentityTests::test_alias_requires_existing_instrument
+tests/test_instrument_identity.py::InstrumentIdentityTests::test_alias_resolution
+tests/test_instrument_identity.py::InstrumentIdentityTests::test_company_link_requires_both_identities
+tests/test_instrument_identity.py::InstrumentIdentityTests::test_duplicate_alias_cannot_be_reassigned
+tests/test_instrument_identity.py::InstrumentIdentityTests::test_invalid_identity_status_rejected
+tests/test_instrument_identity.py::InstrumentIdentityTests::test_register_company
+tests/test_instrument_identity.py::InstrumentIdentityTests::test_register_instrument
+tests/test_instrument_identity.py::InstrumentIdentityTests::test_repeated_registration_is_idempotent
+tests/test_instrument_identity.py::InstrumentIdentityTests::test_unknown_alias_stays_unresolved
+tests/test_instrument_identity.py::InstrumentIdentityTests::test_unknown_instrument_link_rejected
+tests/test_market_calculation.py::test_sma_seed_and_values
+tests/test_market_calculation.py::test_ema_seed_and_values
+tests/test_market_calculation.py::test_rsi_flat_series
+tests/test_market_calculation.py::test_atr_uses_true_range
+tests/test_market_calculation.py::test_macd_returns_three_series
+tests/test_market_calculation.py::test_bollinger_bands
+tests/test_market_calculation.py::test_obv
+tests/test_market_calculation.py::test_dispatcher
+tests/test_market_calculation.py::test_rejects_nan
+tests/test_market_calculation.py::test_rejects_negative_volume
+tests/test_market_data_contracts.py::MarketDataContractTests::test_duplicate_is_idempotent
+tests/test_market_data_contracts.py::MarketDataContractTests::test_ingestion_preserves_raw_payload
+tests/test_market_data_contracts.py::MarketDataContractTests::test_invalid_numeric_rejected
+tests/test_market_data_contracts.py::MarketDataContractTests::test_missing_instrument_id_rejected
+tests/test_market_data_contracts.py::MarketDataContractTests::test_negative_volume_flagged
+tests/test_market_data_contracts.py::MarketDataContractTests::test_quality_warning_for_invalid_ohlc_relationship
+tests/test_market_data_contracts.py::MarketDataContractTests::test_source_counts
+tests/test_market_data_contracts.py::MarketDataContractTests::test_source_registration
+tests/test_market_data_contracts.py::MarketDataContractTests::test_timezone_required
+tests/test_market_data_contracts.py::MarketDataContractTests::test_unknown_adjustment_value_rejected
+tests/test_market_data_contracts.py::MarketDataContractTests::test_unknown_source_rejected
+tests/test_market_intelligence.py::MicrostructureTests::test_book_and_spread
+tests/test_market_intelligence.py::MicrostructureTests::test_depth_and_imbalance
+tests/test_market_intelligence.py::MicrostructureTests::test_profiles
+tests/test_market_intelligence.py::MicrostructureTests::test_trades_and_execution
+tests/test_market_intelligence.py::MicrostructureTests::test_validation
+tests/test_market_intelligence.py::IndustryTests::test_company_metrics
+tests/test_market_intelligence.py::IndustryTests::test_frameworks
+tests/test_market_intelligence.py::IndustryTests::test_peers_and_projects
+tests/test_market_intelligence.py::IndustryTests::test_porter_and_lifecycle
+tests/test_market_intelligence.py::EventTests::test_calendar_and_source
+tests/test_market_intelligence.py::EventTests::test_event_study
+tests/test_market_intelligence.py::EventTests::test_normalize_and_classify
+tests/test_market_intelligence.py::EventTests::test_surprise_and_reaction
+tests/test_market_intelligence.py::PersistenceTests::test_central_database_storage
+tests/test_mother_execution.py::MotherExecutionTests::test_adx_structure
+tests/test_mother_execution.py::MotherExecutionTests::test_atr_nonnegative
+tests/test_mother_execution.py::MotherExecutionTests::test_bollinger_structure
+tests/test_mother_execution.py::MotherExecutionTests::test_ema
+tests/test_mother_execution.py::MotherExecutionTests::test_length_mismatch_rejected
+tests/test_mother_execution.py::MotherExecutionTests::test_macd_structure
+tests/test_mother_execution.py::MotherExecutionTests::test_mfi_bounds
+tests/test_mother_execution.py::MotherExecutionTests::test_nan_rejected
+tests/test_mother_execution.py::MotherExecutionTests::test_negative_volume_rejected
+tests/test_mother_execution.py::MotherExecutionTests::test_obv
+tests/test_mother_execution.py::MotherExecutionTests::test_rsi_bounds
+tests/test_mother_execution.py::MotherExecutionTests::test_sma
+tests/test_mother_execution.py::MotherExecutionTests::test_unsupported_indicator_rejected
+tests/test_mother_execution.py::MotherExecutionTests::test_vwap
+tests/test_mother_execution.py::MotherExecutionTests::test_wma
+tests/test_phase05_completion.py::test_relative_valuation_medians_and_equity_conversion
+tests/test_phase05_completion.py::test_relative_valuation_missing_inputs_remain_unavailable
+tests/test_phase05_completion.py::test_relative_valuation_rejects_invalid_peer_multiples[nan]
+tests/test_phase05_completion.py::test_relative_valuation_rejects_invalid_peer_multiples[inf]
+tests/test_phase05_completion.py::test_relative_valuation_rejects_invalid_peer_multiples[-1]
+tests/test_phase05_completion.py::test_relative_valuation_rejects_invalid_peer_multiples[0]
+tests/test_phase05_completion.py::test_stage05_executor_routes_peer_data_through_existing_relative_id
+tests/test_phase11_15.py::test_risk
+tests/test_phase11_15.py::test_portfolio
+tests/test_phase11_15.py::test_derivatives
+tests/test_phase11_15.py::test_invalid_inputs
+tests/test_phase16_19.py::test_behavioral_catalog_and_report
+tests/test_phase16_19.py::test_behavioral_invalid_score
+tests/test_phase16_19.py::test_backtest_cost_and_timing
+tests/test_phase16_19.py::test_walk_forward
+tests/test_phase16_19.py::test_metrics
+tests/test_phase16_19.py::test_knowledge_catalog
+tests/test_phase16_19.py::test_reporting
+tests/test_phase16_19.py::test_reporting_unknown_type
+tests/test_quant_ai_sentiment.py::EngineTests::test_bootstrap_montecarlo
+tests/test_quant_ai_sentiment.py::EngineTests::test_clustering_and_bayes
+tests/test_quant_ai_sentiment.py::EngineTests::test_more_quant_methods
+tests/test_quant_ai_sentiment.py::EngineTests::test_regression_and_forecast
+tests/test_quant_ai_sentiment.py::EngineTests::test_returns_and_risk
+tests/test_quant_ai_sentiment.py::EngineTests::test_sentiment
+tests/test_quant_ai_sentiment.py::EngineTests::test_statistics
+tests/test_quant_ai_sentiment.py::EngineTests::test_time_split_and_metrics
+tests/test_quant_ai_sentiment.py::PersistenceTests::test_shared_database_migration_and_save
+tests/test_stage01_02_runtime.py::RuntimeTests::test_atr
+tests/test_stage01_02_runtime.py::RuntimeTests::test_bad_period
+tests/test_stage01_02_runtime.py::RuntimeTests::test_bollinger
+tests/test_stage01_02_runtime.py::RuntimeTests::test_ema
+tests/test_stage01_02_runtime.py::RuntimeTests::test_ingest_duplicate
+tests/test_stage01_02_runtime.py::RuntimeTests::test_macd
+tests/test_stage01_02_runtime.py::RuntimeTests::test_missing_identity_flagged
+tests/test_stage01_02_runtime.py::RuntimeTests::test_obv
+tests/test_stage01_02_runtime.py::RuntimeTests::test_roc
+tests/test_stage01_02_runtime.py::RuntimeTests::test_rsi
+tests/test_stage01_02_runtime.py::RuntimeTests::test_sma
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_fibonacci_levels
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_full_analysis_no_signal
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_gap_detection
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_invalid_fibonacci
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_mismatched_lengths
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_negative_volume_rejected
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_ohlc_validation
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_patterns_return_descriptors
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_2_candlestick_analysis
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_2_chart_patterns_contract
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_2_elliott_contract
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_2_elliott_insufficient_data
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_2_harmonic_contract
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_2_harmonic_insufficient_data
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_2_integrated_outputs
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_2_reject_invalid_tolerance
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_3_andrews_pitchfork
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_3_breakout_contract
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_3_false_breakout
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_3_fibonacci
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_3_gann
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_3_integrated_outputs
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_3_invalid_parameters
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_3_price_channel
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_3_pullback
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_3_support_resistance
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_4_fvg_detection
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_4_integrated_outputs
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_4_invalid_liquidity_tolerance
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_4_liquidity_pools
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_4_order_block_contract
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_4_structure_event_contract
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_5_comparison_length_validation
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_5_convergence_contract
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_5_cycle_contract
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_5_divergence_contract
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_5_integrated_comparison
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_5_integrated_outputs
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_5_vpa_calculates_with_volume
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_5_vpa_requires_volume
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_6_direct_indicator_input
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_6_execution_task_count
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_6_execution_task_names
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_6_invalid_close_rejected
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_6_missing_indicator_data_not_fabricated
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_phase_03_6_volatility_calculated
+tests/test_technical_analysis.py::TechnicalAnalysisTests::test_swing_structure
+
+240 tests collected in 0.75s
+
+EXIT_CODE: 0
+DURATION_SECONDS: 1.77
+
+==========================================================================================
+15. COMPLETE PROJECT TEST SUITE
+==========================================================================================
+
+==========================================================================================
+FULL PYTEST EXECUTION
+==========================================================================================
+COMMAND: /data/data/com.termux/files/usr/bin/python -m pytest -q --tb=short --ignore=database/backups
+........................................................................ [ 30%]
+........................................................................ [ 60%]
+........................................................................ [ 90%]
+........................                                                 [100%]
+240 passed in 15.03s
+
+EXIT_CODE: 0
+DURATION_SECONDS: 16.07
+
+==========================================================================================
+16. DEPENDENCY INVENTORY
+==========================================================================================
+REQUIREMENTS_TXT:
+# ZIP-01 intentionally uses only the Python standard library.
+
+
+==========================================================================================
+INSTALLED DEPENDENCIES
+==========================================================================================
+COMMAND: /data/data/com.termux/files/usr/bin/python -m pip list --format=columns
+Package            Version
+------------------ ----------
+anyio              4.16.0
+beautifulsoup4     4.15.0
+blinker            1.9.0
+certifi            2026.11.20
+charset-normalizer 3.5.3
+click              8.5.1
+colorama           0.4.6
+et_xmlfile         2.0.0
+fastapi            0.99.1
+Flask              3.1.3
+h11                0.16.0
+idna               3.20
+iniconfig          2.3.1
+itsdangerous       2.2.0
+Jinja2             3.1.6
+markdown-it-py     4.3.0
+MarkupSafe         3.0.4
+mdurl              0.1.2
+numpy              2.5.5
+openpyxl           3.1.5
+packaging          26.4
+pandas             3.1.2
+pip                26.1.2
+pluggy             1.7.0
+proot-distro       5.3.0
+pydantic           1.10.13
+Pygments           2.21.0
+pytest             9.2.0
+python-dateutil    4.0.0
+requests           2.34.2
+rich               15.0.0
+soupsieve          4.1.4
+starlette          0.27.0
+typing_extensions  4.16.0
+tzdata             2026.6
+urllib3            2.8.0
+uvicorn            0.23.2
+Werkzeug           3.1.9
+
+EXIT_CODE: 0
+DURATION_SECONDS: 1.55
+
+==========================================================================================
+17. FINAL AUDIT SUMMARY
+==========================================================================================
+TOTAL_FILES: 379
+PYTHON_FILES: 101
+PYTHON_COMPILED: 101
+COMPILE_ERRORS: 0
+CENTRAL_DATABASE_FOUND: True
+DATABASE_INTEGRITY_OK: True
+DATABASE_TABLE_COUNT: 37
+DATABASE_MIGRATION_COUNT: 10
+BACKUP_FILE_COUNT: 258
+PYTEST_FULL_SUITE_PASS: True
+MISSING_REQUIRED_PATHS: []
+POSSIBLE_EXTRA_DATABASES: []
+BASIC_AUDIT_STATUS: PASS

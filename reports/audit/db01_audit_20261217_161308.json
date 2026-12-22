@@ -1,0 +1,204 @@
+{
+  "audit_time": "2026-12-17T16:13:08",
+  "db_path": "/data/data/com.termux/files/home/archive_home_scripts/BEHZAD_AI/database/orders.db",
+  "db_size_bytes": 20480,
+  "tables": [
+    {
+      "name": "orders",
+      "row_count": 3,
+      "column_count": 12,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "order_id",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": true
+        },
+        {
+          "cid": 1,
+          "name": "ticker",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 2,
+          "name": "side",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 3,
+          "name": "type",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 4,
+          "name": "quantity",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 5,
+          "name": "price",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 6,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 7,
+          "name": "filled_qty",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 8,
+          "name": "filled_price",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 9,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 10,
+          "name": "updated_at",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 11,
+          "name": "error",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        }
+      ],
+      "sql": "CREATE TABLE orders (\n                    order_id TEXT PRIMARY KEY,\n                    ticker TEXT, side TEXT, type TEXT,\n                    quantity INTEGER, price REAL,\n                    status TEXT, filled_qty INTEGER, filled_price REAL,\n                    created_at TEXT, updated_at TEXT, error TEXT\n                )"
+    },
+    {
+      "name": "trades",
+      "row_count": 3,
+      "column_count": 8,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": true
+        },
+        {
+          "cid": 1,
+          "name": "order_id",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 2,
+          "name": "ticker",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 3,
+          "name": "side",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 4,
+          "name": "qty",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 5,
+          "name": "price",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 6,
+          "name": "pnl",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 7,
+          "name": "ts",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        }
+      ],
+      "sql": "CREATE TABLE trades (\n                    id INTEGER PRIMARY KEY AUTOINCREMENT,\n                    order_id TEXT, ticker TEXT, side TEXT,\n                    qty INTEGER, price REAL, pnl REAL, ts TEXT\n                )"
+    }
+  ],
+  "empty_tables": [],
+  "foreign_keys": [],
+  "indexes": [
+    {
+      "table": "orders",
+      "name": "sqlite_autoindex_orders_1",
+      "unique": true,
+      "origin": "pk"
+    }
+  ],
+  "errors": [],
+  "pragma_user_version": 0,
+  "pragma_journal_mode": "delete",
+  "pragma_foreign_keys": 0,
+  "pragma_page_size": 4096,
+  "pragma_page_count": 5,
+  "integrity_check": [
+    "ok"
+  ],
+  "views": [],
+  "triggers": []
+}

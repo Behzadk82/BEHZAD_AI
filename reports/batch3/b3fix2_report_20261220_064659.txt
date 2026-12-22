@@ -1,0 +1,46 @@
+═══ B3-FIX2 — 20261220_064659 ═══
+  checkpoint: 39 done
+
+【۰】 Process check
+  ✓
+
+【۱】 Backup
+  free: 57.6 GiB
+  /storage/emulated/0/BEHZAD_AI_DB_BACKUP_B3FIX2_20261220_064659/pre.db
+  integrity: ok
+
+【۲】 TSETMC test
+  decoded: 9107
+  sample: 20261219@6180.00@6080.00@6180.00@5880.00@6180.00@6000.00@16849750089040.00@2727683351@29746;20261216@6100.00@5850.00@6000.00@5880.00@6050.00@5950.00@9866459042240.00@1645145764@27583;20261215@5990.00@
+  parsed: 100
+  first: date=20261219 O=6180.0 H=6180.0 L=6080.0 C=5880.0 prev=6180.0 last=6000.0 V=2727683351.0 T=29746.0
+  VWAP=6177.31 (between L=6080.0 and H=6180.0)
+
+【۳】 Batch + stocks
+  batch_id: 4661
+  low coverage: 992
+  sample: فولاي092 (13689993618717935) traded=0
+
+【۴】 Backfill 50
+  fetching: 50
+    10/50
+    20/50
+    30/50
+    40/50
+    50/50
+  inserted: 0, skipped: 41
+  checkpoint: 78 done
+
+【۵】 Report
+  history total: 4512043
+  stocks done:   78
+  remaining:     914
+
+  نمونه رکورد جدید (آخرین):
+
+  OHLC invalid: 0
+  duplicates (inst+date): 0
+
+【۶】 Rolling cleanup
+  rm: BEHZAD_AI_DB_BACKUP_B3FIX2_20261220_010557
+  kept: BEHZAD_AI_DB_BACKUP_B3FIX2_20261220_064659

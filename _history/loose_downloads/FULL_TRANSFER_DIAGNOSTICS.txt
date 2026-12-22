@@ -1,0 +1,2807 @@
+==================================================
+BEHZAD_AI - FULL TRANSFER DIAGNOSTICS
+DATE: Tue Dec 15 22:11:22 +0330 2026
+==================================================
+
+===== 1. REQUIRED TOOLS =====
+git         /data/data/com.termux/files/usr/bin/git
+ssh         /data/data/com.termux/files/usr/bin/ssh
+age         /data/data/com.termux/files/usr/bin/age
+openssl     /data/data/com.termux/files/usr/bin/openssl
+tar         /data/data/com.termux/files/usr/bin/tar
+sha256sum   /data/data/com.termux/files/usr/bin/sha256sum
+split       /data/data/com.termux/files/usr/bin/split
+timeout     /data/data/com.termux/files/usr/bin/timeout
+
+===== 2. SOURCE PROJECT =====
+SOURCE: /storage/emulated/0/Download/BEHZAD_AI
+481M	/storage/emulated/0/Download/BEHZAD_AI
+TOP LEVEL:
+.env.example
+.gitignore
+.pytest_cache
+.venv_stage08_termux
+BEHZAD_AI_BASELINE_MANIFEST_20261211T093738Z.json
+BEHZAD_AI_BASELINE_REPORT_20261211T093738Z.txt
+BEHZAD_AI_DB02_IDENTITY
+BEHZAD_AI_DB03A_REJECTION_DIAGNOSTICS
+BEHZAD_AI_DB03B_ACCEPTANCE_AUDIT
+BEHZAD_AI_DB03C_SOURCE_TIME_AUDIT
+BEHZAD_AI_DB03D_TIME_NORMALIZATION
+BEHZAD_AI_DB03_RAW_INGEST
+BEHZAD_AI_PROJECT_STRUCTURE.txt
+BEHZAD_AI_SOURCE_FOR_STAGES_01_05.zip
+BEHZAD_AI_STAGE01_LIVE_DIAGNOSTIC_V2_20261211_201012.json
+BEHZAD_AI_STAGE01_LIVE_DIAGNOSTIC_V2_20261211_211813.json
+BEHZAD_AI_STAGE01_NETWORK_RECOVERY_20261211_201642.json
+BEHZAD_FULL_AUDIT.py
+DB01_BASELINE
+Dockerfile.ml
+INSTALL_PACKAGE_02.py
+INSTALL_PACKAGE_03.py
+INSTALL_PACKAGE_04.py
+INSTALL_PACKAGE_05.py
+INSTALL_PACKAGE_06.py
+INSTALL_PACKAGE_07.py
+INSTALL_PACKAGE_08.py
+INSTALL_PHASE034.py
+INSTALL_PHASE035.py
+INSTALL_PHASE036.py
+INSTALL_PHASE04.py
+PACKAGE_01
+PACKAGE_01_DATA_INFRASTRUCTURE.zip
+PACKAGE_04_MANIFEST.json
+PACKAGE_04_PAYLOAD
+PACKAGE_05_MANIFEST.json
+PACKAGE_05_PAYLOAD
+PACKAGE_06_PAYLOAD
+PACKAGE_07_PAYLOAD
+PACKAGE_08_03
+PACKAGE_08_03.zip
+PACKAGE_08_03_FIXED
+PACKAGE_08_04
+PACKAGE_08_04_FIXED
+PACKAGE_08_04_TERMUX_REGEX
+PACKAGE_08_05
+PACKAGE_08_MANIFEST.json
+PACKAGE_08_PAYLOAD
+PACKAGE_08_SOURCE_READINESS
+PACKAGE_08_UNIFIED
+PACKAGE_08_UNIFIED_FINAL
+PACKAGE_08_UNIFIED_FINAL_MANIFEST.json
+PACKAGE_08_UPDATE
+PACKAGE_09_MARKET_SENTIMENT
+PACKAGE_10_MARKET_MICROSTRUCTURE
+PACKAGE_11_INDUSTRY_ANALYSIS
+PACKAGE_12_EVENT_DRIVEN
+PACKAGE_12_EVENT_DRIVEN_V2_20261214
+PACKAGE_13_RISK_MANAGEMENT
+PACKAGE_13_RISK_MANAGEMENT_V2_20261214
+PACKAGE_14_PORTFOLIO_OPTIMIZATION
+PACKAGE_15_DERIVATIVES_ANALYTICS
+PACKAGE_16_BEHAVIORAL_FINANCE
+PACKAGE_16_BEHAVIORAL_FINANCE.zip
+PACKAGE_17_BACKTESTING
+PACKAGE_17_BACKTESTING.zip
+PACKAGE_18_ANALYST_COMPETENCY
+PACKAGE_18_ANALYST_COMPETENCY.zip
+PACKAGE_19_REPORTING_DOCUMENTATION
+PACKAGE_19_REPORTING_DOCUMENTATION.zip
+PROJECT_CONTROL
+README.md
+README.txt
+README_INSTALL.txt
+README_PACKAGE_03.md
+RELEASE_MANIFEST.json
+SHA256SUMS.txt
+STAGE_08_SOURCE_AUDIT.txt
+STAGE_08_SOURCE_AUDIT_PART2.txt
+__pycache__
+all-available-packages.txt
+backups
+behzad_phase11_15.py
+check_stage08_installed.py
+code134_pkg
+code144_pkg
+collect_project_data.py
+config
+config.py
+database
+db03e_rejection_reconciliation.py
+db03f_replay_preflight.py
+db03g_replay_rejected_records.py
+db04_current_market_data.py
+db04a_rejection_report.py
+db04b_identity_reconciliation.py
+db04c_symbol_identity_match.py
+db04d_full_identity_diagnostic.py
+db04e_register_and_replay.py
+db04f_market_data_acceptance.py
+db04g_normalization_preflight.py
+db04h_integrated_normalization.py
+db04i_source_time_analysis.py
+db04j_batch_source_diagnostic.py
+db04s_semantic_diagnostics.py
+deployment
+docker-compose.ml.yml
+docs
+frontend
+frontend_stage08
+installed-packages.txt
+main.py
+pytest.ini
+reports
+requirements
+requirements-api.txt
+requirements-ml.txt
+requirements-server.txt
+requirements.txt
+scripts
+server
+src
+tests
+FILE COUNT:
+2439
+DIRECTORY COUNT:
+858
+
+===== 3. TRANSFER DIRECTORY =====
+324M	/data/data/com.termux/files/home/BEHZAD_AI_TRANSFER
+BEHZAD_AI_FULL.tar.gz.age | 72420148 bytes
+FULL_TRANSFER_DIAGNOSTICS.sh | 4828 bytes
+FULL_TRANSFER_DIAGNOSTICS.txt | 3821 bytes
+PARTS/BEHZAD_AI_PART_0000 | 47185920 bytes
+PARTS/BEHZAD_AI_PART_0001 | 25234228 bytes
+PARTS/encrypted.sha256 | 144 bytes
+PARTS/file-list.txt | 274544 bytes
+TRANSFER_REPORT.txt | 117 bytes
+continue_transfer.sh | 2090 bytes
+encrypted.sha256 | 144 bytes
+file-list.txt | 274544 bytes
+oversized.txt | 0 bytes
+repo/.gitignore | 306 bytes
+repo/BEHZAD_AI_BASELINE_MANIFEST_20261211T093738Z.json | 100311 bytes
+repo/BEHZAD_AI_BASELINE_REPORT_20261211T093738Z.txt | 81891 bytes
+repo/BEHZAD_AI_PROJECT_STRUCTURE.txt | 10241 bytes
+repo/BEHZAD_AI_SOURCE_FOR_STAGES_01_05.zip | 215149 bytes
+repo/BEHZAD_AI_STAGE01_LIVE_DIAGNOSTIC_V2_20261211_201012.json | 1329 bytes
+repo/BEHZAD_AI_STAGE01_LIVE_DIAGNOSTIC_V2_20261211_211813.json | 1277 bytes
+repo/BEHZAD_AI_STAGE01_NETWORK_RECOVERY_20261211_201642.json | 1715 bytes
+repo/BEHZAD_FULL_AUDIT.py | 5282 bytes
+repo/Dockerfile.ml | 416 bytes
+repo/INSTALL_PACKAGE_02.py | 3063 bytes
+repo/INSTALL_PACKAGE_03.py | 8954 bytes
+repo/INSTALL_PACKAGE_04.py | 5556 bytes
+repo/INSTALL_PACKAGE_05.py | 5342 bytes
+repo/INSTALL_PACKAGE_06.py | 9396 bytes
+repo/INSTALL_PACKAGE_07.py | 5942 bytes
+repo/INSTALL_PACKAGE_08.py | 4718 bytes
+repo/INSTALL_PHASE034.py | 16083 bytes
+repo/INSTALL_PHASE035.py | 15694 bytes
+repo/INSTALL_PHASE036.py | 17077 bytes
+repo/INSTALL_PHASE04.py | 19867 bytes
+repo/PACKAGE_01_DATA_INFRASTRUCTURE.zip | 853594 bytes
+repo/PACKAGE_04_MANIFEST.json | 1606 bytes
+repo/PACKAGE_05_MANIFEST.json | 1320 bytes
+repo/PACKAGE_08_03.zip | 2367 bytes
+repo/PACKAGE_08_MANIFEST.json | 2680 bytes
+repo/PACKAGE_08_UNIFIED_FINAL_MANIFEST.json | 11134 bytes
+repo/PACKAGE_16_BEHAVIORAL_FINANCE.zip | 8514 bytes
+repo/PACKAGE_17_BACKTESTING.zip | 7463 bytes
+repo/PACKAGE_18_ANALYST_COMPETENCY.zip | 6541 bytes
+repo/PACKAGE_19_REPORTING_DOCUMENTATION.zip | 7438 bytes
+repo/README.md | 1525 bytes
+repo/README.txt | 1284 bytes
+repo/README_INSTALL.txt | 605 bytes
+repo/README_PACKAGE_03.md | 3190 bytes
+repo/RELEASE_MANIFEST.json | 2252 bytes
+repo/SHA256SUMS.txt | 1692 bytes
+repo/STAGE_08_SOURCE_AUDIT.txt | 485992 bytes
+repo/STAGE_08_SOURCE_AUDIT_PART2.txt | 116092 bytes
+repo/all-available-packages.txt | 121518 bytes
+repo/behzad_phase11_15.py | 21112 bytes
+repo/check_stage08_installed.py | 2253 bytes
+repo/collect_project_data.py | 7781 bytes
+repo/config.py | 148 bytes
+repo/db03e_rejection_reconciliation.py | 13644 bytes
+repo/db03f_replay_preflight.py | 8706 bytes
+repo/db03g_replay_rejected_records.py | 17913 bytes
+repo/db04_current_market_data.py | 20996 bytes
+repo/db04a_rejection_report.py | 3812 bytes
+repo/db04b_identity_reconciliation.py | 8523 bytes
+repo/db04c_symbol_identity_match.py | 6069 bytes
+repo/db04d_full_identity_diagnostic.py | 6339 bytes
+repo/db04e_register_and_replay.py | 12669 bytes
+repo/db04f_market_data_acceptance.py | 7774 bytes
+repo/db04g_normalization_preflight.py | 5774 bytes
+repo/db04h_integrated_normalization.py | 8022 bytes
+repo/db04i_source_time_analysis.py | 6247 bytes
+repo/db04j_batch_source_diagnostic.py | 4022 bytes
+repo/db04s_semantic_diagnostics.py | 9555 bytes
+repo/docker-compose.ml.yml | 932 bytes
+repo/installed-packages.txt | 10360 bytes
+repo/main.py | 151 bytes
+repo/pytest.ini | 86 bytes
+repo/requirements-api.txt | 53 bytes
+repo/requirements-ml.txt | 153 bytes
+repo/requirements-server.txt | 68 bytes
+repo/requirements.txt | 62 bytes
+whitespace-check.txt | 133080 bytes
+
+===== 4. ENCRYPTED ARCHIVE =====
+-rw-------. 1 u0_a376 u0_a376 70M Dec 15 20:05 /data/data/com.termux/files/home/BEHZAD_AI_TRANSFER/BEHZAD_AI_FULL.tar.gz.age
+SIZE_BYTES=72420148
+/data/data/com.termux/files/home/BEHZAD_AI_TRANSFER/BEHZAD_AI_FULL.tar.gz.age: data
+17ebfc7403959648a0c827e6dca208bc49dd4bd0a4816da60a98db3ebc1955f4  /data/data/com.termux/files/home/BEHZAD_AI_TRANSFER/BEHZAD_AI_FULL.tar.gz.age
+
+===== 5. ENCRYPTED ARCHIVE CHECKSUM =====
+17ebfc7403959648a0c827e6dca208bc49dd4bd0a4816da60a98db3ebc1955f4  /data/data/com.termux/files/home/BEHZAD_AI_TRANSFER/BEHZAD_AI_FULL.tar.gz.age
+/data/data/com.termux/files/home/BEHZAD_AI_TRANSFER/BEHZAD_AI_FULL.tar.gz.age: OK
+
+===== 6. ARCHIVE PARTS =====
+BEHZAD_AI_PART_0000 | 47185920 bytes
+BEHZAD_AI_PART_0001 | 25234228 bytes
+encrypted.sha256 | 144 bytes
+file-list.txt | 274544 bytes
+PART COUNT:
+4
+PARTS TOTAL SIZE:
+70M	/data/data/com.termux/files/home/BEHZAD_AI_TRANSFER/PARTS
+
+===== 7. TRANSFER MANIFEST =====
+PROJECT: /storage/emulated/0/Download/BEHZAD_AI
+REPOSITORY: Behzadk82/BEHZAD_AI
+2439
+ARCHIVE_SIZE: 70M
+PART_COUNT: 2
+FILE LIST:
+2439 /data/data/com.termux/files/home/BEHZAD_AI_TRANSFER/file-list.txt
+FIRST 15 ENTRIES:
+/storage/emulated/0/Download/BEHZAD_AI/.env.example
+/storage/emulated/0/Download/BEHZAD_AI/.gitignore
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/DECISIONS.md
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/MASTER_TASK_LIST.md
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/PHASE_STATUS.md
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/SESSION_LOG/ZIP_01.md
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/SESSION_LOG/ZIP_02.md
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/SESSION_LOG/PHASE02_ZIP01.md
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/SESSION_LOG/PHASE02_ZIP02.md
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/SESSION_LOG/PHASE03.md
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/SESSION_LOG/PHASE04_06.md
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/SESSION_LOG/PHASE07_09.md
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/SESSION_LOG/PHASE10_12.md
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/SESSION_LOG/PHASE04.md
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/SESSION_LOG/PHASE05.md
+LAST 15 ENTRIES:
+/storage/emulated/0/Download/BEHZAD_AI/db03g_replay_rejected_records.py
+/storage/emulated/0/Download/BEHZAD_AI/__pycache__/db03g_replay_rejected_records.cpython-313.pyc
+/storage/emulated/0/Download/BEHZAD_AI/__pycache__/db04_current_market_data.cpython-313.pyc
+/storage/emulated/0/Download/BEHZAD_AI/db04_current_market_data.py
+/storage/emulated/0/Download/BEHZAD_AI/db04a_rejection_report.py
+/storage/emulated/0/Download/BEHZAD_AI/db04b_identity_reconciliation.py
+/storage/emulated/0/Download/BEHZAD_AI/db04c_symbol_identity_match.py
+/storage/emulated/0/Download/BEHZAD_AI/db04d_full_identity_diagnostic.py
+/storage/emulated/0/Download/BEHZAD_AI/db04e_register_and_replay.py
+/storage/emulated/0/Download/BEHZAD_AI/db04f_market_data_acceptance.py
+/storage/emulated/0/Download/BEHZAD_AI/db04g_normalization_preflight.py
+/storage/emulated/0/Download/BEHZAD_AI/db04h_integrated_normalization.py
+/storage/emulated/0/Download/BEHZAD_AI/db04i_source_time_analysis.py
+/storage/emulated/0/Download/BEHZAD_AI/db04j_batch_source_diagnostic.py
+/storage/emulated/0/Download/BEHZAD_AI/db04s_semantic_diagnostics.py
+
+===== 8. LOCAL GIT REPOSITORY =====
+## main...origin/main [ahead 1]
+LOCAL BRANCH:
+main
+LATEST COMMIT:
+a49868c3566a3cfd55ba7b0ae4cf10b9cc77808e
+6eb4f599923c7a4093bd29e377b8cbf53f64e969
+Import complete BEHZAD_AI project and encrypted database archive
+2026-12-15 20:31:16 +0330
+COMMIT SUMMARY:
+a49868c Import complete BEHZAD_AI project and encrypted database archive
+ .gitignore                                         |    29 +
+ BEHZAD_AI_BASELINE_MANIFEST_20261211T093738Z.json  |  2767 ++++
+ BEHZAD_AI_BASELINE_REPORT_20261211T093738Z.txt     |  1332 ++
+ BEHZAD_AI_DB02_IDENTITY/MANIFEST.json              |    19 +
+ BEHZAD_AI_DB02_IDENTITY/README_FA.md               |    38 +
+ BEHZAD_AI_DB02_IDENTITY/backfill_identity.py       |   213 +
+ .../tests/test_backfill_identity.py                |    50 +
+ .../MANIFEST.json                                  |     1 +
+ BEHZAD_AI_DB03A_REJECTION_DIAGNOSTICS/README_FA.md |    13 +
+ .../diagnose_rejections.py                         |    57 +
+ BEHZAD_AI_DB03B_ACCEPTANCE_AUDIT/MANIFEST.json     |    13 +
+ BEHZAD_AI_DB03B_ACCEPTANCE_AUDIT/README_FA.md      |    14 +
+ .../audit_db03_acceptance.py                       |   103 +
+ .../tests/test_db03b.py                            |    17 +
+ BEHZAD_AI_DB03C_SOURCE_TIME_AUDIT/MANIFEST.json    |     9 +
+ BEHZAD_AI_DB03C_SOURCE_TIME_AUDIT/README_FA.md     |    11 +
+ .../audit_source_time.py                           |    64 +
+ .../tests/test_db03c.py                            |     9 +
+ BEHZAD_AI_DB03D_TIME_NORMALIZATION/MANIFEST.json   |    11 +
+ BEHZAD_AI_DB03D_TIME_NORMALIZATION/README_FA.md    |    27 +
+ .../normalize_market_watch_time.py                 |    96 +
+ .../tests/test_db03d.py                            |    19 +
+ BEHZAD_AI_DB03_RAW_INGEST/MANIFEST.json            |    11 +
+ BEHZAD_AI_DB03_RAW_INGEST/README_FA.md             |    32 +
+ BEHZAD_AI_DB03_RAW_INGEST/ingest_market_watch.py   |   132 +
+ BEHZAD_AI_DB03_RAW_INGEST/tests/test_db03.py       |    26 +
+ BEHZAD_AI_PROJECT_STRUCTURE.txt                    |   213 +
+ BEHZAD_AI_SOURCE_FOR_STAGES_01_05.zip              |   Bin 0 -> 215149 bytes
+ ...STAGE01_LIVE_DIAGNOSTIC_V2_20261211_201012.json |    49 +
+ ...STAGE01_LIVE_DIAGNOSTIC_V2_20261211_211813.json |    51 +
+ ...I_STAGE01_NETWORK_RECOVERY_20261211_201642.json |    71 +
+ BEHZAD_FULL_AUDIT.py                               |   180 +
+ DB01_BASELINE/MANIFEST.json                        |    18 +
+ DB01_BASELINE/README_FA.md                         |    29 +
+ DB01_BASELINE/audit_db01.py                        |   215 +
+ DB01_BASELINE/tests/test_audit_db01.py             |    30 +
+ Dockerfile.ml                                      |     9 +
+ INSTALL_PACKAGE_02.py                              |    61 +
+ INSTALL_PACKAGE_03.py                              |   216 +
+ INSTALL_PACKAGE_04.py                              |    91 +
+ INSTALL_PACKAGE_05.py                              |    83 +
+ INSTALL_PACKAGE_06.py                              |   248 +
+ INSTALL_PACKAGE_07.py                              |    80 +
+ INSTALL_PACKAGE_08.py                              |    63 +
+ INSTALL_PHASE034.py                                |   600 +
+ INSTALL_PHASE035.py                                |   515 +
+ INSTALL_PHASE036.py                                |   568 +
+ INSTALL_PHASE04.py                                 |   586 +
+ PACKAGE_01/SHA256SUMS.json                         |    45 +
+ PACKAGE_01/docs/README_FA.md                       |    73 +
+ PACKAGE_01/fixtures/tsetmc_market_watch_raw.json   |     1 +
+ PACKAGE_01/install.py                              |   182 +
+ PACKAGE_01/install_termux.sh                       |     7 +
+ .../PROJECT_CONTROL/PACKAGE_01_GAP_STATUS.md       |    28 +
+ PACKAGE_01/overlay/config/stage01_rss_feeds.json   |     4 +
+ PACKAGE_01/overlay/database/schema/0001_core.sql   |    20 +
+ .../overlay/database/schema/0002_market_data.sql   |    95 +
+ .../overlay/database/schema/0003_indicators.sql    |    16 +
+ .../database/schema/0004_technical_analysis.sql    |    14 +
+ .../schema/0005_fundamental_valuation_macro.sql    |    12 +
+ .../database/schema/0006_quant_ai_sentiment.sql    |    12 +
+ .../schema/0007_market_industry_events.sql         |    18 +
+ .../schema/0008_named_indicator_outputs.sql        |    35 +
+ ...009_stage01_02_reference_and_data_contracts.sql |    39 +
+ .../schema/0010_codal_structured_extraction.sql    |    42 +
+ .../0011_codal_canonical_concept_mapping.sql       |    33 +
+ .../0012_codal_document_identity_linkage.sql       |    66 +
+ PACKAGE_01/overlay/docs/PHASE01_DATA_CATALOG.md    |    31 +
+ .../stage01_live_raw/tsetmc_market_watch_raw.json  |     1 +
+ .../scripts/stage01_live_source_diagnostic.py      |   131 +
+ .../scripts/stage01_live_source_diagnostic_v2.py   |   107 +
+ .../scripts/stage01_network_recovery_diagnostic.py |   104 +
+ PACKAGE_01/overlay/src/core/__init__.py            |     6 +
+ .../overlay/src/core/codal_binary_extractor.py     |   198 +
+ PACKAGE_01/overlay/src/core/codal_concepts.py      |   114 +
+ .../overlay/src/core/codal_financial_extractor.py  |   382 +
+ PACKAGE_01/overlay/src/core/config.py              |    40 +
+ PACKAGE_01/overlay/src/core/database.py            |   120 +
+ PACKAGE_01/overlay/src/core/instrument_identity.py |   325 +
+ .../overlay/src/core/market_data_contracts.py      |   363 +
+ PACKAGE_01/overlay/src/core/market_data_service.py |   143 +
+ PACKAGE_01/overlay/src/data/__init__.py            |     3 +
+ PACKAGE_01/overlay/src/data/cli.py                 |    37 +
+ PACKAGE_01/overlay/src/data/codal_attachments.py   |    81 +
+ PACKAGE_01/overlay/src/data/contracts.py           |   199 +
+ PACKAGE_01/overlay/src/data/http.py                |    40 +
+ PACKAGE_01/overlay/src/data/providers.py           |   268 +
+ PACKAGE_01/overlay/src/data/service.py             |  1762 +++
+ .../overlay/tests/test_stage01_02_runtime.py       |    52 +
+ .../tests/test_stage01_binary_extraction.py        |    75 +
+ .../tests/test_stage01_codal_attachments.py        |    61 +
+ .../tests/test_stage01_codal_concept_mapping.py    |    83 +
+ .../tests/test_stage01_codal_identity_linkage.py   |   106 +
+ .../test_stage01_market_watch_normalization.py     |    24 +
+ .../tests/test_stage01_market_watch_persistence.py |    45 +
+ .../overlay/tests/test_stage01_source_units.py     |    31 +
+ PACKAGE_01/requirements-stage01.txt                |     3 +
+ PACKAGE_01_DATA_INFRASTRUCTURE.zip                 |   Bin 0 -> 853594 bytes
+ PACKAGE_04_MANIFEST.json                           |    28 +
+ .../PROJECT_CONTROL/PHASE04_ACCEPTANCE.json        |    17 +
+ .../PROJECT_CONTROL/PHASE04_STATUS.md              |     8 +
+ .../PROJECT_CONTROL/SESSION_LOG/PHASE04.md         |     3 +
+ .../docs/PHASE04_FUNDAMENTAL_ANALYSIS_CATALOG.md   |    22 +
+ PACKAGE_04_PAYLOAD/src/fundamentals/__init__.py    |     9 +
+ PACKAGE_04_PAYLOAD/src/fundamentals/analysis.py    |    89 +
+ PACKAGE_04_PAYLOAD/src/fundamentals/catalog.py     |    29 +
+ PACKAGE_04_PAYLOAD/src/fundamentals/mapping.py     |    50 +
+ PACKAGE_04_PAYLOAD/src/fundamentals/periods.py     |    27 +
+ PACKAGE_04_PAYLOAD/src/fundamentals/provenance.py  |    16 +
+ .../src/fundamentals/statement_pipeline.py         |   125 +
+ .../tests/test_package04_fundamentals.py           |    76 +
+ PACKAGE_05_MANIFEST.json                           |    23 +
+ .../PROJECT_CONTROL/PHASE05_ACCEPTANCE.json        |    14 +
+ .../PROJECT_CONTROL/PHASE05_STATUS.md              |     9 +
+ .../PROJECT_CONTROL/SESSION_LOG/PHASE05.md         |     3 +
+ .../docs/PHASE05_VALUATION_CATALOG.md              |    21 +
+ PACKAGE_05_PAYLOAD/src/valuation/__init__.py       |    31 +
+ PACKAGE_05_PAYLOAD/src/valuation/integration.py    |   205 +
+ .../tests/test_package05_valuation_integration.py  |    67 +
+ PACKAGE_06_PAYLOAD/PACKAGE_06_MANIFEST.json        |    53 +
+ .../PROJECT_CONTROL/PHASE06_STATUS.md              |    10 +
+ .../PROJECT_CONTROL/SESSION_LOG/PHASE06.md         |     8 +
+ .../database/schema/0013_macro_economic_data.sql   |    94 +
+ .../docs/PHASE06_MACROECONOMIC_CATALOG.md          |    43 +
+ PACKAGE_06_PAYLOAD/src/macro/__init__.py           |    20 +
+ PACKAGE_06_PAYLOAD/src/macro/catalog.py            |    48 +
+ PACKAGE_06_PAYLOAD/src/macro/engine.py             |   309 +
+ PACKAGE_06_PAYLOAD/src/macro/repository.py         |   359 +
+ PACKAGE_06_PAYLOAD/tests/test_stage06_macro.py     |   251 +
+ PACKAGE_07_PAYLOAD/PACKAGE_07_MANIFEST.json        |    60 +
+ .../PROJECT_CONTROL/PHASE07_STATUS.md              |    11 +
+ .../PROJECT_CONTROL/SESSION_LOG/PHASE07.md         |     3 +
+ .../schema/0014_quantitative_model_runs.sql        |    12 +
+ .../docs/PHASE07_QUANTITATIVE_CATALOG.md           |    14 +
+ PACKAGE_07_PAYLOAD/src/quantitative/__init__.py    |     3 +
+ PACKAGE_07_PAYLOAD/src/quantitative/engine.py      |   224 +
+ PACKAGE_07_PAYLOAD/src/quantitative/repository.py  |    23 +
+ .../tests/test_stage07_quantitative.py             |    55 +
+ PACKAGE_08_03.zip                                  |   Bin 0 -> 2367 bytes
+ PACKAGE_08_03/README.txt                           |    17 +
+ PACKAGE_08_03/install_stage08_package03.sh         |    79 +
+ PACKAGE_08_03_FIXED/README.txt                     |    11 +
+ .../install_stage08_package03_fixed.sh             |   113 +
+ PACKAGE_08_04/README.txt                           |    13 +
+ PACKAGE_08_04/install_stage08_package04.sh         |    91 +
+ PACKAGE_08_04_FIXED/README.txt                     |    12 +
+ .../install_stage08_package04_fixed.sh             |    65 +
+ PACKAGE_08_04_TERMUX_REGEX/README.txt              |    14 +
+ .../install_stage08_package04_termux_regex.sh      |    88 +
+ PACKAGE_08_05/README.txt                           |    23 +
+ PACKAGE_08_05/install_stage08_package05.sh         |    64 +
+ PACKAGE_08_MANIFEST.json                           |   100 +
+ PACKAGE_08_PAYLOAD/PACKAGE_08_MANIFEST.json        |   100 +
+ .../PROJECT_CONTROL/PHASE08_STATUS.md              |    10 +
+ .../PROJECT_CONTROL/SESSION_LOG/PHASE08.md         |     3 +
+ .../docs/PHASE08_AI_ML_ECOSYSTEM_CATALOG.md        |    94 +
+ .../requirements/requirements-ml-linux-cpu.txt     |    10 +
+ .../requirements/requirements-ml-linux-gpu.txt     |     2 +
+ .../requirements/requirements-ml-linux-nlp.txt     |     7 +
+ .../requirements/requirements-ml-linux-ops.txt     |     6 +
+ .../requirements/requirements-ml-linux-vision.txt  |     8 +
+ PACKAGE_08_PAYLOAD/src/ai_ecosystem/__init__.py    |     4 +
+ PACKAGE_08_PAYLOAD/src/ai_ecosystem/catalog.json   |  2371 ++++
+ PACKAGE_08_PAYLOAD/src/ai_ecosystem/catalog.py     |    35 +
+ PACKAGE_08_PAYLOAD/src/ai_ecosystem/modeling.py    |    26 +
+ .../tests/test_stage08_ai_ecosystem.py             |    38 +
+ .../INSTALL_PACKAGE_08_SOURCE_READINESS.py         |   146 +
+ .../docs/PHASE08_SOURCE_READINESS.md               |    17 +
+ .../scripts/stage08_source_readiness.py            |    32 +
+ .../src/ai_ecosystem/source_readiness.py           |   140 +
+ .../tests/test_stage08_source_readiness.py         |    62 +
+ .../PACKAGE_08_SOURCE_READINESS_MANIFEST.json      |    48 +
+ PACKAGE_08_SOURCE_READINESS/README_INSTALL.txt     |     9 +
+ PACKAGE_08_SOURCE_READINESS/SHA256SUMS.txt         |     7 +
+ PACKAGE_08_SOURCE_READINESS/UPDATE_NOTES.md        |    10 +
+ PACKAGE_08_UNIFIED/INSTALL_PACKAGE_08_UNIFIED.py   |   180 +
+ .../PACKAGE_08_PAYLOAD/Dockerfile.ml               |     9 +
+ .../PACKAGE_08_PAYLOAD/PACKAGE_08_MANIFEST.json    |   100 +
+ .../PROJECT_CONTROL/PHASE08_STATUS.md              |    14 +
+ .../PROJECT_CONTROL/SESSION_LOG/PHASE08.md         |     7 +
+ .../STAGE08_EXISTING_EXECUTION_EVIDENCE.json       |    52 +
+ .../STAGE08_LOCAL_INSTALL_STATUS.json              |  1711 +++
+ .../PACKAGE_08_PAYLOAD/deployment/README.md        |     3 +
+ .../deployment/docker-compose.ml.yml               |    14 +
+ .../docs/PHASE08_AI_ML_ECOSYSTEM_CATALOG.md        |    65 +
+ .../frontend_stage08/src/ModelHealthDashboard.tsx  |    25 +
+ .../frontend_stage08/src/model-health.css          |    10 +
+ .../requirements-ml-linux-cpu-full.txt             |     1 +
+ .../requirements/requirements-ml-linux-cpu.txt     |     6 +
+ .../requirements-ml-linux-gpu-full.txt             |     1 +
+ .../requirements-ml-linux-gpu.NOTES.txt            |     1 +
+ .../requirements/requirements-ml-linux-gpu.txt     |     2 +
+ .../requirements/requirements-ml-linux-nlp.txt     |     6 +
+ .../requirements/requirements-ml-linux-ops.txt     |     6 +
+ .../requirements/requirements-ml-linux-vision.txt  |     7 +
+ .../requirements/requirements-ml-server.txt        |     3 +
+ .../requirements/requirements-ml-termux-core.txt   |     2 +
+ .../src/ai_ecosystem/__init__.py                   |     7 +
+ .../src/ai_ecosystem/capabilities.py               |    13 +
+ .../src/ai_ecosystem/catalog.json                  |  9638 +++++++++++++
+ .../PACKAGE_08_PAYLOAD/src/ai_ecosystem/catalog.py |    74 +
+ .../src/ai_ecosystem/evaluation/__init__.py        |     6 +
+ .../src/ai_ecosystem/evaluation/drift.py           |    36 +
+ .../src/ai_ecosystem/evaluation/metrics.py         |    27 +
+ .../src/ai_ecosystem/evaluation/monitoring.py      |    20 +
+ .../src/ai_ecosystem/evaluation/regimes.py         |    26 +
+ .../src/ai_ecosystem/evaluation/splits.py          |    39 +
+ .../src/ai_ecosystem/features/__init__.py          |     2 +
+ .../src/ai_ecosystem/features/selection.py         |    64 +
+ .../src/ai_ecosystem/installation.py               |    29 +
+ .../src/ai_ecosystem/integrations/__init__.py      |     5 +
+ .../src/ai_ecosystem/integrations/automl.py        |    16 +
+ .../ai_ecosystem/integrations/explainability.py    |    19 +
+ .../src/ai_ecosystem/integrations/optuna_tuning.py |    15 +
+ .../src/ai_ecosystem/modeling.py                   |    35 +
+ .../src/ai_ecosystem/models/__init__.py            |     4 +
+ .../src/ai_ecosystem/models/classical.py           |    51 +
+ .../src/ai_ecosystem/models/deep_learning.py       |    97 +
+ .../src/ai_ecosystem/models/reinforcement.py       |    15 +
+ .../src/ai_ecosystem/serving/README.md             |     3 +
+ .../src/ai_ecosystem/serving/__init__.py           |     2 +
+ .../src/ai_ecosystem/serving/app.py                |    27 +
+ .../src/ai_ecosystem/serving/registry.py           |    24 +
+ .../src/ai_ecosystem/workflows.py                  |    38 +
+ .../tests/test_stage08_ai_ecosystem.py             |     1 +
+ .../tests/test_stage08_unified.py                  |    44 +
+ .../PACKAGE_08_UNIFIED_MANIFEST.json               |   316 +
+ PACKAGE_08_UNIFIED/README_INSTALL.txt              |    17 +
+ .../PACKAGE_08_COMPLETION_MANIFEST.json            |   141 +
+ .../SOURCE_MANIFESTS/PACKAGE_08_MANIFEST_V1.json   |   100 +
+ .../SOURCE_MANIFESTS/PACKAGE_08_V2_MANIFEST.json   |   251 +
+ .../INSTALL_PACKAGE_08_UNIFIED_FINAL.py            |   163 +
+ .../PACKAGE_08_PAYLOAD/Dockerfile.ml               |     9 +
+ .../PACKAGE_08_PAYLOAD/PACKAGE_08_MANIFEST.json    |   100 +
+ .../PACKAGE_08_UNIFIED_FINAL_MANIFEST.json         |   341 +
+ .../PROJECT_CONTROL/PHASE08_STATUS.md              |    17 +
+ .../PROJECT_CONTROL/SESSION_LOG/PHASE08.md         |    16 +
+ .../STAGE08_EXISTING_EXECUTION_EVIDENCE.json       |    23 +
+ .../STAGE08_LOCAL_INSTALL_STATUS.json              |  1711 +++
+ .../PACKAGE_08_PAYLOAD/deployment/README.md        |     3 +
+ .../deployment/docker-compose.ml.yml               |    14 +
+ .../docs/PHASE08_AI_ML_ECOSYSTEM_CATALOG.md        |    68 +
+ .../docs/PHASE08_FINAL_INTEGRATION.md              |    25 +
+ .../frontend_stage08/src/ModelHealthDashboard.tsx  |    25 +
+ .../src/ModelHealthDashboardContainer.tsx          |    30 +
+ .../frontend_stage08/src/model-health.css          |    10 +
+ .../requirements-ml-linux-cpu-full.txt             |     1 +
+ .../requirements/requirements-ml-linux-cpu.txt     |     6 +
+ .../requirements-ml-linux-gpu-full.txt             |     1 +
+ .../requirements-ml-linux-gpu.NOTES.txt            |     1 +
+ .../requirements/requirements-ml-linux-gpu.txt     |     2 +
+ .../requirements/requirements-ml-linux-nlp.txt     |     6 +
+ .../requirements/requirements-ml-linux-ops.txt     |     6 +
+ .../requirements/requirements-ml-linux-vision.txt  |     7 +
+ .../requirements/requirements-ml-server.txt        |     3 +
+ .../requirements/requirements-ml-termux-core.txt   |     2 +
+ .../scripts/stage08_market_data_preflight.py       |    19 +
+ .../src/ai_ecosystem/__init__.py                   |     7 +
+ .../src/ai_ecosystem/capabilities.py               |    13 +
+ .../src/ai_ecosystem/catalog.json                  |  9638 +++++++++++++
+ .../PACKAGE_08_PAYLOAD/src/ai_ecosystem/catalog.py |    74 +
+ .../src/ai_ecosystem/evaluation/__init__.py        |     6 +
+ .../src/ai_ecosystem/evaluation/drift.py           |    36 +
+ .../src/ai_ecosystem/evaluation/metrics.py         |    27 +
+ .../src/ai_ecosystem/evaluation/monitoring.py      |    20 +
+ .../src/ai_ecosystem/evaluation/regimes.py         |    26 +
+ .../src/ai_ecosystem/evaluation/splits.py          |    39 +
+ .../src/ai_ecosystem/features/__init__.py          |     2 +
+ .../src/ai_ecosystem/features/selection.py         |    64 +
+ .../src/ai_ecosystem/installation.py               |    29 +
+ .../src/ai_ecosystem/integrations/__init__.py      |     5 +
+ .../src/ai_ecosystem/integrations/automl.py        |    16 +
+ .../ai_ecosystem/integrations/explainability.py    |    19 +
+ .../src/ai_ecosystem/integrations/optuna_tuning.py |    15 +
+ .../src/ai_ecosystem/modeling.py                   |    35 +
+ .../src/ai_ecosystem/models/__init__.py            |     4 +
+ .../src/ai_ecosystem/models/classical.py           |    51 +
+ .../src/ai_ecosystem/models/deep_learning.py       |    97 +
+ .../src/ai_ecosystem/models/reinforcement.py       |    15 +
+ .../src/ai_ecosystem/project_dashboard.py          |    32 +
+ .../src/ai_ecosystem/project_integration.py        |   237 +
+ .../src/ai_ecosystem/serving/README.md             |     3 +
+ .../src/ai_ecosystem/serving/__init__.py           |     2 +
+ .../src/ai_ecosystem/serving/app.py                |    27 +
+ .../src/ai_ecosystem/serving/project_app.py        |    59 +
+ .../src/ai_ecosystem/serving/registry.py           |    24 +
+ .../src/ai_ecosystem/workflows.py                  |    38 +
+ .../tests/test_stage08_ai_ecosystem.py             |     1 +
+ .../tests/test_stage08_project_integration.py      |   121 +
+ .../tests/test_stage08_unified.py                  |    44 +
+ PACKAGE_08_UNIFIED_FINAL/README_INSTALL.txt        |    17 +
+ PACKAGE_08_UNIFIED_FINAL_MANIFEST.json             |   349 +
+ PACKAGE_08_UPDATE/INSTALL_PACKAGE_08_UPDATE.py     |   171 +
+ PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/Dockerfile.ml |     9 +
+ .../PACKAGE_08_PAYLOAD/PACKAGE_08_MANIFEST.json    |   100 +
+ .../PACKAGE_08_UNIFIED_FINAL_MANIFEST.json         |   349 +
+ .../PROJECT_CONTROL/PHASE08_STATUS.md              |    17 +
+ .../PROJECT_CONTROL/SESSION_LOG/PHASE08.md         |    16 +
+ .../STAGE08_EXISTING_EXECUTION_EVIDENCE.json       |    23 +
+ .../STAGE08_LOCAL_INSTALL_STATUS.json              |  1711 +++
+ .../PACKAGE_08_PAYLOAD/deployment/README.md        |     3 +
+ .../deployment/docker-compose.ml.yml               |    14 +
+ .../docs/PHASE08_AI_ML_ECOSYSTEM_CATALOG.md        |    68 +
+ .../docs/PHASE08_FINAL_INTEGRATION.md              |    25 +
+ .../frontend_stage08/src/ModelHealthDashboard.tsx  |    25 +
+ .../src/ModelHealthDashboardContainer.tsx          |    30 +
+ .../frontend_stage08/src/model-health.css          |    10 +
+ .../requirements-ml-linux-cpu-full.txt             |     1 +
+ .../requirements/requirements-ml-linux-cpu.txt     |     6 +
+ .../requirements-ml-linux-gpu-full.txt             |     1 +
+ .../requirements-ml-linux-gpu.NOTES.txt            |     1 +
+ .../requirements/requirements-ml-linux-gpu.txt     |     2 +
+ .../requirements/requirements-ml-linux-nlp.txt     |     6 +
+ .../requirements/requirements-ml-linux-ops.txt     |     6 +
+ .../requirements/requirements-ml-linux-vision.txt  |     7 +
+ .../requirements/requirements-ml-server.txt        |     3 +
+ .../requirements/requirements-ml-termux-core.txt   |     2 +
+ .../scripts/stage08_market_data_preflight.py       |    19 +
+ .../src/ai_ecosystem/__init__.py                   |     7 +
+ .../src/ai_ecosystem/capabilities.py               |    13 +
+ .../src/ai_ecosystem/catalog.json                  |  9638 +++++++++++++
+ .../PACKAGE_08_PAYLOAD/src/ai_ecosystem/catalog.py |    74 +
+ .../src/ai_ecosystem/evaluation/__init__.py        |     6 +
+ .../src/ai_ecosystem/evaluation/drift.py           |    36 +
+ .../src/ai_ecosystem/evaluation/metrics.py         |    27 +
+ .../src/ai_ecosystem/evaluation/monitoring.py      |    20 +
+ .../src/ai_ecosystem/evaluation/regimes.py         |    26 +
+ .../src/ai_ecosystem/evaluation/splits.py          |    39 +
+ .../src/ai_ecosystem/features/__init__.py          |     2 +
+ .../src/ai_ecosystem/features/selection.py         |    64 +
+ .../src/ai_ecosystem/installation.py               |    29 +
+ .../src/ai_ecosystem/integrations/__init__.py      |     5 +
+ .../src/ai_ecosystem/integrations/automl.py        |    16 +
+ .../ai_ecosystem/integrations/explainability.py    |    19 +
+ .../src/ai_ecosystem/integrations/optuna_tuning.py |    15 +
+ .../src/ai_ecosystem/modeling.py                   |    35 +
+ .../src/ai_ecosystem/models/__init__.py            |     4 +
+ .../src/ai_ecosystem/models/classical.py           |    51 +
+ .../src/ai_ecosystem/models/deep_learning.py       |    97 +
+ .../src/ai_ecosystem/models/reinforcement.py       |    15 +
+ .../src/ai_ecosystem/project_dashboard.py          |    32 +
+ .../src/ai_ecosystem/project_integration.py        |   237 +
+ .../src/ai_ecosystem/serving/README.md             |     3 +
+ .../src/ai_ecosystem/serving/__init__.py           |     2 +
+ .../src/ai_ecosystem/serving/app.py                |    27 +
+ .../src/ai_ecosystem/serving/project_app.py        |    59 +
+ .../src/ai_ecosystem/serving/registry.py           |    24 +
+ .../src/ai_ecosystem/workflows.py                  |    38 +
+ .../tests/test_stage08_ai_ecosystem.py             |     1 +
+ .../tests/test_stage08_project_integration.py      |   121 +
+ .../tests/test_stage08_unified.py                  |    44 +
+ PACKAGE_08_UPDATE/PACKAGE_08_UPDATE_MANIFEST.json  |   341 +
+ PACKAGE_08_UPDATE/README_INSTALL.txt               |    30 +
+ PACKAGE_08_UPDATE/UPDATE_NOTES.md                  |    10 +
+ PACKAGE_09_MARKET_SENTIMENT/INSTALL_PACKAGE_09.py  |    88 +
+ .../PACKAGE_09_MANIFEST.json                       |    41 +
+ PACKAGE_09_MARKET_SENTIMENT/PACKAGE_09_SHA256.json |    37 +
+ PACKAGE_09_MARKET_SENTIMENT/README.txt             |    21 +
+ .../schema/0015_market_sentiment_behavior.sql      |    10 +
+ .../0016_market_sentiment_source_monitoring.sql    |    19 +
+ .../0017_market_sentiment_quality_assessments.sql  |    15 +
+ .../schema/0018_market_sentiment_llm_runs.sql      |    15 +
+ ...021_market_sentiment_operational_completion.sql |    21 +
+ .../docs/PHASE09_MARKET_SENTIMENT_CATALOG.md       |    16 +
+ .../docs/PHASE09_SOURCE_READINESS.md               |    39 +
+ .../docs/STAGE09_FINAL_ACCEPTANCE.md               |    48 +
+ .../docs/STAGE09_INSTALL.md                        |    13 +
+ .../STAGE09_IRAN_SOURCE_READINESS_2026-12-14.md    |    50 +
+ .../docs/STAGE09_NLP_PROVIDER.md                   |     7 +
+ .../docs/STAGE09_OPERATIONAL_COMPLETION.md         |    39 +
+ .../docs/STAGE09_QUALITY_GATES.md                  |     7 +
+ .../docs/STAGE09_SOURCE_OPERATIONS.md              |    31 +
+ .../docs/STAGE09_SOURCE_RUNTIME.md                 |    33 +
+ .../docs/STAGE09_VALIDATION_REPORT.md              |    14 +
+ .../scripts/stage09_source_admin.py                |   126 +
+ .../src/market_sentiment/__init__.py               |     2 +
+ .../src/market_sentiment/connectors.py             |    45 +
+ .../src/market_sentiment/engine.py                 |    62 +
+ .../src/market_sentiment/nlp.py                    |   116 +
+ .../src/market_sentiment/quality.py                |   109 +
+ .../src/market_sentiment/service.py                |   162 +
+ .../src/market_sentiment/source_governance.py      |    95 +
+ .../src/market_sentiment/source_runtime.py         |   147 +
+ PACKAGE_09_MARKET_SENTIMENT/tests/test_core.py     |    57 +
+ PACKAGE_09_MARKET_SENTIMENT/tests/test_data.py     |    91 +
+ .../tests/test_indicators.py                       |    45 +
+ .../tests/test_indicators_advanced.py              |    91 +
+ .../tests/test_stage09_market_sentiment.py         |   174 +
+ .../tests/test_stage09_nlp.py                      |    44 +
+ .../tests/test_stage09_operational_completion.py   |    73 +
+ .../tests/test_stage09_quality.py                  |    74 +
+ .../tests/test_stage09_source_admin.py             |    47 +
+ .../INSTALL_PACKAGE_10.py                          |   113 +
+ .../PACKAGE_10_MANIFEST.json                       |    16 +
+ .../PACKAGE_10_SHA256.json                         |    54 +
+ .../PROJECT_CONTROL/PHASE10_STATUS.md              |     9 +
+ PACKAGE_10_MARKET_MICROSTRUCTURE/README.txt        |    12 +
+ .../0019_market_microstructure_observations.sql    |    47 +
+ .../docs/STAGE10_INSTALL.md                        |    11 +
+ .../docs/STAGE10_MARKET_MICROSTRUCTURE_CATALOG.md  |    28 +
+ .../src/market_intelligence/microstructure.py      |   481 +
+ .../src/market_intelligence/service.py             |   235 +
+ .../tests/test_stage10_microstructure.py           |    87 +
+ PACKAGE_11_INDUSTRY_ANALYSIS/INSTALL_PACKAGE_11.py |   102 +
+ .../PACKAGE_11_MANIFEST.json                       |    51 +
+ .../PACKAGE_11_SHA256.json                         |    10 +
+ .../PROJECT_CONTROL/PHASE11_STATUS.md              |     7 +
+ .../schema/0020_industry_company_observations.sql  |    35 +
+ .../docs/STAGE11_INDUSTRY_ANALYSIS_CATALOG.md      |    24 +
+ .../docs/STAGE11_INSTALL.md                        |    11 +
+ .../src/market_intelligence/industry.py            |   356 +
+ .../src/market_intelligence/service.py             |   311 +
+ .../tests/test_stage11_industry.py                 |    73 +
+ PACKAGE_12_EVENT_DRIVEN/INSTALL_PACKAGE_12.py      |    16 +
+ PACKAGE_12_EVENT_DRIVEN/README_INSTALL_FA.md       |     4 +
+ .../schema/0022_event_driven_operational.sql       |     3 +
+ PACKAGE_12_EVENT_DRIVEN/payload/docs/STAGE_12.md   |     2 +
+ .../src/market_intelligence/event_repository.py    |    22 +
+ .../payload/src/market_intelligence/events.py      |   248 +
+ .../payload/tests/test_stage12_event_driven.py     |    20 +
+ .../INSTALL_PACKAGE_12.py                          |    99 +
+ .../README_INSTALL_FA.md                           |    12 +
+ .../schema/0022_event_driven_operational.sql       |     3 +
+ .../payload/docs/STAGE_12.md                       |     2 +
+ .../src/market_intelligence/event_repository.py    |    22 +
+ .../payload/src/market_intelligence/events.py      |   248 +
+ .../payload/tests/test_stage12_event_driven.py     |    20 +
+ PACKAGE_13_RISK_MANAGEMENT/INSTALL_PACKAGE_13.py   |    16 +
+ PACKAGE_13_RISK_MANAGEMENT/README_INSTALL_FA.md    |     4 +
+ .../schema/0023_risk_management_operational.sql    |     2 +
+ .../payload/docs/STAGE_13.md                       |     2 +
+ .../payload/src/risk/engine.py                     |    89 +
+ .../payload/src/risk/operational.py                |    45 +
+ .../payload/tests/test_stage13_risk_operational.py |    20 +
+ .../INSTALL_PACKAGE_13.py                          |    99 +
+ .../README_INSTALL_FA.md                           |    12 +
+ .../schema/0023_risk_management_operational.sql    |     2 +
+ .../payload/docs/STAGE_13.md                       |     2 +
+ .../payload/src/risk/engine.py                     |    89 +
+ .../payload/src/risk/operational.py                |    45 +
+ .../payload/tests/test_stage13_risk_operational.py |    20 +
+ .../INSTALL_PACKAGE_14.py                          |    46 +
+ .../README_INSTALL_FA.md                           |    17 +
+ .../schema/0024_portfolio_optimization.sql         |    23 +
+ .../payload/docs/STAGE_14.md                       |    16 +
+ .../payload/src/portfolio/analytics.py             |    47 +
+ .../payload/src/portfolio/optimization.py          |   110 +
+ .../payload/tests/test_stage14_portfolio.py        |    32 +
+ .../INSTALL_PACKAGE_15.py                          |    46 +
+ .../README_INSTALL_FA.md                           |    10 +
+ .../database/schema/0025_derivatives_market.sql    |    35 +
+ .../payload/docs/STAGE_15.md                       |    18 +
+ .../payload/src/derivatives/market_data.py         |    32 +
+ .../payload/src/derivatives/pricing.py             |    48 +
+ .../payload/tests/test_stage15_derivatives.py      |    24 +
+ PACKAGE_16_BEHAVIORAL_FINANCE.zip                  |   Bin 0 -> 8514 bytes
+ .../INSTALL_PACKAGE_16.py                          |    45 +
+ .../PACKAGE_16_MANIFEST.json                       |    68 +
+ PACKAGE_16_BEHAVIORAL_FINANCE/README_INSTALL_FA.md |     6 +
+ .../payload/PROJECT_CONTROL/STAGE16_STATUS.md      |     8 +
+ .../database/schema/0026_behavioral_evidence.sql   |     8 +
+ .../payload/docs/STAGE16_PROJECT_INTEGRATION.md    |     6 +
+ .../payload/docs/STAGE_16.md                       |     2 +
+ .../payload/src/behavioral_finance/engine.py       |    24 +
+ .../src/behavioral_finance/master_catalog.py       |    26 +
+ .../payload/src/behavioral_finance/repository.py   |    14 +
+ .../payload/tests/test_stage16_behavioral.py       |    10 +
+ PACKAGE_17_BACKTESTING.zip                         |   Bin 0 -> 7463 bytes
+ PACKAGE_17_BACKTESTING/INSTALL_PACKAGE_17.py       |    45 +
+ PACKAGE_17_BACKTESTING/PACKAGE_17_MANIFEST.json    |    64 +
+ PACKAGE_17_BACKTESTING/README_INSTALL_FA.md        |     5 +
+ .../payload/PROJECT_CONTROL/STAGE17_STATUS.md      |     8 +
+ .../database/schema/0027_backtest_evidence.sql     |    13 +
+ .../payload/docs/STAGE17_PROJECT_INTEGRATION.md    |     6 +
+ PACKAGE_17_BACKTESTING/payload/docs/STAGE_17.md    |     2 +
+ .../payload/src/backtest/repository.py             |    19 +
+ .../payload/src/backtest/validation.py             |    51 +
+ .../payload/tests/test_stage17_backtesting.py      |    13 +
+ PACKAGE_18_ANALYST_COMPETENCY.zip                  |   Bin 0 -> 6541 bytes
+ .../INSTALL_PACKAGE_18.py                          |    45 +
+ .../PACKAGE_18_MANIFEST.json                       |    54 +
+ PACKAGE_18_ANALYST_COMPETENCY/README_INSTALL_FA.md |     5 +
+ .../payload/PROJECT_CONTROL/STAGE18_STATUS.md      |     8 +
+ .../schema/0028_analyst_competency_evidence.sql    |     8 +
+ .../payload/docs/STAGE18_PROJECT_INTEGRATION.md    |     6 +
+ .../payload/docs/STAGE_18.md                       |     2 +
+ .../payload/src/analyst_knowledge/evidence.py      |    31 +
+ .../payload/tests/test_stage18_competency.py       |    12 +
+ PACKAGE_19_REPORTING_DOCUMENTATION.zip             |   Bin 0 -> 7438 bytes
+ .../INSTALL_PACKAGE_19.py                          |    45 +
+ .../PACKAGE_19_MANIFEST.json                       |    60 +
+ .../README_INSTALL_FA.md                           |     5 +
+ .../payload/PROJECT_CONTROL/STAGE19_STATUS.md      |     8 +
+ .../database/schema/0029_reporting_provenance.sql  |    12 +
+ .../payload/docs/STAGE19_PROJECT_INTEGRATION.md    |     6 +
+ .../payload/docs/STAGE_19.md                       |     2 +
+ .../payload/src/reporting/provenance.py            |    18 +
+ .../payload/src/reporting/repository.py            |    33 +
+ .../payload/tests/test_stage19_reporting.py        |     9 +
+ PROJECT_CONTROL/1616_INSTALL_REPORT.json           |    18 +
+ PROJECT_CONTROL/1717_INSTALL_REPORT.json           |    18 +
+ PROJECT_CONTROL/1818_INSTALL_REPORT.json           |    18 +
+ PROJECT_CONTROL/1919_INSTALL_REPORT.json           |    18 +
+ .../DB_AUDITS/DB01_BASELINE_20261214T201315.json   |  8138 +++++++++++
+ .../DB_AUDITS/DB01_BASELINE_20261214T201315.md     |   162 +
+ .../DB_AUDITS/DB02_IDENTITY_20261214T202112.json   |    32 +
+ .../DB_AUDITS/DB02_IDENTITY_20261214T202112.md     |    19 +
+ .../DB_AUDITS/DB02_IDENTITY_20261214T202122.json   |    47 +
+ .../DB_AUDITS/DB02_IDENTITY_20261214T202122.md     |    39 +
+ ...03A_REJECTION_DIAGNOSTICS_20261214T190922Z.json |   210 +
+ ...DB03A_REJECTION_DIAGNOSTICS_20261214T190922Z.md |    31 +
+ .../DB03B_ACCEPTANCE_AUDIT_20261215T034645Z.json   |    73 +
+ .../DB03C_SOURCE_TIME_AUDIT_20261215T034912Z.json  |   400 +
+ .../DB03D_TIME_NORMALIZATION_20261215T035059Z.json |   131 +
+ .../DB03D_TIME_NORMALIZATION_20261215T035316Z.json |   131 +
+ .../DB03E_RECONCILIATION_20261215T081536Z.json     |   380 +
+ .../DB03F_REPLAY_PREFLIGHT_20261215T082421Z.json   |   704 +
+ .../DB_AUDITS/DB04A_REJECTION_REPORT.txt           |   287 +
+ .../DB_AUDITS/DB04B_IDENTITY_RECONCILIATION.txt    |  4349 ++++++
+ .../DB_AUDITS/DB04C_SYMBOL_IDENTITY_MATCH.txt      |  2179 +++
+ .../DB_AUDITS/DB04D_FULL_IDENTITY_DIAGNOSTIC.txt   |  6235 +++++++++
+ .../DB_AUDITS/DB04E_APPLY_20261215T145815.json     |    21 +
+ .../DB_AUDITS/DB04F_MARKET_DATA_ACCEPTANCE.json    |   182 +
+ .../DB_AUDITS/DB04G_NORMALIZATION_PREFLIGHT.json   |  1634 +++
+ .../DB_AUDITS/DB04H_APPLY_20261215T150334.json     |   130 +
+ PROJECT_CONTROL/DB_AUDITS/DB04H_DRY_RUN.json       |   122 +
+ .../DB_AUDITS/DB04I_SOURCE_TIME_ANALYSIS.json      |   576 +
+ .../DB_AUDITS/DB04J_BATCH_SOURCE_DIAGNOSTIC.json   |  1012 ++
+ .../DB_AUDITS/DB04MR_20261215T184027.json          |    17 +
+ .../DB_AUDITS/DB04M_20261215T183157.json           |    17 +
+ .../DB_AUDITS/DB04N_20261215T185157.json           |   994 ++
+ .../DB_AUDITS/DB04P_20261215T185457.json           |    42 +
+ .../DB_AUDITS/DB04S_20261215T190408.json           |  8309 +++++++++++
+ PROJECT_CONTROL/DECISIONS.md                       |    13 +
+ .../FULL_19_STAGE_AUDIT_20261214T131748Z.json      |   367 +
+ .../FULL_19_STAGE_AUDIT_20261214T131748Z.md        |    59 +
+ PROJECT_CONTROL/MASTER_TASK_LIST.md                |    12 +
+ PROJECT_CONTROL/MASTER_TASK_LIST_11_15.md          |     1 +
+ PROJECT_CONTROL/MASTER_TASK_LIST_16_19.md          |    23 +
+ PROJECT_CONTROL/PACKAGE_01_GAP_STATUS.md           |    28 +
+ PROJECT_CONTROL/PACKAGE_01_INSTALL_REPORT.json     |    20 +
+ PROJECT_CONTROL/PACKAGE_03_INSTALL_REPORT.json     |    79 +
+ PROJECT_CONTROL/PACKAGE_04_INSTALL_REPORT.json     |    32 +
+ PROJECT_CONTROL/PACKAGE_05_INSTALL_REPORT.json     |    29 +
+ PROJECT_CONTROL/PACKAGE_06_INSTALL_REPORT.json     |    18 +
+ PROJECT_CONTROL/PACKAGE_07_INSTALL_REPORT.json     |    18 +
+ PROJECT_CONTROL/PACKAGE_08_COMPLETION_REPORT.json  |  2766 ++++
+ PROJECT_CONTROL/PACKAGE_08_DEEP_SOURCE_AUDIT.txt   |  1328 ++
+ PROJECT_CONTROL/PACKAGE_08_INSTALL_REPORT.json     |    23 +
+ ...ACKAGE_08_V2_IMPLEMENTATION_INSTALL_REPORT.json |   219 +
+ PROJECT_CONTROL/PHASE01_ZIP02_STATUS.md            |    19 +
+ PROJECT_CONTROL/PHASE02_ZIP01_STATUS.md            |    11 +
+ PROJECT_CONTROL/PHASE02_ZIP02_STATUS.md            |     8 +
+ PROJECT_CONTROL/PHASE03_ACCEPTANCE.json            |    20 +
+ PROJECT_CONTROL/PHASE03_STATUS.md                  |    11 +
+ PROJECT_CONTROL/PHASE04_06_STATUS.md               |     7 +
+ PROJECT_CONTROL/PHASE04_ACCEPTANCE.json            |    17 +
+ PROJECT_CONTROL/PHASE04_STATUS.md                  |     8 +
+ PROJECT_CONTROL/PHASE05_ACCEPTANCE.json            |    14 +
+ PROJECT_CONTROL/PHASE05_STATUS.md                  |     9 +
+ PROJECT_CONTROL/PHASE06_STATUS.md                  |    10 +
+ PROJECT_CONTROL/PHASE07_09_STATUS.md               |     8 +
+ PROJECT_CONTROL/PHASE07_STATUS.md                  |    11 +
+ PROJECT_CONTROL/PHASE08_STATUS.md                  |    17 +
+ ...US.md.pre_package08_completion_20261213T030419Z |    10 +
+ ...US.md.pre_package08_completion_20261213T030552Z |    24 +
+ PROJECT_CONTROL/PHASE10_12_STATUS.md               |    10 +
+ PROJECT_CONTROL/PHASE10_STATUS.md                  |     9 +
+ PROJECT_CONTROL/PHASE11_STATUS.md                  |     7 +
+ PROJECT_CONTROL/PHASE_STATUS.md                    |     6 +
+ PROJECT_CONTROL/PHASE_STATUS_11_15.md              |    10 +
+ PROJECT_CONTROL/PHASE_STATUS_16_19.md              |     8 +
+ PROJECT_CONTROL/PROJECT_INVENTORY.json             |  3798 +++++
+ PROJECT_CONTROL/SESSION_LOG/PHASE02_ZIP01.md       |     3 +
+ PROJECT_CONTROL/SESSION_LOG/PHASE02_ZIP02.md       |     3 +
+ PROJECT_CONTROL/SESSION_LOG/PHASE03.md             |     5 +
+ PROJECT_CONTROL/SESSION_LOG/PHASE04.md             |     3 +
+ PROJECT_CONTROL/SESSION_LOG/PHASE04_06.md          |     4 +
+ PROJECT_CONTROL/SESSION_LOG/PHASE05.md             |     3 +
+ PROJECT_CONTROL/SESSION_LOG/PHASE06.md             |     8 +
+ PROJECT_CONTROL/SESSION_LOG/PHASE07.md             |     3 +
+ PROJECT_CONTROL/SESSION_LOG/PHASE07_09.md          |     4 +
+ PROJECT_CONTROL/SESSION_LOG/PHASE08.md             |    16 +
+ ...08.md.pre_package08_completion_20261213T030419Z |     3 +
+ ...08.md.pre_package08_completion_20261213T030552Z |     1 +
+ PROJECT_CONTROL/SESSION_LOG/PHASE10_12.md          |    12 +
+ PROJECT_CONTROL/SESSION_LOG/ZIP_01.md              |     5 +
+ PROJECT_CONTROL/SESSION_LOG/ZIP_02.md              |     7 +
+ .../STAGE08_EXISTING_EXECUTION_EVIDENCE.json       |    23 +
+ .../STAGE08_FINAL_INTEGRATION_REPORT.json          |   236 +
+ PROJECT_CONTROL/STAGE08_LOCAL_INSTALL_STATUS.json  |  1760 +++
+ .../STAGE08_PACKAGE_03_INSTALL_REPORT.json         |    29 +
+ .../STAGE08_PACKAGE_05_INSTALL_REPORT.json         |    19 +
+ .../STAGE08_SOURCE_READINESS_REPORT.json           |    76 +
+ .../STAGE08_UNIFIED_INSTALL_REPORT.json            |   107 +
+ .../STAGE08_UPDATE_INTEGRATION_REPORT.json         |   212 +
+ .../STAGE09_COMPLETION_INSTALL_REPORT.json         |    46 +
+ PROJECT_CONTROL/STAGE09_INSTALL_REPORT.json        |    31 +
+ PROJECT_CONTROL/STAGE10_INSTALL_REPORT.json        |    17 +
+ PROJECT_CONTROL/STAGE11_INSTALL_REPORT.json        |    17 +
+ PROJECT_CONTROL/STAGE12_INSTALL_REPORT.json        |    16 +
+ PROJECT_CONTROL/STAGE14_INSTALL_REPORT.json        |    19 +
+ PROJECT_CONTROL/STAGE15_INSTALL_REPORT.json        |    19 +
+ PROJECT_CONTROL/STAGE16_STATUS.md                  |     8 +
+ PROJECT_CONTROL/STAGE17_STATUS.md                  |     8 +
+ PROJECT_CONTROL/STAGE18_STATUS.md                  |     8 +
+ PROJECT_CONTROL/STAGE19_STATUS.md                  |     8 +
+ PROJECT_CONTROL/TRANSFER/BEHZAD_AI_PART_0000       |   Bin 0 -> 47185920 bytes
+ PROJECT_CONTROL/TRANSFER/BEHZAD_AI_PART_0001       |   Bin 0 -> 25234228 bytes
+ PROJECT_CONTROL/TRANSFER/TRANSFER_MANIFEST.txt     |    10 +
+ PROJECT_CONTROL/TRANSFER/encrypted.sha256          |     1 +
+ PROJECT_CONTROL/TRANSFER/file-list.txt             |  2439 ++++
+ README.md                                          |    22 +-
+ README.txt                                         |    28 +
+ README_INSTALL.txt                                 |    11 +
+ README_PACKAGE_03.md                               |    59 +
+ RELEASE_MANIFEST.json                              |    34 +
+ SHA256SUMS.txt                                     |    16 +
+ STAGE_08_SOURCE_AUDIT.txt                          | 10995 +++++++++++++++
+ STAGE_08_SOURCE_AUDIT_PART2.txt                    |  3306 +++++
+ all-available-packages.txt                         |  3384 +++++
+ behzad_phase11_15.py                               |   426 +
+ check_stage08_installed.py                         |    76 +
+ code134_pkg/INSTALL_CODE134.py                     |   353 +
+ code144_pkg/INSTALL_CODE144.py                     |   115 +
+ code144_pkg/README.txt                             |     3 +
+ collect_project_data.py                            |   234 +
+ config.py                                          |     4 +
+ config/stage01_rss_feeds.json                      |     4 +
+ database/schema/0001_core.sql                      |    20 +
+ database/schema/0002_market_data.sql               |    95 +
+ database/schema/0003_indicators.sql                |    16 +
+ database/schema/0004_technical_analysis.sql        |    14 +
+ .../schema/0005_fundamental_valuation_macro.sql    |    12 +
+ database/schema/0006_quant_ai_sentiment.sql        |    12 +
+ database/schema/0007_market_industry_events.sql    |    18 +
+ database/schema/0008_named_indicator_outputs.sql   |    35 +
+ ...009_stage01_02_reference_and_data_contracts.sql |    39 +
+ .../schema/0010_codal_structured_extraction.sql    |    42 +
+ .../0011_codal_canonical_concept_mapping.sql       |    33 +
+ .../0012_codal_document_identity_linkage.sql       |    66 +
+ database/schema/0013_macro_economic_data.sql       |    94 +
+ database/schema/0014_quantitative_model_runs.sql   |    12 +
+ database/schema/0015_market_sentiment_behavior.sql |    10 +
+ .../0016_market_sentiment_source_monitoring.sql    |    19 +
+ .../0017_market_sentiment_quality_assessments.sql  |    15 +
+ database/schema/0018_market_sentiment_llm_runs.sql |    15 +
+ .../0019_market_microstructure_observations.sql    |    47 +
+ .../schema/0020_industry_company_observations.sql  |    35 +
+ ...021_market_sentiment_operational_completion.sql |    21 +
+ database/schema/0022_event_driven_operational.sql  |     3 +
+ .../schema/0023_risk_management_operational.sql    |     2 +
+ database/schema/0024_portfolio_optimization.sql    |    23 +
+ database/schema/0025_derivatives_market.sql        |    35 +
+ database/schema/0026_behavioral_evidence.sql       |     8 +
+ database/schema/0027_backtest_evidence.sql         |    13 +
+ .../schema/0028_analyst_competency_evidence.sql    |     8 +
+ database/schema/0029_reporting_provenance.sql      |    12 +
+ db03e_rejection_reconciliation.py                  |   597 +
+ db03f_replay_preflight.py                          |   254 +
+ db03g_replay_rejected_records.py                   |   647 +
+ db04_current_market_data.py                        |   747 +
+ db04a_rejection_report.py                          |   124 +
+ db04b_identity_reconciliation.py                   |   237 +
+ db04c_symbol_identity_match.py                     |   201 +
+ db04d_full_identity_diagnostic.py                  |   206 +
+ db04e_register_and_replay.py                       |   379 +
+ db04f_market_data_acceptance.py                    |   226 +
+ db04g_normalization_preflight.py                   |   183 +
+ db04h_integrated_normalization.py                  |   252 +
+ db04i_source_time_analysis.py                      |   211 +
+ db04j_batch_source_diagnostic.py                   |   137 +
+ db04s_semantic_diagnostics.py                      |   297 +
+ deployment/README.md                               |     3 +
+ deployment/docker-compose.ml.yml                   |    14 +
+ docker-compose.ml.yml                              |    33 +
+ docs/CHANGELOG.md                                  |    10 +
+ docs/DATABASE_DESIGN.md                            |    23 +
+ docs/HANDOVER.md                                   |     8 +
+ docs/ML_COMPLETION_PACKAGE.md                      |    35 +
+ docs/PHASE01_DATA_CATALOG.md                       |    31 +
+ docs/PHASE02_INDICATOR_CATALOG.md                  |    61 +
+ docs/PHASE02_ZIP02_ADVANCED_INDICATORS.md          |    41 +
+ docs/PHASE03_TECHNICAL_ANALYSIS_CATALOG.md         |    33 +
+ docs/PHASE04_06_CATALOG.md                         |    19 +
+ docs/PHASE04_FUNDAMENTAL_ANALYSIS_CATALOG.md       |    22 +
+ docs/PHASE05_VALUATION_CATALOG.md                  |    21 +
+ docs/PHASE06_MACROECONOMIC_CATALOG.md              |    43 +
+ docs/PHASE07_09_CATALOG.md                         |    32 +
+ docs/PHASE07_QUANTITATIVE_CATALOG.md               |    14 +
+ docs/PHASE08_AI_ML_ECOSYSTEM_CATALOG.md            |    68 +
+ ...OG.md.pre_package08_completion_20261213T030419Z |    94 +
+ ...OG.md.pre_package08_completion_20261213T030552Z |    94 +
+ docs/PHASE08_FINAL_INTEGRATION.md                  |    25 +
+ docs/PHASE08_SOURCE_READINESS.md                   |    17 +
+ docs/PHASE09_MARKET_SENTIMENT_CATALOG.md           |    16 +
+ docs/PHASE09_SOURCE_READINESS.md                   |    39 +
+ docs/PHASE10_12_CATALOG.md                         |    70 +
+ docs/PROJECT_STATUS.md                             |    17 +
+ docs/ROADMAP.md                                    |     6 +
+ docs/STAGE09_FINAL_ACCEPTANCE.md                   |    48 +
+ docs/STAGE09_INSTALL.md                            |    13 +
+ docs/STAGE09_IRAN_SOURCE_READINESS_2026-12-14.md   |    50 +
+ docs/STAGE09_NLP_PROVIDER.md                       |     7 +
+ docs/STAGE09_OPERATIONAL_COMPLETION.md             |    39 +
+ docs/STAGE09_QUALITY_GATES.md                      |     7 +
+ docs/STAGE09_SOURCE_OPERATIONS.md                  |    31 +
+ docs/STAGE09_SOURCE_RUNTIME.md                     |    33 +
+ docs/STAGE10_INSTALL.md                            |    11 +
+ docs/STAGE10_MARKET_MICROSTRUCTURE_CATALOG.md      |    28 +
+ docs/STAGE11_INDUSTRY_ANALYSIS_CATALOG.md          |    24 +
+ docs/STAGE11_INSTALL.md                            |    11 +
+ docs/STAGE16_PROJECT_INTEGRATION.md                |     6 +
+ docs/STAGE17_PROJECT_INTEGRATION.md                |     6 +
+ docs/STAGE18_PROJECT_INTEGRATION.md                |     6 +
+ docs/STAGE19_PROJECT_INTEGRATION.md                |     6 +
+ docs/STAGE_12.md                                   |     2 +
+ docs/STAGE_13.md                                   |     2 +
+ docs/STAGE_14.md                                   |    16 +
+ docs/STAGE_15.md                                   |    18 +
+ docs/STAGE_16.md                                   |     2 +
+ docs/STAGE_17.md                                   |     2 +
+ docs/STAGE_18.md                                   |     2 +
+ docs/STAGE_19.md                                   |     2 +
+ frontend/index.html                                |     1 +
+ frontend/package.json                              |    21 +
+ frontend/src/main.tsx                              |     5 +
+ frontend/src/style.css                             |     1 +
+ frontend/tsconfig.json                             |    23 +
+ frontend/vite.config.ts                            |     3 +
+ frontend_stage08/src/ModelHealthDashboard.tsx      |    25 +
+ .../src/ModelHealthDashboardContainer.tsx          |    30 +
+ frontend_stage08/src/model-health.css              |    10 +
+ installed-packages.txt                             |   196 +
+ main.py                                            |     6 +
+ pytest.ini                                         |     4 +
+ .../STAGE02_BATCH10_CODE120_20261211T234047.json   |   388 +
+ .../STAGE02_BATCH10_CODE120_20261211T234047.txt    |   388 +
+ .../STAGE02_BATCH10_CODE123_20261212T074543.json   |   812 ++
+ .../STAGE02_BATCH10_CODE123_20261212T074543.txt    |   812 ++
+ .../STAGE02_BATCH10_CODE126_20261212T075237.json   |    22 +
+ .../STAGE02_BATCH10_CODE126_20261212T075237.txt    |     9 +
+ .../STAGE02_BATCH10_CODE128_20261212T080059.json   |    12 +
+ .../STAGE02_BATCH10_CODE129_20261212T080159.json   |   153 +
+ .../STAGE02_BATCH10_CODE130_20261212T080240.json   |   377 +
+ .../STAGE02_BATCH10_CODE131_20261212T080508.json   |    27 +
+ .../STAGE02_BATCH10_CODE134_20261212T070953Z.json  |    37 +
+ .../STAGE02_BATCH10_CODE134_20261212T070953Z.txt   |    46 +
+ .../STAGE02_BATCH10_CODE144_20261212T090403Z.json  |    17 +
+ ..._CALLABLE_RECOVERY_CODE122_20261212T003326.json | 13837 +++++++++++++++++++
+ ...2_CALLABLE_RECOVERY_CODE122_20261212T003326.txt | 13837 +++++++++++++++++++
+ ...GE02_CATALOG_SYNC_CODE107_20261211T181325Z.json |    51 +
+ ...AGE02_CATALOG_SYNC_CODE107_20261211T181325Z.txt |    18 +
+ ...GE02_CATALOG_SYNC_CODE107_20261211T181408Z.json |    51 +
+ ...AGE02_CATALOG_SYNC_CODE107_20261211T181408Z.txt |    18 +
+ ...CODE114_REGISTRY_FORENSICS_20261211T222339.json |   599 +
+ ..._CODE114_REGISTRY_FORENSICS_20261211T222339.txt |   128 +
+ ...COMPLETION_BATCH10_CODE121_20261212T002958.json | 11581 ++++++++++++++++
+ ..._COMPLETION_BATCH10_CODE121_20261212T002958.txt | 11581 ++++++++++++++++
+ ...LE_RECONCILIATION_CODE110_20261211T183504Z.json |   314 +
+ ...BLE_RECONCILIATION_CODE110_20261211T183504Z.txt |    14 +
+ ...E02_RECONCILIATION_CODE106_20261211_213658.json |   110 +
+ ...GE02_RECONCILIATION_CODE106_20261211_213658.txt |    29 +
+ ..._REGISTRY_RECOVERY_CODE118_20261211T223025.json |   446 +
+ ...2_REGISTRY_RECOVERY_CODE118_20261211T223025.txt |   446 +
+ ...TAGE02_ROLLING_STD_CODE117_20261211T222802.json |     9 +
+ ...STAGE02_ROLLING_STD_CODE117_20261211T222802.txt |    11 +
+ ...D_REGISTRY_WIRING_CODE113_20261211T184529Z.json |    98 +
+ ...TD_REGISTRY_WIRING_CODE113_20261211T184529Z.txt |     8 +
+ ..._STD_SOURCE_AUDIT_CODE112_20261211T183813Z.json |    21 +
+ ...G_STD_SOURCE_AUDIT_CODE112_20261211T183813Z.txt |    19 +
+ ...IATION_INSPECTION_CODE111_20261211T183653Z.json |    77 +
+ ...VIATION_INSPECTION_CODE111_20261211T183653Z.txt |    13 +
+ ...ARGETED_INVENTORY_CODE109_20261211T182252Z.json |   206 +
+ ...TARGETED_INVENTORY_CODE109_20261211T182252Z.txt |    25 +
+ ...E02_TEST_EVIDENCE_CODE108_20261211T181903Z.json |   255 +
+ ...GE02_TEST_EVIDENCE_CODE108_20261211T181903Z.txt |    20 +
+ reports/stage01_02_audit.json                      |   183 +
+ .../stage01_live_raw/tsetmc_market_watch_raw.json  |     1 +
+ requirements-api.txt                               |     3 +
+ requirements-ml.txt                                |     7 +
+ requirements-server.txt                            |     3 +
+ requirements.txt                                   |     1 +
+ requirements/requirements-ml-linux-cpu-full.txt    |     1 +
+ ...l.txt.pre_package08_completion_20261213T030552Z |     1 +
+ requirements/requirements-ml-linux-cpu.txt         |     6 +
+ ...u.txt.pre_package08_completion_20261213T030419Z |    10 +
+ ...u.txt.pre_package08_completion_20261213T030552Z |    10 +
+ requirements/requirements-ml-linux-gpu-full.txt    |     1 +
+ ...l.txt.pre_package08_completion_20261213T030552Z |     1 +
+ requirements/requirements-ml-linux-gpu.NOTES.txt   |     1 +
+ requirements/requirements-ml-linux-gpu.txt         |     2 +
+ ...u.txt.pre_package08_completion_20261213T030419Z |     2 +
+ ...u.txt.pre_package08_completion_20261213T030552Z |     2 +
+ requirements/requirements-ml-linux-nlp.txt         |     6 +
+ ...p.txt.pre_package08_completion_20261213T030419Z |     7 +
+ ...p.txt.pre_package08_completion_20261213T030552Z |     7 +
+ requirements/requirements-ml-linux-ops.txt         |     6 +
+ ...s.txt.pre_package08_completion_20261213T030419Z |     6 +
+ ...s.txt.pre_package08_completion_20261213T030552Z |     6 +
+ requirements/requirements-ml-linux-vision.txt      |     7 +
+ ...n.txt.pre_package08_completion_20261213T030419Z |     8 +
+ ...n.txt.pre_package08_completion_20261213T030552Z |     8 +
+ requirements/requirements-ml-server.txt            |     3 +
+ requirements/requirements-ml-termux-core.txt       |     2 +
+ ...e.txt.pre_package08_completion_20261213T030552Z |     1 +
+ scripts/install_ml_completion.sh                   |    28 +
+ scripts/install_phase01_zip02.sh                   |    16 +
+ scripts/install_phase02_zip01.sh                   |    11 +
+ scripts/install_phase02_zip02.sh                   |    11 +
+ scripts/install_phase03.sh                         |    17 +
+ scripts/install_phase04_06.sh                      |    15 +
+ scripts/install_phase07_09.sh                      |     5 +
+ scripts/install_termux.sh                          |    14 +
+ scripts/stage01_live_source_diagnostic.py          |   131 +
+ scripts/stage01_live_source_diagnostic_v2.py       |   107 +
+ scripts/stage01_network_recovery_diagnostic.py     |   104 +
+ scripts/stage02_batch10_code120.py                 |   252 +
+ scripts/stage02_batch10_code123.py                 |   309 +
+ scripts/stage02_batch10_code124.py                 |    44 +
+ scripts/stage02_batch10_code125.py                 |    36 +
+ scripts/stage02_batch10_code126.py                 |   103 +
+ scripts/stage02_batch10_code127.py                 |    40 +
+ scripts/stage02_batch10_code128.py                 |    78 +
+ scripts/stage02_batch10_code129.py                 |   102 +
+ scripts/stage02_batch10_code130.py                 |    69 +
+ scripts/stage02_batch10_code131.py                 |    75 +
+ scripts/stage02_batch10_code132.py                 |   161 +
+ scripts/stage02_callable_recovery_code122.py       |   340 +
+ scripts/stage02_completion_batch10_code121.py      |   335 +
+ ...age02_mother_callable_reconciliation_code110.py |   101 +
+ scripts/stage02_reconciliation_audit_code106.py    |   142 +
+ scripts/stage02_registry_forensics_code114.py      |    79 +
+ scripts/stage02_registry_recovery_code118.py       |   152 +
+ .../stage02_rolling_std_numerical_audit_code117.py |   168 +
+ .../stage02_rolling_std_registry_wiring_code113.py |   102 +
+ .../stage02_rolling_std_source_audit_code112.py    |   101 +
+ ...tage02_standard_deviation_inspection_code111.py |    76 +
+ scripts/stage02_targeted_inventory_code109.py      |    93 +
+ scripts/stage02_test_evidence_audit_code108.py     |    97 +
+ scripts/stage08_market_data_preflight.py           |    19 +
+ scripts/stage08_source_readiness.py                |    32 +
+ scripts/stage09_source_admin.py                    |   126 +
+ scripts/verify.sh                                  |     5 +
+ server/postgres_init.sql                           |    26 +
+ server/postgres_store.py                           |    38 +
+ src/__init__.py                                    |     0
+ src/ai_ecosystem/__init__.py                       |     7 +
+ ...__.py.pre_package08_completion_20261213T030419Z |     4 +
+ ...__.py.pre_package08_completion_20261213T030552Z |     4 +
+ src/ai_ecosystem/capabilities.py                   |    13 +
+ src/ai_ecosystem/catalog.json                      |  9638 +++++++++++++
+ ....json.pre_package08_completion_20261213T030419Z |  2371 ++++
+ ....json.pre_package08_completion_20261213T030552Z |  4065 ++++++
+ src/ai_ecosystem/catalog.py                        |    74 +
+ ...og.py.pre_package08_completion_20261213T030419Z |    35 +
+ ...og.py.pre_package08_completion_20261213T030552Z |    35 +
+ src/ai_ecosystem/evaluation/__init__.py            |     6 +
+ src/ai_ecosystem/evaluation/drift.py               |    36 +
+ src/ai_ecosystem/evaluation/metrics.py             |    27 +
+ src/ai_ecosystem/evaluation/monitoring.py          |    20 +
+ src/ai_ecosystem/evaluation/regimes.py             |    26 +
+ src/ai_ecosystem/evaluation/splits.py              |    39 +
+ src/ai_ecosystem/features/__init__.py              |     2 +
+ src/ai_ecosystem/features/selection.py             |    64 +
+ src/ai_ecosystem/installation.py                   |    29 +
+ ...on.py.pre_package08_completion_20261213T030552Z |    25 +
+ src/ai_ecosystem/integrations/__init__.py          |     5 +
+ src/ai_ecosystem/integrations/automl.py            |    16 +
+ src/ai_ecosystem/integrations/explainability.py    |    19 +
+ src/ai_ecosystem/integrations/optuna_tuning.py     |    15 +
+ src/ai_ecosystem/modeling.py                       |    35 +
+ ...ng.py.pre_package08_completion_20261213T030419Z |    26 +
+ ...ng.py.pre_package08_completion_20261213T030552Z |    26 +
+ src/ai_ecosystem/models/__init__.py                |     4 +
+ src/ai_ecosystem/models/classical.py               |    51 +
+ src/ai_ecosystem/models/deep_learning.py           |    97 +
+ src/ai_ecosystem/models/reinforcement.py           |    15 +
+ src/ai_ecosystem/project_dashboard.py              |    32 +
+ src/ai_ecosystem/project_integration.py            |   237 +
+ src/ai_ecosystem/serving/README.md                 |     3 +
+ src/ai_ecosystem/serving/__init__.py               |     2 +
+ src/ai_ecosystem/serving/app.py                    |    27 +
+ src/ai_ecosystem/serving/project_app.py            |    59 +
+ src/ai_ecosystem/serving/registry.py               |    24 +
+ src/ai_ecosystem/source_readiness.py               |   140 +
+ src/ai_ecosystem/workflows.py                      |    38 +
+ src/analyst_knowledge/__init__.py                  |     1 +
+ src/analyst_knowledge/engine.py                    |    99 +
+ src/analyst_knowledge/evidence.py                  |    31 +
+ src/backtest/__init__.py                           |     1 +
+ src/backtest/engine.py                             |   111 +
+ src/backtest/repository.py                         |    19 +
+ src/backtest/validation.py                         |    51 +
+ src/behavioral_finance/__init__.py                 |     1 +
+ src/behavioral_finance/engine.py                   |    24 +
+ src/behavioral_finance/master_catalog.py           |    26 +
+ src/behavioral_finance/repository.py               |    14 +
+ src/core/__init__.py                               |     6 +
+ src/core/cli.py                                    |    50 +
+ src/core/codal_binary_extractor.py                 |   198 +
+ src/core/codal_concepts.py                         |   114 +
+ src/core/codal_financial_extractor.py              |   382 +
+ src/core/config.py                                 |    40 +
+ src/core/database.py                               |   120 +
+ src/core/instrument_identity.py                    |   325 +
+ src/core/market_data_contracts.py                  |   363 +
+ src/core/market_data_service.py                    |   143 +
+ src/core/orchestrator.py                           |    29 +
+ src/data/__init__.py                               |     3 +
+ src/data/cli.py                                    |    37 +
+ src/data/codal_attachments.py                      |    81 +
+ src/data/contracts.py                              |   199 +
+ src/data/http.py                                   |    40 +
+ src/data/providers.py                              |   268 +
+ src/data/service.py                                |  1762 +++
+ src/derivatives/__init__.py                        |     1 +
+ src/derivatives/engine.py                          |   120 +
+ src/derivatives/market_data.py                     |    32 +
+ src/derivatives/pricing.py                         |    48 +
+ src/finance_bundle/__init__.py                     |     1 +
+ src/finance_bundle/service.py                      |    26 +
+ src/fundamentals/__init__.py                       |     9 +
+ .../__init__.py.pre_04_20261210_195524             |     1 +
+ src/fundamentals/analysis.py                       |    89 +
+ src/fundamentals/catalog.py                        |    29 +
+ src/fundamentals/engine.py                         |  1836 +++
+ src/fundamentals/engine.py.pre_04_20261210_195524  |    41 +
+ src/fundamentals/mapping.py                        |    50 +
+ src/fundamentals/periods.py                        |    27 +
+ src/fundamentals/provenance.py                     |    16 +
+ src/fundamentals/statement_pipeline.py             |   125 +
+ src/indicators/__init__.py                         |    15 +
+ src/indicators/advanced.py                         |   322 +
+ src/indicators/advanced_cli.py                     |    18 +
+ src/indicators/advanced_service.py                 |   235 +
+ src/indicators/cli.py                              |    19 +
+ src/indicators/composite.py                        |   297 +
+ src/indicators/cycles.py                           |   251 +
+ src/indicators/engine.py                           |   188 +
+ src/indicators/iran_market.py                      |    96 +
+ src/indicators/market_calculation.py               |   319 +
+ src/indicators/momentum.py                         |   501 +
+ src/indicators/mother_catalog.py                   |   201 +
+ src/indicators/mother_engine.py                    |   158 +
+ src/indicators/mother_execution.py                 |   807 ++
+ src/indicators/orderflow.py                        |   268 +
+ src/indicators/price_structure.py                  |   341 +
+ src/indicators/registry.py                         |   121 +
+ src/indicators/service.py                          |    18 +
+ src/indicators/stage02_batch1.py                   |   135 +
+ src/indicators/stage02_iran_batch1.py              |    97 +
+ src/indicators/stage02_iran_batch2.py              |    87 +
+ src/indicators/stage02_iran_batch3.py              |    91 +
+ src/indicators/stage02_iran_batch4.py              |   112 +
+ src/indicators/stage02_iran_batch5.py              |    69 +
+ src/indicators/stage02_iran_batch5_code105.py      |   155 +
+ src/indicators/statistical.py                      |   302 +
+ src/indicators/trend.py                            |   504 +
+ src/indicators/volatility.py                       |   360 +
+ src/indicators/volume.py                           |   319 +
+ src/macro/__init__.py                              |    20 +
+ src/macro/catalog.py                               |    48 +
+ src/macro/engine.py                                |   309 +
+ src/macro/repository.py                            |   359 +
+ src/market_intelligence/__init__.py                |     9 +
+ src/market_intelligence/event_repository.py        |    22 +
+ src/market_intelligence/events.py                  |   248 +
+ src/market_intelligence/industry.py                |   356 +
+ src/market_intelligence/microstructure.py          |   481 +
+ src/market_intelligence/service.py                 |   311 +
+ src/market_sentiment/__init__.py                   |     2 +
+ src/market_sentiment/connectors.py                 |    45 +
+ src/market_sentiment/engine.py                     |    62 +
+ src/market_sentiment/nlp.py                        |   116 +
+ src/market_sentiment/quality.py                    |   109 +
+ src/market_sentiment/service.py                    |   162 +
+ src/market_sentiment/source_governance.py          |    95 +
+ src/market_sentiment/source_runtime.py             |   147 +
+ src/portfolio/__init__.py                          |     1 +
+ src/portfolio/analytics.py                         |    47 +
+ src/portfolio/engine.py                            |   103 +
+ src/portfolio/optimization.py                      |   110 +
+ src/quant_ai_sentiment/__init__.py                 |     3 +
+ src/quant_ai_sentiment/engine.py                   |   609 +
+ src/quant_ai_sentiment/ml_api.py                   |     3 +
+ src/quant_ai_sentiment/ml_pipeline.py              |   389 +
+ src/quant_ai_sentiment/service.py                  |    64 +
+ src/quantitative/__init__.py                       |     3 +
+ src/quantitative/engine.py                         |   224 +
+ src/quantitative/repository.py                     |    23 +
+ src/reporting/__init__.py                          |     1 +
+ src/reporting/engine.py                            |    52 +
+ src/reporting/provenance.py                        |    18 +
+ src/reporting/repository.py                        |    33 +
+ src/risk/__init__.py                               |     1 +
+ src/risk/engine.py                                 |    89 +
+ src/risk/operational.py                            |    45 +
+ src/technical_analysis/__init__.py                 |    37 +
+ .../__init__.py.pre_032_20261210_174813            |     3 +
+ .../__init__.py.pre_033_20261210_180114            |     3 +
+ .../__init__.py.pre_034_20261210_192613            |     3 +
+ .../__init__.py.pre_035_20261210_193657            |    15 +
+ .../__init__.py.pre_036_20261210_194100            |    32 +
+ src/technical_analysis/catalog.py                  |    66 +
+ src/technical_analysis/cli.py                      |    30 +
+ src/technical_analysis/engine.py                   |  2323 ++++
+ .../engine.py.pre_032_20261210_174813              |   468 +
+ .../engine.py.pre_033_20261210_180114              |   830 ++
+ .../engine.py.pre_034_20261210_192613              |  1268 ++
+ .../engine.py.pre_035_20261210_193657              |  1661 +++
+ .../engine.py.pre_036_20261210_194100              |  1962 +++
+ .../engine.py.pre_036_marker_fix_20261210_194204   |  2323 ++++
+ src/technical_analysis/provenance.py               |   110 +
+ src/technical_analysis/service.py                  |   103 +
+ src/valuation/__init__.py                          |    31 +
+ src/valuation/__init__.py.pre_05_20261210_195838   |     1 +
+ src/valuation/engine.py                            |  1342 ++
+ src/valuation/engine.py.pre_05_20261210_195838     |    49 +
+ .../engine.py.pre_05_floatfix_20261210_200227      |   507 +
+ src/valuation/integration.py                       |   205 +
+ tests/__init__.py                                  |     0
+ tests/fixtures/stage03_labeled_fixture.json        |    15 +
+ tests/test_code100_stage02_batch3.py               |    41 +
+ tests/test_code101_stage02_iran_batch1.py          |    21 +
+ tests/test_code102_stage02_iran_batch2.py          |    26 +
+ tests/test_code103_stage02_iran_batch3.py          |    30 +
+ tests/test_code104_stage02_iran_batch4.py          |    30 +
+ tests/test_code105_stage02_iran_batch5.py          |    14 +
+ tests/test_code105_stage02_iran_batch5_code105.py  |    42 +
+ tests/test_code47_codal_extraction.py              |    84 +
+ tests/test_code97_stage02_first_five.py            |    42 +
+ tests/test_code98_stage02_batch1.py                |    58 +
+ tests/test_code99_stage02_batch2.py                |    30 +
+ tests/test_completion_stage06_10.py                |    13 +
+ tests/test_completion_stage11_15.py                |    30 +
+ tests/test_completion_stage16_19.py                |    11 +
+ tests/test_core.py                                 |    57 +
+ tests/test_data.py                                 |    91 +
+ tests/test_finance_bundle.py                       |   254 +
+ .../test_finance_bundle.py.pre_04_20261210_195524  |    41 +
+ .../test_finance_bundle.py.pre_05_20261210_195838  |   138 +
+ tests/test_indicators.py                           |    45 +
+ tests/test_indicators_advanced.py                  |    91 +
+ tests/test_instrument_identity.py                  |    80 +
+ tests/test_market_calculation.py                   |    48 +
+ tests/test_market_data_contracts.py                |   119 +
+ tests/test_market_intelligence.py                  |   229 +
+ tests/test_ml_pipeline.py                          |   103 +
+ tests/test_mother_execution.py                     |    78 +
+ tests/test_package04_fundamentals.py               |    76 +
+ tests/test_package05_valuation_integration.py      |    67 +
+ tests/test_phase05_completion.py                   |    69 +
+ tests/test_phase11_15.py                           |    43 +
+ tests/test_phase16_19.py                           |    39 +
+ tests/test_quant_ai_sentiment.py                   |    72 +
+ tests/test_stage01_02_runtime.py                   |    52 +
+ tests/test_stage01_binary_extraction.py            |    75 +
+ tests/test_stage01_codal_attachments.py            |    61 +
+ tests/test_stage01_codal_concept_mapping.py        |    83 +
+ tests/test_stage01_codal_identity_linkage.py       |   106 +
+ tests/test_stage01_market_watch_normalization.py   |    24 +
+ tests/test_stage01_market_watch_persistence.py     |    45 +
+ tests/test_stage01_source_units.py                 |    31 +
+ tests/test_stage03_provenance.py                   |   117 +
+ tests/test_stage03_registry.py                     |    93 +
+ tests/test_stage06_macro.py                        |   251 +
+ tests/test_stage07_quantitative.py                 |    55 +
+ tests/test_stage08_ai_ecosystem.py                 |     1 +
+ tests/test_stage08_project_integration.py          |   121 +
+ tests/test_stage08_source_readiness.py             |    62 +
+ tests/test_stage08_unified.py                      |    44 +
+ tests/test_stage09_market_sentiment.py             |   174 +
+ tests/test_stage09_nlp.py                          |    44 +
+ tests/test_stage09_operational_completion.py       |    73 +
+ tests/test_stage09_quality.py                      |    74 +
+ tests/test_stage09_source_admin.py                 |    47 +
+ tests/test_stage10_microstructure.py               |    87 +
+ tests/test_stage11_industry.py                     |    73 +
+ tests/test_stage12_event_driven.py                 |    20 +
+ tests/test_stage13_risk_operational.py             |    20 +
+ tests/test_stage14_portfolio.py                    |    32 +
+ tests/test_stage15_derivatives.py                  |    24 +
+ tests/test_stage16_behavioral.py                   |    10 +
+ tests/test_stage17_backtesting.py                  |    13 +
+ tests/test_stage18_competency.py                   |    12 +
+ tests/test_stage19_reporting.py                    |     9 +
+ tests/test_technical_analysis.py                   |   418 +
+ ...t_technical_analysis.py.pre_032_20261210_174813 |    45 +
+ ...t_technical_analysis.py.pre_033_20261210_180114 |    89 +
+ ...t_technical_analysis.py.pre_034_20261210_192613 |   158 +
+ ...t_technical_analysis.py.pre_035_20261210_193657 |   257 +
+ ...t_technical_analysis.py.pre_036_20261210_194100 |   336 +
+ 1093 files changed, 261256 insertions(+), 1 deletion(-)
+ create mode 100644 .gitignore
+ create mode 100644 BEHZAD_AI_BASELINE_MANIFEST_20261211T093738Z.json
+ create mode 100644 BEHZAD_AI_BASELINE_REPORT_20261211T093738Z.txt
+ create mode 100644 BEHZAD_AI_DB02_IDENTITY/MANIFEST.json
+ create mode 100644 BEHZAD_AI_DB02_IDENTITY/README_FA.md
+ create mode 100644 BEHZAD_AI_DB02_IDENTITY/backfill_identity.py
+ create mode 100644 BEHZAD_AI_DB02_IDENTITY/tests/test_backfill_identity.py
+ create mode 100644 BEHZAD_AI_DB03A_REJECTION_DIAGNOSTICS/MANIFEST.json
+ create mode 100644 BEHZAD_AI_DB03A_REJECTION_DIAGNOSTICS/README_FA.md
+ create mode 100644 BEHZAD_AI_DB03A_REJECTION_DIAGNOSTICS/diagnose_rejections.py
+ create mode 100644 BEHZAD_AI_DB03B_ACCEPTANCE_AUDIT/MANIFEST.json
+ create mode 100644 BEHZAD_AI_DB03B_ACCEPTANCE_AUDIT/README_FA.md
+ create mode 100644 BEHZAD_AI_DB03B_ACCEPTANCE_AUDIT/audit_db03_acceptance.py
+ create mode 100644 BEHZAD_AI_DB03B_ACCEPTANCE_AUDIT/tests/test_db03b.py
+ create mode 100644 BEHZAD_AI_DB03C_SOURCE_TIME_AUDIT/MANIFEST.json
+ create mode 100644 BEHZAD_AI_DB03C_SOURCE_TIME_AUDIT/README_FA.md
+ create mode 100644 BEHZAD_AI_DB03C_SOURCE_TIME_AUDIT/audit_source_time.py
+ create mode 100644 BEHZAD_AI_DB03C_SOURCE_TIME_AUDIT/tests/test_db03c.py
+ create mode 100644 BEHZAD_AI_DB03D_TIME_NORMALIZATION/MANIFEST.json
+ create mode 100644 BEHZAD_AI_DB03D_TIME_NORMALIZATION/README_FA.md
+ create mode 100644 BEHZAD_AI_DB03D_TIME_NORMALIZATION/normalize_market_watch_time.py
+ create mode 100644 BEHZAD_AI_DB03D_TIME_NORMALIZATION/tests/test_db03d.py
+ create mode 100644 BEHZAD_AI_DB03_RAW_INGEST/MANIFEST.json
+ create mode 100644 BEHZAD_AI_DB03_RAW_INGEST/README_FA.md
+ create mode 100644 BEHZAD_AI_DB03_RAW_INGEST/ingest_market_watch.py
+ create mode 100644 BEHZAD_AI_DB03_RAW_INGEST/tests/test_db03.py
+ create mode 100644 BEHZAD_AI_PROJECT_STRUCTURE.txt
+ create mode 100644 BEHZAD_AI_SOURCE_FOR_STAGES_01_05.zip
+ create mode 100644 BEHZAD_AI_STAGE01_LIVE_DIAGNOSTIC_V2_20261211_201012.json
+ create mode 100644 BEHZAD_AI_STAGE01_LIVE_DIAGNOSTIC_V2_20261211_211813.json
+ create mode 100644 BEHZAD_AI_STAGE01_NETWORK_RECOVERY_20261211_201642.json
+ create mode 100644 BEHZAD_FULL_AUDIT.py
+ create mode 100644 DB01_BASELINE/MANIFEST.json
+ create mode 100644 DB01_BASELINE/README_FA.md
+ create mode 100644 DB01_BASELINE/audit_db01.py
+ create mode 100644 DB01_BASELINE/tests/test_audit_db01.py
+ create mode 100644 Dockerfile.ml
+ create mode 100644 INSTALL_PACKAGE_02.py
+ create mode 100644 INSTALL_PACKAGE_03.py
+ create mode 100644 INSTALL_PACKAGE_04.py
+ create mode 100644 INSTALL_PACKAGE_05.py
+ create mode 100644 INSTALL_PACKAGE_06.py
+ create mode 100644 INSTALL_PACKAGE_07.py
+ create mode 100644 INSTALL_PACKAGE_08.py
+ create mode 100644 INSTALL_PHASE034.py
+ create mode 100644 INSTALL_PHASE035.py
+ create mode 100644 INSTALL_PHASE036.py
+ create mode 100644 INSTALL_PHASE04.py
+ create mode 100644 PACKAGE_01/SHA256SUMS.json
+ create mode 100644 PACKAGE_01/docs/README_FA.md
+ create mode 100644 PACKAGE_01/fixtures/tsetmc_market_watch_raw.json
+ create mode 100644 PACKAGE_01/install.py
+ create mode 100644 PACKAGE_01/install_termux.sh
+ create mode 100644 PACKAGE_01/overlay/PROJECT_CONTROL/PACKAGE_01_GAP_STATUS.md
+ create mode 100644 PACKAGE_01/overlay/config/stage01_rss_feeds.json
+ create mode 100644 PACKAGE_01/overlay/database/schema/0001_core.sql
+ create mode 100644 PACKAGE_01/overlay/database/schema/0002_market_data.sql
+ create mode 100644 PACKAGE_01/overlay/database/schema/0003_indicators.sql
+ create mode 100644 PACKAGE_01/overlay/database/schema/0004_technical_analysis.sql
+ create mode 100644 PACKAGE_01/overlay/database/schema/0005_fundamental_valuation_macro.sql
+ create mode 100644 PACKAGE_01/overlay/database/schema/0006_quant_ai_sentiment.sql
+ create mode 100644 PACKAGE_01/overlay/database/schema/0007_market_industry_events.sql
+ create mode 100644 PACKAGE_01/overlay/database/schema/0008_named_indicator_outputs.sql
+ create mode 100644 PACKAGE_01/overlay/database/schema/0009_stage01_02_reference_and_data_contracts.sql
+ create mode 100644 PACKAGE_01/overlay/database/schema/0010_codal_structured_extraction.sql
+ create mode 100644 PACKAGE_01/overlay/database/schema/0011_codal_canonical_concept_mapping.sql
+ create mode 100644 PACKAGE_01/overlay/database/schema/0012_codal_document_identity_linkage.sql
+ create mode 100644 PACKAGE_01/overlay/docs/PHASE01_DATA_CATALOG.md
+ create mode 100644 PACKAGE_01/overlay/reports/stage01_live_raw/tsetmc_market_watch_raw.json
+ create mode 100644 PACKAGE_01/overlay/scripts/stage01_live_source_diagnostic.py
+ create mode 100644 PACKAGE_01/overlay/scripts/stage01_live_source_diagnostic_v2.py
+ create mode 100644 PACKAGE_01/overlay/scripts/stage01_network_recovery_diagnostic.py
+ create mode 100644 PACKAGE_01/overlay/src/core/__init__.py
+ create mode 100644 PACKAGE_01/overlay/src/core/codal_binary_extractor.py
+ create mode 100644 PACKAGE_01/overlay/src/core/codal_concepts.py
+ create mode 100644 PACKAGE_01/overlay/src/core/codal_financial_extractor.py
+ create mode 100644 PACKAGE_01/overlay/src/core/config.py
+ create mode 100644 PACKAGE_01/overlay/src/core/database.py
+ create mode 100644 PACKAGE_01/overlay/src/core/instrument_identity.py
+ create mode 100644 PACKAGE_01/overlay/src/core/market_data_contracts.py
+ create mode 100644 PACKAGE_01/overlay/src/core/market_data_service.py
+ create mode 100644 PACKAGE_01/overlay/src/data/__init__.py
+ create mode 100644 PACKAGE_01/overlay/src/data/cli.py
+ create mode 100644 PACKAGE_01/overlay/src/data/codal_attachments.py
+ create mode 100644 PACKAGE_01/overlay/src/data/contracts.py
+ create mode 100644 PACKAGE_01/overlay/src/data/http.py
+ create mode 100644 PACKAGE_01/overlay/src/data/providers.py
+ create mode 100644 PACKAGE_01/overlay/src/data/service.py
+ create mode 100644 PACKAGE_01/overlay/tests/test_stage01_02_runtime.py
+ create mode 100644 PACKAGE_01/overlay/tests/test_stage01_binary_extraction.py
+ create mode 100644 PACKAGE_01/overlay/tests/test_stage01_codal_attachments.py
+ create mode 100644 PACKAGE_01/overlay/tests/test_stage01_codal_concept_mapping.py
+ create mode 100644 PACKAGE_01/overlay/tests/test_stage01_codal_identity_linkage.py
+ create mode 100644 PACKAGE_01/overlay/tests/test_stage01_market_watch_normalization.py
+ create mode 100644 PACKAGE_01/overlay/tests/test_stage01_market_watch_persistence.py
+ create mode 100644 PACKAGE_01/overlay/tests/test_stage01_source_units.py
+ create mode 100644 PACKAGE_01/requirements-stage01.txt
+ create mode 100644 PACKAGE_01_DATA_INFRASTRUCTURE.zip
+ create mode 100644 PACKAGE_04_MANIFEST.json
+ create mode 100644 PACKAGE_04_PAYLOAD/PROJECT_CONTROL/PHASE04_ACCEPTANCE.json
+ create mode 100644 PACKAGE_04_PAYLOAD/PROJECT_CONTROL/PHASE04_STATUS.md
+ create mode 100644 PACKAGE_04_PAYLOAD/PROJECT_CONTROL/SESSION_LOG/PHASE04.md
+ create mode 100644 PACKAGE_04_PAYLOAD/docs/PHASE04_FUNDAMENTAL_ANALYSIS_CATALOG.md
+ create mode 100644 PACKAGE_04_PAYLOAD/src/fundamentals/__init__.py
+ create mode 100644 PACKAGE_04_PAYLOAD/src/fundamentals/analysis.py
+ create mode 100644 PACKAGE_04_PAYLOAD/src/fundamentals/catalog.py
+ create mode 100644 PACKAGE_04_PAYLOAD/src/fundamentals/mapping.py
+ create mode 100644 PACKAGE_04_PAYLOAD/src/fundamentals/periods.py
+ create mode 100644 PACKAGE_04_PAYLOAD/src/fundamentals/provenance.py
+ create mode 100644 PACKAGE_04_PAYLOAD/src/fundamentals/statement_pipeline.py
+ create mode 100644 PACKAGE_04_PAYLOAD/tests/test_package04_fundamentals.py
+ create mode 100644 PACKAGE_05_MANIFEST.json
+ create mode 100644 PACKAGE_05_PAYLOAD/PROJECT_CONTROL/PHASE05_ACCEPTANCE.json
+ create mode 100644 PACKAGE_05_PAYLOAD/PROJECT_CONTROL/PHASE05_STATUS.md
+ create mode 100644 PACKAGE_05_PAYLOAD/PROJECT_CONTROL/SESSION_LOG/PHASE05.md
+ create mode 100644 PACKAGE_05_PAYLOAD/docs/PHASE05_VALUATION_CATALOG.md
+ create mode 100644 PACKAGE_05_PAYLOAD/src/valuation/__init__.py
+ create mode 100644 PACKAGE_05_PAYLOAD/src/valuation/integration.py
+ create mode 100644 PACKAGE_05_PAYLOAD/tests/test_package05_valuation_integration.py
+ create mode 100644 PACKAGE_06_PAYLOAD/PACKAGE_06_MANIFEST.json
+ create mode 100644 PACKAGE_06_PAYLOAD/PROJECT_CONTROL/PHASE06_STATUS.md
+ create mode 100644 PACKAGE_06_PAYLOAD/PROJECT_CONTROL/SESSION_LOG/PHASE06.md
+ create mode 100644 PACKAGE_06_PAYLOAD/database/schema/0013_macro_economic_data.sql
+ create mode 100644 PACKAGE_06_PAYLOAD/docs/PHASE06_MACROECONOMIC_CATALOG.md
+ create mode 100644 PACKAGE_06_PAYLOAD/src/macro/__init__.py
+ create mode 100644 PACKAGE_06_PAYLOAD/src/macro/catalog.py
+ create mode 100644 PACKAGE_06_PAYLOAD/src/macro/engine.py
+ create mode 100644 PACKAGE_06_PAYLOAD/src/macro/repository.py
+ create mode 100644 PACKAGE_06_PAYLOAD/tests/test_stage06_macro.py
+ create mode 100644 PACKAGE_07_PAYLOAD/PACKAGE_07_MANIFEST.json
+ create mode 100644 PACKAGE_07_PAYLOAD/PROJECT_CONTROL/PHASE07_STATUS.md
+ create mode 100644 PACKAGE_07_PAYLOAD/PROJECT_CONTROL/SESSION_LOG/PHASE07.md
+ create mode 100644 PACKAGE_07_PAYLOAD/database/schema/0014_quantitative_model_runs.sql
+ create mode 100644 PACKAGE_07_PAYLOAD/docs/PHASE07_QUANTITATIVE_CATALOG.md
+ create mode 100644 PACKAGE_07_PAYLOAD/src/quantitative/__init__.py
+ create mode 100644 PACKAGE_07_PAYLOAD/src/quantitative/engine.py
+ create mode 100644 PACKAGE_07_PAYLOAD/src/quantitative/repository.py
+ create mode 100644 PACKAGE_07_PAYLOAD/tests/test_stage07_quantitative.py
+ create mode 100644 PACKAGE_08_03.zip
+ create mode 100644 PACKAGE_08_03/README.txt
+ create mode 100644 PACKAGE_08_03/install_stage08_package03.sh
+ create mode 100644 PACKAGE_08_03_FIXED/README.txt
+ create mode 100644 PACKAGE_08_03_FIXED/install_stage08_package03_fixed.sh
+ create mode 100644 PACKAGE_08_04/README.txt
+ create mode 100644 PACKAGE_08_04/install_stage08_package04.sh
+ create mode 100644 PACKAGE_08_04_FIXED/README.txt
+ create mode 100644 PACKAGE_08_04_FIXED/install_stage08_package04_fixed.sh
+ create mode 100644 PACKAGE_08_04_TERMUX_REGEX/README.txt
+ create mode 100644 PACKAGE_08_04_TERMUX_REGEX/install_stage08_package04_termux_regex.sh
+ create mode 100644 PACKAGE_08_05/README.txt
+ create mode 100644 PACKAGE_08_05/install_stage08_package05.sh
+ create mode 100644 PACKAGE_08_MANIFEST.json
+ create mode 100644 PACKAGE_08_PAYLOAD/PACKAGE_08_MANIFEST.json
+ create mode 100644 PACKAGE_08_PAYLOAD/PROJECT_CONTROL/PHASE08_STATUS.md
+ create mode 100644 PACKAGE_08_PAYLOAD/PROJECT_CONTROL/SESSION_LOG/PHASE08.md
+ create mode 100644 PACKAGE_08_PAYLOAD/docs/PHASE08_AI_ML_ECOSYSTEM_CATALOG.md
+ create mode 100644 PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-cpu.txt
+ create mode 100644 PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-gpu.txt
+ create mode 100644 PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-nlp.txt
+ create mode 100644 PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-ops.txt
+ create mode 100644 PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-vision.txt
+ create mode 100644 PACKAGE_08_PAYLOAD/src/ai_ecosystem/__init__.py
+ create mode 100644 PACKAGE_08_PAYLOAD/src/ai_ecosystem/catalog.json
+ create mode 100644 PACKAGE_08_PAYLOAD/src/ai_ecosystem/catalog.py
+ create mode 100644 PACKAGE_08_PAYLOAD/src/ai_ecosystem/modeling.py
+ create mode 100644 PACKAGE_08_PAYLOAD/tests/test_stage08_ai_ecosystem.py
+ create mode 100644 PACKAGE_08_SOURCE_READINESS/INSTALL_PACKAGE_08_SOURCE_READINESS.py
+ create mode 100644 PACKAGE_08_SOURCE_READINESS/PACKAGE_08_PAYLOAD/docs/PHASE08_SOURCE_READINESS.md
+ create mode 100644 PACKAGE_08_SOURCE_READINESS/PACKAGE_08_PAYLOAD/scripts/stage08_source_readiness.py
+ create mode 100644 PACKAGE_08_SOURCE_READINESS/PACKAGE_08_PAYLOAD/src/ai_ecosystem/source_readiness.py
+ create mode 100644 PACKAGE_08_SOURCE_READINESS/PACKAGE_08_PAYLOAD/tests/test_stage08_source_readiness.py
+ create mode 100644 PACKAGE_08_SOURCE_READINESS/PACKAGE_08_SOURCE_READINESS_MANIFEST.json
+ create mode 100644 PACKAGE_08_SOURCE_READINESS/README_INSTALL.txt
+ create mode 100644 PACKAGE_08_SOURCE_READINESS/SHA256SUMS.txt
+ create mode 100644 PACKAGE_08_SOURCE_READINESS/UPDATE_NOTES.md
+ create mode 100644 PACKAGE_08_UNIFIED/INSTALL_PACKAGE_08_UNIFIED.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/Dockerfile.ml
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/PACKAGE_08_MANIFEST.json
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/PROJECT_CONTROL/PHASE08_STATUS.md
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/PROJECT_CONTROL/SESSION_LOG/PHASE08.md
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/PROJECT_CONTROL/STAGE08_EXISTING_EXECUTION_EVIDENCE.json
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/PROJECT_CONTROL/STAGE08_LOCAL_INSTALL_STATUS.json
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/deployment/README.md
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/deployment/docker-compose.ml.yml
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/docs/PHASE08_AI_ML_ECOSYSTEM_CATALOG.md
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/frontend_stage08/src/ModelHealthDashboard.tsx
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/frontend_stage08/src/model-health.css
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-cpu-full.txt
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-cpu.txt
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-gpu-full.txt
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-gpu.NOTES.txt
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-gpu.txt
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-nlp.txt
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-ops.txt
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-vision.txt
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/requirements/requirements-ml-server.txt
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/requirements/requirements-ml-termux-core.txt
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/src/ai_ecosystem/__init__.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/src/ai_ecosystem/capabilities.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/src/ai_ecosystem/catalog.json
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/src/ai_ecosystem/catalog.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/src/ai_ecosystem/evaluation/__init__.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/src/ai_ecosystem/evaluation/drift.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/src/ai_ecosystem/evaluation/metrics.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/src/ai_ecosystem/evaluation/monitoring.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/src/ai_ecosystem/evaluation/regimes.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/src/ai_ecosystem/evaluation/splits.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/src/ai_ecosystem/features/__init__.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/src/ai_ecosystem/features/selection.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/src/ai_ecosystem/installation.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/src/ai_ecosystem/integrations/__init__.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/src/ai_ecosystem/integrations/automl.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/src/ai_ecosystem/integrations/explainability.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/src/ai_ecosystem/integrations/optuna_tuning.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/src/ai_ecosystem/modeling.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/src/ai_ecosystem/models/__init__.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/src/ai_ecosystem/models/classical.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/src/ai_ecosystem/models/deep_learning.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/src/ai_ecosystem/models/reinforcement.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/src/ai_ecosystem/serving/README.md
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/src/ai_ecosystem/serving/__init__.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/src/ai_ecosystem/serving/app.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/src/ai_ecosystem/serving/registry.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/src/ai_ecosystem/workflows.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/tests/test_stage08_ai_ecosystem.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_PAYLOAD/tests/test_stage08_unified.py
+ create mode 100644 PACKAGE_08_UNIFIED/PACKAGE_08_UNIFIED_MANIFEST.json
+ create mode 100644 PACKAGE_08_UNIFIED/README_INSTALL.txt
+ create mode 100644 PACKAGE_08_UNIFIED/SOURCE_MANIFESTS/PACKAGE_08_COMPLETION_MANIFEST.json
+ create mode 100644 PACKAGE_08_UNIFIED/SOURCE_MANIFESTS/PACKAGE_08_MANIFEST_V1.json
+ create mode 100644 PACKAGE_08_UNIFIED/SOURCE_MANIFESTS/PACKAGE_08_V2_MANIFEST.json
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/INSTALL_PACKAGE_08_UNIFIED_FINAL.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/Dockerfile.ml
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/PACKAGE_08_MANIFEST.json
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/PACKAGE_08_UNIFIED_FINAL_MANIFEST.json
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/PROJECT_CONTROL/PHASE08_STATUS.md
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/PROJECT_CONTROL/SESSION_LOG/PHASE08.md
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/PROJECT_CONTROL/STAGE08_EXISTING_EXECUTION_EVIDENCE.json
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/PROJECT_CONTROL/STAGE08_LOCAL_INSTALL_STATUS.json
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/deployment/README.md
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/deployment/docker-compose.ml.yml
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/docs/PHASE08_AI_ML_ECOSYSTEM_CATALOG.md
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/docs/PHASE08_FINAL_INTEGRATION.md
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/frontend_stage08/src/ModelHealthDashboard.tsx
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/frontend_stage08/src/ModelHealthDashboardContainer.tsx
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/frontend_stage08/src/model-health.css
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-cpu-full.txt
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-cpu.txt
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-gpu-full.txt
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-gpu.NOTES.txt
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-gpu.txt
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-nlp.txt
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-ops.txt
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-vision.txt
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/requirements/requirements-ml-server.txt
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/requirements/requirements-ml-termux-core.txt
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/scripts/stage08_market_data_preflight.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/__init__.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/capabilities.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/catalog.json
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/catalog.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/evaluation/__init__.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/evaluation/drift.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/evaluation/metrics.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/evaluation/monitoring.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/evaluation/regimes.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/evaluation/splits.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/features/__init__.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/features/selection.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/installation.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/integrations/__init__.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/integrations/automl.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/integrations/explainability.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/integrations/optuna_tuning.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/modeling.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/models/__init__.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/models/classical.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/models/deep_learning.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/models/reinforcement.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/project_dashboard.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/project_integration.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/serving/README.md
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/serving/__init__.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/serving/app.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/serving/project_app.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/serving/registry.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/src/ai_ecosystem/workflows.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/tests/test_stage08_ai_ecosystem.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/tests/test_stage08_project_integration.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/PACKAGE_08_PAYLOAD/tests/test_stage08_unified.py
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL/README_INSTALL.txt
+ create mode 100644 PACKAGE_08_UNIFIED_FINAL_MANIFEST.json
+ create mode 100644 PACKAGE_08_UPDATE/INSTALL_PACKAGE_08_UPDATE.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/Dockerfile.ml
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/PACKAGE_08_MANIFEST.json
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/PACKAGE_08_UNIFIED_FINAL_MANIFEST.json
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/PROJECT_CONTROL/PHASE08_STATUS.md
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/PROJECT_CONTROL/SESSION_LOG/PHASE08.md
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/PROJECT_CONTROL/STAGE08_EXISTING_EXECUTION_EVIDENCE.json
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/PROJECT_CONTROL/STAGE08_LOCAL_INSTALL_STATUS.json
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/deployment/README.md
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/deployment/docker-compose.ml.yml
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/docs/PHASE08_AI_ML_ECOSYSTEM_CATALOG.md
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/docs/PHASE08_FINAL_INTEGRATION.md
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/frontend_stage08/src/ModelHealthDashboard.tsx
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/frontend_stage08/src/ModelHealthDashboardContainer.tsx
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/frontend_stage08/src/model-health.css
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-cpu-full.txt
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-cpu.txt
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-gpu-full.txt
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-gpu.NOTES.txt
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-gpu.txt
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-nlp.txt
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-ops.txt
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/requirements/requirements-ml-linux-vision.txt
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/requirements/requirements-ml-server.txt
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/requirements/requirements-ml-termux-core.txt
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/scripts/stage08_market_data_preflight.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/__init__.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/capabilities.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/catalog.json
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/catalog.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/evaluation/__init__.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/evaluation/drift.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/evaluation/metrics.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/evaluation/monitoring.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/evaluation/regimes.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/evaluation/splits.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/features/__init__.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/features/selection.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/installation.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/integrations/__init__.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/integrations/automl.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/integrations/explainability.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/integrations/optuna_tuning.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/modeling.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/models/__init__.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/models/classical.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/models/deep_learning.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/models/reinforcement.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/project_dashboard.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/project_integration.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/serving/README.md
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/serving/__init__.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/serving/app.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/serving/project_app.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/serving/registry.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/src/ai_ecosystem/workflows.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/tests/test_stage08_ai_ecosystem.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/tests/test_stage08_project_integration.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_PAYLOAD/tests/test_stage08_unified.py
+ create mode 100644 PACKAGE_08_UPDATE/PACKAGE_08_UPDATE_MANIFEST.json
+ create mode 100644 PACKAGE_08_UPDATE/README_INSTALL.txt
+ create mode 100644 PACKAGE_08_UPDATE/UPDATE_NOTES.md
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/INSTALL_PACKAGE_09.py
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/PACKAGE_09_MANIFEST.json
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/PACKAGE_09_SHA256.json
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/README.txt
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/database/schema/0015_market_sentiment_behavior.sql
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/database/schema/0016_market_sentiment_source_monitoring.sql
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/database/schema/0017_market_sentiment_quality_assessments.sql
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/database/schema/0018_market_sentiment_llm_runs.sql
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/database/schema/0021_market_sentiment_operational_completion.sql
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/docs/PHASE09_MARKET_SENTIMENT_CATALOG.md
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/docs/PHASE09_SOURCE_READINESS.md
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/docs/STAGE09_FINAL_ACCEPTANCE.md
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/docs/STAGE09_INSTALL.md
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/docs/STAGE09_IRAN_SOURCE_READINESS_2026-12-14.md
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/docs/STAGE09_NLP_PROVIDER.md
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/docs/STAGE09_OPERATIONAL_COMPLETION.md
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/docs/STAGE09_QUALITY_GATES.md
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/docs/STAGE09_SOURCE_OPERATIONS.md
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/docs/STAGE09_SOURCE_RUNTIME.md
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/docs/STAGE09_VALIDATION_REPORT.md
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/scripts/stage09_source_admin.py
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/src/market_sentiment/__init__.py
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/src/market_sentiment/connectors.py
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/src/market_sentiment/engine.py
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/src/market_sentiment/nlp.py
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/src/market_sentiment/quality.py
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/src/market_sentiment/service.py
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/src/market_sentiment/source_governance.py
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/src/market_sentiment/source_runtime.py
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/tests/test_core.py
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/tests/test_data.py
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/tests/test_indicators.py
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/tests/test_indicators_advanced.py
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/tests/test_stage09_market_sentiment.py
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/tests/test_stage09_nlp.py
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/tests/test_stage09_operational_completion.py
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/tests/test_stage09_quality.py
+ create mode 100644 PACKAGE_09_MARKET_SENTIMENT/tests/test_stage09_source_admin.py
+ create mode 100644 PACKAGE_10_MARKET_MICROSTRUCTURE/INSTALL_PACKAGE_10.py
+ create mode 100644 PACKAGE_10_MARKET_MICROSTRUCTURE/PACKAGE_10_MANIFEST.json
+ create mode 100644 PACKAGE_10_MARKET_MICROSTRUCTURE/PACKAGE_10_SHA256.json
+ create mode 100644 PACKAGE_10_MARKET_MICROSTRUCTURE/PROJECT_CONTROL/PHASE10_STATUS.md
+ create mode 100644 PACKAGE_10_MARKET_MICROSTRUCTURE/README.txt
+ create mode 100644 PACKAGE_10_MARKET_MICROSTRUCTURE/database/schema/0019_market_microstructure_observations.sql
+ create mode 100644 PACKAGE_10_MARKET_MICROSTRUCTURE/docs/STAGE10_INSTALL.md
+ create mode 100644 PACKAGE_10_MARKET_MICROSTRUCTURE/docs/STAGE10_MARKET_MICROSTRUCTURE_CATALOG.md
+ create mode 100644 PACKAGE_10_MARKET_MICROSTRUCTURE/src/market_intelligence/microstructure.py
+ create mode 100644 PACKAGE_10_MARKET_MICROSTRUCTURE/src/market_intelligence/service.py
+ create mode 100644 PACKAGE_10_MARKET_MICROSTRUCTURE/tests/test_stage10_microstructure.py
+ create mode 100644 PACKAGE_11_INDUSTRY_ANALYSIS/INSTALL_PACKAGE_11.py
+ create mode 100644 PACKAGE_11_INDUSTRY_ANALYSIS/PACKAGE_11_MANIFEST.json
+ create mode 100644 PACKAGE_11_INDUSTRY_ANALYSIS/PACKAGE_11_SHA256.json
+ create mode 100644 PACKAGE_11_INDUSTRY_ANALYSIS/PROJECT_CONTROL/PHASE11_STATUS.md
+ create mode 100644 PACKAGE_11_INDUSTRY_ANALYSIS/database/schema/0020_industry_company_observations.sql
+ create mode 100644 PACKAGE_11_INDUSTRY_ANALYSIS/docs/STAGE11_INDUSTRY_ANALYSIS_CATALOG.md
+ create mode 100644 PACKAGE_11_INDUSTRY_ANALYSIS/docs/STAGE11_INSTALL.md
+ create mode 100644 PACKAGE_11_INDUSTRY_ANALYSIS/src/market_intelligence/industry.py
+ create mode 100644 PACKAGE_11_INDUSTRY_ANALYSIS/src/market_intelligence/service.py
+ create mode 100644 PACKAGE_11_INDUSTRY_ANALYSIS/tests/test_stage11_industry.py
+ create mode 100644 PACKAGE_12_EVENT_DRIVEN/INSTALL_PACKAGE_12.py
+ create mode 100644 PACKAGE_12_EVENT_DRIVEN/README_INSTALL_FA.md
+ create mode 100644 PACKAGE_12_EVENT_DRIVEN/payload/database/schema/0022_event_driven_operational.sql
+ create mode 100644 PACKAGE_12_EVENT_DRIVEN/payload/docs/STAGE_12.md
+ create mode 100644 PACKAGE_12_EVENT_DRIVEN/payload/src/market_intelligence/event_repository.py
+ create mode 100644 PACKAGE_12_EVENT_DRIVEN/payload/src/market_intelligence/events.py
+ create mode 100644 PACKAGE_12_EVENT_DRIVEN/payload/tests/test_stage12_event_driven.py
+ create mode 100644 PACKAGE_12_EVENT_DRIVEN_V2_20261214/INSTALL_PACKAGE_12.py
+ create mode 100644 PACKAGE_12_EVENT_DRIVEN_V2_20261214/README_INSTALL_FA.md
+ create mode 100644 PACKAGE_12_EVENT_DRIVEN_V2_20261214/payload/database/schema/0022_event_driven_operational.sql
+ create mode 100644 PACKAGE_12_EVENT_DRIVEN_V2_20261214/payload/docs/STAGE_12.md
+ create mode 100644 PACKAGE_12_EVENT_DRIVEN_V2_20261214/payload/src/market_intelligence/event_repository.py
+ create mode 100644 PACKAGE_12_EVENT_DRIVEN_V2_20261214/payload/src/market_intelligence/events.py
+ create mode 100644 PACKAGE_12_EVENT_DRIVEN_V2_20261214/payload/tests/test_stage12_event_driven.py
+ create mode 100644 PACKAGE_13_RISK_MANAGEMENT/INSTALL_PACKAGE_13.py
+ create mode 100644 PACKAGE_13_RISK_MANAGEMENT/README_INSTALL_FA.md
+ create mode 100644 PACKAGE_13_RISK_MANAGEMENT/payload/database/schema/0023_risk_management_operational.sql
+ create mode 100644 PACKAGE_13_RISK_MANAGEMENT/payload/docs/STAGE_13.md
+ create mode 100644 PACKAGE_13_RISK_MANAGEMENT/payload/src/risk/engine.py
+ create mode 100644 PACKAGE_13_RISK_MANAGEMENT/payload/src/risk/operational.py
+ create mode 100644 PACKAGE_13_RISK_MANAGEMENT/payload/tests/test_stage13_risk_operational.py
+ create mode 100644 PACKAGE_13_RISK_MANAGEMENT_V2_20261214/INSTALL_PACKAGE_13.py
+ create mode 100644 PACKAGE_13_RISK_MANAGEMENT_V2_20261214/README_INSTALL_FA.md
+ create mode 100644 PACKAGE_13_RISK_MANAGEMENT_V2_20261214/payload/database/schema/0023_risk_management_operational.sql
+ create mode 100644 PACKAGE_13_RISK_MANAGEMENT_V2_20261214/payload/docs/STAGE_13.md
+ create mode 100644 PACKAGE_13_RISK_MANAGEMENT_V2_20261214/payload/src/risk/engine.py
+ create mode 100644 PACKAGE_13_RISK_MANAGEMENT_V2_20261214/payload/src/risk/operational.py
+ create mode 100644 PACKAGE_13_RISK_MANAGEMENT_V2_20261214/payload/tests/test_stage13_risk_operational.py
+ create mode 100644 PACKAGE_14_PORTFOLIO_OPTIMIZATION/INSTALL_PACKAGE_14.py
+ create mode 100644 PACKAGE_14_PORTFOLIO_OPTIMIZATION/README_INSTALL_FA.md
+ create mode 100644 PACKAGE_14_PORTFOLIO_OPTIMIZATION/payload/database/schema/0024_portfolio_optimization.sql
+ create mode 100644 PACKAGE_14_PORTFOLIO_OPTIMIZATION/payload/docs/STAGE_14.md
+ create mode 100644 PACKAGE_14_PORTFOLIO_OPTIMIZATION/payload/src/portfolio/analytics.py
+ create mode 100644 PACKAGE_14_PORTFOLIO_OPTIMIZATION/payload/src/portfolio/optimization.py
+ create mode 100644 PACKAGE_14_PORTFOLIO_OPTIMIZATION/payload/tests/test_stage14_portfolio.py
+ create mode 100644 PACKAGE_15_DERIVATIVES_ANALYTICS/INSTALL_PACKAGE_15.py
+ create mode 100644 PACKAGE_15_DERIVATIVES_ANALYTICS/README_INSTALL_FA.md
+ create mode 100644 PACKAGE_15_DERIVATIVES_ANALYTICS/payload/database/schema/0025_derivatives_market.sql
+ create mode 100644 PACKAGE_15_DERIVATIVES_ANALYTICS/payload/docs/STAGE_15.md
+ create mode 100644 PACKAGE_15_DERIVATIVES_ANALYTICS/payload/src/derivatives/market_data.py
+ create mode 100644 PACKAGE_15_DERIVATIVES_ANALYTICS/payload/src/derivatives/pricing.py
+ create mode 100644 PACKAGE_15_DERIVATIVES_ANALYTICS/payload/tests/test_stage15_derivatives.py
+ create mode 100644 PACKAGE_16_BEHAVIORAL_FINANCE.zip
+ create mode 100644 PACKAGE_16_BEHAVIORAL_FINANCE/INSTALL_PACKAGE_16.py
+ create mode 100644 PACKAGE_16_BEHAVIORAL_FINANCE/PACKAGE_16_MANIFEST.json
+ create mode 100644 PACKAGE_16_BEHAVIORAL_FINANCE/README_INSTALL_FA.md
+ create mode 100644 PACKAGE_16_BEHAVIORAL_FINANCE/payload/PROJECT_CONTROL/STAGE16_STATUS.md
+ create mode 100644 PACKAGE_16_BEHAVIORAL_FINANCE/payload/database/schema/0026_behavioral_evidence.sql
+ create mode 100644 PACKAGE_16_BEHAVIORAL_FINANCE/payload/docs/STAGE16_PROJECT_INTEGRATION.md
+ create mode 100644 PACKAGE_16_BEHAVIORAL_FINANCE/payload/docs/STAGE_16.md
+ create mode 100644 PACKAGE_16_BEHAVIORAL_FINANCE/payload/src/behavioral_finance/engine.py
+ create mode 100644 PACKAGE_16_BEHAVIORAL_FINANCE/payload/src/behavioral_finance/master_catalog.py
+ create mode 100644 PACKAGE_16_BEHAVIORAL_FINANCE/payload/src/behavioral_finance/repository.py
+ create mode 100644 PACKAGE_16_BEHAVIORAL_FINANCE/payload/tests/test_stage16_behavioral.py
+ create mode 100644 PACKAGE_17_BACKTESTING.zip
+ create mode 100644 PACKAGE_17_BACKTESTING/INSTALL_PACKAGE_17.py
+ create mode 100644 PACKAGE_17_BACKTESTING/PACKAGE_17_MANIFEST.json
+ create mode 100644 PACKAGE_17_BACKTESTING/README_INSTALL_FA.md
+ create mode 100644 PACKAGE_17_BACKTESTING/payload/PROJECT_CONTROL/STAGE17_STATUS.md
+ create mode 100644 PACKAGE_17_BACKTESTING/payload/database/schema/0027_backtest_evidence.sql
+ create mode 100644 PACKAGE_17_BACKTESTING/payload/docs/STAGE17_PROJECT_INTEGRATION.md
+ create mode 100644 PACKAGE_17_BACKTESTING/payload/docs/STAGE_17.md
+ create mode 100644 PACKAGE_17_BACKTESTING/payload/src/backtest/repository.py
+ create mode 100644 PACKAGE_17_BACKTESTING/payload/src/backtest/validation.py
+ create mode 100644 PACKAGE_17_BACKTESTING/payload/tests/test_stage17_backtesting.py
+ create mode 100644 PACKAGE_18_ANALYST_COMPETENCY.zip
+ create mode 100644 PACKAGE_18_ANALYST_COMPETENCY/INSTALL_PACKAGE_18.py
+ create mode 100644 PACKAGE_18_ANALYST_COMPETENCY/PACKAGE_18_MANIFEST.json
+ create mode 100644 PACKAGE_18_ANALYST_COMPETENCY/README_INSTALL_FA.md
+ create mode 100644 PACKAGE_18_ANALYST_COMPETENCY/payload/PROJECT_CONTROL/STAGE18_STATUS.md
+ create mode 100644 PACKAGE_18_ANALYST_COMPETENCY/payload/database/schema/0028_analyst_competency_evidence.sql
+ create mode 100644 PACKAGE_18_ANALYST_COMPETENCY/payload/docs/STAGE18_PROJECT_INTEGRATION.md
+ create mode 100644 PACKAGE_18_ANALYST_COMPETENCY/payload/docs/STAGE_18.md
+ create mode 100644 PACKAGE_18_ANALYST_COMPETENCY/payload/src/analyst_knowledge/evidence.py
+ create mode 100644 PACKAGE_18_ANALYST_COMPETENCY/payload/tests/test_stage18_competency.py
+ create mode 100644 PACKAGE_19_REPORTING_DOCUMENTATION.zip
+ create mode 100644 PACKAGE_19_REPORTING_DOCUMENTATION/INSTALL_PACKAGE_19.py
+ create mode 100644 PACKAGE_19_REPORTING_DOCUMENTATION/PACKAGE_19_MANIFEST.json
+ create mode 100644 PACKAGE_19_REPORTING_DOCUMENTATION/README_INSTALL_FA.md
+ create mode 100644 PACKAGE_19_REPORTING_DOCUMENTATION/payload/PROJECT_CONTROL/STAGE19_STATUS.md
+ create mode 100644 PACKAGE_19_REPORTING_DOCUMENTATION/payload/database/schema/0029_reporting_provenance.sql
+ create mode 100644 PACKAGE_19_REPORTING_DOCUMENTATION/payload/docs/STAGE19_PROJECT_INTEGRATION.md
+ create mode 100644 PACKAGE_19_REPORTING_DOCUMENTATION/payload/docs/STAGE_19.md
+ create mode 100644 PACKAGE_19_REPORTING_DOCUMENTATION/payload/src/reporting/provenance.py
+ create mode 100644 PACKAGE_19_REPORTING_DOCUMENTATION/payload/src/reporting/repository.py
+ create mode 100644 PACKAGE_19_REPORTING_DOCUMENTATION/payload/tests/test_stage19_reporting.py
+ create mode 100644 PROJECT_CONTROL/1616_INSTALL_REPORT.json
+ create mode 100644 PROJECT_CONTROL/1717_INSTALL_REPORT.json
+ create mode 100644 PROJECT_CONTROL/1818_INSTALL_REPORT.json
+ create mode 100644 PROJECT_CONTROL/1919_INSTALL_REPORT.json
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB01_BASELINE_20261214T201315.json
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB01_BASELINE_20261214T201315.md
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB02_IDENTITY_20261214T202112.json
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB02_IDENTITY_20261214T202112.md
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB02_IDENTITY_20261214T202122.json
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB02_IDENTITY_20261214T202122.md
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB03A_REJECTION_DIAGNOSTICS_20261214T190922Z.json
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB03A_REJECTION_DIAGNOSTICS_20261214T190922Z.md
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB03B_ACCEPTANCE_AUDIT_20261215T034645Z.json
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB03C_SOURCE_TIME_AUDIT_20261215T034912Z.json
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB03D_TIME_NORMALIZATION_20261215T035059Z.json
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB03D_TIME_NORMALIZATION_20261215T035316Z.json
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB03E_RECONCILIATION_20261215T081536Z.json
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB03F_REPLAY_PREFLIGHT_20261215T082421Z.json
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB04A_REJECTION_REPORT.txt
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB04B_IDENTITY_RECONCILIATION.txt
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB04C_SYMBOL_IDENTITY_MATCH.txt
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB04D_FULL_IDENTITY_DIAGNOSTIC.txt
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB04E_APPLY_20261215T145815.json
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB04F_MARKET_DATA_ACCEPTANCE.json
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB04G_NORMALIZATION_PREFLIGHT.json
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB04H_APPLY_20261215T150334.json
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB04H_DRY_RUN.json
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB04I_SOURCE_TIME_ANALYSIS.json
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB04J_BATCH_SOURCE_DIAGNOSTIC.json
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB04MR_20261215T184027.json
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB04M_20261215T183157.json
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB04N_20261215T185157.json
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB04P_20261215T185457.json
+ create mode 100644 PROJECT_CONTROL/DB_AUDITS/DB04S_20261215T190408.json
+ create mode 100644 PROJECT_CONTROL/DECISIONS.md
+ create mode 100644 PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.json
+ create mode 100644 PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md
+ create mode 100644 PROJECT_CONTROL/MASTER_TASK_LIST.md
+ create mode 100644 PROJECT_CONTROL/MASTER_TASK_LIST_11_15.md
+ create mode 100644 PROJECT_CONTROL/MASTER_TASK_LIST_16_19.md
+ create mode 100644 PROJECT_CONTROL/PACKAGE_01_GAP_STATUS.md
+ create mode 100644 PROJECT_CONTROL/PACKAGE_01_INSTALL_REPORT.json
+ create mode 100644 PROJECT_CONTROL/PACKAGE_03_INSTALL_REPORT.json
+ create mode 100644 PROJECT_CONTROL/PACKAGE_04_INSTALL_REPORT.json
+ create mode 100644 PROJECT_CONTROL/PACKAGE_05_INSTALL_REPORT.json
+ create mode 100644 PROJECT_CONTROL/PACKAGE_06_INSTALL_REPORT.json
+ create mode 100644 PROJECT_CONTROL/PACKAGE_07_INSTALL_REPORT.json
+ create mode 100644 PROJECT_CONTROL/PACKAGE_08_COMPLETION_REPORT.json
+ create mode 100644 PROJECT_CONTROL/PACKAGE_08_DEEP_SOURCE_AUDIT.txt
+ create mode 100644 PROJECT_CONTROL/PACKAGE_08_INSTALL_REPORT.json
+ create mode 100644 PROJECT_CONTROL/PACKAGE_08_V2_IMPLEMENTATION_INSTALL_REPORT.json
+ create mode 100644 PROJECT_CONTROL/PHASE01_ZIP02_STATUS.md
+ create mode 100644 PROJECT_CONTROL/PHASE02_ZIP01_STATUS.md
+ create mode 100644 PROJECT_CONTROL/PHASE02_ZIP02_STATUS.md
+ create mode 100644 PROJECT_CONTROL/PHASE03_ACCEPTANCE.json
+ create mode 100644 PROJECT_CONTROL/PHASE03_STATUS.md
+ create mode 100644 PROJECT_CONTROL/PHASE04_06_STATUS.md
+ create mode 100644 PROJECT_CONTROL/PHASE04_ACCEPTANCE.json
+ create mode 100644 PROJECT_CONTROL/PHASE04_STATUS.md
+ create mode 100644 PROJECT_CONTROL/PHASE05_ACCEPTANCE.json
+ create mode 100644 PROJECT_CONTROL/PHASE05_STATUS.md
+ create mode 100644 PROJECT_CONTROL/PHASE06_STATUS.md
+ create mode 100644 PROJECT_CONTROL/PHASE07_09_STATUS.md
+ create mode 100644 PROJECT_CONTROL/PHASE07_STATUS.md
+ create mode 100644 PROJECT_CONTROL/PHASE08_STATUS.md
+ create mode 100644 PROJECT_CONTROL/PHASE08_STATUS.md.pre_package08_completion_20261213T030419Z
+ create mode 100644 PROJECT_CONTROL/PHASE08_STATUS.md.pre_package08_completion_20261213T030552Z
+ create mode 100644 PROJECT_CONTROL/PHASE10_12_STATUS.md
+ create mode 100644 PROJECT_CONTROL/PHASE10_STATUS.md
+ create mode 100644 PROJECT_CONTROL/PHASE11_STATUS.md
+ create mode 100644 PROJECT_CONTROL/PHASE_STATUS.md
+ create mode 100644 PROJECT_CONTROL/PHASE_STATUS_11_15.md
+ create mode 100644 PROJECT_CONTROL/PHASE_STATUS_16_19.md
+ create mode 100644 PROJECT_CONTROL/PROJECT_INVENTORY.json
+ create mode 100644 PROJECT_CONTROL/SESSION_LOG/PHASE02_ZIP01.md
+ create mode 100644 PROJECT_CONTROL/SESSION_LOG/PHASE02_ZIP02.md
+ create mode 100644 PROJECT_CONTROL/SESSION_LOG/PHASE03.md
+ create mode 100644 PROJECT_CONTROL/SESSION_LOG/PHASE04.md
+ create mode 100644 PROJECT_CONTROL/SESSION_LOG/PHASE04_06.md
+ create mode 100644 PROJECT_CONTROL/SESSION_LOG/PHASE05.md
+ create mode 100644 PROJECT_CONTROL/SESSION_LOG/PHASE06.md
+ create mode 100644 PROJECT_CONTROL/SESSION_LOG/PHASE07.md
+ create mode 100644 PROJECT_CONTROL/SESSION_LOG/PHASE07_09.md
+ create mode 100644 PROJECT_CONTROL/SESSION_LOG/PHASE08.md
+ create mode 100644 PROJECT_CONTROL/SESSION_LOG/PHASE08.md.pre_package08_completion_20261213T030419Z
+ create mode 100644 PROJECT_CONTROL/SESSION_LOG/PHASE08.md.pre_package08_completion_20261213T030552Z
+ create mode 100644 PROJECT_CONTROL/SESSION_LOG/PHASE10_12.md
+ create mode 100644 PROJECT_CONTROL/SESSION_LOG/ZIP_01.md
+ create mode 100644 PROJECT_CONTROL/SESSION_LOG/ZIP_02.md
+ create mode 100644 PROJECT_CONTROL/STAGE08_EXISTING_EXECUTION_EVIDENCE.json
+ create mode 100644 PROJECT_CONTROL/STAGE08_FINAL_INTEGRATION_REPORT.json
+ create mode 100644 PROJECT_CONTROL/STAGE08_LOCAL_INSTALL_STATUS.json
+ create mode 100644 PROJECT_CONTROL/STAGE08_PACKAGE_03_INSTALL_REPORT.json
+ create mode 100644 PROJECT_CONTROL/STAGE08_PACKAGE_05_INSTALL_REPORT.json
+ create mode 100644 PROJECT_CONTROL/STAGE08_SOURCE_READINESS_REPORT.json
+ create mode 100644 PROJECT_CONTROL/STAGE08_UNIFIED_INSTALL_REPORT.json
+ create mode 100644 PROJECT_CONTROL/STAGE08_UPDATE_INTEGRATION_REPORT.json
+ create mode 100644 PROJECT_CONTROL/STAGE09_COMPLETION_INSTALL_REPORT.json
+ create mode 100644 PROJECT_CONTROL/STAGE09_INSTALL_REPORT.json
+ create mode 100644 PROJECT_CONTROL/STAGE10_INSTALL_REPORT.json
+ create mode 100644 PROJECT_CONTROL/STAGE11_INSTALL_REPORT.json
+ create mode 100644 PROJECT_CONTROL/STAGE12_INSTALL_REPORT.json
+ create mode 100644 PROJECT_CONTROL/STAGE14_INSTALL_REPORT.json
+ create mode 100644 PROJECT_CONTROL/STAGE15_INSTALL_REPORT.json
+ create mode 100644 PROJECT_CONTROL/STAGE16_STATUS.md
+ create mode 100644 PROJECT_CONTROL/STAGE17_STATUS.md
+ create mode 100644 PROJECT_CONTROL/STAGE18_STATUS.md
+ create mode 100644 PROJECT_CONTROL/STAGE19_STATUS.md
+ create mode 100644 PROJECT_CONTROL/TRANSFER/BEHZAD_AI_PART_0000
+ create mode 100644 PROJECT_CONTROL/TRANSFER/BEHZAD_AI_PART_0001
+ create mode 100644 PROJECT_CONTROL/TRANSFER/TRANSFER_MANIFEST.txt
+ create mode 100644 PROJECT_CONTROL/TRANSFER/encrypted.sha256
+ create mode 100644 PROJECT_CONTROL/TRANSFER/file-list.txt
+ create mode 100644 README.txt
+ create mode 100644 README_INSTALL.txt
+ create mode 100644 README_PACKAGE_03.md
+ create mode 100644 RELEASE_MANIFEST.json
+ create mode 100644 SHA256SUMS.txt
+ create mode 100644 STAGE_08_SOURCE_AUDIT.txt
+ create mode 100644 STAGE_08_SOURCE_AUDIT_PART2.txt
+ create mode 100644 all-available-packages.txt
+ create mode 100644 behzad_phase11_15.py
+ create mode 100644 check_stage08_installed.py
+ create mode 100644 code134_pkg/INSTALL_CODE134.py
+ create mode 100644 code144_pkg/INSTALL_CODE144.py
+ create mode 100644 code144_pkg/README.txt
+ create mode 100644 collect_project_data.py
+ create mode 100644 config.py
+ create mode 100644 config/stage01_rss_feeds.json
+ create mode 100644 database/schema/0001_core.sql
+ create mode 100644 database/schema/0002_market_data.sql
+ create mode 100644 database/schema/0003_indicators.sql
+ create mode 100644 database/schema/0004_technical_analysis.sql
+ create mode 100644 database/schema/0005_fundamental_valuation_macro.sql
+ create mode 100644 database/schema/0006_quant_ai_sentiment.sql
+ create mode 100644 database/schema/0007_market_industry_events.sql
+ create mode 100644 database/schema/0008_named_indicator_outputs.sql
+ create mode 100644 database/schema/0009_stage01_02_reference_and_data_contracts.sql
+ create mode 100644 database/schema/0010_codal_structured_extraction.sql
+ create mode 100644 database/schema/0011_codal_canonical_concept_mapping.sql
+ create mode 100644 database/schema/0012_codal_document_identity_linkage.sql
+ create mode 100644 database/schema/0013_macro_economic_data.sql
+ create mode 100644 database/schema/0014_quantitative_model_runs.sql
+ create mode 100644 database/schema/0015_market_sentiment_behavior.sql
+ create mode 100644 database/schema/0016_market_sentiment_source_monitoring.sql
+ create mode 100644 database/schema/0017_market_sentiment_quality_assessments.sql
+ create mode 100644 database/schema/0018_market_sentiment_llm_runs.sql
+ create mode 100644 database/schema/0019_market_microstructure_observations.sql
+ create mode 100644 database/schema/0020_industry_company_observations.sql
+ create mode 100644 database/schema/0021_market_sentiment_operational_completion.sql
+ create mode 100644 database/schema/0022_event_driven_operational.sql
+ create mode 100644 database/schema/0023_risk_management_operational.sql
+ create mode 100644 database/schema/0024_portfolio_optimization.sql
+ create mode 100644 database/schema/0025_derivatives_market.sql
+ create mode 100644 database/schema/0026_behavioral_evidence.sql
+ create mode 100644 database/schema/0027_backtest_evidence.sql
+ create mode 100644 database/schema/0028_analyst_competency_evidence.sql
+ create mode 100644 database/schema/0029_reporting_provenance.sql
+ create mode 100644 db03e_rejection_reconciliation.py
+ create mode 100644 db03f_replay_preflight.py
+ create mode 100644 db03g_replay_rejected_records.py
+ create mode 100644 db04_current_market_data.py
+ create mode 100644 db04a_rejection_report.py
+ create mode 100644 db04b_identity_reconciliation.py
+ create mode 100644 db04c_symbol_identity_match.py
+ create mode 100644 db04d_full_identity_diagnostic.py
+ create mode 100644 db04e_register_and_replay.py
+ create mode 100644 db04f_market_data_acceptance.py
+ create mode 100644 db04g_normalization_preflight.py
+ create mode 100644 db04h_integrated_normalization.py
+ create mode 100644 db04i_source_time_analysis.py
+ create mode 100644 db04j_batch_source_diagnostic.py
+ create mode 100644 db04s_semantic_diagnostics.py
+ create mode 100644 deployment/README.md
+ create mode 100644 deployment/docker-compose.ml.yml
+ create mode 100644 docker-compose.ml.yml
+ create mode 100644 docs/CHANGELOG.md
+ create mode 100644 docs/DATABASE_DESIGN.md
+ create mode 100644 docs/HANDOVER.md
+ create mode 100644 docs/ML_COMPLETION_PACKAGE.md
+ create mode 100644 docs/PHASE01_DATA_CATALOG.md
+ create mode 100644 docs/PHASE02_INDICATOR_CATALOG.md
+ create mode 100644 docs/PHASE02_ZIP02_ADVANCED_INDICATORS.md
+ create mode 100644 docs/PHASE03_TECHNICAL_ANALYSIS_CATALOG.md
+ create mode 100644 docs/PHASE04_06_CATALOG.md
+ create mode 100644 docs/PHASE04_FUNDAMENTAL_ANALYSIS_CATALOG.md
+ create mode 100644 docs/PHASE05_VALUATION_CATALOG.md
+ create mode 100644 docs/PHASE06_MACROECONOMIC_CATALOG.md
+ create mode 100644 docs/PHASE07_09_CATALOG.md
+ create mode 100644 docs/PHASE07_QUANTITATIVE_CATALOG.md
+ create mode 100644 docs/PHASE08_AI_ML_ECOSYSTEM_CATALOG.md
+ create mode 100644 docs/PHASE08_AI_ML_ECOSYSTEM_CATALOG.md.pre_package08_completion_20261213T030419Z
+ create mode 100644 docs/PHASE08_AI_ML_ECOSYSTEM_CATALOG.md.pre_package08_completion_20261213T030552Z
+ create mode 100644 docs/PHASE08_FINAL_INTEGRATION.md
+ create mode 100644 docs/PHASE08_SOURCE_READINESS.md
+ create mode 100644 docs/PHASE09_MARKET_SENTIMENT_CATALOG.md
+ create mode 100644 docs/PHASE09_SOURCE_READINESS.md
+ create mode 100644 docs/PHASE10_12_CATALOG.md
+ create mode 100644 docs/PROJECT_STATUS.md
+ create mode 100644 docs/ROADMAP.md
+ create mode 100644 docs/STAGE09_FINAL_ACCEPTANCE.md
+ create mode 100644 docs/STAGE09_INSTALL.md
+ create mode 100644 docs/STAGE09_IRAN_SOURCE_READINESS_2026-12-14.md
+ create mode 100644 docs/STAGE09_NLP_PROVIDER.md
+ create mode 100644 docs/STAGE09_OPERATIONAL_COMPLETION.md
+ create mode 100644 docs/STAGE09_QUALITY_GATES.md
+ create mode 100644 docs/STAGE09_SOURCE_OPERATIONS.md
+ create mode 100644 docs/STAGE09_SOURCE_RUNTIME.md
+ create mode 100644 docs/STAGE10_INSTALL.md
+ create mode 100644 docs/STAGE10_MARKET_MICROSTRUCTURE_CATALOG.md
+ create mode 100644 docs/STAGE11_INDUSTRY_ANALYSIS_CATALOG.md
+ create mode 100644 docs/STAGE11_INSTALL.md
+ create mode 100644 docs/STAGE16_PROJECT_INTEGRATION.md
+ create mode 100644 docs/STAGE17_PROJECT_INTEGRATION.md
+ create mode 100644 docs/STAGE18_PROJECT_INTEGRATION.md
+ create mode 100644 docs/STAGE19_PROJECT_INTEGRATION.md
+ create mode 100644 docs/STAGE_12.md
+ create mode 100644 docs/STAGE_13.md
+ create mode 100644 docs/STAGE_14.md
+ create mode 100644 docs/STAGE_15.md
+ create mode 100644 docs/STAGE_16.md
+ create mode 100644 docs/STAGE_17.md
+ create mode 100644 docs/STAGE_18.md
+ create mode 100644 docs/STAGE_19.md
+ create mode 100644 frontend/index.html
+ create mode 100644 frontend/package.json
+ create mode 100644 frontend/src/main.tsx
+ create mode 100644 frontend/src/style.css
+ create mode 100644 frontend/tsconfig.json
+ create mode 100644 frontend/vite.config.ts
+ create mode 100644 frontend_stage08/src/ModelHealthDashboard.tsx
+ create mode 100644 frontend_stage08/src/ModelHealthDashboardContainer.tsx
+ create mode 100644 frontend_stage08/src/model-health.css
+ create mode 100644 installed-packages.txt
+ create mode 100644 main.py
+ create mode 100644 pytest.ini
+ create mode 100644 reports/STAGE02_BATCH10_CODE120_20261211T234047.json
+ create mode 100644 reports/STAGE02_BATCH10_CODE120_20261211T234047.txt
+ create mode 100644 reports/STAGE02_BATCH10_CODE123_20261212T074543.json
+ create mode 100644 reports/STAGE02_BATCH10_CODE123_20261212T074543.txt
+ create mode 100644 reports/STAGE02_BATCH10_CODE126_20261212T075237.json
+ create mode 100644 reports/STAGE02_BATCH10_CODE126_20261212T075237.txt
+ create mode 100644 reports/STAGE02_BATCH10_CODE128_20261212T080059.json
+ create mode 100644 reports/STAGE02_BATCH10_CODE129_20261212T080159.json
+ create mode 100644 reports/STAGE02_BATCH10_CODE130_20261212T080240.json
+ create mode 100644 reports/STAGE02_BATCH10_CODE131_20261212T080508.json
+ create mode 100644 reports/STAGE02_BATCH10_CODE134_20261212T070953Z.json
+ create mode 100644 reports/STAGE02_BATCH10_CODE134_20261212T070953Z.txt
+ create mode 100644 reports/STAGE02_BATCH10_CODE144_20261212T090403Z.json
+ create mode 100644 reports/STAGE02_CALLABLE_RECOVERY_CODE122_20261212T003326.json
+ create mode 100644 reports/STAGE02_CALLABLE_RECOVERY_CODE122_20261212T003326.txt
+ create mode 100644 reports/STAGE02_CATALOG_SYNC_CODE107_20261211T181325Z.json
+ create mode 100644 reports/STAGE02_CATALOG_SYNC_CODE107_20261211T181325Z.txt
+ create mode 100644 reports/STAGE02_CATALOG_SYNC_CODE107_20261211T181408Z.json
+ create mode 100644 reports/STAGE02_CATALOG_SYNC_CODE107_20261211T181408Z.txt
+ create mode 100644 reports/STAGE02_CODE114_REGISTRY_FORENSICS_20261211T222339.json
+ create mode 100644 reports/STAGE02_CODE114_REGISTRY_FORENSICS_20261211T222339.txt
+ create mode 100644 reports/STAGE02_COMPLETION_BATCH10_CODE121_20261212T002958.json
+ create mode 100644 reports/STAGE02_COMPLETION_BATCH10_CODE121_20261212T002958.txt
+ create mode 100644 reports/STAGE02_MOTHER_CALLABLE_RECONCILIATION_CODE110_20261211T183504Z.json
+ create mode 100644 reports/STAGE02_MOTHER_CALLABLE_RECONCILIATION_CODE110_20261211T183504Z.txt
+ create mode 100644 reports/STAGE02_RECONCILIATION_CODE106_20261211_213658.json
+ create mode 100644 reports/STAGE02_RECONCILIATION_CODE106_20261211_213658.txt
+ create mode 100644 reports/STAGE02_REGISTRY_RECOVERY_CODE118_20261211T223025.json
+ create mode 100644 reports/STAGE02_REGISTRY_RECOVERY_CODE118_20261211T223025.txt
+ create mode 100644 reports/STAGE02_ROLLING_STD_CODE117_20261211T222802.json
+ create mode 100644 reports/STAGE02_ROLLING_STD_CODE117_20261211T222802.txt
+ create mode 100644 reports/STAGE02_ROLLING_STD_REGISTRY_WIRING_CODE113_20261211T184529Z.json
+ create mode 100644 reports/STAGE02_ROLLING_STD_REGISTRY_WIRING_CODE113_20261211T184529Z.txt
+ create mode 100644 reports/STAGE02_ROLLING_STD_SOURCE_AUDIT_CODE112_20261211T183813Z.json
+ create mode 100644 reports/STAGE02_ROLLING_STD_SOURCE_AUDIT_CODE112_20261211T183813Z.txt
+ create mode 100644 reports/STAGE02_STANDARD_DEVIATION_INSPECTION_CODE111_20261211T183653Z.json
+ create mode 100644 reports/STAGE02_STANDARD_DEVIATION_INSPECTION_CODE111_20261211T183653Z.txt
+ create mode 100644 reports/STAGE02_TARGETED_INVENTORY_CODE109_20261211T182252Z.json
+ create mode 100644 reports/STAGE02_TARGETED_INVENTORY_CODE109_20261211T182252Z.txt
+ create mode 100644 reports/STAGE02_TEST_EVIDENCE_CODE108_20261211T181903Z.json
+ create mode 100644 reports/STAGE02_TEST_EVIDENCE_CODE108_20261211T181903Z.txt
+ create mode 100644 reports/stage01_02_audit.json
+ create mode 100644 reports/stage01_live_raw/tsetmc_market_watch_raw.json
+ create mode 100644 requirements-api.txt
+ create mode 100644 requirements-ml.txt
+ create mode 100644 requirements-server.txt
+ create mode 100644 requirements.txt
+ create mode 100644 requirements/requirements-ml-linux-cpu-full.txt
+ create mode 100644 requirements/requirements-ml-linux-cpu-full.txt.pre_package08_completion_20261213T030552Z
+ create mode 100644 requirements/requirements-ml-linux-cpu.txt
+ create mode 100644 requirements/requirements-ml-linux-cpu.txt.pre_package08_completion_20261213T030419Z
+ create mode 100644 requirements/requirements-ml-linux-cpu.txt.pre_package08_completion_20261213T030552Z
+ create mode 100644 requirements/requirements-ml-linux-gpu-full.txt
+ create mode 100644 requirements/requirements-ml-linux-gpu-full.txt.pre_package08_completion_20261213T030552Z
+ create mode 100644 requirements/requirements-ml-linux-gpu.NOTES.txt
+ create mode 100644 requirements/requirements-ml-linux-gpu.txt
+ create mode 100644 requirements/requirements-ml-linux-gpu.txt.pre_package08_completion_20261213T030419Z
+ create mode 100644 requirements/requirements-ml-linux-gpu.txt.pre_package08_completion_20261213T030552Z
+ create mode 100644 requirements/requirements-ml-linux-nlp.txt
+ create mode 100644 requirements/requirements-ml-linux-nlp.txt.pre_package08_completion_20261213T030419Z
+ create mode 100644 requirements/requirements-ml-linux-nlp.txt.pre_package08_completion_20261213T030552Z
+ create mode 100644 requirements/requirements-ml-linux-ops.txt
+ create mode 100644 requirements/requirements-ml-linux-ops.txt.pre_package08_completion_20261213T030419Z
+ create mode 100644 requirements/requirements-ml-linux-ops.txt.pre_package08_completion_20261213T030552Z
+ create mode 100644 requirements/requirements-ml-linux-vision.txt
+ create mode 100644 requirements/requirements-ml-linux-vision.txt.pre_package08_completion_20261213T030419Z
+ create mode 100644 requirements/requirements-ml-linux-vision.txt.pre_package08_completion_20261213T030552Z
+ create mode 100644 requirements/requirements-ml-server.txt
+ create mode 100644 requirements/requirements-ml-termux-core.txt
+ create mode 100644 requirements/requirements-ml-termux-core.txt.pre_package08_completion_20261213T030552Z
+ create mode 100644 scripts/install_ml_completion.sh
+ create mode 100644 scripts/install_phase01_zip02.sh
+ create mode 100644 scripts/install_phase02_zip01.sh
+ create mode 100644 scripts/install_phase02_zip02.sh
+ create mode 100644 scripts/install_phase03.sh
+ create mode 100644 scripts/install_phase04_06.sh
+ create mode 100644 scripts/install_phase07_09.sh
+ create mode 100644 scripts/install_termux.sh
+ create mode 100644 scripts/stage01_live_source_diagnostic.py
+ create mode 100644 scripts/stage01_live_source_diagnostic_v2.py
+ create mode 100644 scripts/stage01_network_recovery_diagnostic.py
+ create mode 100644 scripts/stage02_batch10_code120.py
+ create mode 100644 scripts/stage02_batch10_code123.py
+ create mode 100644 scripts/stage02_batch10_code124.py
+ create mode 100644 scripts/stage02_batch10_code125.py
+ create mode 100644 scripts/stage02_batch10_code126.py
+ create mode 100644 scripts/stage02_batch10_code127.py
+ create mode 100644 scripts/stage02_batch10_code128.py
+ create mode 100644 scripts/stage02_batch10_code129.py
+ create mode 100644 scripts/stage02_batch10_code130.py
+ create mode 100644 scripts/stage02_batch10_code131.py
+ create mode 100644 scripts/stage02_batch10_code132.py
+ create mode 100644 scripts/stage02_callable_recovery_code122.py
+ create mode 100644 scripts/stage02_completion_batch10_code121.py
+ create mode 100644 scripts/stage02_mother_callable_reconciliation_code110.py
+ create mode 100644 scripts/stage02_reconciliation_audit_code106.py
+ create mode 100644 scripts/stage02_registry_forensics_code114.py
+ create mode 100644 scripts/stage02_registry_recovery_code118.py
+ create mode 100644 scripts/stage02_rolling_std_numerical_audit_code117.py
+ create mode 100644 scripts/stage02_rolling_std_registry_wiring_code113.py
+ create mode 100644 scripts/stage02_rolling_std_source_audit_code112.py
+ create mode 100644 scripts/stage02_standard_deviation_inspection_code111.py
+ create mode 100644 scripts/stage02_targeted_inventory_code109.py
+ create mode 100644 scripts/stage02_test_evidence_audit_code108.py
+ create mode 100644 scripts/stage08_market_data_preflight.py
+ create mode 100644 scripts/stage08_source_readiness.py
+ create mode 100644 scripts/stage09_source_admin.py
+ create mode 100644 scripts/verify.sh
+ create mode 100644 server/postgres_init.sql
+ create mode 100644 server/postgres_store.py
+ create mode 100644 src/__init__.py
+ create mode 100644 src/ai_ecosystem/__init__.py
+ create mode 100644 src/ai_ecosystem/__init__.py.pre_package08_completion_20261213T030419Z
+ create mode 100644 src/ai_ecosystem/__init__.py.pre_package08_completion_20261213T030552Z
+ create mode 100644 src/ai_ecosystem/capabilities.py
+ create mode 100644 src/ai_ecosystem/catalog.json
+ create mode 100644 src/ai_ecosystem/catalog.json.pre_package08_completion_20261213T030419Z
+ create mode 100644 src/ai_ecosystem/catalog.json.pre_package08_completion_20261213T030552Z
+ create mode 100644 src/ai_ecosystem/catalog.py
+ create mode 100644 src/ai_ecosystem/catalog.py.pre_package08_completion_20261213T030419Z
+ create mode 100644 src/ai_ecosystem/catalog.py.pre_package08_completion_20261213T030552Z
+ create mode 100644 src/ai_ecosystem/evaluation/__init__.py
+ create mode 100644 src/ai_ecosystem/evaluation/drift.py
+ create mode 100644 src/ai_ecosystem/evaluation/metrics.py
+ create mode 100644 src/ai_ecosystem/evaluation/monitoring.py
+ create mode 100644 src/ai_ecosystem/evaluation/regimes.py
+ create mode 100644 src/ai_ecosystem/evaluation/splits.py
+ create mode 100644 src/ai_ecosystem/features/__init__.py
+ create mode 100644 src/ai_ecosystem/features/selection.py
+ create mode 100644 src/ai_ecosystem/installation.py
+ create mode 100644 src/ai_ecosystem/installation.py.pre_package08_completion_20261213T030552Z
+ create mode 100644 src/ai_ecosystem/integrations/__init__.py
+ create mode 100644 src/ai_ecosystem/integrations/automl.py
+ create mode 100644 src/ai_ecosystem/integrations/explainability.py
+ create mode 100644 src/ai_ecosystem/integrations/optuna_tuning.py
+ create mode 100644 src/ai_ecosystem/modeling.py
+ create mode 100644 src/ai_ecosystem/modeling.py.pre_package08_completion_20261213T030419Z
+ create mode 100644 src/ai_ecosystem/modeling.py.pre_package08_completion_20261213T030552Z
+ create mode 100644 src/ai_ecosystem/models/__init__.py
+ create mode 100644 src/ai_ecosystem/models/classical.py
+ create mode 100644 src/ai_ecosystem/models/deep_learning.py
+ create mode 100644 src/ai_ecosystem/models/reinforcement.py
+ create mode 100644 src/ai_ecosystem/project_dashboard.py
+ create mode 100644 src/ai_ecosystem/project_integration.py
+ create mode 100644 src/ai_ecosystem/serving/README.md
+ create mode 100644 src/ai_ecosystem/serving/__init__.py
+ create mode 100644 src/ai_ecosystem/serving/app.py
+ create mode 100644 src/ai_ecosystem/serving/project_app.py
+ create mode 100644 src/ai_ecosystem/serving/registry.py
+ create mode 100644 src/ai_ecosystem/source_readiness.py
+ create mode 100644 src/ai_ecosystem/workflows.py
+ create mode 100644 src/analyst_knowledge/__init__.py
+ create mode 100644 src/analyst_knowledge/engine.py
+ create mode 100644 src/analyst_knowledge/evidence.py
+ create mode 100644 src/backtest/__init__.py
+ create mode 100644 src/backtest/engine.py
+ create mode 100644 src/backtest/repository.py
+ create mode 100644 src/backtest/validation.py
+ create mode 100644 src/behavioral_finance/__init__.py
+ create mode 100644 src/behavioral_finance/engine.py
+ create mode 100644 src/behavioral_finance/master_catalog.py
+ create mode 100644 src/behavioral_finance/repository.py
+ create mode 100644 src/core/__init__.py
+ create mode 100644 src/core/cli.py
+ create mode 100644 src/core/codal_binary_extractor.py
+ create mode 100644 src/core/codal_concepts.py
+ create mode 100644 src/core/codal_financial_extractor.py
+ create mode 100644 src/core/config.py
+ create mode 100644 src/core/database.py
+ create mode 100644 src/core/instrument_identity.py
+ create mode 100644 src/core/market_data_contracts.py
+ create mode 100644 src/core/market_data_service.py
+ create mode 100644 src/core/orchestrator.py
+ create mode 100644 src/data/__init__.py
+ create mode 100644 src/data/cli.py
+ create mode 100644 src/data/codal_attachments.py
+ create mode 100644 src/data/contracts.py
+ create mode 100644 src/data/http.py
+ create mode 100644 src/data/providers.py
+ create mode 100644 src/data/service.py
+ create mode 100644 src/derivatives/__init__.py
+ create mode 100644 src/derivatives/engine.py
+ create mode 100644 src/derivatives/market_data.py
+ create mode 100644 src/derivatives/pricing.py
+ create mode 100644 src/finance_bundle/__init__.py
+ create mode 100644 src/finance_bundle/service.py
+ create mode 100644 src/fundamentals/__init__.py
+ create mode 100644 src/fundamentals/__init__.py.pre_04_20261210_195524
+ create mode 100644 src/fundamentals/analysis.py
+ create mode 100644 src/fundamentals/catalog.py
+ create mode 100644 src/fundamentals/engine.py
+ create mode 100644 src/fundamentals/engine.py.pre_04_20261210_195524
+ create mode 100644 src/fundamentals/mapping.py
+ create mode 100644 src/fundamentals/periods.py
+ create mode 100644 src/fundamentals/provenance.py
+ create mode 100644 src/fundamentals/statement_pipeline.py
+ create mode 100644 src/indicators/__init__.py
+ create mode 100644 src/indicators/advanced.py
+ create mode 100644 src/indicators/advanced_cli.py
+ create mode 100644 src/indicators/advanced_service.py
+ create mode 100644 src/indicators/cli.py
+ create mode 100644 src/indicators/composite.py
+ create mode 100644 src/indicators/cycles.py
+ create mode 100644 src/indicators/engine.py
+ create mode 100644 src/indicators/iran_market.py
+ create mode 100644 src/indicators/market_calculation.py
+ create mode 100644 src/indicators/momentum.py
+ create mode 100644 src/indicators/mother_catalog.py
+ create mode 100644 src/indicators/mother_engine.py
+ create mode 100644 src/indicators/mother_execution.py
+ create mode 100644 src/indicators/orderflow.py
+ create mode 100644 src/indicators/price_structure.py
+ create mode 100644 src/indicators/registry.py
+ create mode 100644 src/indicators/service.py
+ create mode 100644 src/indicators/stage02_batch1.py
+ create mode 100644 src/indicators/stage02_iran_batch1.py
+ create mode 100644 src/indicators/stage02_iran_batch2.py
+ create mode 100644 src/indicators/stage02_iran_batch3.py
+ create mode 100644 src/indicators/stage02_iran_batch4.py
+ create mode 100644 src/indicators/stage02_iran_batch5.py
+ create mode 100644 src/indicators/stage02_iran_batch5_code105.py
+ create mode 100644 src/indicators/statistical.py
+ create mode 100644 src/indicators/trend.py
+ create mode 100644 src/indicators/volatility.py
+ create mode 100644 src/indicators/volume.py
+ create mode 100644 src/macro/__init__.py
+ create mode 100644 src/macro/catalog.py
+ create mode 100644 src/macro/engine.py
+ create mode 100644 src/macro/repository.py
+ create mode 100644 src/market_intelligence/__init__.py
+ create mode 100644 src/market_intelligence/event_repository.py
+ create mode 100644 src/market_intelligence/events.py
+ create mode 100644 src/market_intelligence/industry.py
+ create mode 100644 src/market_intelligence/microstructure.py
+ create mode 100644 src/market_intelligence/service.py
+ create mode 100644 src/market_sentiment/__init__.py
+ create mode 100644 src/market_sentiment/connectors.py
+ create mode 100644 src/market_sentiment/engine.py
+ create mode 100644 src/market_sentiment/nlp.py
+ create mode 100644 src/market_sentiment/quality.py
+ create mode 100644 src/market_sentiment/service.py
+ create mode 100644 src/market_sentiment/source_governance.py
+ create mode 100644 src/market_sentiment/source_runtime.py
+ create mode 100644 src/portfolio/__init__.py
+ create mode 100644 src/portfolio/analytics.py
+ create mode 100644 src/portfolio/engine.py
+ create mode 100644 src/portfolio/optimization.py
+ create mode 100644 src/quant_ai_sentiment/__init__.py
+ create mode 100644 src/quant_ai_sentiment/engine.py
+ create mode 100644 src/quant_ai_sentiment/ml_api.py
+ create mode 100644 src/quant_ai_sentiment/ml_pipeline.py
+ create mode 100644 src/quant_ai_sentiment/service.py
+ create mode 100644 src/quantitative/__init__.py
+ create mode 100644 src/quantitative/engine.py
+ create mode 100644 src/quantitative/repository.py
+ create mode 100644 src/reporting/__init__.py
+ create mode 100644 src/reporting/engine.py
+ create mode 100644 src/reporting/provenance.py
+ create mode 100644 src/reporting/repository.py
+ create mode 100644 src/risk/__init__.py
+ create mode 100644 src/risk/engine.py
+ create mode 100644 src/risk/operational.py
+ create mode 100644 src/technical_analysis/__init__.py
+ create mode 100644 src/technical_analysis/__init__.py.pre_032_20261210_174813
+ create mode 100644 src/technical_analysis/__init__.py.pre_033_20261210_180114
+ create mode 100644 src/technical_analysis/__init__.py.pre_034_20261210_192613
+ create mode 100644 src/technical_analysis/__init__.py.pre_035_20261210_193657
+ create mode 100644 src/technical_analysis/__init__.py.pre_036_20261210_194100
+ create mode 100644 src/technical_analysis/catalog.py
+ create mode 100644 src/technical_analysis/cli.py
+ create mode 100644 src/technical_analysis/engine.py
+ create mode 100644 src/technical_analysis/engine.py.pre_032_20261210_174813
+ create mode 100644 src/technical_analysis/engine.py.pre_033_20261210_180114
+ create mode 100644 src/technical_analysis/engine.py.pre_034_20261210_192613
+ create mode 100644 src/technical_analysis/engine.py.pre_035_20261210_193657
+ create mode 100644 src/technical_analysis/engine.py.pre_036_20261210_194100
+ create mode 100644 src/technical_analysis/engine.py.pre_036_marker_fix_20261210_194204
+ create mode 100644 src/technical_analysis/provenance.py
+ create mode 100644 src/technical_analysis/service.py
+ create mode 100644 src/valuation/__init__.py
+ create mode 100644 src/valuation/__init__.py.pre_05_20261210_195838
+ create mode 100644 src/valuation/engine.py
+ create mode 100644 src/valuation/engine.py.pre_05_20261210_195838
+ create mode 100644 src/valuation/engine.py.pre_05_floatfix_20261210_200227
+ create mode 100644 src/valuation/integration.py
+ create mode 100644 tests/__init__.py
+ create mode 100644 tests/fixtures/stage03_labeled_fixture.json
+ create mode 100644 tests/test_code100_stage02_batch3.py
+ create mode 100644 tests/test_code101_stage02_iran_batch1.py
+ create mode 100644 tests/test_code102_stage02_iran_batch2.py
+ create mode 100644 tests/test_code103_stage02_iran_batch3.py
+ create mode 100644 tests/test_code104_stage02_iran_batch4.py
+ create mode 100644 tests/test_code105_stage02_iran_batch5.py
+ create mode 100644 tests/test_code105_stage02_iran_batch5_code105.py
+ create mode 100644 tests/test_code47_codal_extraction.py
+ create mode 100644 tests/test_code97_stage02_first_five.py
+ create mode 100644 tests/test_code98_stage02_batch1.py
+ create mode 100644 tests/test_code99_stage02_batch2.py
+ create mode 100644 tests/test_completion_stage06_10.py
+ create mode 100644 tests/test_completion_stage11_15.py
+ create mode 100644 tests/test_completion_stage16_19.py
+ create mode 100644 tests/test_core.py
+ create mode 100644 tests/test_data.py
+ create mode 100644 tests/test_finance_bundle.py
+ create mode 100644 tests/test_finance_bundle.py.pre_04_20261210_195524
+ create mode 100644 tests/test_finance_bundle.py.pre_05_20261210_195838
+ create mode 100644 tests/test_indicators.py
+ create mode 100644 tests/test_indicators_advanced.py
+ create mode 100644 tests/test_instrument_identity.py
+ create mode 100644 tests/test_market_calculation.py
+ create mode 100644 tests/test_market_data_contracts.py
+ create mode 100644 tests/test_market_intelligence.py
+ create mode 100644 tests/test_ml_pipeline.py
+ create mode 100644 tests/test_mother_execution.py
+ create mode 100644 tests/test_package04_fundamentals.py
+ create mode 100644 tests/test_package05_valuation_integration.py
+ create mode 100644 tests/test_phase05_completion.py
+ create mode 100644 tests/test_phase11_15.py
+ create mode 100644 tests/test_phase16_19.py
+ create mode 100644 tests/test_quant_ai_sentiment.py
+ create mode 100644 tests/test_stage01_02_runtime.py
+ create mode 100644 tests/test_stage01_binary_extraction.py
+ create mode 100644 tests/test_stage01_codal_attachments.py
+ create mode 100644 tests/test_stage01_codal_concept_mapping.py
+ create mode 100644 tests/test_stage01_codal_identity_linkage.py
+ create mode 100644 tests/test_stage01_market_watch_normalization.py
+ create mode 100644 tests/test_stage01_market_watch_persistence.py
+ create mode 100644 tests/test_stage01_source_units.py
+ create mode 100644 tests/test_stage03_provenance.py
+ create mode 100644 tests/test_stage03_registry.py
+ create mode 100644 tests/test_stage06_macro.py
+ create mode 100644 tests/test_stage07_quantitative.py
+ create mode 100644 tests/test_stage08_ai_ecosystem.py
+ create mode 100644 tests/test_stage08_project_integration.py
+ create mode 100644 tests/test_stage08_source_readiness.py
+ create mode 100644 tests/test_stage08_unified.py
+ create mode 100644 tests/test_stage09_market_sentiment.py
+ create mode 100644 tests/test_stage09_nlp.py
+ create mode 100644 tests/test_stage09_operational_completion.py
+ create mode 100644 tests/test_stage09_quality.py
+ create mode 100644 tests/test_stage09_source_admin.py
+ create mode 100644 tests/test_stage10_microstructure.py
+ create mode 100644 tests/test_stage11_industry.py
+ create mode 100644 tests/test_stage12_event_driven.py
+ create mode 100644 tests/test_stage13_risk_operational.py
+ create mode 100644 tests/test_stage14_portfolio.py
+ create mode 100644 tests/test_stage15_derivatives.py
+ create mode 100644 tests/test_stage16_behavioral.py
+ create mode 100644 tests/test_stage17_backtesting.py
+ create mode 100644 tests/test_stage18_competency.py
+ create mode 100644 tests/test_stage19_reporting.py
+ create mode 100644 tests/test_technical_analysis.py
+ create mode 100644 tests/test_technical_analysis.py.pre_032_20261210_174813
+ create mode 100644 tests/test_technical_analysis.py.pre_033_20261210_180114
+ create mode 100644 tests/test_technical_analysis.py.pre_034_20261210_192613
+ create mode 100644 tests/test_technical_analysis.py.pre_035_20261210_193657
+ create mode 100644 tests/test_technical_analysis.py.pre_036_20261210_194100
+TRACKED FILE COUNT:
+1093
+TRACKED FILES BY TOP LEVEL:
+    175 src
+    113 PROJECT_CONTROL
+     72 tests
+     62 PACKAGE_08_UPDATE
+     60 PACKAGE_08_UNIFIED_FINAL
+     56 PACKAGE_08_UNIFIED
+     49 PACKAGE_01
+     48 docs
+     43 reports
+     38 scripts
+     38 PACKAGE_09_MARKET_SENTIMENT
+     29 database
+     23 requirements
+     14 PACKAGE_08_PAYLOAD
+     12 PACKAGE_04_PAYLOAD
+     11 PACKAGE_16_BEHAVIORAL_FINANCE
+     11 PACKAGE_10_MARKET_MICROSTRUCTURE
+     10 PACKAGE_19_REPORTING_DOCUMENTATION
+     10 PACKAGE_17_BACKTESTING
+     10 PACKAGE_11_INDUSTRY_ANALYSIS
+     10 PACKAGE_06_PAYLOAD
+      9 PACKAGE_18_ANALYST_COMPETENCY
+      9 PACKAGE_08_SOURCE_READINESS
+      9 PACKAGE_07_PAYLOAD
+      7 PACKAGE_15_DERIVATIVES_ANALYTICS
+      7 PACKAGE_14_PORTFOLIO_OPTIMIZATION
+      7 PACKAGE_13_RISK_MANAGEMENT_V2_20261214
+      7 PACKAGE_13_RISK_MANAGEMENT
+      7 PACKAGE_12_EVENT_DRIVEN_V2_20261214
+      7 PACKAGE_12_EVENT_DRIVEN
+      7 PACKAGE_05_PAYLOAD
+      6 frontend
+      4 DB01_BASELINE
+      4 BEHZAD_AI_DB03_RAW_INGEST
+      4 BEHZAD_AI_DB03D_TIME_NORMALIZATION
+      4 BEHZAD_AI_DB03C_SOURCE_TIME_AUDIT
+      4 BEHZAD_AI_DB03B_ACCEPTANCE_AUDIT
+      4 BEHZAD_AI_DB02_IDENTITY
+      3 frontend_stage08
+      3 BEHZAD_AI_DB03A_REJECTION_DIAGNOSTICS
+      2 server
+      2 deployment
+      2 code144_pkg
+      2 PACKAGE_08_05
+      2 PACKAGE_08_04_TERMUX_REGEX
+      2 PACKAGE_08_04_FIXED
+      2 PACKAGE_08_04
+      2 PACKAGE_08_03_FIXED
+      2 PACKAGE_08_03
+      1 requirements.txt
+      1 requirements-server.txt
+      1 requirements-ml.txt
+      1 requirements-api.txt
+      1 pytest.ini
+      1 main.py
+      1 installed-packages.txt
+      1 docker-compose.ml.yml
+      1 db04s_semantic_diagnostics.py
+      1 db04j_batch_source_diagnostic.py
+      1 db04i_source_time_analysis.py
+      1 db04h_integrated_normalization.py
+      1 db04g_normalization_preflight.py
+      1 db04f_market_data_acceptance.py
+      1 db04e_register_and_replay.py
+      1 db04d_full_identity_diagnostic.py
+      1 db04c_symbol_identity_match.py
+      1 db04b_identity_reconciliation.py
+      1 db04a_rejection_report.py
+      1 db04_current_market_data.py
+      1 db03g_replay_rejected_records.py
+      1 db03f_replay_preflight.py
+      1 db03e_rejection_reconciliation.py
+      1 config.py
+      1 config
+      1 collect_project_data.py
+      1 code134_pkg
+      1 check_stage08_installed.py
+      1 behzad_phase11_15.py
+      1 all-available-packages.txt
+      1 STAGE_08_SOURCE_AUDIT_PART2.txt
+      1 STAGE_08_SOURCE_AUDIT.txt
+      1 SHA256SUMS.txt
+      1 RELEASE_MANIFEST.json
+      1 README_PACKAGE_03.md
+      1 README_INSTALL.txt
+      1 README.txt
+      1 README.md
+      1 PACKAGE_19_REPORTING_DOCUMENTATION.zip
+      1 PACKAGE_18_ANALYST_COMPETENCY.zip
+      1 PACKAGE_17_BACKTESTING.zip
+      1 PACKAGE_16_BEHAVIORAL_FINANCE.zip
+      1 PACKAGE_08_UNIFIED_FINAL_MANIFEST.json
+      1 PACKAGE_08_MANIFEST.json
+      1 PACKAGE_08_03.zip
+      1 PACKAGE_05_MANIFEST.json
+      1 PACKAGE_04_MANIFEST.json
+      1 PACKAGE_01_DATA_INFRASTRUCTURE.zip
+      1 INSTALL_PHASE04.py
+      1 INSTALL_PHASE036.py
+      1 INSTALL_PHASE035.py
+      1 INSTALL_PHASE034.py
+      1 INSTALL_PACKAGE_08.py
+      1 INSTALL_PACKAGE_07.py
+      1 INSTALL_PACKAGE_06.py
+      1 INSTALL_PACKAGE_05.py
+      1 INSTALL_PACKAGE_04.py
+      1 INSTALL_PACKAGE_03.py
+      1 INSTALL_PACKAGE_02.py
+      1 Dockerfile.ml
+      1 BEHZAD_FULL_AUDIT.py
+      1 BEHZAD_AI_STAGE01_NETWORK_RECOVERY_20261211_201642.json
+      1 BEHZAD_AI_STAGE01_LIVE_DIAGNOSTIC_V2_20261211_211813.json
+      1 BEHZAD_AI_STAGE01_LIVE_DIAGNOSTIC_V2_20261211_201012.json
+      1 BEHZAD_AI_SOURCE_FOR_STAGES_01_05.zip
+      1 BEHZAD_AI_PROJECT_STRUCTURE.txt
+      1 BEHZAD_AI_BASELINE_REPORT_20261211T093738Z.txt
+      1 BEHZAD_AI_BASELINE_MANIFEST_20261211T093738Z.json
+      1 .gitignore
+GIT OBJECT STORAGE:
+count: 0
+size: 0 bytes
+in-pack: 951
+packs: 2
+size-pack: 72.90 MiB
+prune-packable: 0
+garbage: 0
+size-garbage: 0 bytes
+LOCAL REMOTE URL:
+git@github.com:Behzadk82/BEHZAD_AI.git
+
+===== 9. REMOTE GITHUB STATUS =====
+6eb4f599923c7a4093bd29e377b8cbf53f64e969	refs/heads/main
+REMOTE_CHECK_EXIT_CODE=0
+
+===== 10. SSH AUTHENTICATION =====
+Hi Behzadk82! You've successfully authenticated, but GitHub does not provide shell access.
+SSH_CHECK_EXIT_CODE=1
+
+===== 11. SOURCE DATABASES =====
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_db02_identity_20261214T202121.sqlite3 | 6557696 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_db03_market_watch_20261214T183339Z.sqlite3 | 11165696 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_db03_market_watch_20261215T034136Z.sqlite3 | 24715264 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_db03d_time_normalization_20261215T035315Z.sqlite3 | 30961664 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_db03g_replay_20261215T083819Z.sqlite3 | 32370688 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_db03g_replay_20261215T084937Z.sqlite3 | 32370688 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_db04_market_watch_20261215T090141Z.sqlite3 | 35323904 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_db04e_20261215T145815.sqlite3 | 45133824 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_db04h_20261215T150334.sqlite3 | 45133824 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_db04m_20261215T183157.sqlite3 | 45133824 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_db04mr_20261215T184027.sqlite3 | 45133824 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage08_final_integration_20261213T135729Z/database/behzad_ai_20261213T135729Z.sqlite3 | 761856 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage08_final_integration_20261213T143147Z/database/behzad_ai_20261213T143147Z.sqlite3 | 761856 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage08_final_integration_20261213T144259Z/database/behzad_ai_20261213T144259Z.sqlite3 | 761856 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage08_final_integration_20261213T145704Z/database/behzad_ai_20261213T145704Z.sqlite3 | 761856 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage08_final_integration_20261213T181739Z/database/behzad_ai_20261213T181739Z.sqlite3 | 761856 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage08_source_readiness_20261213T182332Z/database/behzad_ai_20261213T182332Z.sqlite3 | 761856 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage08_source_readiness_20261214T030615Z/database/behzad_ai_20261214T030616Z.sqlite3 | 761856 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage08_unified_20261213T130713Z/behzad_ai_before_stage08_unified.sqlite3 | 761856 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage09_20261214T052727Z/database/behzad_ai_pre_stage09.sqlite3 | 835584 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage09_20261214T055722Z/database/behzad_ai_pre_stage09.sqlite3 | 966656 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage09_completion_20261214T054539Z/database/behzad_ai_20261214T054540Z.sqlite3 | 966656 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage09_completion_20261214T062137Z/database/behzad_ai_20261214T062138Z.sqlite3 | 966656 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage09_unified_20261214T070655Z/database/behzad_ai_20261214T070655Z.sqlite3 | 983040 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage09_unified_20261214T092845Z/database/behzad_ai_20261214T092845Z.sqlite3 | 983040 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage10_20261214T053233Z/database/behzad_ai_pre_stage10.sqlite3 | 884736 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage10_20261214T121407Z/database/behzad_ai_pre_stage10.sqlite3 | 983040 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage11_20261214T053957Z/database/behzad_ai_pre_stage11.sqlite3 | 929792 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage11_20261214T121413Z/database/behzad_ai_pre_stage11.sqlite3 | 983040 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage12_package_install/behzad_ai.sqlite3 | 983040 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage12_package_install/behzad_ai_pre_stage12.sqlite3 | 1019904 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage13_package_install/behzad_ai.sqlite3 | 983040 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage14_package_install/behzad_ai_pre_stage14.sqlite3 | 1019904 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage15_package_install/behzad_ai_pre_stage15.sqlite3 | 1036288 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage16_install_20261214T125948Z/behzad_ai_pre_install.sqlite3 | 1073152 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage17_install_20261214T125958Z/behzad_ai_pre_install.sqlite3 | 1085440 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage18_install_20261214T130005Z/behzad_ai_pre_install.sqlite3 | 1105920 bytes
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/pre_stage19_install_20261214T130013Z/behzad_ai_pre_install.sqlite3 | 1118208 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/behzad_ai_20261210T035410Z.sqlite3 | 290816 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/behzad_ai_20261211T072047Z.sqlite3 | 638976 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/behzad_ai_20261211T113546Z.sqlite3 | 638976 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/behzad_ai_20261211T113735Z.sqlite3 | 638976 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/package01_preinstall_20261212T130904Z/behzad_ai_before_package01.sqlite3 | 679936 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/phase02_catalog_reconcile_20261210_164348.sqlite3 | 327680 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_apply_migration_0009_20261211_085456/behzad_ai.sqlite3 | 360448 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_code107_catalog_sync_20261211T181325Z.sqlite3 | 675840 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_code107_catalog_sync_20261211T181408Z.sqlite3 | 679936 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_code47_codal_extraction_20261211_095559/behzad_ai.sqlite3 | 606208 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_data_contracts_20261211_091338/behzad_ai.sqlite3 | 507904 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_data_contracts_20261211_091450/behzad_ai.sqlite3 | 536576 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_data_contracts_20261211_092015/behzad_ai.sqlite3 | 536576 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_instrument_identity_20261211_092225/behzad_ai.sqlite3 | 536576 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_mother_execution_20261211_093106/behzad_ai.sqlite3 | 581632 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_package03_20261212T142747Z/behzad_ai.sqlite3 | 679936 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_package04_20261212T143543Z/behzad_ai.sqlite3 | 679936 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_package04_20261212T164040Z/behzad_ai.sqlite3 | 679936 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_package05_20261212T164845Z/behzad_ai.sqlite3 | 679936 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_package06_20261212T192022Z/behzad_ai_before_package06.sqlite3 | 679936 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_package06_20261213T014725Z/behzad_ai_before_package06.sqlite3 | 753664 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_package07_20261213T015633Z/behzad_ai_before_package07.sqlite3 | 753664 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_package08_20261213T025540Z/behzad_ai_before_package08.sqlite3 | 761856 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_package08_completion_20261213T030419Z/behzad_ai.sqlite3 | 761856 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_package08_completion_20261213T030552Z/behzad_ai.sqlite3 | 761856 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_stage01_02_recovery_20261211_090852/behzad_ai.sqlite3 | 454656 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_stage01_codal_concepts_20261211T131258Z/behzad_ai.sqlite3 | 638976 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_stage01_codal_concepts_20261211T143556Z/behzad_ai.sqlite3 | 667648 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_stage01_identity_linkage_20261211T143738Z/central_database.sqlite3 | 667648 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_stage01_identity_linkage_unitfix_20261211T144534Z/central_database.sqlite3 | 667648 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/backups/pre_stage01_unit_provenance_20261211T130603Z/behzad_ai.sqlite3 | 638976 bytes
+/storage/emulated/0/Download/BEHZAD_AI/database/behzad_ai.sqlite3 | 45133824 bytes
+
+===== 12. PLAINTEXT DATABASE TRACKING CHECK =====
+NO TRACKED PLAINTEXT DATABASE FILES
+
+===== 13. GIT IGNORE RULES =====
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+===== 14. TRANSFER SCRIPT REVIEW =====
+SCRIPT SIZE:
+88 /data/data/com.termux/files/home/BEHZAD_AI_TRANSFER/continue_transfer.sh
+SCRIPT CONTENT (credential-like values redacted):
+#!/data/data/com.termux/files/usr/bin/bash
+set -e
+
+WORK="$HOME/BEHZAD_AI_TRANSFER"
+REPO="$WORK/repo"
+
+echo "=== BEHZAD_AI GITHUB TRANSFER ==="
+
+if [ ! -d "$REPO/.git" ]; then
+    echo "ERROR: Local repository not found."
+    exit 1
+fi
+
+cd "$REPO"
+
+BRANCH="$(git branch --show-current)"
+[ -n "$BRANCH" ] || BRANCH="main"
+
+echo "BRANCH: $BRANCH"
+echo "REMOTE:"
+git remote -v
+
+echo
+echo "1. Recording whitespace warnings (non-blocking)..."
+GIT_PAGER=cat git diff --cached --check \
+  > "$WORK/whitespace-check.txt" 2>&1 || true
+
+echo "Whitespace report: $WORK/whitespace-check.txt"
+
+echo
+echo "2. Checking staged files..."
+STAGED="$(git diff --cached --name-only | wc -l | tr -d ' ')"
+echo "STAGED_FILES: $STAGED"
+
+if [ "$STAGED" -eq 0 ]; then
+    echo "ERROR: No staged files found."
+    exit 1
+fi
+
+echo
+echo "3. Creating commit..."
+if ! git diff --cached --quiet; then
+    git -c core.pager=cat commit -m "Import complete BEHZAD_AI project and encrypted database archive"
+else
+    echo "No new staged changes; checking existing commit."
+fi
+
+echo
+echo "4. Pushing to private GitHub repository..."
+GIT_TERMINAL_PROMPT=0 git -c credential.interactive=never push -u origin "$BRANCH"
+
+echo
+echo "5. Verifying remote commit..."
+git fetch origin "$BRANCH"
+
+LOCAL_COMMIT="$(git rev-parse HEAD)"
+REMOTE_COMMIT="$(git rev-parse "origin/$BRANCH")"
+
+echo "LOCAL_COMMIT:  $LOCAL_COMMIT"
+echo "REMOTE_COMMIT: $REMOTE_COMMIT"
+
+if [ "$LOCAL_COMMIT" != "$REMOTE_COMMIT" ]; then
+    echo "ERROR: Remote verification failed."
+    exit 1
+fi
+
+echo
+echo "6. Verifying encrypted archive parts..."
+git ls-tree -r --name-only HEAD PROJECT_CONTROL/TRANSFER/ \
+  | tee "$WORK/remote-transfer-files.txt"
+
+PARTS="$(git ls-tree -r --name-only HEAD PROJECT_CONTROL/TRANSFER/ \
+  | grep -c 'BEHZAD_AI_PART_' || true)"
+
+echo "ARCHIVE_PARTS: $PARTS"
+
+if [ "$PARTS" -ne 2 ]; then
+    echo "ERROR: Expected 2 encrypted archive parts."
+    exit 1
+fi
+
+echo
+echo "=== TRANSFER VERIFIED ==="
+echo "PROJECT: BEHZAD_AI"
+echo "REPOSITORY: Behzadk82/BEHZAD_AI"
+echo "BRANCH: $BRANCH"
+echo "PARTS: $PARTS"
+echo "COMMIT: $REMOTE_COMMIT"
+
+==================================================
+DIAGNOSTICS FINISHED
+REPORT: /data/data/com.termux/files/home/BEHZAD_AI_TRANSFER/FULL_TRANSFER_DIAGNOSTICS.txt
+==================================================

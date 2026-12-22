@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform android -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0 -- /data/data/com.termux/files/home/.behzad_ai/venvs/stage08_package03/bin/python
+cachedir: .pytest_cache
+rootdir: /storage/emulated/0/Download/BEHZAD_AI
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... ERROR: file or directory not found: tests/test_stage08_project_integration.py
+
+collected 0 items
+
+============================ no tests ran in 0.04s =============================

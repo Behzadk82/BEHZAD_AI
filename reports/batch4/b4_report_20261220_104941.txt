@@ -1,0 +1,65 @@
+═══ B4 CODAL — 20261220_104941 ═══
+
+【۰】 Process check
+  ✓
+
+【۱】 Probe codal API
+  Total available: 643890
+  Page 1 returned: 20
+  letter keys: ['SuperVision', 'TracingNo', 'Symbol', 'CompanyName', 'UnderSupervision', 'Title', 'LetterCode', 'SentDateTime', 'PublishDateTime', 'HasHtml', 'IsEstimate', 'Url', 'HasExcel', 'HasPdf', 'HasXbrl', 'HasAttachment', 'AttachmentUrl', 'PdfUrl', 'ExcelUrl', 'XbrlUrl', 'TedanUrl']
+  sample: {"SuperVision": {"UnderSupervision": 0, "AdditionalInfo": "", "Reasons": []}, "TracingNo": 1658126, "Symbol": "غنیلی", "CompanyName": "مجتمع تولیدی نیلی صنعت کرمان", "UnderSupervision": 0, "Title": "دعوت از سهامداران به منظور برگزاری کنفرانس آنلاین پرسش و پاسخ سهامداران و مدیران(اصلاحیه)", "LetterCode": "ن-۸۷", "SentDateTime": "۱۴۰۵/۰۹/۲۹ ۱۰:۴۸:۲۳"}
+
+【۲】 Schema discovery
+  company_identity_registry:
+    cols: ['company_id', 'canonical_name', 'national_id', 'registration_id', 'country_code', 'identity_status', 'evidence_json', 'created_at', 'updated_at']
+    NOT NULL: ['identity_status', 'evidence_json', 'created_at', 'updated_at']
+  instrument_company_links:
+    cols: ['link_id', 'instrument_id', 'company_id', 'relationship_type', 'valid_from', 'valid_to', 'evidence_json', 'created_at']
+    NOT NULL: ['instrument_id', 'company_id', 'relationship_type', 'evidence_json', 'created_at']
+  company_documents:
+    cols: ['document_id', 'instrument_id', 'symbol', 'document_type', 'title', 'published_at', 'url', 'source_id', 'fetched_at', 'raw_json', 'content_hash', 'company_id', 'identity_resolution_status', 'identity_evidence_json']
+    NOT NULL: ['document_type', 'source_id', 'fetched_at', 'raw_json', 'content_hash']
+
+【۳】 Fetch letters across pages
+  page 1: +20 (total 20)
+  page 5: +20 (total 100)
+  page 10: +20 (total 200)
+  page 15: +20 (total 300)
+  page 20: +20 (total 400)
+  total letters: 400
+
+【۴】 Extract unique companies
+  unique symbols: 264
+
+【۵】 Insert companies → company_identity_registry
+  added: 264
+
+【۶】 Link to instruments → instrument_company_links
+  links added: 90
+  unmatched symbols: 174
+    sample: ['غنیلی', 'آسمان ثابت', 'فسازه', 'وسدید', 'ثالوند', 'آلومینا', 'شیمی بافت', 'آبین', 'بانیان', 'لیان']
+
+【۷】 Insert letter metadata → company_documents
+  cols: ['document_id', 'instrument_id', 'symbol', 'document_type', 'title', 'published_at', 'url', 'source_id', 'fetched_at', 'raw_json', 'content_hash', 'company_id', 'identity_resolution_status', 'identity_evidence_json']
+  docs added: 0, errors: 0
+
+【۸】 Final report
+  company_identity_registry: 264
+  instrument_company_links:  90
+  company_documents:         0
+
+  sample companies:
+    codal:غنیلی                    مجتمع تولیدی نیلی صنعت کرمان
+    codal:آسمان ثابت               مشترک آسمان سهند
+    codal:فسازه                    تولیدی وصنعتی سازور سازه آذرستان
+    codal:وسدید                    گروه صنعتی سدید
+    codal:ثالوند                   سرمایه گذاری مسکن الوند
+
+  sample links:
+    قاروم → codal:قاروم
+    داترا → codal:داترا
+    ولتاژ → codal:ولتاژ
+    فسازان → codal:فسازان
+    زاگرس → codal:زاگرس
+
+  SHA main: 3396c6ea9a675f060ae93aa07f612377c94e5483997efed5afb1700aa145be3e

@@ -1,0 +1,90 @@
+BEHZAD_AI — ZIP BASELINE ANALYSIS AND PHASES 01–05 RECONCILIATION
+Baseline: BEHZAD_AI_FULL_BASELINE_20261211T093738Z.zip
+Analysis date: 2026-12-11
+
+1. BASELINE INVENTORY
+- Archive entries: 361
+- Python source files in src (excluding .pre_ snapshots): 72
+- Project test files: 24 before this patch
+- SQLite central database: database/behzad_ai.sqlite3
+- SQLite integrity_check: ok
+- Tables: 37
+- Applied migrations: 0001 through 0010 (10 records)
+- Baseline test suite: 225 passed
+- Python syntax scan: 72 files, 0 syntax errors
+- No second database was introduced.
+
+2. ARCHITECTURE OBSERVATIONS
+- The archive contains modules for stages 01–19, not merely the original core-only ZIP.
+- It retains one central SQLite database at database/behzad_ai.sqlite3.
+- Database schema migrations are located in database/schema.
+- README.md and PROJECT_CONTROL/PHASE_STATUS.md are stale relative to the archive contents and describe an earlier ZIP-only state.
+- The standalone audit script searches for a migrations directory, while this project stores SQL under database/schema; its migration warning is therefore a path/configuration defect in the audit script, not proof that migrations are absent.
+- The standalone audit reports 4 implemented Iran-market indicator functions against an expected catalog of 28. This is a genuine stage-02 coverage gap requiring mother-document reconciliation.
+
+3. STAGES 01–05 — EVIDENCE-BASED STATUS
+Stage 01 — Data ingestion and quality
+Present: central data contracts, providers/adapters, identity registry, quality checks, Codal HTML table extraction and persistence, provenance/source metadata structures.
+Incomplete or not proven by this archive:
+- Full semantic mapping of all Codal line items into canonical financial statement concepts.
+- PDF and Excel document extraction pipeline end-to-end.
+- Complete company/instrument identity resolution for every extracted document.
+- Complete unit, adjustment, date, and frequency normalization across every provider.
+- Live provider connectivity and live Termux network tests. These require actual network execution and configured sources; they are not established by local unit tests.
+No source observations or prices are fabricated by this patch.
+
+Stage 02 — Indicators
+Present: central registry and indicator modules; audit found 192 registered advanced indicator functions; several groups have complete function/catalog parity.
+Incomplete or not proven:
+- Iran-market group audit found 4 functions against an expected 28.
+- Full one-to-one reconciliation of every mother-document reference ID against formula, input schema, output, dependencies, limitations, and tests is not demonstrated by the generic registry count.
+- Order-flow indicators still require real order-book/trade-level data; OHLCV cannot substitute for order-level data.
+
+Stage 03 — Technical analysis
+Present: integrated technical analysis engine and broad price-action, structure, gap, divergence, volume-price and multi-timeframe capabilities.
+Incomplete or not proven:
+- Live-source end-to-end traceability for every output.
+- Complete evidence that all mother-document sub-capabilities have independent acceptance tests and correctly linked input histories.
+- Wave/harmonic/Gann/pitchfork outputs require domain-specific validation on representative source data, not only function existence.
+
+Stage 04 — Fundamental analysis
+Present: Codal HTML extraction/persistence, financial ratios, statement reconciliation, earnings-quality analysis, operating scenarios, peer/industry/ownership analysis functions.
+Incomplete or not proven:
+- Semantic Codal line-item mapping and end-to-end document-to-fundamental-calculation pipeline for all statement types.
+- Full period/unit/currency consistency and source lineage for every ratio and scenario.
+- Real company/industry peer, management, ownership, competitive advantage and market-share data coverage.
+- PDF/Excel extraction and live Codal verification.
+
+Stage 05 — Valuation
+Present: FCFF/FCFE DCF, Gordon/DDM, residual income, multiples, comparable companies, precedent transactions, SOTP, asset-based/NAV, liquidation, enterprise value, EVA, sensitivity and scenarios; multi-stage DDM (phase 050).
+Baseline gap repaired in this package:
+- Added multi-multiple peer relative valuation under the existing VAL-5.2-01 execution route. Supports PE, PB, PS, EV/EBITDA and EV/Sales; calculates peer medians; converts enterprise values to equity using supplied net debt; calculates per-share values; rejects invalid inputs; preserves missing values as unavailable; fingerprints the supplied inputs.
+- Added independent tests for medians, EV-to-equity conversion, missing data, invalid peer multiples and orchestration routing.
+Still incomplete/not proven:
+- End-to-end binding of all valuation models to validated, source-backed fundamental statements and market prices.
+- Real-data reconciliation and representative validation for every valuation model.
+- Source-specific assumptions and period alignment remain explicit inputs; this package does not invent them.
+
+4. TEST RESULTS AFTER PATCH
+- pytest --ignore=database/backups: 232 passed.
+- The test run was performed against the extracted archive in the build environment, not on the user's Termux device.
+- The package installer re-runs the complete test suite after copying the two patch files and restores the previous files if the suite fails.
+
+5. PACKAGE SCOPE AND SAFETY
+This is the first installable reconciliation increment for stages 01–05, not a false declaration that all stages 01–05 or all 19 stages are complete.
+Only two project files are overlaid:
+- src/valuation/engine.py
+- tests/test_phase05_completion.py
+Before overlay, the installer creates backups under database/backups.
+The central SQLite database and migration history are not changed.
+No API keys, provider credentials, external source URLs, or market data are fabricated.
+Live connectivity must be validated on the user's Termux environment.
+
+6. NEXT COMPLETION ORDER
+Continue within stages 01–05:
+1) Codal PDF/Excel and semantic line-item extraction, identity linkage, period/unit contracts.
+2) Mother-indicator ID reconciliation and Iran-market indicator coverage.
+3) Technical output provenance and live-source binding.
+4) Fundamental end-to-end pipeline and peer/industry/ownership evidence.
+5) Valuation model input binding and real-data reconciliation.
+Do not start stages 06–10 until package 01–05 is genuinely complete.

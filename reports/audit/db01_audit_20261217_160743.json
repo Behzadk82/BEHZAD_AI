@@ -1,0 +1,269 @@
+{
+  "audit_time": "2026-12-17T16:07:43",
+  "db_path": "/data/data/com.termux/files/home/archive_home_scripts/BEHZAD_AI/database/behzad_ai.db",
+  "db_size_bytes": 32768,
+  "tables": [
+    {
+      "name": "account",
+      "row_count": 1,
+      "column_count": 2,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": true
+        },
+        {
+          "cid": 1,
+          "name": "cash",
+          "type": "REAL",
+          "notnull": true,
+          "default": null,
+          "pk": false
+        }
+      ],
+      "sql": "CREATE TABLE account (id INTEGER PRIMARY KEY CHECK (id=1), cash REAL NOT NULL)"
+    },
+    {
+      "name": "api_keys",
+      "row_count": 1,
+      "column_count": 6,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "key_id",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": true
+        },
+        {
+          "cid": 1,
+          "name": "owner",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 2,
+          "name": "salt",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 3,
+          "name": "hash",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 4,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 5,
+          "name": "active",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": "1",
+          "pk": false
+        }
+      ],
+      "sql": "CREATE TABLE api_keys (key_id TEXT PRIMARY KEY, owner TEXT, salt TEXT,\n                    hash TEXT, created_at TEXT, active INTEGER DEFAULT 1)"
+    },
+    {
+      "name": "positions",
+      "row_count": 0,
+      "column_count": 7,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "symbol",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": true
+        },
+        {
+          "cid": 1,
+          "name": "side",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 2,
+          "name": "qty",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 3,
+          "name": "entry_price",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 4,
+          "name": "entry_time",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 5,
+          "name": "stop_loss",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 6,
+          "name": "take_profit",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        }
+      ],
+      "sql": "CREATE TABLE positions (symbol TEXT PRIMARY KEY, side TEXT, qty REAL,\n                    entry_price REAL, entry_time TEXT, stop_loss REAL, take_profit REAL)"
+    },
+    {
+      "name": "trades",
+      "row_count": 0,
+      "column_count": 10,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": true
+        },
+        {
+          "cid": 1,
+          "name": "symbol",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 2,
+          "name": "side",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 3,
+          "name": "qty",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 4,
+          "name": "entry_price",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 5,
+          "name": "exit_price",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 6,
+          "name": "entry_time",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 7,
+          "name": "exit_time",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 8,
+          "name": "pnl",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 9,
+          "name": "reason",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        }
+      ],
+      "sql": "CREATE TABLE trades (id INTEGER PRIMARY KEY AUTOINCREMENT, symbol TEXT,\n                    side TEXT, qty REAL, entry_price REAL, exit_price REAL, entry_time TEXT,\n                    exit_time TEXT, pnl REAL, reason TEXT)"
+    }
+  ],
+  "empty_tables": [
+    "positions",
+    "trades"
+  ],
+  "foreign_keys": [],
+  "indexes": [
+    {
+      "table": "api_keys",
+      "name": "sqlite_autoindex_api_keys_1",
+      "unique": true,
+      "origin": "pk"
+    },
+    {
+      "table": "positions",
+      "name": "sqlite_autoindex_positions_1",
+      "unique": true,
+      "origin": "pk"
+    }
+  ],
+  "errors": [],
+  "pragma_user_version": 0,
+  "pragma_journal_mode": "wal",
+  "pragma_foreign_keys": 0,
+  "pragma_page_size": 4096,
+  "pragma_page_count": 8,
+  "integrity_check": [
+    "ok"
+  ],
+  "views": [],
+  "triggers": []
+}

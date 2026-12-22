@@ -1,0 +1,506 @@
+{
+  "audit_time": "2026-12-17T16:13:22",
+  "db_path": "/data/data/com.termux/files/home/archive_home_scripts/BEHZAD_AI/database/iran_market.db",
+  "db_size_bytes": 225280,
+  "tables": [
+    {
+      "name": "account",
+      "row_count": 1,
+      "column_count": 2,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": true
+        },
+        {
+          "cid": 1,
+          "name": "cash",
+          "type": "REAL",
+          "notnull": true,
+          "default": null,
+          "pk": false
+        }
+      ],
+      "sql": "CREATE TABLE account (\n                    id INTEGER PRIMARY KEY CHECK (id=1), cash REAL NOT NULL\n                )"
+    },
+    {
+      "name": "drafts",
+      "row_count": 0,
+      "column_count": 12,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": true
+        },
+        {
+          "cid": 1,
+          "name": "isin",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 2,
+          "name": "ticker",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 3,
+          "name": "side",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 4,
+          "name": "qty",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 5,
+          "name": "price",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 6,
+          "name": "draft_created_at",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 7,
+          "name": "scheduled_at",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 8,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": false,
+          "default": "'DRAFT'",
+          "pk": false
+        },
+        {
+          "cid": 9,
+          "name": "sent_at",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 10,
+          "name": "latency_ms",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 11,
+          "name": "notes",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        }
+      ],
+      "sql": "CREATE TABLE drafts (\n                    id TEXT PRIMARY KEY, isin TEXT, ticker TEXT,\n                    side TEXT, qty INTEGER, price REAL,\n                    draft_created_at TEXT, scheduled_at TEXT,\n                    status TEXT DEFAULT 'DRAFT',\n                    sent_at TEXT, latency_ms REAL, notes TEXT\n                )"
+    },
+    {
+      "name": "ipo_watchlist",
+      "row_count": 0,
+      "column_count": 6,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "isin",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": true
+        },
+        {
+          "cid": 1,
+          "name": "ticker",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 2,
+          "name": "expected_price",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 3,
+          "name": "release_date",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 4,
+          "name": "qty",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 5,
+          "name": "added_at",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        }
+      ],
+      "sql": "CREATE TABLE ipo_watchlist (\n                    isin TEXT PRIMARY KEY, ticker TEXT,\n                    expected_price REAL, release_date TEXT,\n                    qty INTEGER, added_at TEXT\n                )"
+    },
+    {
+      "name": "portfolio",
+      "row_count": 0,
+      "column_count": 4,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "isin",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": true
+        },
+        {
+          "cid": 1,
+          "name": "qty",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 2,
+          "name": "avg_price",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 3,
+          "name": "added_at",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        }
+      ],
+      "sql": "CREATE TABLE portfolio (\n                    isin TEXT PRIMARY KEY, qty INTEGER, avg_price REAL, added_at TEXT\n                )"
+    },
+    {
+      "name": "stocks",
+      "row_count": 1245,
+      "column_count": 28,
+      "columns": [
+        {
+          "cid": 0,
+          "name": "isin",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": true
+        },
+        {
+          "cid": 1,
+          "name": "ticker",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 2,
+          "name": "name",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 3,
+          "name": "last_price",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 4,
+          "name": "close_price",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 5,
+          "name": "prev_price",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 6,
+          "name": "change_pct",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 7,
+          "name": "volume",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 8,
+          "name": "value",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 9,
+          "name": "sources",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 10,
+          "name": "updated_at",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 11,
+          "name": "rsi",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 12,
+          "name": "rsi_w",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 13,
+          "name": "rsi_m",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 14,
+          "name": "trend_d",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 15,
+          "name": "trend_w",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 16,
+          "name": "trend_m",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 17,
+          "name": "trend_y",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 18,
+          "name": "macd",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 19,
+          "name": "macd_sig",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 20,
+          "name": "ai_side",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 21,
+          "name": "ai_conf",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 22,
+          "name": "score",
+          "type": "REAL",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 23,
+          "name": "signal",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 24,
+          "name": "is_ipo",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": "0",
+          "pk": false
+        },
+        {
+          "cid": 25,
+          "name": "is_oversold",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": "0",
+          "pk": false
+        },
+        {
+          "cid": 26,
+          "name": "reasons",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        },
+        {
+          "cid": 27,
+          "name": "analyzed_at",
+          "type": "TEXT",
+          "notnull": false,
+          "default": null,
+          "pk": false
+        }
+      ],
+      "sql": "CREATE TABLE stocks (\n                    isin TEXT PRIMARY KEY, ticker TEXT, name TEXT,\n                    last_price REAL, close_price REAL, prev_price REAL,\n                    change_pct REAL, volume INTEGER, value INTEGER,\n                    sources TEXT, updated_at TEXT\n                , rsi REAL, rsi_w REAL, rsi_m REAL, trend_d TEXT, trend_w TEXT, trend_m TEXT, trend_y TEXT, macd REAL, macd_sig REAL, ai_side TEXT, ai_conf REAL, score REAL, signal TEXT, is_ipo INTEGER DEFAULT 0, is_oversold INTEGER DEFAULT 0, reasons TEXT, analyzed_at TEXT)"
+    }
+  ],
+  "empty_tables": [
+    "drafts",
+    "ipo_watchlist",
+    "portfolio"
+  ],
+  "foreign_keys": [],
+  "indexes": [
+    {
+      "table": "drafts",
+      "name": "sqlite_autoindex_drafts_1",
+      "unique": true,
+      "origin": "pk"
+    },
+    {
+      "table": "ipo_watchlist",
+      "name": "sqlite_autoindex_ipo_watchlist_1",
+      "unique": true,
+      "origin": "pk"
+    },
+    {
+      "table": "portfolio",
+      "name": "sqlite_autoindex_portfolio_1",
+      "unique": true,
+      "origin": "pk"
+    },
+    {
+      "table": "stocks",
+      "name": "sqlite_autoindex_stocks_1",
+      "unique": true,
+      "origin": "pk"
+    }
+  ],
+  "errors": [],
+  "pragma_user_version": 0,
+  "pragma_journal_mode": "delete",
+  "pragma_foreign_keys": 0,
+  "pragma_page_size": 4096,
+  "pragma_page_count": 55,
+  "integrity_check": [
+    "ok"
+  ],
+  "views": [],
+  "triggers": []
+}

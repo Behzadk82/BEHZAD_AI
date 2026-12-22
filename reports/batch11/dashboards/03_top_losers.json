@@ -1,0 +1,142 @@
+[
+  {
+    "rank": 1,
+    "symbol": "كويرح",
+    "instrument_id": "19174812964848627",
+    "change_pct": -8.642,
+    "close_price": 15540.0
+  },
+  {
+    "rank": 2,
+    "symbol": "بارپايه ماهانه 140",
+    "instrument_id": "49574462854169750",
+    "change_pct": -6.547,
+    "close_price": 45307.0
+  },
+  {
+    "rank": 3,
+    "symbol": "غگل3",
+    "instrument_id": "62539634098245906",
+    "change_pct": -5.405,
+    "close_price": 11200.0
+  },
+  {
+    "rank": 4,
+    "symbol": "ددام3",
+    "instrument_id": "43064487554472911",
+    "change_pct": -4.928,
+    "close_price": 15820.0
+  },
+  {
+    "rank": 5,
+    "symbol": "كساپا3",
+    "instrument_id": "2190132536413193",
+    "change_pct": -4.685,
+    "close_price": 6510.0
+  },
+  {
+    "rank": 6,
+    "symbol": "وآذر3",
+    "instrument_id": "33023678468394438",
+    "change_pct": -4.052,
+    "close_price": 10420.0
+  },
+  {
+    "rank": 7,
+    "symbol": "دتماد3",
+    "instrument_id": "44233307118096384",
+    "change_pct": -4.052,
+    "close_price": 84290.0
+  },
+  {
+    "rank": 8,
+    "symbol": "وتوكاح",
+    "instrument_id": "25387056990464790",
+    "change_pct": -3.876,
+    "close_price": 2852.0
+  },
+  {
+    "rank": 9,
+    "symbol": "بارپايه ماهانه 140",
+    "instrument_id": "55829987958342960",
+    "change_pct": -3.466,
+    "close_price": 5208.0
+  },
+  {
+    "rank": 10,
+    "symbol": "فولايح",
+    "instrument_id": "40912013421640684",
+    "change_pct": -3.214,
+    "close_price": 1355.0
+  },
+  {
+    "rank": 11,
+    "symbol": "آريا2",
+    "instrument_id": "26686542701077256",
+    "change_pct": -3.027,
+    "close_price": 83300.0
+  },
+  {
+    "rank": 12,
+    "symbol": "اراد298",
+    "instrument_id": "1986319622684189",
+    "change_pct": -3.0,
+    "close_price": 771520.0
+  },
+  {
+    "rank": 13,
+    "symbol": "داروك071",
+    "instrument_id": "24391345108289347",
+    "change_pct": -3.0,
+    "close_price": 921500.0
+  },
+  {
+    "rank": 14,
+    "symbol": "فرداموتور06",
+    "instrument_id": "56596099240697076",
+    "change_pct": -3.0,
+    "close_price": 885300.0
+  },
+  {
+    "rank": 15,
+    "symbol": "عاليفرد071",
+    "instrument_id": "12875623153459267",
+    "change_pct": -2.999,
+    "close_price": 893860.0
+  },
+  {
+    "rank": 16,
+    "symbol": "شتوكا",
+    "instrument_id": "38555056423456635",
+    "change_pct": -2.998,
+    "close_price": 24270.0
+  },
+  {
+    "rank": 17,
+    "symbol": "زكوثر",
+    "instrument_id": "42599305106713939",
+    "change_pct": -2.995,
+    "close_price": 82920.0
+  },
+  {
+    "rank": 18,
+    "symbol": "آلومينا",
+    "instrument_id": "18661507395759423",
+    "change_pct": -2.988,
+    "close_price": 327900.0
+  },
+  {
+    "rank": 19,
+    "symbol": "غشصفا3",
+    "instrument_id": "17579399810753655",
+    "change_pct": -2.986,
+    "close_price": 46460.0
+  },
+  {
+    "rank": 20,
+    "symbol": "غشصفا",
+    "instrument_id": "61506294208022391",
+    "change_pct": -2.986,
+    "close_price": 46460.0
+  }
+]

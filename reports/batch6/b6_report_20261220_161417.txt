@@ -1,0 +1,76 @@
+═══ B6-COMPLETE — 20261220_161417 ═══
+  process ✓
+
+【۱】 Create market_overview_snapshots
+  ✓
+
+【۲】 Load indicator indices
+  symbols with indicators: 1190
+
+【۳】 Stocks
+  stocks: 1205
+
+【۴】 Computing TA signals...
+  200/1205 runs=1357
+  400/1205 runs=2693
+  600/1205 runs=4032
+  800/1205 runs=5360
+  1000/1205 runs=6711
+  1200/1205 runs=8059
+
+【۵】 Market overview snapshot
+  total: 1205
+  advancers: 729 | decliners: 264 | unchanged: 212
+  avg change: 3.490% | breadth: 73.41%
+  overbought: 865 | oversold: 84
+  MACD bullish: 924 | bearish: 196
+  uptrend: 859 | downtrend: 61
+
+  Top 10 gainers:
+    بارپيك روزانه 1405 +914.49%  close=3500.0
+    ميان باري روزانه 1 +322.35%  close=3590.0
+    ميان باري روزانه 1 +322.35%  close=3590.0
+    ميان باري روزانه 1 +322.35%  close=3590.0
+    ميان باري روزانه 1 +270.10%  close=3590.0
+    بارپيك روزانه 1405 + 85.71%  close=6500.0
+    شگويا2          + 83.49%  close=24900.0
+    بارپيك روزانه 1405 + 77.14%  close=6200.0
+    بارپيك روزانه 1405 + 77.14%  close=6200.0
+    كمنگنز3         + 50.48%  close=18720.0
+
+  Top 10 losers:
+    دكوثر            -64.31%  close=9910.0
+    غشهد             -51.17%  close=6070.0
+    فولاژ            -40.05%  close=4940.0
+    كويرح             -8.64%  close=15540.0
+    بارپايه ماهانه 140   -6.55%  close=45307.0
+    غگل3              -5.41%  close=11200.0
+    ددام3             -4.93%  close=15820.0
+    كساپا3            -4.68%  close=6510.0
+    وآذر3             -4.05%  close=10420.0
+    دتماد3            -4.05%  close=84290.0
+
+  Top 10 by volume value:
+    اراد2834        value=303423.34B  volume=  410.1M
+    اراد2324        value=243097.83B  volume=  308.3M
+    اراد2174        value=226792.62B  volume=  274.3M
+    اراد2524        value=199809.31B  volume=  256.7M
+    اراد2184        value=192555.29B  volume=  235.4M
+    اراد2304        value=186664.51B  volume=  228.1M
+    اراد2794        value=176199.94B  volume=  236.1M
+    اراد2244        value=165591.32B  volume=  206.6M
+    اراد2514        value=161280.19B  volume=  197.4M
+    اراد2144        value=137849.15B  volume=  161.2M
+
+【۶】 Report
+  TA runs: 8094
+  total runs: 29625
+      1205  TA_VOL_PCT_1d
+      1205  TA_SR_20_1d
+      1205  TA_RSI_STATE_1d
+      1205  TA_BREAKOUT_20_1d
+      1175  TA_MACD_STATE_1d
+      1050  TA_TREND_1d
+      1049  TA_SR_50_1d
+
+  SHA: 53784828925a3f83f35be3aefcf794adffa3896f83c7c1fce6412b2f1cb14964

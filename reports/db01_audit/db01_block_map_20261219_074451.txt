@@ -1,0 +1,92 @@
+
+=== DB-02 Identity (8 جدول، 23267 رکورد) ===
+           0  company_documents
+           0  company_identity_registry
+           0  identity_resolution_audit
+           0  industry_company_observations
+           0  instrument_company_links
+       13957  instrument_identity_aliases
+        4655  instrument_identity_registry
+        4655  instruments
+
+=== DB-03 Raw Ingestion (9 جدول، 4667 رکورد) ===
+           2  data_sources
+           5  ingestion_runs
+        4658  market_data_batches
+           0  market_data_source_registry
+           1  market_data_source_status
+           0  market_sentiment_source_checks
+           1  market_sentiment_sources
+           0  microstructure_trade_batches
+           0  source_checkpoints
+
+=== DB-04 Market Current (2 جدول، 0 رکورد) ===
+           0  derivative_quotes
+           0  microstructure_order_book_snapshots
+
+=== DB-05 Market History (2 جدول، 4523312 رکورد) ===
+       11269  market_data_records
+     4512043  market_history_records
+
+=== DB-07 Codal Docs (3 جدول، 0 رکورد) ===
+           0  codal_extracted_statement_rows
+           0  codal_extracted_statements
+           0  codal_financial_concept_map
+
+=== DB-08 Financials (4 جدول، 31 رکورد) ===
+           0  canonical_financial_concepts
+           0  financial_research_artifacts
+           0  market_sentiment_calibrations
+          31  schema_migrations
+
+=== DB-09 Events Macro (7 جدول، 0 رکورد) ===
+           0  event_reactions
+           0  industry_analysis_runs
+           0  macro_observations
+           0  macro_release_calendar
+           0  macro_series
+           0  macro_transmission_analyses
+           0  market_events
+
+=== DB-10 News Derivatives (9 جدول، 0 رکورد) ===
+           0  derivative_contracts
+           0  market_sentiment_entities
+           0  market_sentiment_items
+           0  market_sentiment_llm_execution_runs
+           0  market_sentiment_llm_runs
+           0  market_sentiment_observations
+           0  market_sentiment_quality_assessments
+           0  microstructure_calculation_runs
+           0  quant_ai_sentiment_artifacts
+
+=== DB-11 Quality (5 جدول، 4527967 رکورد) ===
+           0  data_contract_audits
+        4372  data_quality_issues
+           0  market_data_contract_audit_log
+           0  market_data_contract_records
+     4523595  market_data_quality_issues
+
+=== UNCLASSIFIED (23 جدول، 536 رکورد) ===
+           0  analyst_competency_evidence
+           0  analytical_reports
+           1  app_metadata
+           0  audit_log
+           0  backtest_runs
+           0  behavioral_evidence
+           0  indicator_calculation_runs
+         204  indicator_definitions
+           0  indicator_value_outputs
+           0  indicator_values
+           0  market_intelligence_artifacts
+          68  market_observations
+          32  mother_indicator_execution_registry
+         222  mother_indicator_references
+           9  mother_indicator_specs
+           0  paper_trading_fills
+           0  portfolio_asset_returns
+           0  portfolio_runs
+           0  quantitative_model_runs
+           0  report_schedules
+           0  risk_assessments
+           0  technical_analysis_runs
+           0  volatility_surface_points

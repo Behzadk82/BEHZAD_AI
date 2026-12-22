@@ -1,0 +1,55 @@
+═══ B5-FIX3 — 20261220_130652 ═══
+
+【۱】 Schema check
+  idx idx_indicator_runs_symbol unique=0 cols=['symbol', 'reference_id', 'calculated_at']
+  CREATE: CREATE TABLE indicator_calculation_runs (
+ run_id INTEGER PRIMARY KEY AUTOINCREMENT,
+ instrument_id TEXT,symbol TEXT,reference_id TEXT NOT NULL,
+ calculation_key TEXT NOT NULL,parameters_json TEXT NOT NULL,
+ input_hash TEXT NOT NULL,result_json TEXT NOT NULL,
+ calculated_at TEXT NOT NULL,quality_status TEXT NOT NULL
+)
+
+【۲】 Current state
+  total: 18029
+
+【۳】 Indicator IDs
+  SMA        → IND-SMA
+  EMA        → IND-DEMA
+  RSI        → IND-CONNORS_RSI
+  ATR        → IND-ALPHATREND
+  MACD       → IND-IMPULSE_MACD
+  BB         → IND-BOLLINGER
+  STOCH      → IND-STOCHASTIC
+  VOL_MA     → IND-VOLUME_SMA
+
+【۴】 Stocks
+  stocks: 1205
+
+【۵】 DELETE 18029 rows
+
+【۶】 Computing + INSERT...
+  200/1205 runs=2992 points=345350 store_errs=0
+  400/1205 runs=5981 points=686312 store_errs=0
+  600/1205 runs=8982 points=1050358 store_errs=0
+  800/1205 runs=11961 points=1394019 store_errs=0
+  1000/1205 runs=14964 points=1753033 store_errs=0
+  1200/1205 runs=17954 points=2097556 store_errs=0
+
+【۷】 Report
+  runs: 18029
+  points: 2106226
+  store_errors: 0
+  table: 18029
+
+  توزیع:
+      6032  SMA
+      3615  BB
+      2410  EMA
+      1205  VOL
+      1205  RSI
+      1205  MACD
+      1205  ATR
+      1152  STOCH
+
+  SHA main: ef643aedacb9b234b3c74a6b5cec14abb605bc446dafa92a0d2d05cb345f8fb1

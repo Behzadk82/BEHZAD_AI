@@ -1,0 +1,29 @@
+DB-02 ANALYSIS — 20261219_080658
+
+### instrument_identity_registry (4655 رکورد)
+  ستون‌ها: instrument_id, instrument_type, canonical_symbol, canonical_name, exchange_code, country_code, currency_code, identity_status, evidence_json, created_at, updated_at
+  نمونه: {'instrument_id': '10000395078956639', 'instrument_type': None, 'canonical_symbol': 'طسپا1153', 'canonical_name': 'اختيارف خساپا-1000-1405/11/28', 'exchange_code': None, 'country_code': None, 'currency_code': None, 'identity_status': 'provisional', 'evidence_json': '{"cIsin": "IROFSIPA1I76", "cSocCSAC": null, "cgrValCot": "31", "flow": 3, "identity_endpoint": "Instrument/GetInstrumentIdentity", "insCode": "10000395078956639", "instrumentID": "IROFSIPA1I71", "sector": {"cSecVal": "34 ", "dEven": 0, "lSecVal": "خودرو و ساخت قطعات"}, "source_endpoint": "Instrument/GetInstrumentInfo", "source_id": "tsetmc_cdn_unofficial", "subSector": null, "yVal": "312"}', 'created_at': '2026-12-14T16:51:21.454534+00:00', 'updated_at': '2026-12-16T19:53:44.359256+00:00'}
+  توزیع distribution_instrument_type: [{'instrument_type': None, 'n': 3993}, {'instrument_type': 'سهام', 'n': 662}]
+
+### instruments (4655 رکورد)
+  ستون‌ها: instrument_id, symbol, name, isin, market, instrument_type, status, active, source_id, source_updated_at, fetched_at, raw_json
+  نمونه: {'instrument_id': '70160331666811226', 'symbol': 'ضهرم9024', 'name': 'اختيارخ اهرم-46000-1405/09/25', 'isin': 'IRO9AHRM0G51', 'market': 'بازار مشتقه', 'instrument_type': None, 'status': 'unknown', 'active': None, 'source_id': 'tsetmc_cdn_unofficial', 'source_updated_at': '0', 'fetched_at': '2026-12-17T07:39:51.198099+00:00', 'raw_json': '{"_behzad_ai_identity":{},"_behzad_ai_instrument_info":{"baseVol":1,"cComVal":"8","cIsin":"IRO9AHRM0G53","cSocCSAC":null,"cValMne":null,"cgrValCot":"3A","cgrValCotTitle":"-\'","contractSize":1000,"dEven":0,"eps":{"epsValue":null,"estimatedEPS":null,"psr":0.0,"sectorPE":0.0},"etfIssuedUnit":0.0,"etfUnitDeven":0,"faraDesc":"نوع صندوق: سهامي اهرمي","flow":3,"flowTitle":"بازار مشتقه","insCode":"70160331666811226","instrumentID":"IRO9AHRM0G51","kAjCapValCpsIdx":"","lSoc30":null,"lVal18":"AHRM-O-14050925","lVal18AFC":"ضهرم9024","lVal30":"اختيارخ اهرم-46000-1405/09/25","lastDate":0,"maxWeek":80499.0,"maxYear":80499.0,"minWeek":71111.0,"minYear":22003.0,"nav":0.0,"qTotTran5JAvg":586.0,"sector":{"cSecVal":"68 ","dEven":0,"lSecVal":"صندوق سرمايه گذاري قابل معامله"},"sourceID":1,"staticThreshold":{"dEven":0,"hEven":0,"insCode":null,"psGelStaMax":500000.0,"psGelStaMin":1.0},"topInst":0,"underSupervision":0,"yMarNSC":null,"yVal":"311","zTitad":1000.0},"_behzad_ai_instrument_state":{},"baseVol":1,"cComVal":"8","cIsin":"IRO9AHRM0G53","cSocCSAC":null,"cValMne":null,"cgrValCot":"3A","cgrValCotTitle":"-\'","contractSize":1000,"dEven":0,"eps":{"epsValue":null,"estimatedEPS":null,"psr":0.0,"sectorPE":0.0},"etfIssuedUnit":0.0,"etfUnitDeven":0,"faraDesc":"نوع صندوق: سهامي اهرمي","flow":3,"flowTitle":"بازار مشتقه","insCode":"70160331666811226","instrumentID":"IRO9AHRM0G51","kAjCapValCpsIdx":"","lSoc30":null,"lVal18":"AHRM-O-14050925","lVal18AFC":"ضهرم9024","lVal30":"اختيارخ اهرم-46000-1405/09/25","lastDate":0,"maxWeek":80499.0,"maxYear":80499.0,"minWeek":71111.0,"minYear":22003.0,"nav":0.0,"qTotTran5JAvg":586.0,"sector":{"cSecVal":"68 ","dEven":0,"lSecVal":"صندوق سرمايه گذاري قابل معامله"},"sourceID":1,"staticThreshold":{"dEven":0,"hEven":0,"insCode":null,"psGelStaMax":500000.0,"psGelStaMin":1.0},"topInst":0,"underSupervision":0,"yMarNSC":null,"yVal":"311","zTitad":1000.0}'}
+  توزیع distribution_instrument_type: [{'instrument_type': None, 'n': 3993}, {'instrument_type': 'سهام', 'n': 662}]
+
+### instrument_identity_aliases (13957 رکورد)
+  ستون‌ها: alias_id, instrument_id, namespace, alias_value, evidence_json, created_at
+  نمونه: {'alias_id': 1, 'instrument_id': '10000395078956639', 'namespace': 'tsetmc_ins_code', 'alias_value': '10000395078956639', 'evidence_json': '{"source": "TSETMC", "source_table": "instruments", "identity_status": "provisional"}', 'created_at': '2026-12-14T16:51:21.454534+00:00'}
+
+### company_identity_registry (0 رکورد)
+  ستون‌ها: company_id, canonical_name, national_id, registration_id, country_code, identity_status, evidence_json, created_at, updated_at
+
+### identity_resolution_audit (0 رکورد)
+  ستون‌ها: audit_id, entity_type, supplied_namespace, supplied_value, resolution_status, resolved_id, candidates_json, details_json, created_at
+
+### instrument_company_links (0 رکورد)
+  ستون‌ها: link_id, instrument_id, company_id, relationship_type, valid_from, valid_to, evidence_json, created_at
+
+### industry_company_observations (0 رکورد)
+  ستون‌ها: observation_id, entity_id, entity_type, period, source_id, unit, currency, frequency, quality_status, metrics_json, evidence_json, payload_hash, created_at
+
+orphan registry vs instruments: N/A

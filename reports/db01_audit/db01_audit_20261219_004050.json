@@ -1,0 +1,8019 @@
+{
+  "meta": {
+    "db_path": "/storage/emulated/0/Download/BEHZAD_AI/database/behzad_ai.sqlite3",
+    "db_size_bytes": 6573899776,
+    "db_size_gb": 6.122,
+    "timestamp": "20261219_004050",
+    "sqlite_version": "3.53.2",
+    "page_size": 4096,
+    "page_count": 1604956,
+    "freelist_count": 0,
+    "journal_mode": "delete",
+    "user_version": 0,
+    "foreign_keys": 0
+  },
+  "summary": {
+    "total_tables": 72,
+    "empty_tables": 53,
+    "non_empty_tables": 19,
+    "total_indexes": 154,
+    "total_foreign_keys": 36
+  },
+  "tables": {
+    "all": [
+      "analyst_competency_evidence",
+      "analytical_reports",
+      "app_metadata",
+      "audit_log",
+      "backtest_runs",
+      "behavioral_evidence",
+      "canonical_financial_concepts",
+      "codal_extracted_statement_rows",
+      "codal_extracted_statements",
+      "codal_financial_concept_map",
+      "company_documents",
+      "company_identity_registry",
+      "data_contract_audits",
+      "data_quality_issues",
+      "data_sources",
+      "derivative_contracts",
+      "derivative_quotes",
+      "event_reactions",
+      "financial_research_artifacts",
+      "identity_resolution_audit",
+      "indicator_calculation_runs",
+      "indicator_definitions",
+      "indicator_value_outputs",
+      "indicator_values",
+      "industry_analysis_runs",
+      "industry_company_observations",
+      "ingestion_runs",
+      "instrument_company_links",
+      "instrument_identity_aliases",
+      "instrument_identity_registry",
+      "instruments",
+      "macro_observations",
+      "macro_release_calendar",
+      "macro_series",
+      "macro_transmission_analyses",
+      "market_data_batches",
+      "market_data_contract_audit_log",
+      "market_data_contract_records",
+      "market_data_quality_issues",
+      "market_data_records",
+      "market_data_source_registry",
+      "market_data_source_status",
+      "market_events",
+      "market_history_records",
+      "market_intelligence_artifacts",
+      "market_observations",
+      "market_sentiment_calibrations",
+      "market_sentiment_entities",
+      "market_sentiment_items",
+      "market_sentiment_llm_execution_runs",
+      "market_sentiment_llm_runs",
+      "market_sentiment_observations",
+      "market_sentiment_quality_assessments",
+      "market_sentiment_source_checks",
+      "market_sentiment_sources",
+      "microstructure_calculation_runs",
+      "microstructure_order_book_snapshots",
+      "microstructure_trade_batches",
+      "mother_indicator_execution_registry",
+      "mother_indicator_references",
+      "mother_indicator_specs",
+      "paper_trading_fills",
+      "portfolio_asset_returns",
+      "portfolio_runs",
+      "quant_ai_sentiment_artifacts",
+      "quantitative_model_runs",
+      "report_schedules",
+      "risk_assessments",
+      "schema_migrations",
+      "source_checkpoints",
+      "technical_analysis_runs",
+      "volatility_surface_points"
+    ],
+    "empty": [
+      "analyst_competency_evidence",
+      "analytical_reports",
+      "audit_log",
+      "backtest_runs",
+      "behavioral_evidence",
+      "canonical_financial_concepts",
+      "codal_extracted_statement_rows",
+      "codal_extracted_statements",
+      "codal_financial_concept_map",
+      "company_documents",
+      "company_identity_registry",
+      "data_contract_audits",
+      "derivative_contracts",
+      "derivative_quotes",
+      "event_reactions",
+      "financial_research_artifacts",
+      "identity_resolution_audit",
+      "indicator_calculation_runs",
+      "indicator_value_outputs",
+      "indicator_values",
+      "industry_analysis_runs",
+      "industry_company_observations",
+      "instrument_company_links",
+      "macro_observations",
+      "macro_release_calendar",
+      "macro_series",
+      "macro_transmission_analyses",
+      "market_data_contract_audit_log",
+      "market_data_contract_records",
+      "market_data_source_registry",
+      "market_events",
+      "market_intelligence_artifacts",
+      "market_sentiment_calibrations",
+      "market_sentiment_entities",
+      "market_sentiment_items",
+      "market_sentiment_llm_execution_runs",
+      "market_sentiment_llm_runs",
+      "market_sentiment_observations",
+      "market_sentiment_quality_assessments",
+      "market_sentiment_source_checks",
+      "microstructure_calculation_runs",
+      "microstructure_order_book_snapshots",
+      "microstructure_trade_batches",
+      "paper_trading_fills",
+      "portfolio_asset_returns",
+      "portfolio_runs",
+      "quant_ai_sentiment_artifacts",
+      "quantitative_model_runs",
+      "report_schedules",
+      "risk_assessments",
+      "source_checkpoints",
+      "technical_analysis_runs",
+      "volatility_surface_points"
+    ],
+    "non_empty": [
+      "app_metadata",
+      "data_quality_issues",
+      "data_sources",
+      "indicator_definitions",
+      "ingestion_runs",
+      "instrument_identity_aliases",
+      "instrument_identity_registry",
+      "instruments",
+      "market_data_batches",
+      "market_data_quality_issues",
+      "market_data_records",
+      "market_data_source_status",
+      "market_history_records",
+      "market_observations",
+      "market_sentiment_sources",
+      "mother_indicator_execution_registry",
+      "mother_indicator_references",
+      "mother_indicator_specs",
+      "schema_migrations"
+    ],
+    "by_prefix": {
+      "analyst": [
+        "analyst_competency_evidence"
+      ],
+      "analytical": [
+        "analytical_reports"
+      ],
+      "app": [
+        "app_metadata"
+      ],
+      "audit": [
+        "audit_log"
+      ],
+      "backtest": [
+        "backtest_runs"
+      ],
+      "behavioral": [
+        "behavioral_evidence"
+      ],
+      "canonical": [
+        "canonical_financial_concepts"
+      ],
+      "codal": [
+        "codal_extracted_statement_rows",
+        "codal_extracted_statements",
+        "codal_financial_concept_map"
+      ],
+      "company": [
+        "company_documents",
+        "company_identity_registry"
+      ],
+      "data": [
+        "data_contract_audits",
+        "data_quality_issues",
+        "data_sources"
+      ],
+      "derivative": [
+        "derivative_contracts",
+        "derivative_quotes"
+      ],
+      "event": [
+        "event_reactions"
+      ],
+      "financial": [
+        "financial_research_artifacts"
+      ],
+      "identity": [
+        "identity_resolution_audit"
+      ],
+      "indicator": [
+        "indicator_calculation_runs",
+        "indicator_definitions",
+        "indicator_value_outputs",
+        "indicator_values"
+      ],
+      "industry": [
+        "industry_analysis_runs",
+        "industry_company_observations"
+      ],
+      "ingestion": [
+        "ingestion_runs"
+      ],
+      "instrument": [
+        "instrument_company_links",
+        "instrument_identity_aliases",
+        "instrument_identity_registry"
+      ],
+      "instruments": [
+        "instruments"
+      ],
+      "macro": [
+        "macro_observations",
+        "macro_release_calendar",
+        "macro_series",
+        "macro_transmission_analyses"
+      ],
+      "market": [
+        "market_data_batches",
+        "market_data_contract_audit_log",
+        "market_data_contract_records",
+        "market_data_quality_issues",
+        "market_data_records",
+        "market_data_source_registry",
+        "market_data_source_status",
+        "market_events",
+        "market_history_records",
+        "market_intelligence_artifacts",
+        "market_observations",
+        "market_sentiment_calibrations",
+        "market_sentiment_entities",
+        "market_sentiment_items",
+        "market_sentiment_llm_execution_runs",
+        "market_sentiment_llm_runs",
+        "market_sentiment_observations",
+        "market_sentiment_quality_assessments",
+        "market_sentiment_source_checks",
+        "market_sentiment_sources"
+      ],
+      "microstructure": [
+        "microstructure_calculation_runs",
+        "microstructure_order_book_snapshots",
+        "microstructure_trade_batches"
+      ],
+      "mother": [
+        "mother_indicator_execution_registry",
+        "mother_indicator_references",
+        "mother_indicator_specs"
+      ],
+      "paper": [
+        "paper_trading_fills"
+      ],
+      "portfolio": [
+        "portfolio_asset_returns",
+        "portfolio_runs"
+      ],
+      "quant": [
+        "quant_ai_sentiment_artifacts"
+      ],
+      "quantitative": [
+        "quantitative_model_runs"
+      ],
+      "report": [
+        "report_schedules"
+      ],
+      "risk": [
+        "risk_assessments"
+      ],
+      "schema": [
+        "schema_migrations"
+      ],
+      "source": [
+        "source_checkpoints"
+      ],
+      "technical": [
+        "technical_analysis_runs"
+      ],
+      "volatility": [
+        "volatility_surface_points"
+      ]
+    }
+  },
+  "counts": {
+    "analyst_competency_evidence": 0,
+    "analytical_reports": 0,
+    "app_metadata": 1,
+    "audit_log": 0,
+    "backtest_runs": 0,
+    "behavioral_evidence": 0,
+    "canonical_financial_concepts": 0,
+    "codal_extracted_statement_rows": 0,
+    "codal_extracted_statements": 0,
+    "codal_financial_concept_map": 0,
+    "company_documents": 0,
+    "company_identity_registry": 0,
+    "data_contract_audits": 0,
+    "data_quality_issues": 4372,
+    "data_sources": 2,
+    "derivative_contracts": 0,
+    "derivative_quotes": 0,
+    "event_reactions": 0,
+    "financial_research_artifacts": 0,
+    "identity_resolution_audit": 0,
+    "indicator_calculation_runs": 0,
+    "indicator_definitions": 204,
+    "indicator_value_outputs": 0,
+    "indicator_values": 0,
+    "industry_analysis_runs": 0,
+    "industry_company_observations": 0,
+    "ingestion_runs": 5,
+    "instrument_company_links": 0,
+    "instrument_identity_aliases": 13957,
+    "instrument_identity_registry": 4655,
+    "instruments": 4655,
+    "macro_observations": 0,
+    "macro_release_calendar": 0,
+    "macro_series": 0,
+    "macro_transmission_analyses": 0,
+    "market_data_batches": 4658,
+    "market_data_contract_audit_log": 0,
+    "market_data_contract_records": 0,
+    "market_data_quality_issues": 4523595,
+    "market_data_records": 11269,
+    "market_data_source_registry": 0,
+    "market_data_source_status": 1,
+    "market_events": 0,
+    "market_history_records": 4512043,
+    "market_intelligence_artifacts": 0,
+    "market_observations": 68,
+    "market_sentiment_calibrations": 0,
+    "market_sentiment_entities": 0,
+    "market_sentiment_items": 0,
+    "market_sentiment_llm_execution_runs": 0,
+    "market_sentiment_llm_runs": 0,
+    "market_sentiment_observations": 0,
+    "market_sentiment_quality_assessments": 0,
+    "market_sentiment_source_checks": 0,
+    "market_sentiment_sources": 1,
+    "microstructure_calculation_runs": 0,
+    "microstructure_order_book_snapshots": 0,
+    "microstructure_trade_batches": 0,
+    "mother_indicator_execution_registry": 32,
+    "mother_indicator_references": 222,
+    "mother_indicator_specs": 9,
+    "paper_trading_fills": 0,
+    "portfolio_asset_returns": 0,
+    "portfolio_runs": 0,
+    "quant_ai_sentiment_artifacts": 0,
+    "quantitative_model_runs": 0,
+    "report_schedules": 0,
+    "risk_assessments": 0,
+    "schema_migrations": 31,
+    "source_checkpoints": 0,
+    "technical_analysis_runs": 0,
+    "volatility_surface_points": 0
+  },
+  "columns": {
+    "analyst_competency_evidence": [
+      {
+        "cid": 0,
+        "name": "evidence_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "competency_ref",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "competency_name",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "assessment_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "score",
+        "type": "REAL",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "confidence",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "evidence_text",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "assessed_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "assessor",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 10,
+        "name": "metadata_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "'{}'",
+        "pk": 0
+      },
+      {
+        "cid": 11,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "analytical_reports": [
+      {
+        "cid": 0,
+        "name": "report_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "reference_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "title",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "report_version",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "report_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "provenance_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "validation_status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "app_metadata": [
+      {
+        "cid": 0,
+        "name": "key",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "value",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "updated_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "audit_log": [
+      {
+        "cid": 0,
+        "name": "id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "event_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "component",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "details_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "'{}'",
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "backtest_runs": [
+      {
+        "cid": 0,
+        "name": "run_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "strategy_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "data_source_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "data_start",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "data_end",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "frequency",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "adjustment_policy",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "fee_bps",
+        "type": "REAL",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "slippage_bps",
+        "type": "REAL",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "metrics_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 10,
+        "name": "validation_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 11,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "behavioral_evidence": [
+      {
+        "cid": 0,
+        "name": "evidence_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "reference_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "bias_key",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "score",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "evidence_text",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "observed_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "confidence",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "metadata_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "'{}'",
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "canonical_financial_concepts": [
+      {
+        "cid": 0,
+        "name": "concept_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "canonical_name",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "statement_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "definition",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "reference",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "updated_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "codal_extracted_statement_rows": [
+      {
+        "cid": 0,
+        "name": "id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "statement_id",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "row_index",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "item_label",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "item_code",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "values_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "source_label_normalized",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "canonical_concept_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "canonical_mapping_status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "'unmapped'",
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "canonical_mapping_id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "codal_extracted_statements": [
+      {
+        "cid": 0,
+        "name": "id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "document_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "source_hash",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "company_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "instrument_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "statement_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "table_index",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "table_title",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "period_label",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "reporting_date",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 10,
+        "name": "unit_label",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 11,
+        "name": "extraction_status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 12,
+        "name": "raw_table_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 13,
+        "name": "extracted_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "codal_financial_concept_map": [
+      {
+        "cid": 0,
+        "name": "map_id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "source_label_raw",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "source_label_normalized",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "concept_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "source_name",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "mapping_status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "evidence_reference",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "reviewed_by",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "updated_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "company_documents": [
+      {
+        "cid": 0,
+        "name": "document_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "instrument_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "symbol",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "document_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "title",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "''",
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "published_at",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "url",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "fetched_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "raw_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 10,
+        "name": "content_hash",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 11,
+        "name": "company_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 12,
+        "name": "identity_resolution_status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "'unresolved'",
+        "pk": 0
+      },
+      {
+        "cid": 13,
+        "name": "identity_evidence_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "'{}'",
+        "pk": 0
+      }
+    ],
+    "company_identity_registry": [
+      {
+        "cid": 0,
+        "name": "company_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "canonical_name",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "national_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "registration_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "country_code",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "identity_status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "evidence_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "updated_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "data_contract_audits": [
+      {
+        "cid": 0,
+        "name": "audit_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "instrument_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "observation_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "payload_hash",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "valid",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "issues_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "audited_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "data_quality_issues": [
+      {
+        "cid": 0,
+        "name": "issue_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "entity_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "entity_key",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "issue_code",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "severity",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "details_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "detected_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "resolved_at",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "data_sources": [
+      {
+        "cid": 0,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "display_name",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "source_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "base_url",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "trust_level",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "'unverified'",
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "enabled",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": "0",
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "notes",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "''",
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "updated_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "derivative_contracts": [
+      {
+        "cid": 0,
+        "name": "contract_code",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "underlying_code",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "instrument_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "option_type",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "expiry_date",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "strike",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "multiplier",
+        "type": "REAL",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "currency",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "observed_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 10,
+        "name": "source_status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "'AWAITING_SOURCE'",
+        "pk": 0
+      }
+    ],
+    "derivative_quotes": [
+      {
+        "cid": 0,
+        "name": "id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "contract_code",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "observed_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "bid",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "ask",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "last_price",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "volume",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "open_interest",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "event_reactions": [
+      {
+        "cid": 0,
+        "name": "reaction_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "event_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "instrument_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "observation_ref",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "measured_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "prior_price",
+        "type": "REAL",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "event_price",
+        "type": "REAL",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "absolute_change",
+        "type": "REAL",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "return_value",
+        "type": "REAL",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "financial_research_artifacts": [
+      {
+        "cid": 0,
+        "name": "artifact_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "domain",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "subject_key",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "period",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "''",
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "data_hash",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "payload_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "identity_resolution_audit": [
+      {
+        "cid": 0,
+        "name": "audit_id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "entity_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "supplied_namespace",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "supplied_value",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "resolution_status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "resolved_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "candidates_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "details_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "indicator_calculation_runs": [
+      {
+        "cid": 0,
+        "name": "run_id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "instrument_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "symbol",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "reference_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "calculation_key",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "parameters_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "input_hash",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "result_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "calculated_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "quality_status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "indicator_definitions": [
+      {
+        "cid": 0,
+        "name": "indicator_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "name",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "category",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "inputs_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "parameters_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "description",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "version",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "updated_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "indicator_value_outputs": [
+      {
+        "cid": 0,
+        "name": "output_value_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "indicator_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "instrument_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "timeframe",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "output_name",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "point_index",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "value",
+        "type": "REAL",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "parameters_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "calculated_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "indicator_values": [
+      {
+        "cid": 0,
+        "name": "value_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "indicator_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "instrument_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "timeframe",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "point_index",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "value",
+        "type": "REAL",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "parameters_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "calculated_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "industry_analysis_runs": [
+      {
+        "cid": 0,
+        "name": "analysis_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "subject_entity_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "analysis_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "as_of",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "input_observation_ids_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "parameters_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "result_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "evidence_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "result_hash",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "industry_company_observations": [
+      {
+        "cid": 0,
+        "name": "observation_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "entity_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "entity_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "period",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "unit",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "currency",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "frequency",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "quality_status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "metrics_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 10,
+        "name": "evidence_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 11,
+        "name": "payload_hash",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 12,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "ingestion_runs": [
+      {
+        "cid": 0,
+        "name": "run_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "task",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "started_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "finished_at",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "records_seen",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": "0",
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "records_saved",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": "0",
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "duplicates",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": "0",
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "errors_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "'[]'",
+        "pk": 0
+      }
+    ],
+    "instrument_company_links": [
+      {
+        "cid": 0,
+        "name": "link_id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "instrument_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "company_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "relationship_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "valid_from",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "valid_to",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "evidence_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "instrument_identity_aliases": [
+      {
+        "cid": 0,
+        "name": "alias_id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "instrument_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "namespace",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "alias_value",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "evidence_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "instrument_identity_registry": [
+      {
+        "cid": 0,
+        "name": "instrument_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "instrument_type",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "canonical_symbol",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "canonical_name",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "exchange_code",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "country_code",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "currency_code",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "identity_status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "evidence_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 10,
+        "name": "updated_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "instruments": [
+      {
+        "cid": 0,
+        "name": "instrument_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "symbol",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "name",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "''",
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "isin",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "market",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "instrument_type",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "'unknown'",
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "active",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "source_updated_at",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 10,
+        "name": "fetched_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 11,
+        "name": "raw_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "macro_observations": [
+      {
+        "cid": 0,
+        "name": "observation_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "series_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "period_start",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "period_end",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "value",
+        "type": "REAL",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "frequency",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "unit",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "currency_code",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "source_reference",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "source_published_at",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 10,
+        "name": "retrieved_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 11,
+        "name": "source_timezone",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 12,
+        "name": "revision_label",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 13,
+        "name": "raw_payload_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 14,
+        "name": "data_hash",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 15,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "macro_release_calendar": [
+      {
+        "cid": 0,
+        "name": "release_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "series_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "release_code",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "release_name",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "scheduled_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "actual_published_at",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "retrieved_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "source_timezone",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "source_reference",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 10,
+        "name": "raw_payload_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 11,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "macro_series": [
+      {
+        "cid": 0,
+        "name": "series_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "indicator_code",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "display_name",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "category",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "country_code",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "frequency",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "unit",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "currency_code",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "seasonal_adjustment",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "'not_applicable'",
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 10,
+        "name": "source_name",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 11,
+        "name": "source_url",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 12,
+        "name": "source_status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "'awaiting_source'",
+        "pk": 0
+      },
+      {
+        "cid": 13,
+        "name": "source_timezone",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "'UTC'",
+        "pk": 0
+      },
+      {
+        "cid": 14,
+        "name": "publication_lag_days",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 15,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 16,
+        "name": "updated_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "macro_transmission_analyses": [
+      {
+        "cid": 0,
+        "name": "analysis_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "shock_series_code",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "target_series_code",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "capital_flow_series_code",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "frequency",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "max_lag",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "sample_count",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "method",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "result_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "provenance_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 10,
+        "name": "causality_claimed",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": "0",
+        "pk": 0
+      },
+      {
+        "cid": 11,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "market_data_batches": [
+      {
+        "cid": 0,
+        "name": "batch_id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "dataset_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "started_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "completed_at",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "record_count",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": "0",
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "inserted_count",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": "0",
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "duplicate_count",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": "0",
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "rejected_count",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": "0",
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 10,
+        "name": "metadata_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "'{}'",
+        "pk": 0
+      }
+    ],
+    "market_data_contract_audit_log": [
+      {
+        "cid": 0,
+        "name": "audit_id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "event_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "instrument_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "record_hash",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "details_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "market_data_contract_records": [
+      {
+        "cid": 0,
+        "name": "record_id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "record_hash",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "instrument_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "observed_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "interval_code",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "open_value",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "high_value",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "low_value",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "close_value",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 10,
+        "name": "volume_value",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 11,
+        "name": "value_value",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 12,
+        "name": "price_unit",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 13,
+        "name": "volume_unit",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 14,
+        "name": "adjustment_status",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 15,
+        "name": "currency",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 16,
+        "name": "raw_payload",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 17,
+        "name": "normalized_payload",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 18,
+        "name": "quality_status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 19,
+        "name": "quality_issues",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 20,
+        "name": "received_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "market_data_quality_issues": [
+      {
+        "cid": 0,
+        "name": "issue_id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "record_id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "batch_id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "instrument_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "issue_code",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "severity",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "field_name",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "details_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "'{}'",
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "detected_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "resolved_at",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "market_data_records": [
+      {
+        "cid": 0,
+        "name": "record_id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "instrument_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "symbol",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "dataset_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "observation_time",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "received_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "source_record_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "raw_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "normalized_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 10,
+        "name": "content_hash",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 11,
+        "name": "quality_status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 12,
+        "name": "adjustment_status",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 13,
+        "name": "unit_metadata_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "'{}'",
+        "pk": 0
+      },
+      {
+        "cid": 14,
+        "name": "batch_id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "market_data_source_registry": [
+      {
+        "cid": 0,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "source_name",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "source_type",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "endpoint",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "declared_timezone",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "declared_price_unit",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "declared_volume_unit",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "is_active",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "metadata_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 10,
+        "name": "updated_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "market_data_source_status": [
+      {
+        "cid": 0,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "source_name",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "source_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "enabled",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": "1",
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "last_attempt_at",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "last_success_at",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "last_status",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "last_error",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "metadata_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "'{}'",
+        "pk": 0
+      }
+    ],
+    "market_events": [
+      {
+        "cid": 0,
+        "name": "event_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "subject_key",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "event_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "event_timestamp",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "title",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "source",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "source_quality",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "expected_value",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "actual_value",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "payload_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 10,
+        "name": "payload_hash",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 11,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "market_history_records": [
+      {
+        "cid": 0,
+        "name": "history_id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "instrument_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "symbol",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "source_record_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "source_date_raw",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "source_calendar",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "open_price",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "high_price",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "low_price",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 10,
+        "name": "close_price",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 11,
+        "name": "previous_close",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 12,
+        "name": "volume",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 13,
+        "name": "value",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 14,
+        "name": "trade_count",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 15,
+        "name": "price_unit",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 16,
+        "name": "volume_unit",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 17,
+        "name": "currency",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 18,
+        "name": "adjustment_status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "'unknown'",
+        "pk": 0
+      },
+      {
+        "cid": 19,
+        "name": "raw_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 20,
+        "name": "normalized_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 21,
+        "name": "content_hash",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 22,
+        "name": "quality_status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 23,
+        "name": "batch_id",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 24,
+        "name": "fetched_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 25,
+        "name": "last_price",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "market_intelligence_artifacts": [
+      {
+        "cid": 0,
+        "name": "artifact_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "domain",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "subject_key",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "artifact_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "data_hash",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "payload_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "market_observations": [
+      {
+        "cid": 0,
+        "name": "observation_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "instrument_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "observation_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "observed_at",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "fetched_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "currency_unit",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "payload_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "payload_hash",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "market_sentiment_calibrations": [
+      {
+        "cid": 0,
+        "name": "calibration_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "model_name",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "sample_count",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "brier_score",
+        "type": "REAL",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "ece",
+        "type": "REAL",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "metrics_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "market_sentiment_entities": [
+      {
+        "cid": 0,
+        "name": "mention_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "item_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "entity_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "entity_text",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "canonical",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "start_offset",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "end_offset",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "market_sentiment_items": [
+      {
+        "cid": 0,
+        "name": "item_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "source_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "external_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "title",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "''",
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "body",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "''",
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "url",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "published_at",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "collected_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "content_hash",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 10,
+        "name": "raw_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 11,
+        "name": "source_credibility",
+        "type": "REAL",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 12,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "market_sentiment_llm_execution_runs": [
+      {
+        "cid": 0,
+        "name": "run_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "provider",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "model",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "task",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "input_hash",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "output_hash",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "metadata_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "'{}'",
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "error_code",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "started_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 10,
+        "name": "finished_at",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "market_sentiment_llm_runs": [
+      {
+        "cid": 0,
+        "name": "run_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "provider",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "model",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "prompt_version",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "request_hash",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "response_hash",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "sentiment_label",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "confidence",
+        "type": "REAL",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "result_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 10,
+        "name": "data_processing_approved",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "market_sentiment_observations": [
+      {
+        "cid": 0,
+        "name": "observation_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "item_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "observation_type",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "sentiment_score",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "sentiment_label",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "confidence",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "method",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "evidence_json",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "payload_hash",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 10,
+        "name": "payload_json",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 11,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "market_sentiment_quality_assessments": [
+      {
+        "cid": 0,
+        "name": "assessment_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "observation_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "assessed_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "accepted",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "missing_fields_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "errors_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "payload_hash",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "market_sentiment_source_checks": [
+      {
+        "cid": 0,
+        "name": "check_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "checked_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "http_status",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "latency_ms",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "bytes_received",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "records_seen",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": "0",
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "records_inserted",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": "0",
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "error_code",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 10,
+        "name": "error_message",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 11,
+        "name": "response_content_type",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 12,
+        "name": "response_hash",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "market_sentiment_sources": [
+      {
+        "cid": 0,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "name",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "source_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "url",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "owner",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "credibility_score",
+        "type": "REAL",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "credibility_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "enabled",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": "1",
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "limitations_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "'[]'",
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 10,
+        "name": "terms_url",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 11,
+        "name": "access_basis",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 12,
+        "name": "credential_env",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 13,
+        "name": "retention_policy",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 14,
+        "name": "last_rights_reviewed_at",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "microstructure_calculation_runs": [
+      {
+        "cid": 0,
+        "name": "run_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "instrument_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "calculation_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "input_snapshot_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "input_trade_batch_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "parameters_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "result_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "provenance_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "result_hash",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "microstructure_order_book_snapshots": [
+      {
+        "cid": 0,
+        "name": "snapshot_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "instrument_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "observed_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "received_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "bids_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "asks_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "validation_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "provenance_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "data_hash",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "microstructure_trade_batches": [
+      {
+        "cid": 0,
+        "name": "batch_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "instrument_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "window_start",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "window_end",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "received_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "trades_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "provenance_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "data_hash",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "mother_indicator_execution_registry": [
+      {
+        "cid": 0,
+        "name": "indicator_name",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "implementation_module",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "implementation_status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "input_contract",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "output_contract",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "limitations",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "updated_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "mother_indicator_references": [
+      {
+        "cid": 0,
+        "name": "reference_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "subgroup",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "ordinal",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "exact_name",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "normalized_name",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "implementation_key",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "implementation_status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "inputs_json",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "parameters_json",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "limitations_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "'[]'",
+        "pk": 0
+      },
+      {
+        "cid": 10,
+        "name": "updated_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "mother_indicator_specs": [
+      {
+        "cid": 0,
+        "name": "reference_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "name",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "category",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "input_fields_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "parameters_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "'{}'",
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "formula_description",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "dependency",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "output_description",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "limitations",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "implementation_key",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 10,
+        "name": "implementation_status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "'catalogued'",
+        "pk": 0
+      },
+      {
+        "cid": 11,
+        "name": "updated_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "paper_trading_fills": [
+      {
+        "cid": 0,
+        "name": "fill_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "strategy_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "instrument_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "side",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "quantity",
+        "type": "REAL",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "price",
+        "type": "REAL",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "fee",
+        "type": "REAL",
+        "notnull": 1,
+        "default": "0",
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "executed_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "portfolio_asset_returns": [
+      {
+        "cid": 0,
+        "name": "id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "portfolio_code",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "asset_code",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "observation_date",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "total_return",
+        "type": "REAL",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "adjusted",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": "0",
+        "pk": 0
+      }
+    ],
+    "portfolio_runs": [
+      {
+        "cid": 0,
+        "name": "id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "portfolio_code",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "method",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "benchmark_code",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "input_snapshot_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "source_status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "'AWAITING_SOURCE'",
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "parameters_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "'{}'",
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "weights_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 8,
+        "name": "metrics_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "'{}'",
+        "pk": 0
+      },
+      {
+        "cid": 9,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": "CURRENT_TIMESTAMP",
+        "pk": 0
+      }
+    ],
+    "quant_ai_sentiment_artifacts": [
+      {
+        "cid": 0,
+        "name": "artifact_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "domain",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "subject_key",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "artifact_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "data_hash",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "payload_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "quantitative_model_runs": [
+      {
+        "cid": 0,
+        "name": "run_id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "model_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "model_name",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "input_reference",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "result_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "status",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "report_schedules": [
+      {
+        "cid": 0,
+        "name": "schedule_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "reference_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "cadence",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "enabled",
+        "type": "INTEGER",
+        "notnull": 1,
+        "default": "1",
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "timezone",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "next_run_at",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "last_run_at",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "risk_assessments": [
+      {
+        "cid": 0,
+        "name": "assessment_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "subject_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "risk_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "as_of",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "inputs_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "result_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "evidence_refs_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "schema_migrations": [
+      {
+        "cid": 0,
+        "name": "version",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "checksum",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "applied_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "source_checkpoints": [
+      {
+        "cid": 0,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "task",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 2
+      },
+      {
+        "cid": 2,
+        "name": "checkpoint",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "updated_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "technical_analysis_runs": [
+      {
+        "cid": 0,
+        "name": "analysis_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "instrument_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "timeframe",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "analysis_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "data_hash",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "result_json",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "created_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "volatility_surface_points": [
+      {
+        "cid": 0,
+        "name": "id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "underlying_code",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "expiry_date",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "strike",
+        "type": "REAL",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 4,
+        "name": "implied_volatility",
+        "type": "REAL",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 5,
+        "name": "option_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 6,
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "cid": 7,
+        "name": "observed_at",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      }
+    ]
+  },
+  "indexes": {
+    "analyst_competency_evidence": [
+      {
+        "name": "idx_competency_ref_date",
+        "unique": false,
+        "columns": [
+          "competency_ref",
+          "assessed_at"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_analyst_competency_evidence_1",
+        "unique": true,
+        "columns": [
+          "evidence_id"
+        ]
+      }
+    ],
+    "analytical_reports": [
+      {
+        "name": "sqlite_autoindex_analytical_reports_2",
+        "unique": true,
+        "columns": [
+          "reference_id",
+          "title",
+          "report_version"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_analytical_reports_1",
+        "unique": true,
+        "columns": [
+          "report_id"
+        ]
+      }
+    ],
+    "app_metadata": [
+      {
+        "name": "sqlite_autoindex_app_metadata_1",
+        "unique": true,
+        "columns": [
+          "key"
+        ]
+      }
+    ],
+    "audit_log": [
+      {
+        "name": "idx_audit_log_created_at",
+        "unique": false,
+        "columns": [
+          "created_at"
+        ]
+      }
+    ],
+    "backtest_runs": [
+      {
+        "name": "idx_backtest_runs_strategy",
+        "unique": false,
+        "columns": [
+          "strategy_id",
+          "created_at"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_backtest_runs_1",
+        "unique": true,
+        "columns": [
+          "run_id"
+        ]
+      }
+    ],
+    "behavioral_evidence": [
+      {
+        "name": "idx_behavioral_evidence_ref_time",
+        "unique": false,
+        "columns": [
+          "reference_id",
+          "observed_at"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_behavioral_evidence_1",
+        "unique": true,
+        "columns": [
+          "evidence_id"
+        ]
+      }
+    ],
+    "canonical_financial_concepts": [
+      {
+        "name": "sqlite_autoindex_canonical_financial_concepts_1",
+        "unique": true,
+        "columns": [
+          "concept_id"
+        ]
+      }
+    ],
+    "codal_extracted_statement_rows": [
+      {
+        "name": "idx_codal_rows_canonical_concept",
+        "unique": false,
+        "columns": [
+          "canonical_concept_id"
+        ]
+      },
+      {
+        "name": "idx_codal_statement_rows_parent",
+        "unique": false,
+        "columns": [
+          "statement_id"
+        ]
+      }
+    ],
+    "codal_extracted_statements": [
+      {
+        "name": "idx_codal_statement_type",
+        "unique": false,
+        "columns": [
+          "statement_type"
+        ]
+      },
+      {
+        "name": "idx_codal_statement_instrument",
+        "unique": false,
+        "columns": [
+          "instrument_id"
+        ]
+      },
+      {
+        "name": "idx_codal_statement_company",
+        "unique": false,
+        "columns": [
+          "company_id"
+        ]
+      },
+      {
+        "name": "idx_codal_statement_document",
+        "unique": false,
+        "columns": [
+          "document_id"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_codal_extracted_statements_1",
+        "unique": true,
+        "columns": [
+          "document_id",
+          "source_hash",
+          "table_index"
+        ]
+      }
+    ],
+    "codal_financial_concept_map": [
+      {
+        "name": "idx_codal_concept_map_concept",
+        "unique": false,
+        "columns": [
+          "concept_id"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_codal_financial_concept_map_1",
+        "unique": true,
+        "columns": [
+          "source_label_normalized"
+        ]
+      }
+    ],
+    "company_documents": [
+      {
+        "name": "idx_company_documents_identity_status",
+        "unique": false,
+        "columns": [
+          "identity_resolution_status"
+        ]
+      },
+      {
+        "name": "idx_company_documents_company_id",
+        "unique": false,
+        "columns": [
+          "company_id"
+        ]
+      },
+      {
+        "name": "idx_documents_symbol_date",
+        "unique": false,
+        "columns": [
+          "symbol",
+          "published_at"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_company_documents_2",
+        "unique": true,
+        "columns": [
+          "source_id",
+          "content_hash"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_company_documents_1",
+        "unique": true,
+        "columns": [
+          "document_id"
+        ]
+      }
+    ],
+    "company_identity_registry": [
+      {
+        "name": "sqlite_autoindex_company_identity_registry_1",
+        "unique": true,
+        "columns": [
+          "company_id"
+        ]
+      }
+    ],
+    "data_contract_audits": [
+      {
+        "name": "idx_data_contract_audits_instrument",
+        "unique": false,
+        "columns": [
+          "instrument_id",
+          "audited_at"
+        ]
+      },
+      {
+        "name": "idx_data_contract_audits_source",
+        "unique": false,
+        "columns": [
+          "source_id",
+          "audited_at"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_data_contract_audits_1",
+        "unique": true,
+        "columns": [
+          "audit_id"
+        ]
+      }
+    ],
+    "data_quality_issues": [
+      {
+        "name": "idx_quality_unresolved",
+        "unique": false,
+        "columns": [
+          "resolved_at",
+          "severity"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_data_quality_issues_1",
+        "unique": true,
+        "columns": [
+          "issue_id"
+        ]
+      }
+    ],
+    "data_sources": [
+      {
+        "name": "sqlite_autoindex_data_sources_1",
+        "unique": true,
+        "columns": [
+          "source_id"
+        ]
+      }
+    ],
+    "derivative_contracts": [
+      {
+        "name": "sqlite_autoindex_derivative_contracts_1",
+        "unique": true,
+        "columns": [
+          "contract_code"
+        ]
+      }
+    ],
+    "derivative_quotes": [
+      {
+        "name": "idx_derivative_quotes_contract_time",
+        "unique": false,
+        "columns": [
+          "contract_code",
+          "observed_at"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_derivative_quotes_1",
+        "unique": true,
+        "columns": [
+          "contract_code",
+          "observed_at"
+        ]
+      }
+    ],
+    "event_reactions": [
+      {
+        "name": "sqlite_autoindex_event_reactions_1",
+        "unique": true,
+        "columns": [
+          "reaction_id"
+        ]
+      }
+    ],
+    "financial_research_artifacts": [
+      {
+        "name": "idx_financial_artifacts_lookup",
+        "unique": false,
+        "columns": [
+          "domain",
+          "subject_key",
+          "created_at"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_financial_research_artifacts_2",
+        "unique": true,
+        "columns": [
+          "domain",
+          "subject_key",
+          "period",
+          "data_hash"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_financial_research_artifacts_1",
+        "unique": true,
+        "columns": [
+          "artifact_id"
+        ]
+      }
+    ],
+    "identity_resolution_audit": [],
+    "indicator_calculation_runs": [
+      {
+        "name": "idx_indicator_runs_symbol",
+        "unique": false,
+        "columns": [
+          "symbol",
+          "reference_id",
+          "calculated_at"
+        ]
+      }
+    ],
+    "indicator_definitions": [
+      {
+        "name": "sqlite_autoindex_indicator_definitions_1",
+        "unique": true,
+        "columns": [
+          "indicator_id"
+        ]
+      }
+    ],
+    "indicator_value_outputs": [
+      {
+        "name": "idx_indicator_outputs_lookup",
+        "unique": false,
+        "columns": [
+          "instrument_id",
+          "indicator_id",
+          "timeframe",
+          "output_name",
+          "point_index"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_indicator_value_outputs_2",
+        "unique": true,
+        "columns": [
+          "indicator_id",
+          "instrument_id",
+          "timeframe",
+          "output_name",
+          "point_index",
+          "parameters_json"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_indicator_value_outputs_1",
+        "unique": true,
+        "columns": [
+          "output_value_id"
+        ]
+      }
+    ],
+    "indicator_values": [
+      {
+        "name": "idx_indicator_values_lookup",
+        "unique": false,
+        "columns": [
+          "instrument_id",
+          "indicator_id",
+          "timeframe",
+          "point_index"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_indicator_values_2",
+        "unique": true,
+        "columns": [
+          "indicator_id",
+          "instrument_id",
+          "timeframe",
+          "point_index",
+          "parameters_json"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_indicator_values_1",
+        "unique": true,
+        "columns": [
+          "value_id"
+        ]
+      }
+    ],
+    "industry_analysis_runs": [
+      {
+        "name": "idx_industry_runs_subject_time",
+        "unique": false,
+        "columns": [
+          "subject_entity_id",
+          "as_of"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_industry_analysis_runs_1",
+        "unique": true,
+        "columns": [
+          "analysis_id"
+        ]
+      }
+    ],
+    "industry_company_observations": [
+      {
+        "name": "idx_industry_observations_source",
+        "unique": false,
+        "columns": [
+          "source_id",
+          "created_at"
+        ]
+      },
+      {
+        "name": "idx_industry_observations_entity_period",
+        "unique": false,
+        "columns": [
+          "entity_id",
+          "period"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_industry_company_observations_2",
+        "unique": true,
+        "columns": [
+          "entity_id",
+          "entity_type",
+          "period",
+          "source_id",
+          "payload_hash"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_industry_company_observations_1",
+        "unique": true,
+        "columns": [
+          "observation_id"
+        ]
+      }
+    ],
+    "ingestion_runs": [
+      {
+        "name": "sqlite_autoindex_ingestion_runs_1",
+        "unique": true,
+        "columns": [
+          "run_id"
+        ]
+      }
+    ],
+    "instrument_company_links": [
+      {
+        "name": "sqlite_autoindex_instrument_company_links_1",
+        "unique": true,
+        "columns": [
+          "instrument_id",
+          "company_id",
+          "relationship_type",
+          "valid_from"
+        ]
+      }
+    ],
+    "instrument_identity_aliases": [
+      {
+        "name": "idx_identity_alias_lookup",
+        "unique": false,
+        "columns": [
+          "namespace",
+          "alias_value"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_instrument_identity_aliases_1",
+        "unique": true,
+        "columns": [
+          "namespace",
+          "alias_value"
+        ]
+      }
+    ],
+    "instrument_identity_registry": [
+      {
+        "name": "sqlite_autoindex_instrument_identity_registry_1",
+        "unique": true,
+        "columns": [
+          "instrument_id"
+        ]
+      }
+    ],
+    "instruments": [
+      {
+        "name": "idx_instruments_active",
+        "unique": false,
+        "columns": [
+          "active"
+        ]
+      },
+      {
+        "name": "idx_instruments_symbol",
+        "unique": false,
+        "columns": [
+          "symbol"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_instruments_1",
+        "unique": true,
+        "columns": [
+          "instrument_id"
+        ]
+      }
+    ],
+    "macro_observations": [
+      {
+        "name": "idx_macro_obs_retrieved",
+        "unique": false,
+        "columns": [
+          "retrieved_at"
+        ]
+      },
+      {
+        "name": "idx_macro_obs_series_period",
+        "unique": false,
+        "columns": [
+          "series_id",
+          "period_end"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_macro_observations_2",
+        "unique": true,
+        "columns": [
+          "series_id",
+          "period_start",
+          "period_end",
+          "data_hash"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_macro_observations_1",
+        "unique": true,
+        "columns": [
+          "observation_id"
+        ]
+      }
+    ],
+    "macro_release_calendar": [
+      {
+        "name": "idx_macro_release_series",
+        "unique": false,
+        "columns": [
+          "series_id",
+          "scheduled_at"
+        ]
+      },
+      {
+        "name": "idx_macro_release_schedule",
+        "unique": false,
+        "columns": [
+          "scheduled_at",
+          "status"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_macro_release_calendar_1",
+        "unique": true,
+        "columns": [
+          "release_id"
+        ]
+      }
+    ],
+    "macro_series": [
+      {
+        "name": "idx_macro_series_source_status",
+        "unique": false,
+        "columns": [
+          "source_status"
+        ]
+      },
+      {
+        "name": "idx_macro_series_category",
+        "unique": false,
+        "columns": [
+          "category",
+          "country_code"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_macro_series_2",
+        "unique": true,
+        "columns": [
+          "indicator_code",
+          "country_code",
+          "frequency"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_macro_series_1",
+        "unique": true,
+        "columns": [
+          "series_id"
+        ]
+      }
+    ],
+    "macro_transmission_analyses": [
+      {
+        "name": "idx_macro_transmission_pair",
+        "unique": false,
+        "columns": [
+          "shock_series_code",
+          "target_series_code",
+          "created_at"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_macro_transmission_analyses_1",
+        "unique": true,
+        "columns": [
+          "analysis_id"
+        ]
+      }
+    ],
+    "market_data_batches": [
+      {
+        "name": "idx_market_data_batches_source_started",
+        "unique": false,
+        "columns": [
+          "source_id",
+          "started_at"
+        ]
+      }
+    ],
+    "market_data_contract_audit_log": [],
+    "market_data_contract_records": [
+      {
+        "name": "idx_md_contract_source_time",
+        "unique": false,
+        "columns": [
+          "source_id",
+          "observed_at"
+        ]
+      },
+      {
+        "name": "idx_md_contract_instrument_time",
+        "unique": false,
+        "columns": [
+          "instrument_id",
+          "observed_at"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_market_data_contract_records_1",
+        "unique": true,
+        "columns": [
+          "record_hash"
+        ]
+      }
+    ],
+    "market_data_quality_issues": [
+      {
+        "name": "idx_market_data_quality_open",
+        "unique": false,
+        "columns": [
+          "resolved_at",
+          "severity"
+        ]
+      }
+    ],
+    "market_data_records": [
+      {
+        "name": "idx_market_data_records_dataset_source",
+        "unique": false,
+        "columns": [
+          "dataset_type",
+          "source_id"
+        ]
+      },
+      {
+        "name": "idx_market_data_records_instrument_time",
+        "unique": false,
+        "columns": [
+          "instrument_id",
+          "observation_time"
+        ]
+      },
+      {
+        "name": "idx_market_data_symbol_time",
+        "unique": false,
+        "columns": [
+          "symbol",
+          "observation_time"
+        ]
+      },
+      {
+        "name": "idx_market_data_instrument_time",
+        "unique": false,
+        "columns": [
+          "instrument_id",
+          "observation_time"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_market_data_records_1",
+        "unique": true,
+        "columns": [
+          "content_hash"
+        ]
+      }
+    ],
+    "market_data_source_registry": [
+      {
+        "name": "sqlite_autoindex_market_data_source_registry_1",
+        "unique": true,
+        "columns": [
+          "source_id"
+        ]
+      }
+    ],
+    "market_data_source_status": [
+      {
+        "name": "sqlite_autoindex_market_data_source_status_1",
+        "unique": true,
+        "columns": [
+          "source_id"
+        ]
+      }
+    ],
+    "market_events": [
+      {
+        "name": "idx_market_events_subject_time",
+        "unique": false,
+        "columns": [
+          "subject_key",
+          "event_timestamp"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_market_events_1",
+        "unique": true,
+        "columns": [
+          "event_id"
+        ]
+      }
+    ],
+    "market_history_records": [
+      {
+        "name": "idx_market_history_source_date",
+        "unique": false,
+        "columns": [
+          "source_id",
+          "source_date_raw"
+        ]
+      },
+      {
+        "name": "idx_market_history_symbol_date",
+        "unique": false,
+        "columns": [
+          "symbol",
+          "source_date_raw"
+        ]
+      },
+      {
+        "name": "idx_market_history_instrument_date",
+        "unique": false,
+        "columns": [
+          "instrument_id",
+          "source_date_raw"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_market_history_records_1",
+        "unique": true,
+        "columns": [
+          "content_hash"
+        ]
+      }
+    ],
+    "market_intelligence_artifacts": [
+      {
+        "name": "idx_mi_created",
+        "unique": false,
+        "columns": [
+          "created_at"
+        ]
+      },
+      {
+        "name": "idx_mi_domain_subject",
+        "unique": false,
+        "columns": [
+          "domain",
+          "subject_key"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_market_intelligence_artifacts_2",
+        "unique": true,
+        "columns": [
+          "domain",
+          "subject_key",
+          "artifact_type",
+          "data_hash"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_market_intelligence_artifacts_1",
+        "unique": true,
+        "columns": [
+          "artifact_id"
+        ]
+      }
+    ],
+    "market_observations": [
+      {
+        "name": "idx_observations_instrument_time",
+        "unique": false,
+        "columns": [
+          "instrument_id",
+          "observed_at"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_market_observations_2",
+        "unique": true,
+        "columns": [
+          "instrument_id",
+          "observation_type",
+          "source_id",
+          "payload_hash"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_market_observations_1",
+        "unique": true,
+        "columns": [
+          "observation_id"
+        ]
+      }
+    ],
+    "market_sentiment_calibrations": [
+      {
+        "name": "sqlite_autoindex_market_sentiment_calibrations_1",
+        "unique": true,
+        "columns": [
+          "calibration_id"
+        ]
+      }
+    ],
+    "market_sentiment_entities": [
+      {
+        "name": "idx_ms_entity_canonical",
+        "unique": false,
+        "columns": [
+          "canonical",
+          "entity_type"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_market_sentiment_entities_1",
+        "unique": true,
+        "columns": [
+          "mention_id"
+        ]
+      }
+    ],
+    "market_sentiment_items": [
+      {
+        "name": "idx_ms_items_collected",
+        "unique": false,
+        "columns": [
+          "collected_at"
+        ]
+      },
+      {
+        "name": "idx_ms_items_published",
+        "unique": false,
+        "columns": [
+          "published_at"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_market_sentiment_items_2",
+        "unique": true,
+        "columns": [
+          "source_id",
+          "content_hash"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_market_sentiment_items_1",
+        "unique": true,
+        "columns": [
+          "item_id"
+        ]
+      }
+    ],
+    "market_sentiment_llm_execution_runs": [
+      {
+        "name": "idx_ms_llm_provider_model",
+        "unique": false,
+        "columns": [
+          "provider",
+          "model"
+        ]
+      },
+      {
+        "name": "idx_ms_llm_task_time",
+        "unique": false,
+        "columns": [
+          "task",
+          "started_at"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_market_sentiment_llm_execution_runs_1",
+        "unique": true,
+        "columns": [
+          "run_id"
+        ]
+      }
+    ],
+    "market_sentiment_llm_runs": [
+      {
+        "name": "idx_market_sentiment_llm_runs_created",
+        "unique": false,
+        "columns": [
+          "created_at"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_market_sentiment_llm_runs_1",
+        "unique": true,
+        "columns": [
+          "run_id"
+        ]
+      }
+    ],
+    "market_sentiment_observations": [
+      {
+        "name": "idx_ms_obs_item",
+        "unique": false,
+        "columns": [
+          "item_id",
+          "created_at"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_market_sentiment_observations_2",
+        "unique": true,
+        "columns": [
+          "source_id",
+          "observation_type",
+          "payload_hash"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_market_sentiment_observations_1",
+        "unique": true,
+        "columns": [
+          "observation_id"
+        ]
+      }
+    ],
+    "market_sentiment_quality_assessments": [
+      {
+        "name": "idx_ms_quality_status_time",
+        "unique": false,
+        "columns": [
+          "status",
+          "assessed_at"
+        ]
+      },
+      {
+        "name": "idx_ms_quality_source_time",
+        "unique": false,
+        "columns": [
+          "source_id",
+          "assessed_at"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_market_sentiment_quality_assessments_1",
+        "unique": true,
+        "columns": [
+          "assessment_id"
+        ]
+      }
+    ],
+    "market_sentiment_source_checks": [
+      {
+        "name": "idx_ms_source_checks_status_time",
+        "unique": false,
+        "columns": [
+          "status",
+          "checked_at"
+        ]
+      },
+      {
+        "name": "idx_ms_source_checks_source_time",
+        "unique": false,
+        "columns": [
+          "source_id",
+          "checked_at"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_market_sentiment_source_checks_1",
+        "unique": true,
+        "columns": [
+          "check_id"
+        ]
+      }
+    ],
+    "market_sentiment_sources": [
+      {
+        "name": "idx_ms_sources_type",
+        "unique": false,
+        "columns": [
+          "source_type",
+          "enabled"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_market_sentiment_sources_1",
+        "unique": true,
+        "columns": [
+          "source_id"
+        ]
+      }
+    ],
+    "microstructure_calculation_runs": [
+      {
+        "name": "idx_micro_runs_instrument_type_time",
+        "unique": false,
+        "columns": [
+          "instrument_id",
+          "calculation_type",
+          "created_at"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_microstructure_calculation_runs_1",
+        "unique": true,
+        "columns": [
+          "run_id"
+        ]
+      }
+    ],
+    "microstructure_order_book_snapshots": [
+      {
+        "name": "idx_micro_book_instrument_time",
+        "unique": false,
+        "columns": [
+          "instrument_id",
+          "observed_at"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_microstructure_order_book_snapshots_2",
+        "unique": true,
+        "columns": [
+          "instrument_id",
+          "source_id",
+          "observed_at",
+          "data_hash"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_microstructure_order_book_snapshots_1",
+        "unique": true,
+        "columns": [
+          "snapshot_id"
+        ]
+      }
+    ],
+    "microstructure_trade_batches": [
+      {
+        "name": "idx_micro_trades_instrument_window",
+        "unique": false,
+        "columns": [
+          "instrument_id",
+          "window_start",
+          "window_end"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_microstructure_trade_batches_2",
+        "unique": true,
+        "columns": [
+          "instrument_id",
+          "source_id",
+          "window_start",
+          "window_end",
+          "data_hash"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_microstructure_trade_batches_1",
+        "unique": true,
+        "columns": [
+          "batch_id"
+        ]
+      }
+    ],
+    "mother_indicator_execution_registry": [
+      {
+        "name": "sqlite_autoindex_mother_indicator_execution_registry_1",
+        "unique": true,
+        "columns": [
+          "indicator_name"
+        ]
+      }
+    ],
+    "mother_indicator_references": [
+      {
+        "name": "idx_mother_indicator_status",
+        "unique": false,
+        "columns": [
+          "implementation_status"
+        ]
+      },
+      {
+        "name": "idx_mother_indicator_name",
+        "unique": false,
+        "columns": [
+          "normalized_name"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_mother_indicator_references_2",
+        "unique": true,
+        "columns": [
+          "subgroup",
+          "ordinal"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_mother_indicator_references_1",
+        "unique": true,
+        "columns": [
+          "reference_id"
+        ]
+      }
+    ],
+    "mother_indicator_specs": [
+      {
+        "name": "sqlite_autoindex_mother_indicator_specs_1",
+        "unique": true,
+        "columns": [
+          "reference_id"
+        ]
+      }
+    ],
+    "paper_trading_fills": [
+      {
+        "name": "sqlite_autoindex_paper_trading_fills_1",
+        "unique": true,
+        "columns": [
+          "fill_id"
+        ]
+      }
+    ],
+    "portfolio_asset_returns": [
+      {
+        "name": "sqlite_autoindex_portfolio_asset_returns_1",
+        "unique": true,
+        "columns": [
+          "portfolio_code",
+          "asset_code",
+          "observation_date"
+        ]
+      }
+    ],
+    "portfolio_runs": [
+      {
+        "name": "idx_portfolio_runs_code_created",
+        "unique": false,
+        "columns": [
+          "portfolio_code",
+          "created_at"
+        ]
+      }
+    ],
+    "quant_ai_sentiment_artifacts": [
+      {
+        "name": "idx_qas_subject_created",
+        "unique": false,
+        "columns": [
+          "domain",
+          "subject_key",
+          "created_at"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_quant_ai_sentiment_artifacts_2",
+        "unique": true,
+        "columns": [
+          "domain",
+          "subject_key",
+          "artifact_type",
+          "data_hash"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_quant_ai_sentiment_artifacts_1",
+        "unique": true,
+        "columns": [
+          "artifact_id"
+        ]
+      }
+    ],
+    "quantitative_model_runs": [
+      {
+        "name": "idx_quant_model_runs_model_created",
+        "unique": false,
+        "columns": [
+          "model_id",
+          "created_at"
+        ]
+      }
+    ],
+    "report_schedules": [
+      {
+        "name": "idx_report_schedule_due",
+        "unique": false,
+        "columns": [
+          "enabled",
+          "next_run_at"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_report_schedules_1",
+        "unique": true,
+        "columns": [
+          "schedule_id"
+        ]
+      }
+    ],
+    "risk_assessments": [
+      {
+        "name": "idx_risk_assessments_subject_time",
+        "unique": false,
+        "columns": [
+          "subject_id",
+          "as_of"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_risk_assessments_1",
+        "unique": true,
+        "columns": [
+          "assessment_id"
+        ]
+      }
+    ],
+    "schema_migrations": [
+      {
+        "name": "sqlite_autoindex_schema_migrations_1",
+        "unique": true,
+        "columns": [
+          "version"
+        ]
+      }
+    ],
+    "source_checkpoints": [
+      {
+        "name": "sqlite_autoindex_source_checkpoints_1",
+        "unique": true,
+        "columns": [
+          "source_id",
+          "task"
+        ]
+      }
+    ],
+    "technical_analysis_runs": [
+      {
+        "name": "idx_technical_analysis_lookup",
+        "unique": false,
+        "columns": [
+          "instrument_id",
+          "timeframe",
+          "created_at"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_technical_analysis_runs_2",
+        "unique": true,
+        "columns": [
+          "instrument_id",
+          "timeframe",
+          "analysis_type",
+          "data_hash"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_technical_analysis_runs_1",
+        "unique": true,
+        "columns": [
+          "analysis_id"
+        ]
+      }
+    ],
+    "volatility_surface_points": [
+      {
+        "name": "idx_vol_surface_underlying_expiry",
+        "unique": false,
+        "columns": [
+          "underlying_code",
+          "expiry_date"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_volatility_surface_points_1",
+        "unique": true,
+        "columns": [
+          "underlying_code",
+          "expiry_date",
+          "strike",
+          "option_type",
+          "observed_at"
+        ]
+      }
+    ]
+  },
+  "foreign_keys": {
+    "analyst_competency_evidence": [],
+    "analytical_reports": [],
+    "app_metadata": [],
+    "audit_log": [],
+    "backtest_runs": [],
+    "behavioral_evidence": [],
+    "canonical_financial_concepts": [],
+    "codal_extracted_statement_rows": [
+      {
+        "from": "statement_id",
+        "table": "codal_extracted_statements",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "codal_extracted_statements": [],
+    "codal_financial_concept_map": [
+      {
+        "from": "concept_id",
+        "table": "canonical_financial_concepts",
+        "to": "concept_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "company_documents": [
+      {
+        "from": "source_id",
+        "table": "data_sources",
+        "to": "source_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      },
+      {
+        "from": "instrument_id",
+        "table": "instruments",
+        "to": "instrument_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "company_identity_registry": [],
+    "data_contract_audits": [
+      {
+        "from": "instrument_id",
+        "table": "instruments",
+        "to": "instrument_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      },
+      {
+        "from": "source_id",
+        "table": "data_sources",
+        "to": "source_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "data_quality_issues": [
+      {
+        "from": "source_id",
+        "table": "data_sources",
+        "to": "source_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "data_sources": [],
+    "derivative_contracts": [],
+    "derivative_quotes": [
+      {
+        "from": "contract_code",
+        "table": "derivative_contracts",
+        "to": "contract_code",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "event_reactions": [
+      {
+        "from": "event_id",
+        "table": "market_events",
+        "to": "event_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "financial_research_artifacts": [],
+    "identity_resolution_audit": [],
+    "indicator_calculation_runs": [],
+    "indicator_definitions": [],
+    "indicator_value_outputs": [
+      {
+        "from": "instrument_id",
+        "table": "instruments",
+        "to": "instrument_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      },
+      {
+        "from": "indicator_id",
+        "table": "indicator_definitions",
+        "to": "indicator_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "indicator_values": [
+      {
+        "from": "instrument_id",
+        "table": "instruments",
+        "to": "instrument_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      },
+      {
+        "from": "indicator_id",
+        "table": "indicator_definitions",
+        "to": "indicator_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "industry_analysis_runs": [],
+    "industry_company_observations": [],
+    "ingestion_runs": [
+      {
+        "from": "source_id",
+        "table": "data_sources",
+        "to": "source_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "instrument_company_links": [
+      {
+        "from": "company_id",
+        "table": "company_identity_registry",
+        "to": "company_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      },
+      {
+        "from": "instrument_id",
+        "table": "instrument_identity_registry",
+        "to": "instrument_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "instrument_identity_aliases": [
+      {
+        "from": "instrument_id",
+        "table": "instrument_identity_registry",
+        "to": "instrument_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "instrument_identity_registry": [],
+    "instruments": [
+      {
+        "from": "source_id",
+        "table": "data_sources",
+        "to": "source_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "macro_observations": [
+      {
+        "from": "series_id",
+        "table": "macro_series",
+        "to": "series_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "macro_release_calendar": [
+      {
+        "from": "series_id",
+        "table": "macro_series",
+        "to": "series_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "macro_series": [],
+    "macro_transmission_analyses": [],
+    "market_data_batches": [],
+    "market_data_contract_audit_log": [],
+    "market_data_contract_records": [],
+    "market_data_quality_issues": [],
+    "market_data_records": [
+      {
+        "from": "batch_id",
+        "table": "market_data_batches",
+        "to": "batch_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "market_data_source_registry": [],
+    "market_data_source_status": [],
+    "market_events": [],
+    "market_history_records": [
+      {
+        "from": "batch_id",
+        "table": "market_data_batches",
+        "to": "batch_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      },
+      {
+        "from": "source_id",
+        "table": "data_sources",
+        "to": "source_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      },
+      {
+        "from": "instrument_id",
+        "table": "instruments",
+        "to": "instrument_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "market_intelligence_artifacts": [],
+    "market_observations": [
+      {
+        "from": "source_id",
+        "table": "data_sources",
+        "to": "source_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      },
+      {
+        "from": "instrument_id",
+        "table": "instruments",
+        "to": "instrument_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "market_sentiment_calibrations": [],
+    "market_sentiment_entities": [
+      {
+        "from": "item_id",
+        "table": "market_sentiment_items",
+        "to": "item_id",
+        "on_update": "NO ACTION",
+        "on_delete": "CASCADE"
+      }
+    ],
+    "market_sentiment_items": [
+      {
+        "from": "source_id",
+        "table": "market_sentiment_sources",
+        "to": "source_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "market_sentiment_llm_execution_runs": [],
+    "market_sentiment_llm_runs": [],
+    "market_sentiment_observations": [
+      {
+        "from": "source_id",
+        "table": "market_sentiment_sources",
+        "to": "source_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      },
+      {
+        "from": "item_id",
+        "table": "market_sentiment_items",
+        "to": "item_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "market_sentiment_quality_assessments": [
+      {
+        "from": "source_id",
+        "table": "market_sentiment_sources",
+        "to": "source_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "market_sentiment_source_checks": [
+      {
+        "from": "source_id",
+        "table": "market_sentiment_sources",
+        "to": "source_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "market_sentiment_sources": [],
+    "microstructure_calculation_runs": [
+      {
+        "from": "input_trade_batch_id",
+        "table": "microstructure_trade_batches",
+        "to": "batch_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      },
+      {
+        "from": "input_snapshot_id",
+        "table": "microstructure_order_book_snapshots",
+        "to": "snapshot_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "microstructure_order_book_snapshots": [],
+    "microstructure_trade_batches": [],
+    "mother_indicator_execution_registry": [],
+    "mother_indicator_references": [],
+    "mother_indicator_specs": [],
+    "paper_trading_fills": [],
+    "portfolio_asset_returns": [],
+    "portfolio_runs": [],
+    "quant_ai_sentiment_artifacts": [],
+    "quantitative_model_runs": [],
+    "report_schedules": [],
+    "risk_assessments": [],
+    "schema_migrations": [],
+    "source_checkpoints": [
+      {
+        "from": "source_id",
+        "table": "data_sources",
+        "to": "source_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "technical_analysis_runs": [
+      {
+        "from": "instrument_id",
+        "table": "instruments",
+        "to": "instrument_id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION"
+      }
+    ],
+    "volatility_surface_points": []
+  }
+}

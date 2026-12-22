@@ -1,0 +1,212 @@
+[
+  {
+    "symbol": "بالاس",
+    "prediction_score": 64.99,
+    "predicted_prob": 0.6499,
+    "ret_5d": 0.1166,
+    "ret_20d": 0.4434
+  },
+  {
+    "symbol": "دكپسول",
+    "prediction_score": 64.95,
+    "predicted_prob": 0.6495,
+    "ret_5d": 0.1389,
+    "ret_20d": 0.1867
+  },
+  {
+    "symbol": "اپال",
+    "prediction_score": 64.91,
+    "predicted_prob": 0.6491,
+    "ret_5d": 0.0928,
+    "ret_20d": 0.1307
+  },
+  {
+    "symbol": "پي پاد",
+    "prediction_score": 64.78,
+    "predicted_prob": 0.6478,
+    "ret_5d": 0.0294,
+    "ret_20d": 0.0636
+  },
+  {
+    "symbol": "وثنو",
+    "prediction_score": 64.74,
+    "predicted_prob": 0.6474,
+    "ret_5d": 0.1459,
+    "ret_20d": -0.1847
+  },
+  {
+    "symbol": "تكمبا",
+    "prediction_score": 64.68,
+    "predicted_prob": 0.6468,
+    "ret_5d": 0.1123,
+    "ret_20d": 0.3389
+  },
+  {
+    "symbol": "خبهمن",
+    "prediction_score": 64.64,
+    "predicted_prob": 0.6464,
+    "ret_5d": 0.0843,
+    "ret_20d": 0.2953
+  },
+  {
+    "symbol": "كتوسعه",
+    "prediction_score": 64.62,
+    "predicted_prob": 0.6462,
+    "ret_5d": 0.158,
+    "ret_20d": 0.5199
+  },
+  {
+    "symbol": "خفنر",
+    "prediction_score": 64.61,
+    "predicted_prob": 0.6461,
+    "ret_5d": 0.0091,
+    "ret_20d": 0.2952
+  },
+  {
+    "symbol": "شاراك",
+    "prediction_score": 64.61,
+    "predicted_prob": 0.6461,
+    "ret_5d": 0.1215,
+    "ret_20d": 0.4083
+  },
+  {
+    "symbol": "وبيمه",
+    "prediction_score": 64.6,
+    "predicted_prob": 0.646,
+    "ret_5d": 0.1493,
+    "ret_20d": 0.4261
+  },
+  {
+    "symbol": "بمپنا",
+    "prediction_score": 64.59,
+    "predicted_prob": 0.6459,
+    "ret_5d": 0.158,
+    "ret_20d": 0.7199
+  },
+  {
+    "symbol": "قهكمت",
+    "prediction_score": 64.52,
+    "predicted_prob": 0.6452,
+    "ret_5d": 0.0419,
+    "ret_20d": 0.35
+  },
+  {
+    "symbol": "شبندر",
+    "prediction_score": 64.52,
+    "predicted_prob": 0.6452,
+    "ret_5d": 0.0477,
+    "ret_20d": 0.1221
+  },
+  {
+    "symbol": "نمرينو",
+    "prediction_score": 64.5,
+    "predicted_prob": 0.645,
+    "ret_5d": 0.1571,
+    "ret_20d": 0.2914
+  },
+  {
+    "symbol": "آريا",
+    "prediction_score": 64.5,
+    "predicted_prob": 0.645,
+    "ret_5d": -0.0078,
+    "ret_20d": 0.2417
+  },
+  {
+    "symbol": "دبالك",
+    "prediction_score": 64.47,
+    "predicted_prob": 0.6447,
+    "ret_5d": 0.1522,
+    "ret_20d": 0.2801
+  },
+  {
+    "symbol": "مهرگان",
+    "prediction_score": 64.45,
+    "predicted_prob": 0.6445,
+    "ret_5d": -0.0251,
+    "ret_20d": 0.3963
+  },
+  {
+    "symbol": "اوان",
+    "prediction_score": 64.35,
+    "predicted_prob": 0.6435,
+    "ret_5d": 0.0881,
+    "ret_20d": 0.2242
+  },
+  {
+    "symbol": "زفارس",
+    "prediction_score": 64.31,
+    "predicted_prob": 0.6431,
+    "ret_5d": 0.1537,
+    "ret_20d": 0.4409
+  },
+  {
+    "symbol": "ونچر",
+    "prediction_score": 64.27,
+    "predicted_prob": 0.6427,
+    "ret_5d": 0.0443,
+    "ret_20d": 0.5971
+  },
+  {
+    "symbol": "وتوسم",
+    "prediction_score": 64.22,
+    "predicted_prob": 0.6422,
+    "ret_5d": 0.0328,
+    "ret_20d": 0.1517
+  },
+  {
+    "symbol": "غصينو",
+    "prediction_score": 64.21,
+    "predicted_prob": 0.6421,
+    "ret_5d": 0.0734,
+    "ret_20d": 0.1851
+  },
+  {
+    "symbol": "مديريت",
+    "prediction_score": 64.17,
+    "predicted_prob": 0.6417,
+    "ret_5d": 0.0986,
+    "ret_20d": 0.2464
+  },
+  {
+    "symbol": "شپارس",
+    "prediction_score": 64.16,
+    "predicted_prob": 0.6416,
+    "ret_5d": 0.0288,
+    "ret_20d": 0.4861
+  },
+  {
+    "symbol": "اروند",
+    "prediction_score": 64.14,
+    "predicted_prob": 0.6414,
+    "ret_5d": -0.0457,
+    "ret_20d": 0.2733
+  },
+  {
+    "symbol": "پرديس",
+    "prediction_score": 64.11,
+    "predicted_prob": 0.6411,
+    "ret_5d": 0.0294,
+    "ret_20d": 0.2037
+  },
+  {
+    "symbol": "آپ",
+    "prediction_score": 64.11,
+    "predicted_prob": 0.6411,
+    "ret_5d": 0.0969,
+    "ret_20d": 0.3166
+  },
+  {
+    "symbol": "بپويا",
+    "prediction_score": 64.1,
+    "predicted_prob": 0.641,
+    "ret_5d": 0.0803,
+    "ret_20d": 0.4722
+  },
+  {
+    "symbol": "كحافظ",
+    "prediction_score": 64.09,
+    "predicted_prob": 0.6409,
+    "ret_5d": 0.1443,
+    "ret_20d": 0.4984
+  }
+]

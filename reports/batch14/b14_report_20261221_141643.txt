@@ -1,0 +1,28 @@
+B14 MULTI-SOURCE REPORT — 20261221_141643
+
+=== Probes ===
+  [shareholder ] Shareholder          FAIL        0c
+  [shareholder ] ClientType           OK     381448c
+  [shareholder ] ClientTypeAll        OK     126104c
+  [news        ] donya                OK      46557c
+  [news        ] fars                 FAIL        0c
+  [news        ] isna                 OK      39795c
+  [news        ] tasnim               FAIL        0c
+  [news        ] mehr                 OK      36132c
+  [news        ] irna                 OK      39752c
+  [news        ] eghtesadnews         FAIL        0c
+  [news        ] shabestan            FAIL        0c
+  [macro       ] bonbast              FAIL        0c
+  [macro       ] cbi                  OK      89517c
+  [macro       ] amar                 FAIL        0c
+  [codal       ] codal_search_UA      OK      15800c
+  [codal       ] codal_search_alt     OK      15800c
+  [codal       ] codal360             FAIL        0c
+  [codal       ] tahlilha             FAIL        0c
+
+Shareholders: 100
+News: 120
+Working RSS: ['donya', 'isna', 'mehr', 'irna']
+Working SH: ['ClientType', 'ClientTypeAll']
+Working macro: ['cbi']
+Working codal: ['codal_search_UA', 'codal_search_alt']

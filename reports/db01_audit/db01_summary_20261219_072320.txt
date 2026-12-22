@@ -1,0 +1,85 @@
+DB-01 AUDIT — 20261219_072320
+DB: /storage/emulated/0/Download/BEHZAD_AI/database/behzad_ai.sqlite3
+Size: 6.122 GiB
+SQLite: 3.53.2
+Journal mode: delete
+
+جداول: 72 (خالی: 53, پر: 19)
+ایندکس‌ها: 154
+Foreign Keys: 36
+
+=== جداول پر (بر اساس تعداد رکورد) ===
+     4523595  market_data_quality_issues
+     4512043  market_history_records
+       13957  instrument_identity_aliases
+       11269  market_data_records
+        4658  market_data_batches
+        4655  instrument_identity_registry
+        4655  instruments
+        4372  data_quality_issues
+         222  mother_indicator_references
+         204  indicator_definitions
+          68  market_observations
+          32  mother_indicator_execution_registry
+          31  schema_migrations
+           9  mother_indicator_specs
+           5  ingestion_runs
+           2  data_sources
+           1  app_metadata
+           1  market_data_source_status
+           1  market_sentiment_sources
+
+=== جداول خالی ===
+  analyst_competency_evidence
+  analytical_reports
+  audit_log
+  backtest_runs
+  behavioral_evidence
+  canonical_financial_concepts
+  codal_extracted_statement_rows
+  codal_extracted_statements
+  codal_financial_concept_map
+  company_documents
+  company_identity_registry
+  data_contract_audits
+  derivative_contracts
+  derivative_quotes
+  event_reactions
+  financial_research_artifacts
+  identity_resolution_audit
+  indicator_calculation_runs
+  indicator_value_outputs
+  indicator_values
+  industry_analysis_runs
+  industry_company_observations
+  instrument_company_links
+  macro_observations
+  macro_release_calendar
+  macro_series
+  macro_transmission_analyses
+  market_data_contract_audit_log
+  market_data_contract_records
+  market_data_source_registry
+  market_events
+  market_intelligence_artifacts
+  market_sentiment_calibrations
+  market_sentiment_entities
+  market_sentiment_items
+  market_sentiment_llm_execution_runs
+  market_sentiment_llm_runs
+  market_sentiment_observations
+  market_sentiment_quality_assessments
+  market_sentiment_source_checks
+  microstructure_calculation_runs
+  microstructure_order_book_snapshots
+  microstructure_trade_batches
+  paper_trading_fills
+  portfolio_asset_returns
+  portfolio_runs
+  quant_ai_sentiment_artifacts
+  quantitative_model_runs
+  report_schedules
+  risk_assessments
+  source_checkpoints
+  technical_analysis_runs
+  volatility_surface_points

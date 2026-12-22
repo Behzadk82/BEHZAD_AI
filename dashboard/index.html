@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEHZAD AI — داشبورد بازار</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#061622;--card:#0d2233;--line:#24465a;--text:#edf7fb;--muted:#a9c0cc;--gold:#e6bd62;--cyan:#6ed9df;--green:#4ade80;--red:#f87171;--orange:#fb923c}
+body{background:linear-gradient(180deg,#061622 0%,#082233 100%);color:var(--text);font-family:Tahoma,Vazir,Arial,sans-serif;min-height:100vh;padding:20px;font-size:14px}
+.wrap{max-width:1400px;margin:0 auto}
+header{display:flex;align-items:center;gap:12px;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:16px}
+.logo{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:12px;color:var(--gold);font-size:22px;font-weight:bold}
+.brand{flex:1}
+.brand h1{font-size:17px;letter-spacing:1px}
+.brand small{color:var(--muted);font-size:11px}
+.regime{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:bold}
+.regime.bull{background:rgba(74,222,128,.15);color:var(--green);border:1px solid var(--green)}
+.regime.bear{background:rgba(248,113,113,.15);color:var(--red);border:1px solid var(--red)}
+.regime.sideways{background:rgba(251,146,60,.15);color:var(--orange);border:1px solid var(--orange)}
+.regime.volatile{background:rgba(230,189,98,.15);color:var(--gold);border:1px solid var(--gold)}
+.time{color:var(--muted);font-size:11px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card .label{color:var(--muted);font-size:11px;margin-bottom:6px}
+.card .value{font-size:22px;font-weight:bold}
+.card.green .value{color:var(--green)}
+.card.red .value{color:var(--red)}
+.card.gold .value{color:var(--gold)}
+.card.cyan .value{color:var(--cyan)}
+.breadth{margin-bottom:16px}
+.breadth .bar{height:12px;background:#0a1b28;border-radius:10px;overflow:hidden;display:flex;border:1px solid var(--line)}
+.breadth .bar .adv{background:var(--green)}
+.breadth .bar .unc{background:#3a4a56}
+.breadth .bar .dec{background:var(--red)}
+.breadth .labels{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:6px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:16px;overflow:hidden}
+.panel-head{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.panel-head h2{font-size:15px;color:var(--gold)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{padding:6px 12px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--muted);cursor:pointer;font-family:inherit;font-size:12px}
+.tab.active{background:var(--gold);color:#0a1b28;border-color:var(--gold);font-weight:bold}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:right;padding:10px 14px;color:var(--muted);font-size:11px;font-weight:normal;border-bottom:1px solid var(--line);background:#0a1b28}
+td{padding:9px 14px;border-bottom:1px solid rgba(36,70,90,.4)}
+tr:last-child td{border-bottom:none}
+tr:hover{background:rgba(230,189,98,.04)}
+.rank{color:var(--muted);width:40px}
+.symbol{font-weight:bold}
+.up{color:var(--green);direction:ltr;display:inline-block}
+.down{color:var(--red);direction:ltr;display:inline-block}
+.num{direction:ltr;display:inline-block;color:var(--muted)}
+.badge{padding:2px 8px;border-radius:6px;font-size:10px;font-weight:bold}
+.badge.overbought{background:rgba(248,113,113,.15);color:var(--red)}
+.badge.oversold{background:rgba(74,222,128,.15);color:var(--green)}
+.badge.bullish{background:rgba(74,222,128,.15);color:var(--green)}
+.badge.bearish{background:rgba(248,113,113,.15);color:var(--red)}
+.badge.uptrend{background:rgba(74,222,128,.15);color:var(--green)}
+.badge.downtrend{background:rgba(248,113,113,.15);color:var(--red)}
+.badge.sideways{background:rgba(251,146,60,.15);color:var(--orange)}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px 0}
+.loading{text-align:center;padding:40px;color:var(--muted)}
+@media(max-width:640px){.cards{grid-template-columns:repeat(2,1fr)}.panel-head{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">B</div>
+    <div class="brand"><h1>BEHZAD AI</h1><small>داشبورد بازار سرمایه ایران</small></div>
+    <span id="regime" class="regime">—</span>
+    <span id="updated" class="time">—</span>
+  </header>
+  <div id="loading" class="loading">در حال بارگذاری...</div>
+  <div id="content" style="display:none">
+    <div class="cards" id="cards"></div>
+    <div class="breadth" id="breadth"></div>
+    <div class="panel">
+      <div class="panel-head">
+        <h2>رتبه‌بندی امروز</h2>
+        <div class="tabs" id="rankTabs">
+          <button class="tab active" data-tab="gainers">برترین‌ها</button>
+          <button class="tab" data-tab="losers">افت‌کننده‌ها</button>
+          <button class="tab" data-tab="volume">بیشترین ارزش</button>
+        </div>
+      </div>
+      <div id="rankBody"><div class="empty">—</div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h2>غربالگرها</h2>
+        <div class="tabs" id="scrTabs">
+          <button class="tab active" data-tab="oversold">اشباع فروش</button>
+          <button class="tab" data-tab="overbought">اشباع خرید</button>
+          <button class="tab" data-tab="breakout">شکست مقاومت</button>
+          <button class="tab" data-tab="bullish_trend">روند صعودی</button>
+        </div>
+      </div>
+      <div id="scrBody"><div class="empty">—</div></div>
+    </div>
+  </div>
+  <footer>BEHZAD AI © 2026 — داده واقعی بازار سرمایه ایران</footer>
+</div>
+<script>
+const fmtNum = n => {n=Number(n); if(!isFinite(n))return'—'; if(Math.abs(n)>=1e12)return(n/1e12).toFixed(2)+'T'; if(Math.abs(n)>=1e9)return(n/1e9).toFixed(2)+'B'; if(Math.abs(n)>=1e6)return(n/1e6).toFixed(2)+'M'; if(Math.abs(n)>=1e3)return n.toLocaleString('en-US'); return n.toFixed(2)};
+const fmtPct = n => {n=Number(n); if(!isFinite(n))return'—'; return(n>=0?'+':'')+n.toFixed(2)+'%'};
+async function loadJson(p){try{const r=await fetch(p+'?t='+Date.now());if(!r.ok)return null;return await r.json()}catch(e){return null}}
+async function init(){
+  const [ov,gn,ls,vl,sc]=await Promise.all([
+    loadJson('/data/01_overview.json'),loadJson('/data/02_top_gainers.json'),
+    loadJson('/data/03_top_losers.json'),loadJson('/data/04_top_volume.json'),
+    loadJson('/data/05_screeners.json')
+  ]);
+  if(!ov||!ov.length){document.getElementById('loading').textContent='داده موجود نیست';return}
+  const o=ov[0];
+  document.getElementById('loading').style.display='none';
+  document.getElementById('content').style.display='block';
+  const rg=o.regime||'sideways';
+  const rEl=document.getElementById('regime');
+  rEl.className='regime '+rg;
+  const map={bull:'صعودی',bear:'نزولی',sideways:'خنثی',volatile:'پرنوسان'};
+  rEl.textContent=map[rg]||rg;
+  document.getElementById('updated').textContent='به‌روزرسانی: '+(o.snapshot_date||'—');
+  const cards=[
+    {l:'کل سهام',v:fmtNum(o.total_stocks),c:''},
+    {l:'صعودی',v:fmtNum(o.advancers),c:'green'},
+    {l:'نزولی',v:fmtNum(o.decliners),c:'red'},
+    {l:'بدون تغییر',v:fmtNum(o.unchanged),c:''},
+    {l:'میانگین تغییر',v:fmtPct(o.avg_change_pct),c:(o.avg_change_pct>=0?'green':'red')},
+    {l:'گستردگی بازار',v:(o.market_breadth_pct||0).toFixed(1)+'%',c:'cyan'},
+    {l:'اشباع خرید',v:fmtNum(o.overbought_count),c:'red'},
+    {l:'اشباع فروش',v:fmtNum(o.oversold_count),c:'green'},
+    {l:'MACD صعودی',v:fmtNum(o.macd_bullish_count),c:'green'},
+    {l:'روند صعودی',v:fmtNum(o.uptrend_count),c:'gold'}
+  ];
+  document.getElementById('cards').innerHTML=cards.map(c=>`<div class="card ${c.c}"><div class="label">${c.l}</div><div class="value">${c.v}</div></div>`).join('');
+  const tot=o.total_stocks||1,ap=(o.advancers||0)/tot*100,dp=(o.decliners||0)/tot*100,up=(o.unchanged||0)/tot*100;
+  document.getElementById('breadth').innerHTML=`<div class="bar"><div class="adv" style="width:${ap}%"></div><div class="unc" style="width:${up}%"></div><div class="dec" style="width:${dp}%"></div></div><div class="labels"><span style="color:#4ade80">صعودی: ${o.advancers} (${ap.toFixed(1)}%)</span><span>بدون تغییر: ${o.unchanged}</span><span style="color:#f87171">نزولی: ${o.decliners} (${dp.toFixed(1)}%)</span></div>`;
+  const rd={gainers:gn||[],losers:ls||[],volume:vl||[]};
+  function rr(t){
+    const rows=rd[t]||[];
+    if(!rows.length){document.getElementById('rankBody').innerHTML='<div class="empty">داده موجود نیست</div>';return}
+    const iv=t==='volume';
+    document.getElementById('rankBody').innerHTML=`<table><thead><tr><th>رتبه</th><th>نماد</th><th>${iv?'ارزش (ریال)':'تغییر'}</th><th>قیمت</th></tr></thead><tbody>${rows.map(r=>{const v=Number(r.value)||0;const cl=v>0?'up':v<0?'down':'';const vt=iv?fmtNum(v)+' ریال':fmtPct(v);return`<tr><td class="rank">${r.rank||''}</td><td class="symbol">${r.symbol||'—'}</td><td class="${cl}">${vt}</td><td class="num">${fmtNum(r.close_price)}</td></tr>`}).join('')}</tbody></table>`;
+  }
+  document.querySelectorAll('#rankTabs .tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#rankTabs .tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');rr(b.dataset.tab)}));
+  rr('gainers');
+  const sa=sc||[];
+  function rs(t){
+    const rows=sa.filter(r=>r.screener_type===t);
+    if(!rows.length){document.getElementById('scrBody').innerHTML='<div class="empty">داده موجود نیست</div>';return}
+    const srt=rows.slice().sort((a,b)=>{const ra=Number(a.rsi)||50,rb=Number(b.rsi)||50;return t==='oversold'?ra-rb:rb-ra});
+    document.getElementById('scrBody').innerHTML=`<table><thead><tr><th>نماد</th><th>قیمت</th><th>تغییر</th><th>RSI</th><th>روند</th><th>MACD</th></tr></thead><tbody>${srt.slice(0,50).map(r=>{const c=Number(r.change_pct)||0;const cc=c>0?'up':c<0?'down':'';const rsi=Number(r.rsi);const rt=isFinite(rsi)?rsi.toFixed(1):'—';return`<tr><td class="symbol">${r.symbol||'—'}</td><td class="num">${fmtNum(r.close_price)}</td><td class="${cc}">${fmtPct(c)}</td><td class="num">${rt}</td><td><span class="badge ${r.trend||'sideways'}">${r.trend||'—'}</span></td><td><span class="badge ${r.macd_state||'sideways'}">${r.macd_state||'—'}</span></td></tr>`}).join('')}</tbody></table><div style="padding:10px 14px;color:#a9c0cc;font-size:11px">نمایش ${Math.min(50,rows.length)} از ${rows.length} نتیجه</div>`;
+  }
+  document.querySelectorAll('#scrTabs .tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#scrTabs .tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');rs(b.dataset.tab)}));
+  rs('oversold');
+}
+init();
+</script>
+</body>
+</html>

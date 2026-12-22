@@ -1,0 +1,37 @@
+[
+  {
+    "symbol": "اراد2624",
+    "market_cap": 53543159768000.0,
+    "market_cap_tier": "mid_large",
+    "ret_20d": 6.915,
+    "position_52w_pct": 35.44
+  },
+  {
+    "symbol": "اراد2194",
+    "market_cap": 70155766229400.0,
+    "market_cap_tier": "mid_large",
+    "ret_20d": 4.966,
+    "position_52w_pct": 60.64
+  },
+  {
+    "symbol": "اراد1634",
+    "market_cap": 164415669210000.0,
+    "market_cap_tier": "mid_large",
+    "ret_20d": 3.054,
+    "position_52w_pct": 95.48
+  },
+  {
+    "symbol": "اراد2834",
+    "market_cap": 75405682682540.0,
+    "market_cap_tier": "mid_large",
+    "ret_20d": 2.978,
+    "position_52w_pct": 91.67
+  },
+  {
+    "symbol": "اراد2144",
+    "market_cap": 138185281528164.0,
+    "market_cap_tier": "mid_large",
+    "ret_20d": 2.853,
+    "position_52w_pct": 35.19
+  }
+]

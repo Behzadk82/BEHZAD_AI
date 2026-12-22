@@ -1,0 +1,57 @@
+═══ B5-COMPLETE-FIX — 20261220_122324 ═══
+  process ✓
+
+【۱】 Indicator IDs
+  SMA        → IND-SMA
+  EMA        → IND-DEMA
+  RSI        → IND-CONNORS_RSI
+  ATR        → IND-ALPHATREND
+  MACD       → IND-IMPULSE_MACD
+  BB         → IND-BOLLINGER
+  STOCH      → IND-STOCHASTIC
+  VOL_MA     → IND-VOLUME_SMA
+
+【۲】 Stocks
+  stocks: 1205
+
+【۳】 Computing...
+  100/1205 runs=1497 points=172263
+  200/1205 runs=2992 points=345350
+  300/1205 runs=4499 points=524353
+  400/1205 runs=5981 points=686312
+  500/1205 runs=7485 points=869851
+  600/1205 runs=8982 points=1050358
+  700/1205 runs=10468 points=1217025
+  800/1205 runs=11961 points=1394019
+  900/1205 runs=13460 points=1571432
+  1000/1205 runs=14964 points=1753033
+  1100/1205 runs=16455 points=1922200
+  1200/1205 runs=17954 points=2097556
+
+【۴】 Report
+  runs: 18029
+  points: 2106226
+  failed: 0
+  table: 18029
+
+  نمونه:
+    زگلدشت          SMA_5_1d                  7735 bytes
+    زگلدشت          SMA_10_1d                 7535 bytes
+    زگلدشت          SMA_20_1d                 7152 bytes
+    زگلدشت          SMA_50_1d                 5967 bytes
+    زگلدشت          SMA_100_1d                3996 bytes
+
+  توزیع:
+        6032  SMA
+        3615  BB
+        2410  EMA
+        1205  VOL
+        1205  RSI
+        1205  MACD
+        1205  ATR
+        1152  STOCH
+
+  نمونه مقدار:
+    RSI len=186, first={'date': '20251213', 'value': 32.024062}, last={'date': '20261215', 'value': 86.510264}
+
+  SHA main: 15ac1ed4a46115f16f65e5d7d7b1b165c914d39eb1a6728883f117084ab265e1

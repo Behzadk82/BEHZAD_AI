@@ -1,0 +1,1 @@
+# Install only after matching NVIDIA driver/CUDA/cuDNN setup.\ntorch\ntorchvision\ntorchaudio\ntensorflow\njax[cuda12]\ncupy-cuda12x\ncudf-cu12\ncuml-cu12\ncugraph-cu12\ntensorrt\nonnxruntime-gpu\ndeepspeed\nvllm\n

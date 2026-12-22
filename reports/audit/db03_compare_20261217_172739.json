@@ -1,0 +1,111 @@
+{
+  "time": "2026-12-17T17:27:39",
+  "main": "/data/data/com.termux/files/home/storage/downloads/BEHZAD_AI/database/behzad_ai.sqlite3",
+  "full_md5": false,
+  "results": [
+    {
+      "backup_path": "/data/data/com.termux/files/home/storage/downloads/BEHZAD_AI/PROJECT_CONTROL/backups/DB02_TSETMC_IDENTITY_20261216T190615Z/behzad_ai_20261216T190615Z.sqlite3",
+      "backup_name": "behzad_ai_20261216T190615Z.sqlite3",
+      "exists": true,
+      "size_main": 6573899776,
+      "size_backup": 6556225536,
+      "size_match": false,
+      "head_match": false,
+      "tail_match": false,
+      "verdict": "DIFFERENT-SIZE",
+      "safe_to_delete": false
+    },
+    {
+      "backup_name": "behzad_ai_20261216T190615Z.sqlite3",
+      "error": "'schema_match'"
+    },
+    {
+      "backup_path": "/data/data/com.termux/files/home/storage/downloads/BEHZAD_AI/PROJECT_CONTROL/backups/DB02_TSETMC_IDENTITY_20261216T192407Z/behzad_ai_20261216T192407Z.sqlite3",
+      "backup_name": "behzad_ai_20261216T192407Z.sqlite3",
+      "exists": true,
+      "size_main": 6573899776,
+      "size_backup": 6556348416,
+      "size_match": false,
+      "head_match": false,
+      "tail_match": false,
+      "verdict": "DIFFERENT-SIZE",
+      "safe_to_delete": false
+    },
+    {
+      "backup_name": "behzad_ai_20261216T192407Z.sqlite3",
+      "error": "'schema_match'"
+    },
+    {
+      "backup_path": "/data/data/com.termux/files/home/storage/downloads/BEHZAD_AI/PROJECT_CONTROL/backups/DB02_TSETMC_IDENTITY_20261216T195142Z/behzad_ai_20261216T195142Z.sqlite3",
+      "backup_name": "behzad_ai_20261216T195142Z.sqlite3",
+      "exists": true,
+      "size_main": 6573899776,
+      "size_backup": 6556655616,
+      "size_match": false,
+      "head_match": false,
+      "tail_match": false,
+      "verdict": "DIFFERENT-SIZE",
+      "safe_to_delete": false
+    },
+    {
+      "backup_name": "behzad_ai_20261216T195142Z.sqlite3",
+      "error": "'schema_match'"
+    },
+    {
+      "backup_path": "/data/data/com.termux/files/home/storage/downloads/BEHZAD_AI/PROJECT_CONTROL/backups/DB02_TSETMC_IDENTITY_20261217T033806Z/behzad_ai_20261217T033806Z.sqlite3",
+      "backup_name": "behzad_ai_20261217T033806Z.sqlite3",
+      "exists": true,
+      "size_main": 6573899776,
+      "size_backup": 6558900224,
+      "size_match": false,
+      "head_match": false,
+      "tail_match": false,
+      "verdict": "DIFFERENT-SIZE",
+      "safe_to_delete": false
+    },
+    {
+      "backup_name": "behzad_ai_20261217T033806Z.sqlite3",
+      "error": "'schema_match'"
+    },
+    {
+      "backup_path": "/data/data/com.termux/files/home/storage/downloads/BEHZAD_AI/PROJECT_CONTROL/backups/DB02_TSETMC_IDENTITY_20261217T084152Z/behzad_ai_20261217T084152Z.sqlite3",
+      "backup_name": "behzad_ai_20261217T084152Z.sqlite3",
+      "exists": true,
+      "size_main": 6573899776,
+      "size_backup": 6573899776,
+      "size_match": true,
+      "head_match": false,
+      "tail_match": true,
+      "schema_main": {
+        "md5": "a4e15b7381c6a732738c4d62bb3c4574",
+        "tables": 73,
+        "indexes": 154,
+        "views": 0,
+        "triggers": 0,
+        "total_objects": 227
+      },
+      "schema_backup": {
+        "md5": "a4e15b7381c6a732738c4d62bb3c4574",
+        "tables": 73,
+        "indexes": 154,
+        "views": 0,
+        "triggers": 0,
+        "total_objects": 227
+      },
+      "schema_match": true,
+      "counts_match": false,
+      "count_diffs": [
+        {
+          "table": "market_data_quality_issues",
+          "main": ">15s",
+          "backup": 4523595
+        }
+      ],
+      "count_timeouts": [
+        "market_history_records"
+      ],
+      "verdict": "DIFFERENT",
+      "safe_to_delete": false
+    }
+  ]
+}

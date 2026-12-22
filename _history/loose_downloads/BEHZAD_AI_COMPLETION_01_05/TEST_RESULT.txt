@@ -1,0 +1,5 @@
+pytest --ignore=database/backups
+232 passed
+SQLite integrity_check: ok
+Applied migrations in baseline: 10
+Tables in baseline: 37

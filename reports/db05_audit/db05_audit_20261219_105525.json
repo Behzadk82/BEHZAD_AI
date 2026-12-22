@@ -1,0 +1,391 @@
+{
+  "timestamp": "20261219_105525",
+  "market_history_columns": [
+    "history_id",
+    "instrument_id",
+    "symbol",
+    "source_id",
+    "source_record_id",
+    "source_date_raw",
+    "source_calendar",
+    "open_price",
+    "high_price",
+    "low_price",
+    "close_price",
+    "previous_close",
+    "volume",
+    "value",
+    "trade_count",
+    "price_unit",
+    "volume_unit",
+    "currency",
+    "adjustment_status",
+    "raw_json",
+    "normalized_json",
+    "content_hash",
+    "quality_status",
+    "batch_id",
+    "fetched_at",
+    "last_price"
+  ],
+  "history_total": 4512043,
+  "history_unique_instruments": 4655,
+  "history_date_range": {
+    "column": "source_date_raw",
+    "min": "20010325",
+    "max": "20261215"
+  },
+  "top_instruments_by_rows": [
+    {
+      "instrument_id": "59486059679335017",
+      "rows": 5971
+    },
+    {
+      "instrument_id": "25514780181345713",
+      "rows": 5961
+    },
+    {
+      "instrument_id": "65883838195688438",
+      "rows": 5945
+    },
+    {
+      "instrument_id": "2328862017676109",
+      "rows": 5927
+    },
+    {
+      "instrument_id": "26824673819862694",
+      "rows": 5918
+    },
+    {
+      "instrument_id": "25336820825905643",
+      "rows": 5907
+    },
+    {
+      "instrument_id": "7711282667602555",
+      "rows": 5901
+    },
+    {
+      "instrument_id": "13937270451301973",
+      "rows": 5894
+    },
+    {
+      "instrument_id": "44891482026867833",
+      "rows": 5865
+    },
+    {
+      "instrument_id": "7385624172574740",
+      "rows": 5857
+    },
+    {
+      "instrument_id": "2944500421562364",
+      "rows": 5856
+    },
+    {
+      "instrument_id": "33406621820337161",
+      "rows": 5854
+    },
+    {
+      "instrument_id": "70474983732269112",
+      "rows": 5851
+    },
+    {
+      "instrument_id": "57944184894703821",
+      "rows": 5839
+    },
+    {
+      "instrument_id": "22667016906590506",
+      "rows": 5837
+    },
+    {
+      "instrument_id": "30829203706095076",
+      "rows": 5804
+    },
+    {
+      "instrument_id": "70934270174405743",
+      "rows": 5798
+    },
+    {
+      "instrument_id": "27308217070238237",
+      "rows": 5792
+    },
+    {
+      "instrument_id": "14073782708315535",
+      "rows": 5781
+    },
+    {
+      "instrument_id": "2589887561569709",
+      "rows": 5777
+    }
+  ],
+  "coverage_buckets": [
+    {
+      "bucket": "100-500",
+      "n": 686
+    },
+    {
+      "bucket": "1000+",
+      "n": 1234
+    },
+    {
+      "bucket": "500-1000",
+      "n": 475
+    },
+    {
+      "bucket": "<100",
+      "n": 2260
+    }
+  ],
+  "quality_issues_columns": [
+    "issue_id",
+    "record_id",
+    "batch_id",
+    "instrument_id",
+    "issue_code",
+    "severity",
+    "field_name",
+    "details_json",
+    "detected_at",
+    "resolved_at"
+  ],
+  "quality_issues_total": 4523595,
+  "quality_issue_types": [
+    {
+      "type": "DAILY_BAR_FIELDS_INVALID",
+      "n": 4512043
+    },
+    {
+      "type": "SOURCE_TIME_NOT_CANONICALIZED",
+      "n": 7340
+    },
+    {
+      "type": "SOURCE_DATE_UNAVAILABLE",
+      "n": 3929
+    },
+    {
+      "type": "INSTRUMENT_NOT_REGISTERED",
+      "n": 283
+    }
+  ],
+  "quality_issue_sample": [
+    {
+      "issue_id": 1,
+      "record_id": 1,
+      "batch_id": 1,
+      "instrument_id": "70160331666811226",
+      "issue_code": "SOURCE_TIME_NOT_CANONICALIZED",
+      "severity": "warning",
+      "field_name": "observation_time",
+      "details_json": "{\"reason\":\"Source timezone/format has not been verified; observation_time is intentionally NULL.\",\"source_date\":0,\"source_time\":122953}",
+      "detected_at": "2026-12-14T18:33:52.129315+00:00",
+      "resolved_at": null
+    },
+    {
+      "issue_id": 2,
+      "record_id": 2,
+      "batch_id": 1,
+      "instrument_id": "59046324684454732",
+      "issue_code": "SOURCE_TIME_NOT_CANONICALIZED",
+      "severity": "warning",
+      "field_name": "observation_time",
+      "details_json": "{\"reason\":\"Source timezone/format has not been verified; observation_time is intentionally NULL.\",\"source_date\":0,\"source_time\":124959}",
+      "detected_at": "2026-12-14T18:33:52.129640+00:00",
+      "resolved_at": null
+    },
+    {
+      "issue_id": 3,
+      "record_id": 3,
+      "batch_id": 1,
+      "instrument_id": "35875049744666675",
+      "issue_code": "SOURCE_TIME_NOT_CANONICALIZED",
+      "severity": "warning",
+      "field_name": "observation_time",
+      "details_json": "{\"reason\":\"Source timezone/format has not been verified; observation_time is intentionally NULL.\",\"source_date\":0,\"source_time\":122915}",
+      "detected_at": "2026-12-14T18:33:52.129720+00:00",
+      "resolved_at": null
+    },
+    {
+      "issue_id": 4,
+      "record_id": 4,
+      "batch_id": 1,
+      "instrument_id": "30478780967033891",
+      "issue_code": "SOURCE_TIME_NOT_CANONICALIZED",
+      "severity": "warning",
+      "field_name": "observation_time",
+      "details_json": "{\"reason\":\"Source timezone/format has not been verified; observation_time is intentionally NULL.\",\"source_date\":0,\"source_time\":122927}",
+      "detected_at": "2026-12-14T18:33:52.129765+00:00",
+      "resolved_at": null
+    },
+    {
+      "issue_id": 5,
+      "record_id": 5,
+      "batch_id": 1,
+      "instrument_id": "11786546204100821",
+      "issue_code": "SOURCE_TIME_NOT_CANONICALIZED",
+      "severity": "warning",
+      "field_name": "observation_time",
+      "details_json": "{\"reason\":\"Source timezone/format has not been verified; observation_time is intentionally NULL.\",\"source_date\":0,\"source_time\":123000}",
+      "detected_at": "2026-12-14T18:33:52.129802+00:00",
+      "resolved_at": null
+    }
+  ],
+  "history_sample": [
+    {
+      "history_id": 1,
+      "instrument_id": "10000395078956639",
+      "symbol": "طسپا1153",
+      "source_id": "tsetmc_cdn_unofficial",
+      "source_record_id": "10000395078956639:20261215",
+      "source_date_raw": "20261215",
+      "source_calendar": null,
+      "open_price": 0.0,
+      "high_price": 0.0,
+      "low_price": 0.0,
+      "close_price": 1.0,
+      "previous_close": 1.0,
+      "volume": 0.0,
+      "value": 0.0,
+      "trade_count": 0.0,
+      "price_unit": null,
+      "volume_unit": null,
+      "currency": null,
+      "adjustment_status": "unknown",
+      "raw_json": "{\"dEven\":20261215,\"hEven\":61039,\"iClose\":false,\"id\":0,\"insCode\":\"10000395078956639\",\"last\":false,\"pClosing\":1.0,\"pDrCotVal\":1.0,\"priceChange\":0.0,\"priceFirst\":0.0,\"priceMax\":0.0,\"priceMin\":0.0,\"priceYesterday\":1.0,\"qTotCap\":0.0,\"qTotTran5J\":0.0,\"yClose\":true,\"zTotTran\":0.0}",
+      "normalized_json": "{\"adjustment_status\":\"unknown\",\"close_price\":1,\"high_price\":0,\"instrument_id\":\"10000395078956639\",\"last_price\":null,\"low_price\":0,\"normalization_version\":\"tsetmc_daily_history_v1\",\"observation_time\":null,\"open_price\":0,\"previous_close\":1,\"source_calendar\":null,\"source_date_raw\":\"20261215\",\"symbol\":\"طسپا1153\",\"trade_count\":0,\"value\":0,\"volume\":0}",
+      "content_hash": "beb080341395895468849891f36ed216677151e70fb418dc34d77e1863ba3bf3",
+      "quality_status": "incomplete",
+      "batch_id": 4,
+      "fetched_at": "2026-12-16T08:34:22.563877+00:00",
+      "last_price": null
+    },
+    {
+      "history_id": 2,
+      "instrument_id": "10000395078956639",
+      "symbol": "طسپا1153",
+      "source_id": "tsetmc_cdn_unofficial",
+      "source_record_id": "10000395078956639:20261214",
+      "source_date_raw": "20261214",
+      "source_calendar": null,
+      "open_price": 0.0,
+      "high_price": 0.0,
+      "low_price": 0.0,
+      "close_price": 1.0,
+      "previous_close": 1.0,
+      "volume": 0.0,
+      "value": 0.0,
+      "trade_count": 0.0,
+      "price_unit": null,
+      "volume_unit": null,
+      "currency": null,
+      "adjustment_status": "unknown",
+      "raw_json": "{\"dEven\":20261214,\"hEven\":61058,\"iClose\":false,\"id\":0,\"insCode\":\"10000395078956639\",\"last\":false,\"pClosing\":1.0,\"pDrCotVal\":1.0,\"priceChange\":0.0,\"priceFirst\":0.0,\"priceMax\":0.0,\"priceMin\":0.0,\"priceYesterday\":1.0,\"qTotCap\":0.0,\"qTotTran5J\":0.0,\"yClose\":true,\"zTotTran\":0.0}",
+      "normalized_json": "{\"adjustment_status\":\"unknown\",\"close_price\":1,\"high_price\":0,\"instrument_id\":\"10000395078956639\",\"last_price\":null,\"low_price\":0,\"normalization_version\":\"tsetmc_daily_history_v1\",\"observation_time\":null,\"open_price\":0,\"previous_close\":1,\"source_calendar\":null,\"source_date_raw\":\"20261214\",\"symbol\":\"طسپا1153\",\"trade_count\":0,\"value\":0,\"volume\":0}",
+      "content_hash": "864ed5c3cf5b3bd91c58527f6fe7eec5b0f3f2f5fa6f43235d5cde6b021f9b7f",
+      "quality_status": "incomplete",
+      "batch_id": 4,
+      "fetched_at": "2026-12-16T08:34:22.568178+00:00",
+      "last_price": null
+    },
+    {
+      "history_id": 3,
+      "instrument_id": "10000395078956639",
+      "symbol": "طسپا1153",
+      "source_id": "tsetmc_cdn_unofficial",
+      "source_record_id": "10000395078956639:20261213",
+      "source_date_raw": "20261213",
+      "source_calendar": null,
+      "open_price": 0.0,
+      "high_price": 0.0,
+      "low_price": 0.0,
+      "close_price": 1.0,
+      "previous_close": 1.0,
+      "volume": 0.0,
+      "value": 0.0,
+      "trade_count": 0.0,
+      "price_unit": null,
+      "volume_unit": null,
+      "currency": null,
+      "adjustment_status": "unknown",
+      "raw_json": "{\"dEven\":20261213,\"hEven\":61049,\"iClose\":false,\"id\":0,\"insCode\":\"10000395078956639\",\"last\":false,\"pClosing\":1.0,\"pDrCotVal\":1.0,\"priceChange\":0.0,\"priceFirst\":0.0,\"priceMax\":0.0,\"priceMin\":0.0,\"priceYesterday\":1.0,\"qTotCap\":0.0,\"qTotTran5J\":0.0,\"yClose\":true,\"zTotTran\":0.0}",
+      "normalized_json": "{\"adjustment_status\":\"unknown\",\"close_price\":1,\"high_price\":0,\"instrument_id\":\"10000395078956639\",\"last_price\":null,\"low_price\":0,\"normalization_version\":\"tsetmc_daily_history_v1\",\"observation_time\":null,\"open_price\":0,\"previous_close\":1,\"source_calendar\":null,\"source_date_raw\":\"20261213\",\"symbol\":\"طسپا1153\",\"trade_count\":0,\"value\":0,\"volume\":0}",
+      "content_hash": "bb6d9a3885eb46ec07adff2f88516453a65dd355a15ffe7fb69ce490511afb94",
+      "quality_status": "incomplete",
+      "batch_id": 4,
+      "fetched_at": "2026-12-16T08:34:22.569280+00:00",
+      "last_price": null
+    }
+  ],
+  "data_quality_issues_columns": [
+    "issue_id",
+    "source_id",
+    "entity_type",
+    "entity_key",
+    "issue_code",
+    "severity",
+    "details_json",
+    "detected_at",
+    "resolved_at"
+  ],
+  "data_quality_issues_sample": [
+    {
+      "issue_id": "ff0b53bf-9a00-4336-a2ad-ec631fa120cf",
+      "source_id": null,
+      "entity_type": "instrument",
+      "entity_key": "70160331666811226",
+      "issue_code": "activity_status_unknown",
+      "severity": "warning",
+      "details_json": "{\"status\":\"unknown\"}",
+      "detected_at": "2026-12-14T14:32:43.170106+00:00",
+      "resolved_at": null
+    },
+    {
+      "issue_id": "e86a6b05-238b-47d2-8836-e29f4cffc813",
+      "source_id": null,
+      "entity_type": "instrument",
+      "entity_key": "59046324684454732",
+      "issue_code": "activity_status_unknown",
+      "severity": "warning",
+      "details_json": "{\"status\":\"unknown\"}",
+      "detected_at": "2026-12-14T14:32:43.170106+00:00",
+      "resolved_at": null
+    },
+    {
+      "issue_id": "78ff71f1-d5ac-43b0-9799-240a15a4091e",
+      "source_id": null,
+      "entity_type": "instrument",
+      "entity_key": "35875049744666675",
+      "issue_code": "activity_status_unknown",
+      "severity": "warning",
+      "details_json": "{\"status\":\"unknown\"}",
+      "detected_at": "2026-12-14T14:32:43.170106+00:00",
+      "resolved_at": null
+    },
+    {
+      "issue_id": "f2ccfc85-f2c1-43de-9c34-2cf5181e95bb",
+      "source_id": null,
+      "entity_type": "instrument",
+      "entity_key": "30478780967033891",
+      "issue_code": "activity_status_unknown",
+      "severity": "warning",
+      "details_json": "{\"status\":\"unknown\"}",
+      "detected_at": "2026-12-14T14:32:43.170106+00:00",
+      "resolved_at": null
+    },
+    {
+      "issue_id": "681f22e4-c3c6-4556-b074-628eac64d86a",
+      "source_id": null,
+      "entity_type": "instrument",
+      "entity_key": "11786546204100821",
+      "issue_code": "activity_status_unknown",
+      "severity": "warning",
+      "details_json": "{\"status\":\"unknown\"}",
+      "detected_at": "2026-12-14T14:32:43.170106+00:00",
+      "resolved_at": null
+    }
+  ],
+  "coverage_summary": {
+    "total_instruments": 4655,
+    "with_history": 4655,
+    "without_history": 0,
+    "coverage_percent": 100.0
+  }
+}

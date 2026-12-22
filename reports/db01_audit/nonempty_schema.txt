@@ -1,0 +1,306 @@
+
+### UNCLASSIFIED :: app_metadata  (1 رکورد)
+    key                            TEXT            notnull=0 pk=1
+    value                          TEXT            notnull=1 pk=0
+    updated_at                     TEXT            notnull=1 pk=0
+    INDEX:
+      sqlite_autoindex_app_metadata_1 unique=True cols=['key']
+
+### DB-11 Quality :: data_quality_issues  (4372 رکورد)
+    issue_id                       TEXT            notnull=0 pk=1
+    source_id                      TEXT            notnull=0 pk=0
+    entity_type                    TEXT            notnull=1 pk=0
+    entity_key                     TEXT            notnull=1 pk=0
+    issue_code                     TEXT            notnull=1 pk=0
+    severity                       TEXT            notnull=1 pk=0
+    details_json                   TEXT            notnull=1 pk=0
+    detected_at                    TEXT            notnull=1 pk=0
+    resolved_at                    TEXT            notnull=0 pk=0
+    INDEX:
+      idx_quality_unresolved unique=False cols=['resolved_at', 'severity']
+      sqlite_autoindex_data_quality_issues_1 unique=True cols=['issue_id']
+    FK:
+      source_id -> data_sources.source_id
+
+### DB-03 Raw Ingestion :: data_sources  (2 رکورد)
+    source_id                      TEXT            notnull=0 pk=1
+    display_name                   TEXT            notnull=1 pk=0
+    source_type                    TEXT            notnull=1 pk=0
+    base_url                       TEXT            notnull=1 pk=0
+    trust_level                    TEXT            notnull=1 pk=0
+    enabled                        INTEGER         notnull=1 pk=0
+    notes                          TEXT            notnull=1 pk=0
+    created_at                     TEXT            notnull=1 pk=0
+    updated_at                     TEXT            notnull=1 pk=0
+    INDEX:
+      sqlite_autoindex_data_sources_1 unique=True cols=['source_id']
+
+### UNCLASSIFIED :: indicator_definitions  (204 رکورد)
+    indicator_id                   TEXT            notnull=0 pk=1
+    name                           TEXT            notnull=1 pk=0
+    category                       TEXT            notnull=1 pk=0
+    inputs_json                    TEXT            notnull=1 pk=0
+    parameters_json                TEXT            notnull=1 pk=0
+    description                    TEXT            notnull=1 pk=0
+    version                        TEXT            notnull=1 pk=0
+    updated_at                     TEXT            notnull=1 pk=0
+    INDEX:
+      sqlite_autoindex_indicator_definitions_1 unique=True cols=['indicator_id']
+
+### DB-03 Raw Ingestion :: ingestion_runs  (5 رکورد)
+    run_id                         TEXT            notnull=0 pk=1
+    source_id                      TEXT            notnull=1 pk=0
+    task                           TEXT            notnull=1 pk=0
+    started_at                     TEXT            notnull=1 pk=0
+    finished_at                    TEXT            notnull=0 pk=0
+    status                         TEXT            notnull=1 pk=0
+    records_seen                   INTEGER         notnull=1 pk=0
+    records_saved                  INTEGER         notnull=1 pk=0
+    duplicates                     INTEGER         notnull=1 pk=0
+    errors_json                    TEXT            notnull=1 pk=0
+    INDEX:
+      sqlite_autoindex_ingestion_runs_1 unique=True cols=['run_id']
+    FK:
+      source_id -> data_sources.source_id
+
+### DB-02 Identity :: instrument_identity_aliases  (13957 رکورد)
+    alias_id                       INTEGER         notnull=0 pk=1
+    instrument_id                  TEXT            notnull=1 pk=0
+    namespace                      TEXT            notnull=1 pk=0
+    alias_value                    TEXT            notnull=1 pk=0
+    evidence_json                  TEXT            notnull=1 pk=0
+    created_at                     TEXT            notnull=1 pk=0
+    INDEX:
+      idx_identity_alias_lookup unique=False cols=['namespace', 'alias_value']
+      sqlite_autoindex_instrument_identity_aliases_1 unique=True cols=['namespace', 'alias_value']
+    FK:
+      instrument_id -> instrument_identity_registry.instrument_id
+
+### DB-02 Identity :: instrument_identity_registry  (4655 رکورد)
+    instrument_id                  TEXT            notnull=0 pk=1
+    instrument_type                TEXT            notnull=0 pk=0
+    canonical_symbol               TEXT            notnull=0 pk=0
+    canonical_name                 TEXT            notnull=0 pk=0
+    exchange_code                  TEXT            notnull=0 pk=0
+    country_code                   TEXT            notnull=0 pk=0
+    currency_code                  TEXT            notnull=0 pk=0
+    identity_status                TEXT            notnull=1 pk=0
+    evidence_json                  TEXT            notnull=1 pk=0
+    created_at                     TEXT            notnull=1 pk=0
+    updated_at                     TEXT            notnull=1 pk=0
+    INDEX:
+      sqlite_autoindex_instrument_identity_registry_1 unique=True cols=['instrument_id']
+
+### DB-02 Identity :: instruments  (4655 رکورد)
+    instrument_id                  TEXT            notnull=0 pk=1
+    symbol                         TEXT            notnull=1 pk=0
+    name                           TEXT            notnull=1 pk=0
+    isin                           TEXT            notnull=0 pk=0
+    market                         TEXT            notnull=0 pk=0
+    instrument_type                TEXT            notnull=0 pk=0
+    status                         TEXT            notnull=1 pk=0
+    active                         INTEGER         notnull=0 pk=0
+    source_id                      TEXT            notnull=1 pk=0
+    source_updated_at              TEXT            notnull=0 pk=0
+    fetched_at                     TEXT            notnull=1 pk=0
+    raw_json                       TEXT            notnull=1 pk=0
+    INDEX:
+      idx_instruments_active unique=False cols=['active']
+      idx_instruments_symbol unique=False cols=['symbol']
+      sqlite_autoindex_instruments_1 unique=True cols=['instrument_id']
+    FK:
+      source_id -> data_sources.source_id
+
+### DB-03 Raw Ingestion :: market_data_batches  (4658 رکورد)
+    batch_id                       INTEGER         notnull=0 pk=1
+    source_id                      TEXT            notnull=1 pk=0
+    dataset_type                   TEXT            notnull=1 pk=0
+    started_at                     TEXT            notnull=1 pk=0
+    completed_at                   TEXT            notnull=0 pk=0
+    record_count                   INTEGER         notnull=1 pk=0
+    inserted_count                 INTEGER         notnull=1 pk=0
+    duplicate_count                INTEGER         notnull=1 pk=0
+    rejected_count                 INTEGER         notnull=1 pk=0
+    status                         TEXT            notnull=1 pk=0
+    metadata_json                  TEXT            notnull=1 pk=0
+    INDEX:
+      idx_market_data_batches_source_started unique=False cols=['source_id', 'started_at']
+
+### DB-11 Quality :: market_data_quality_issues  (4523595 رکورد)
+    issue_id                       INTEGER         notnull=0 pk=1
+    record_id                      INTEGER         notnull=0 pk=0
+    batch_id                       INTEGER         notnull=0 pk=0
+    instrument_id                  TEXT            notnull=0 pk=0
+    issue_code                     TEXT            notnull=1 pk=0
+    severity                       TEXT            notnull=1 pk=0
+    field_name                     TEXT            notnull=0 pk=0
+    details_json                   TEXT            notnull=1 pk=0
+    detected_at                    TEXT            notnull=1 pk=0
+    resolved_at                    TEXT            notnull=0 pk=0
+    INDEX:
+      idx_market_data_quality_open unique=False cols=['resolved_at', 'severity']
+
+### DB-05 Market History :: market_data_records  (11269 رکورد)
+    record_id                      INTEGER         notnull=0 pk=1
+    instrument_id                  TEXT            notnull=0 pk=0
+    symbol                         TEXT            notnull=0 pk=0
+    dataset_type                   TEXT            notnull=1 pk=0
+    observation_time               TEXT            notnull=0 pk=0
+    received_at                    TEXT            notnull=1 pk=0
+    source_id                      TEXT            notnull=1 pk=0
+    source_record_id               TEXT            notnull=0 pk=0
+    raw_json                       TEXT            notnull=1 pk=0
+    normalized_json                TEXT            notnull=1 pk=0
+    content_hash                   TEXT            notnull=1 pk=0
+    quality_status                 TEXT            notnull=1 pk=0
+    adjustment_status              TEXT            notnull=0 pk=0
+    unit_metadata_json             TEXT            notnull=1 pk=0
+    batch_id                       INTEGER         notnull=0 pk=0
+    INDEX:
+      idx_market_data_records_dataset_source unique=False cols=['dataset_type', 'source_id']
+      idx_market_data_records_instrument_time unique=False cols=['instrument_id', 'observation_time']
+      idx_market_data_symbol_time unique=False cols=['symbol', 'observation_time']
+      idx_market_data_instrument_time unique=False cols=['instrument_id', 'observation_time']
+      sqlite_autoindex_market_data_records_1 unique=True cols=['content_hash']
+    FK:
+      batch_id -> market_data_batches.batch_id
+
+### DB-03 Raw Ingestion :: market_data_source_status  (1 رکورد)
+    source_id                      TEXT            notnull=0 pk=1
+    source_name                    TEXT            notnull=1 pk=0
+    source_type                    TEXT            notnull=1 pk=0
+    enabled                        INTEGER         notnull=1 pk=0
+    last_attempt_at                TEXT            notnull=0 pk=0
+    last_success_at                TEXT            notnull=0 pk=0
+    last_status                    TEXT            notnull=0 pk=0
+    last_error                     TEXT            notnull=0 pk=0
+    metadata_json                  TEXT            notnull=1 pk=0
+    INDEX:
+      sqlite_autoindex_market_data_source_status_1 unique=True cols=['source_id']
+
+### DB-05 Market History :: market_history_records  (4512043 رکورد)
+    history_id                     INTEGER         notnull=0 pk=1
+    instrument_id                  TEXT            notnull=1 pk=0
+    symbol                         TEXT            notnull=1 pk=0
+    source_id                      TEXT            notnull=1 pk=0
+    source_record_id               TEXT            notnull=0 pk=0
+    source_date_raw                TEXT            notnull=0 pk=0
+    source_calendar                TEXT            notnull=0 pk=0
+    open_price                     REAL            notnull=0 pk=0
+    high_price                     REAL            notnull=0 pk=0
+    low_price                      REAL            notnull=0 pk=0
+    close_price                    REAL            notnull=0 pk=0
+    previous_close                 REAL            notnull=0 pk=0
+    volume                         REAL            notnull=0 pk=0
+    value                          REAL            notnull=0 pk=0
+    trade_count                    REAL            notnull=0 pk=0
+    price_unit                     TEXT            notnull=0 pk=0
+    volume_unit                    TEXT            notnull=0 pk=0
+    currency                       TEXT            notnull=0 pk=0
+    adjustment_status              TEXT            notnull=1 pk=0
+    raw_json                       TEXT            notnull=1 pk=0
+    normalized_json                TEXT            notnull=1 pk=0
+    content_hash                   TEXT            notnull=1 pk=0
+    quality_status                 TEXT            notnull=1 pk=0
+    batch_id                       INTEGER         notnull=1 pk=0
+    fetched_at                     TEXT            notnull=1 pk=0
+    last_price                     REAL            notnull=0 pk=0
+    INDEX:
+      idx_market_history_source_date unique=False cols=['source_id', 'source_date_raw']
+      idx_market_history_symbol_date unique=False cols=['symbol', 'source_date_raw']
+      idx_market_history_instrument_date unique=False cols=['instrument_id', 'source_date_raw']
+      sqlite_autoindex_market_history_records_1 unique=True cols=['content_hash']
+    FK:
+      batch_id -> market_data_batches.batch_id
+      source_id -> data_sources.source_id
+      instrument_id -> instruments.instrument_id
+
+### UNCLASSIFIED :: market_observations  (68 رکورد)
+    observation_id                 TEXT            notnull=0 pk=1
+    instrument_id                  TEXT            notnull=1 pk=0
+    observation_type               TEXT            notnull=1 pk=0
+    observed_at                    TEXT            notnull=0 pk=0
+    fetched_at                     TEXT            notnull=1 pk=0
+    source_id                      TEXT            notnull=1 pk=0
+    currency_unit                  TEXT            notnull=0 pk=0
+    payload_json                   TEXT            notnull=1 pk=0
+    payload_hash                   TEXT            notnull=1 pk=0
+    INDEX:
+      idx_observations_instrument_time unique=False cols=['instrument_id', 'observed_at']
+      sqlite_autoindex_market_observations_2 unique=True cols=['instrument_id', 'observation_type', 'source_id', 'payload_hash']
+      sqlite_autoindex_market_observations_1 unique=True cols=['observation_id']
+    FK:
+      source_id -> data_sources.source_id
+      instrument_id -> instruments.instrument_id
+
+### DB-03 Raw Ingestion :: market_sentiment_sources  (1 رکورد)
+    source_id                      TEXT            notnull=0 pk=1
+    name                           TEXT            notnull=1 pk=0
+    source_type                    TEXT            notnull=1 pk=0
+    url                            TEXT            notnull=0 pk=0
+    owner                          TEXT            notnull=0 pk=0
+    credibility_score              REAL            notnull=1 pk=0
+    credibility_json               TEXT            notnull=1 pk=0
+    enabled                        INTEGER         notnull=1 pk=0
+    limitations_json               TEXT            notnull=1 pk=0
+    created_at                     TEXT            notnull=1 pk=0
+    terms_url                      TEXT            notnull=0 pk=0
+    access_basis                   TEXT            notnull=0 pk=0
+    credential_env                 TEXT            notnull=0 pk=0
+    retention_policy               TEXT            notnull=0 pk=0
+    last_rights_reviewed_at        TEXT            notnull=0 pk=0
+    INDEX:
+      idx_ms_sources_type unique=False cols=['source_type', 'enabled']
+      sqlite_autoindex_market_sentiment_sources_1 unique=True cols=['source_id']
+
+### UNCLASSIFIED :: mother_indicator_execution_registry  (32 رکورد)
+    indicator_name                 TEXT            notnull=0 pk=1
+    implementation_module          TEXT            notnull=1 pk=0
+    implementation_status          TEXT            notnull=1 pk=0
+    input_contract                 TEXT            notnull=1 pk=0
+    output_contract                TEXT            notnull=1 pk=0
+    limitations                    TEXT            notnull=1 pk=0
+    updated_at                     TEXT            notnull=1 pk=0
+    INDEX:
+      sqlite_autoindex_mother_indicator_execution_registry_1 unique=True cols=['indicator_name']
+
+### UNCLASSIFIED :: mother_indicator_references  (222 رکورد)
+    reference_id                   TEXT            notnull=0 pk=1
+    subgroup                       TEXT            notnull=1 pk=0
+    ordinal                        INTEGER         notnull=1 pk=0
+    exact_name                     TEXT            notnull=1 pk=0
+    normalized_name                TEXT            notnull=1 pk=0
+    implementation_key             TEXT            notnull=0 pk=0
+    implementation_status          TEXT            notnull=1 pk=0
+    inputs_json                    TEXT            notnull=0 pk=0
+    parameters_json                TEXT            notnull=0 pk=0
+    limitations_json               TEXT            notnull=1 pk=0
+    updated_at                     TEXT            notnull=1 pk=0
+    INDEX:
+      idx_mother_indicator_status unique=False cols=['implementation_status']
+      idx_mother_indicator_name unique=False cols=['normalized_name']
+      sqlite_autoindex_mother_indicator_references_2 unique=True cols=['subgroup', 'ordinal']
+      sqlite_autoindex_mother_indicator_references_1 unique=True cols=['reference_id']
+
+### UNCLASSIFIED :: mother_indicator_specs  (9 رکورد)
+    reference_id                   TEXT            notnull=0 pk=1
+    name                           TEXT            notnull=1 pk=0
+    category                       TEXT            notnull=1 pk=0
+    input_fields_json              TEXT            notnull=1 pk=0
+    parameters_json                TEXT            notnull=1 pk=0
+    formula_description            TEXT            notnull=1 pk=0
+    dependency                     TEXT            notnull=0 pk=0
+    output_description             TEXT            notnull=1 pk=0
+    limitations                    TEXT            notnull=0 pk=0
+    implementation_key             TEXT            notnull=0 pk=0
+    implementation_status          TEXT            notnull=1 pk=0
+    updated_at                     TEXT            notnull=1 pk=0
+    INDEX:
+      sqlite_autoindex_mother_indicator_specs_1 unique=True cols=['reference_id']
+
+### DB-08 Financials :: schema_migrations  (31 رکورد)
+    version                        TEXT            notnull=0 pk=1
+    checksum                       TEXT            notnull=1 pk=0
+    applied_at                     TEXT            notnull=1 pk=0
+    INDEX:
+      sqlite_autoindex_schema_migrations_1 unique=True cols=['version']

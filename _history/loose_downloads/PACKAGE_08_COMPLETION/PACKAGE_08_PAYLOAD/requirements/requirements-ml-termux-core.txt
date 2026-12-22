@@ -1,0 +1,1 @@
+# Conservative Termux profile; native wheels/build support must still be verified on device.\nnumpy\npandas\nscipy\nscikit-learn\noptuna\nshap\npsutil\nfastapi\nuvicorn\n

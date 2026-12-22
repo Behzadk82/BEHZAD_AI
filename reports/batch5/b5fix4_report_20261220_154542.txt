@@ -1,0 +1,44 @@
+═══ B5-FIX4 — 20261220_154542 ═══
+  process ✓
+
+【۱】 Delete old MACD/STOCH
+  MACD=2360  STOCH=1536
+
+【۲】 Stocks
+  stocks: 1205
+
+【۳】 Computing...
+  200/1205 runs=984 points=112100 errs=0
+  400/1205 runs=1964 points=223959 errs=0
+  600/1205 runs=2932 points=341008 errs=0
+  800/1205 runs=3896 points=451615 errs=0
+  1000/1205 runs=4864 points=567641 errs=0
+  1200/1205 runs=5834 points=678111 errs=0
+
+【۴】 Report
+  runs added:   5859
+  points added: 680976
+  store errors: 0
+  table total:  21531
+
+  توزیع جدید:
+      6032  SMA
+      3615  BB
+      3555  MACD
+      2410  EMA
+      2304  STOCH
+      1205  VOL
+      1205  RSI
+      1205  ATR
+
+  نمونه MACD_signal:
+    زگلدشت          MACD_signal_12_26_9_1d    7140b
+    ارفع3           MACD_signal_12_26_9_1d    1376b
+    گدنا            MACD_signal_12_26_9_1d    7175b
+
+  نمونه STOCH_d:
+    زگلدشت          STOCH_d_14_3_1d           7692b
+    ارفع3           STOCH_d_14_3_1d           2077b
+    گدنا            STOCH_d_14_3_1d           7668b
+
+  SHA: 886c5f9b5e5658956ec1a8a1562c3a650277f86aedd9109f88a8e74b8782f4bf

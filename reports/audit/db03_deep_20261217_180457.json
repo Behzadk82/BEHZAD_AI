@@ -1,0 +1,524 @@
+{
+  "/data/data/com.termux/files/home/storage/downloads/BEHZAD_AI/database/behzad_ai.sqlite3": {
+    "path": "/data/data/com.termux/files/home/storage/downloads/BEHZAD_AI/database/behzad_ai.sqlite3",
+    "size": 6573899776,
+    "migrations": 31,
+    "migrations_max_version": "0031_market_history_last_price.sql",
+    "tables_count": 72,
+    "tables": {
+      "schema_migrations": {
+        "rows": 31
+      },
+      "instrument_identity_registry": {
+        "rows": 4655,
+        "nulls": {
+          "instrument_type": 3993
+        }
+      },
+      "instruments": {
+        "rows": 4655,
+        "nulls": {
+          "isin": 0
+        }
+      },
+      "instrument_identity_aliases": {
+        "rows": 13957
+      },
+      "instrument_company_links": {
+        "rows": 0
+      },
+      "company_identity_registry": {
+        "rows": 0
+      },
+      "market_data_records": {
+        "rows": 11269
+      },
+      "market_data_batches": {
+        "rows": 4658
+      },
+      "market_history_records": {
+        "slow": true,
+        "rows": 4512043
+      },
+      "market_data_quality_issues": {
+        "rows": 4523595
+      },
+      "market_observations": {
+        "rows": 68
+      },
+      "ingestion_runs": {
+        "rows": 5
+      },
+      "indicator_definitions": {
+        "rows": 204
+      },
+      "mother_indicator_references": {
+        "rows": 222
+      },
+      "mother_indicator_specs": {
+        "rows": 9
+      },
+      "mother_indicator_execution_registry": {
+        "rows": 32
+      },
+      "data_quality_issues": {
+        "rows": 4372
+      },
+      "data_sources": {
+        "rows": 2
+      },
+      "market_data_source_status": {
+        "rows": 1
+      }
+    },
+    "content_hashes": {
+      "instrument_identity_registry": {
+        "md5": "c4ed4afc7b39e68563f954aafc62006c",
+        "rows_hashed": 4655
+      },
+      "instruments": {
+        "md5": "f8cf504c71eddea391c62ecb8a79a1e0",
+        "rows_hashed": 4655
+      }
+    },
+    "latest": {
+      "ingestion_runs": "2026-12-14T19:25:22.699752+00:00",
+      "market_observations": "20261214"
+    }
+  },
+  "/data/data/com.termux/files/home/storage/downloads/BEHZAD_AI/PROJECT_CONTROL/backups/DB02_TSETMC_IDENTITY_20261216T190615Z/behzad_ai_20261216T190615Z.sqlite3": {
+    "path": "/data/data/com.termux/files/home/storage/downloads/BEHZAD_AI/PROJECT_CONTROL/backups/DB02_TSETMC_IDENTITY_20261216T190615Z/behzad_ai_20261216T190615Z.sqlite3",
+    "size": 6556225536,
+    "migrations": 31,
+    "migrations_max_version": "0031_market_history_last_price.sql",
+    "tables_count": 72,
+    "tables": {
+      "schema_migrations": {
+        "rows": 31
+      },
+      "instrument_identity_registry": {
+        "rows": 4655,
+        "nulls": {
+          "instrument_type": 4655
+        }
+      },
+      "instruments": {
+        "rows": 4655,
+        "nulls": {
+          "isin": 4655
+        }
+      },
+      "instrument_identity_aliases": {
+        "rows": 9310
+      },
+      "instrument_company_links": {
+        "rows": 0
+      },
+      "company_identity_registry": {
+        "rows": 0
+      },
+      "market_data_records": {
+        "rows": 11269
+      },
+      "market_data_batches": {
+        "rows": 4658
+      },
+      "market_history_records": {
+        "slow": true,
+        "rows": 4512043
+      },
+      "market_data_quality_issues": {
+        "rows": 4523595
+      },
+      "market_observations": {
+        "rows": 68
+      },
+      "ingestion_runs": {
+        "rows": 5
+      },
+      "indicator_definitions": {
+        "rows": 204
+      },
+      "mother_indicator_references": {
+        "rows": 222
+      },
+      "mother_indicator_specs": {
+        "rows": 9
+      },
+      "mother_indicator_execution_registry": {
+        "rows": 32
+      },
+      "data_quality_issues": {
+        "rows": 4372
+      },
+      "data_sources": {
+        "rows": 2
+      },
+      "market_data_source_status": {
+        "rows": 1
+      }
+    },
+    "content_hashes": {
+      "instrument_identity_registry": {
+        "md5": "982d2138d84067e819dfdfc7cc955bbc",
+        "rows_hashed": 4655
+      },
+      "instruments": {
+        "md5": "43f1be49970f40d54daba5aacf27c94d",
+        "rows_hashed": 4655
+      }
+    },
+    "latest": {
+      "ingestion_runs": "2026-12-14T19:25:22.699752+00:00",
+      "market_observations": "20261214"
+    }
+  },
+  "/data/data/com.termux/files/home/storage/downloads/BEHZAD_AI/PROJECT_CONTROL/backups/DB02_TSETMC_IDENTITY_20261216T192407Z/behzad_ai_20261216T192407Z.sqlite3": {
+    "path": "/data/data/com.termux/files/home/storage/downloads/BEHZAD_AI/PROJECT_CONTROL/backups/DB02_TSETMC_IDENTITY_20261216T192407Z/behzad_ai_20261216T192407Z.sqlite3",
+    "size": 6556348416,
+    "migrations": 31,
+    "migrations_max_version": "0031_market_history_last_price.sql",
+    "tables_count": 72,
+    "tables": {
+      "schema_migrations": {
+        "rows": 31
+      },
+      "instrument_identity_registry": {
+        "rows": 4655,
+        "nulls": {
+          "instrument_type": 4655
+        }
+      },
+      "instruments": {
+        "rows": 4655,
+        "nulls": {
+          "isin": 4555
+        }
+      },
+      "instrument_identity_aliases": {
+        "rows": 9310
+      },
+      "instrument_company_links": {
+        "rows": 0
+      },
+      "company_identity_registry": {
+        "rows": 0
+      },
+      "market_data_records": {
+        "rows": 11269
+      },
+      "market_data_batches": {
+        "rows": 4658
+      },
+      "market_history_records": {
+        "slow": true,
+        "rows": 4512043
+      },
+      "market_data_quality_issues": {
+        "rows": 4523595
+      },
+      "market_observations": {
+        "rows": 68
+      },
+      "ingestion_runs": {
+        "rows": 5
+      },
+      "indicator_definitions": {
+        "rows": 204
+      },
+      "mother_indicator_references": {
+        "rows": 222
+      },
+      "mother_indicator_specs": {
+        "rows": 9
+      },
+      "mother_indicator_execution_registry": {
+        "rows": 32
+      },
+      "data_quality_issues": {
+        "rows": 4372
+      },
+      "data_sources": {
+        "rows": 2
+      },
+      "market_data_source_status": {
+        "rows": 1
+      }
+    },
+    "content_hashes": {
+      "instrument_identity_registry": {
+        "md5": "982d2138d84067e819dfdfc7cc955bbc",
+        "rows_hashed": 4655
+      },
+      "instruments": {
+        "md5": "2d2fe665d98dfaea5024299e1cb8e83a",
+        "rows_hashed": 4655
+      }
+    },
+    "latest": {
+      "ingestion_runs": "2026-12-14T19:25:22.699752+00:00",
+      "market_observations": "20261214"
+    }
+  },
+  "/data/data/com.termux/files/home/storage/downloads/BEHZAD_AI/PROJECT_CONTROL/backups/DB02_TSETMC_IDENTITY_20261216T195142Z/behzad_ai_20261216T195142Z.sqlite3": {
+    "path": "/data/data/com.termux/files/home/storage/downloads/BEHZAD_AI/PROJECT_CONTROL/backups/DB02_TSETMC_IDENTITY_20261216T195142Z/behzad_ai_20261216T195142Z.sqlite3",
+    "size": 6556655616,
+    "migrations": 31,
+    "migrations_max_version": "0031_market_history_last_price.sql",
+    "tables_count": 72,
+    "tables": {
+      "schema_migrations": {
+        "rows": 31
+      },
+      "instrument_identity_registry": {
+        "rows": 4655,
+        "nulls": {
+          "instrument_type": 4655
+        }
+      },
+      "instruments": {
+        "rows": 4655,
+        "nulls": {
+          "isin": 4555
+        }
+      },
+      "instrument_identity_aliases": {
+        "rows": 9310
+      },
+      "instrument_company_links": {
+        "rows": 0
+      },
+      "company_identity_registry": {
+        "rows": 0
+      },
+      "market_data_records": {
+        "rows": 11269
+      },
+      "market_data_batches": {
+        "rows": 4658
+      },
+      "market_history_records": {
+        "slow": true,
+        "rows": 4512043
+      },
+      "market_data_quality_issues": {
+        "rows": 4523595
+      },
+      "market_observations": {
+        "rows": 68
+      },
+      "ingestion_runs": {
+        "rows": 5
+      },
+      "indicator_definitions": {
+        "rows": 204
+      },
+      "mother_indicator_references": {
+        "rows": 222
+      },
+      "mother_indicator_specs": {
+        "rows": 9
+      },
+      "mother_indicator_execution_registry": {
+        "rows": 32
+      },
+      "data_quality_issues": {
+        "rows": 4372
+      },
+      "data_sources": {
+        "rows": 2
+      },
+      "market_data_source_status": {
+        "rows": 1
+      }
+    },
+    "content_hashes": {
+      "instrument_identity_registry": {
+        "md5": "982d2138d84067e819dfdfc7cc955bbc",
+        "rows_hashed": 4655
+      },
+      "instruments": {
+        "md5": "02bcfd587bae31216139ba44e8171386",
+        "rows_hashed": 4655
+      }
+    },
+    "latest": {
+      "ingestion_runs": "2026-12-14T19:25:22.699752+00:00",
+      "market_observations": "20261214"
+    }
+  },
+  "/data/data/com.termux/files/home/storage/downloads/BEHZAD_AI/PROJECT_CONTROL/backups/DB02_TSETMC_IDENTITY_20261217T033806Z/behzad_ai_20261217T033806Z.sqlite3": {
+    "path": "/data/data/com.termux/files/home/storage/downloads/BEHZAD_AI/PROJECT_CONTROL/backups/DB02_TSETMC_IDENTITY_20261217T033806Z/behzad_ai_20261217T033806Z.sqlite3",
+    "size": 6558900224,
+    "migrations": 31,
+    "migrations_max_version": "0031_market_history_last_price.sql",
+    "tables_count": 72,
+    "tables": {
+      "schema_migrations": {
+        "rows": 31
+      },
+      "instrument_identity_registry": {
+        "rows": 4655,
+        "nulls": {
+          "instrument_type": 4565
+        }
+      },
+      "instruments": {
+        "rows": 4655,
+        "nulls": {
+          "isin": 3935
+        }
+      },
+      "instrument_identity_aliases": {
+        "rows": 10022
+      },
+      "instrument_company_links": {
+        "rows": 0
+      },
+      "company_identity_registry": {
+        "rows": 0
+      },
+      "market_data_records": {
+        "rows": 11269
+      },
+      "market_data_batches": {
+        "rows": 4658
+      },
+      "market_history_records": {
+        "slow": true,
+        "rows": 4512043
+      },
+      "market_data_quality_issues": {
+        "rows": 4523595
+      },
+      "market_observations": {
+        "rows": 68
+      },
+      "ingestion_runs": {
+        "rows": 5
+      },
+      "indicator_definitions": {
+        "rows": 204
+      },
+      "mother_indicator_references": {
+        "rows": 222
+      },
+      "mother_indicator_specs": {
+        "rows": 9
+      },
+      "mother_indicator_execution_registry": {
+        "rows": 32
+      },
+      "data_quality_issues": {
+        "rows": 4372
+      },
+      "data_sources": {
+        "rows": 2
+      },
+      "market_data_source_status": {
+        "rows": 1
+      }
+    },
+    "content_hashes": {
+      "instrument_identity_registry": {
+        "md5": "66eb9ff00af4a15445542ddaf740e4dd",
+        "rows_hashed": 4655
+      },
+      "instruments": {
+        "md5": "c00219be5b910b4ff0bd8c330a3c845c",
+        "rows_hashed": 4655
+      }
+    },
+    "latest": {
+      "ingestion_runs": "2026-12-14T19:25:22.699752+00:00",
+      "market_observations": "20261214"
+    }
+  },
+  "/data/data/com.termux/files/home/storage/downloads/BEHZAD_AI/PROJECT_CONTROL/backups/DB02_TSETMC_IDENTITY_20261217T084152Z/behzad_ai_20261217T084152Z.sqlite3": {
+    "path": "/data/data/com.termux/files/home/storage/downloads/BEHZAD_AI/PROJECT_CONTROL/backups/DB02_TSETMC_IDENTITY_20261217T084152Z/behzad_ai_20261217T084152Z.sqlite3",
+    "size": 6573899776,
+    "migrations": 31,
+    "migrations_max_version": "0031_market_history_last_price.sql",
+    "tables_count": 72,
+    "tables": {
+      "schema_migrations": {
+        "rows": 31
+      },
+      "instrument_identity_registry": {
+        "rows": 4655,
+        "nulls": {
+          "instrument_type": 3993
+        }
+      },
+      "instruments": {
+        "rows": 4655,
+        "nulls": {
+          "isin": 0
+        }
+      },
+      "instrument_identity_aliases": {
+        "rows": 13957
+      },
+      "instrument_company_links": {
+        "rows": 0
+      },
+      "company_identity_registry": {
+        "rows": 0
+      },
+      "market_data_records": {
+        "rows": 11269
+      },
+      "market_data_batches": {
+        "rows": 4658
+      },
+      "market_history_records": {
+        "slow": true,
+        "rows": 4512043
+      },
+      "market_data_quality_issues": {
+        "rows": 4523595
+      },
+      "market_observations": {
+        "rows": 68
+      },
+      "ingestion_runs": {
+        "rows": 5
+      },
+      "indicator_definitions": {
+        "rows": 204
+      },
+      "mother_indicator_references": {
+        "rows": 222
+      },
+      "mother_indicator_specs": {
+        "rows": 9
+      },
+      "mother_indicator_execution_registry": {
+        "rows": 32
+      },
+      "data_quality_issues": {
+        "rows": 4372
+      },
+      "data_sources": {
+        "rows": 2
+      },
+      "market_data_source_status": {
+        "rows": 1
+      }
+    },
+    "content_hashes": {
+      "instrument_identity_registry": {
+        "md5": "c4ed4afc7b39e68563f954aafc62006c",
+        "rows_hashed": 4655
+      },
+      "instruments": {
+        "md5": "f8cf504c71eddea391c62ecb8a79a1e0",
+        "rows_hashed": 4655
+      }
+    },
+    "latest": {
+      "ingestion_runs": "2026-12-14T19:25:22.699752+00:00",
+      "market_observations": "20261214"
+    }
+  }
+}

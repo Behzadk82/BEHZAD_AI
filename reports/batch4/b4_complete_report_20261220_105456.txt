@@ -1,0 +1,59 @@
+═══ B4-COMPLETE — 20261220_105456 ═══
+
+【۰】 Process check
+  ✓
+
+【۱】 همه سهام‌های واقعی (از instruments)
+  stocks: 1729
+  sample: آ س پ | سهام - فرابورس دوم | آ.س.پ
+
+【۲】 company_identity_registry — همه یکجا
+  added: 1712
+  total: 1976
+
+【۳】 instrument_company_links — همه یکجا
+  added: 1729
+  total: 1819
+
+【۴】 کدال enrichment — ۲۰ صفحه × ۱۰۰
+  page 1: fail
+  pages fetched: 0
+  codal unique symbols: 0
+
+【۵】 Enrichment — به‌روز canonical_name از کدال
+  updated: 0
+  codal symbols not in our stocks: 0
+
+【۶】 Final report
+  company_identity_registry: 1976
+  instrument_company_links:  1819
+
+  نمونه شرکت‌ها (با نام کدالی):
+    tse:آب               مهندسي توسعه آب آسيا
+    tse:آباد             توريستي ورفاهي آبادگران ايران
+    tse:آباد3            توريستي ورفاهي آبادگران ايران
+    tse:آبادا            توليد نيروي برق آبادان
+    tse:آبارا07          مرابحه صنايع پمپ آبارا070224
+
+  نمونه لینک‌ها:
+    زگلدشت          سهام - فرابورس اول        → tse:زگلدشت
+    عقير1           سهام                      → tse:عقير1
+    ارفع3           سهام                      → tse:ارفع3
+    گدنا            سهام - فرابورس دوم        → tse:گدنا
+    پسهند           سهام                      → tse:پسهند
+
+【۷】 توزیع سهام‌ها
+     1499  سهام
+      203  سهام - فرابورس دوم
+       75  سهام - فرابورس اول
+       12  پایه زرد
+       11  ابزار نوین مالی
+        4  صندوق کالایی
+        4  ETF
+        3  سهام - تابلوی فرعی
+        3  سهام - تابلوی اصلی
+        3  سهام - بازار دوم اصلی
+        1  پایه قرمز
+        1  سهام - بازار دوم فرعی
+
+  SHA main: 2f3d29c574c8ed018490fca47121cb3579cc526608455a2becf3502d5e5ac22e

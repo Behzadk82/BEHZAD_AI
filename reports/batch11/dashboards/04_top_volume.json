@@ -1,0 +1,142 @@
+[
+  {
+    "rank": 1,
+    "symbol": "اراد2834",
+    "instrument_id": "63507478266701017",
+    "value_irt": 303423335712000.0,
+    "close_price": 739936.0
+  },
+  {
+    "rank": 2,
+    "symbol": "اراد2324",
+    "instrument_id": "39089347316695044",
+    "value_irt": 243097829369958.0,
+    "close_price": 788503.0
+  },
+  {
+    "rank": 3,
+    "symbol": "اراد2174",
+    "instrument_id": "35367435011394930",
+    "value_irt": 226792622300060.0,
+    "close_price": 826723.0
+  },
+  {
+    "rank": 4,
+    "symbol": "اراد2524",
+    "instrument_id": "26297053517668703",
+    "value_irt": 199809314765100.0,
+    "close_price": 778370.0
+  },
+  {
+    "rank": 5,
+    "symbol": "اراد2184",
+    "instrument_id": "10151972248146864",
+    "value_irt": 192555285516000.0,
+    "close_price": 817839.0
+  },
+  {
+    "rank": 6,
+    "symbol": "اراد2304",
+    "instrument_id": "47996882844516500",
+    "value_irt": 186664507532970.0,
+    "close_price": 818445.0
+  },
+  {
+    "rank": 7,
+    "symbol": "اراد2794",
+    "instrument_id": "11776907859617255",
+    "value_irt": 176199942391416.0,
+    "close_price": 746154.0
+  },
+  {
+    "rank": 8,
+    "symbol": "اراد2244",
+    "instrument_id": "13057619972845740",
+    "value_irt": 165591318274870.0,
+    "close_price": 801527.0
+  },
+  {
+    "rank": 9,
+    "symbol": "اراد2514",
+    "instrument_id": "28312761536492445",
+    "value_irt": 161280190535310.0,
+    "close_price": 816915.0
+  },
+  {
+    "rank": 10,
+    "symbol": "اراد2144",
+    "instrument_id": "33958467435534836",
+    "value_irt": 137849150200554.0,
+    "close_price": 855069.0
+  },
+  {
+    "rank": 11,
+    "symbol": "اراد2434",
+    "instrument_id": "65807152110873535",
+    "value_irt": 129270305692044.0,
+    "close_price": 779559.0
+  },
+  {
+    "rank": 12,
+    "symbol": "اراد2154",
+    "instrument_id": "69719034474583287",
+    "value_irt": 124503000000000.0,
+    "close_price": 830020.0
+  },
+  {
+    "rank": 13,
+    "symbol": "اراد2554",
+    "instrument_id": "71174959343686498",
+    "value_irt": 122168030418280.0,
+    "close_price": 771092.0
+  },
+  {
+    "rank": 14,
+    "symbol": "اراد2024",
+    "instrument_id": "61731892825432923",
+    "value_irt": 115450604806236.0,
+    "close_price": 906647.0
+  },
+  {
+    "rank": 15,
+    "symbol": "اراد2854",
+    "instrument_id": "64322864971442676",
+    "value_irt": 109499480640000.0,
+    "close_price": 813276.0
+  },
+  {
+    "rank": 16,
+    "symbol": "اراد1634",
+    "instrument_id": "50152317837237652",
+    "value_irt": 99536547660000.0,
+    "close_price": 963941.0
+  },
+  {
+    "rank": 17,
+    "symbol": "اراد2394",
+    "instrument_id": "67851032850418796",
+    "value_irt": 98417616342120.0,
+    "close_price": 775980.0
+  },
+  {
+    "rank": 18,
+    "symbol": "اراد2844",
+    "instrument_id": "26562878491315109",
+    "value_irt": 92166700000000.0,
+    "close_price": 921667.0
+  },
+  {
+    "rank": 19,
+    "symbol": "اراد2374",
+    "instrument_id": "4315454224963196",
+    "value_irt": 90986787531270.0,
+    "close_price": 790233.0
+  },
+  {
+    "rank": 20,
+    "symbol": "اراد2274",
+    "instrument_id": "8426900593286441",
+    "value_irt": 88499209620000.0,
+    "close_price": 872350.0
+  }
+]

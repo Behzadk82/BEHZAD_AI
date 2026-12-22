@@ -1,0 +1,458 @@
+{
+  "timestamp": "20261219_072322",
+  "issues": [
+    {
+      "severity": "info",
+      "table": "analyst_competency_evidence",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "analytical_reports",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "audit_log",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "backtest_runs",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "behavioral_evidence",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "canonical_financial_concepts",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "codal_extracted_statement_rows",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "codal_extracted_statements",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "codal_financial_concept_map",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "company_documents",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "company_identity_registry",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "data_contract_audits",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "derivative_contracts",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "derivative_quotes",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "event_reactions",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "financial_research_artifacts",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "identity_resolution_audit",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "indicator_calculation_runs",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "indicator_value_outputs",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "indicator_values",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "industry_analysis_runs",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "industry_company_observations",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "instrument_company_links",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "macro_observations",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "macro_release_calendar",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "macro_series",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "macro_transmission_analyses",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "market_data_contract_audit_log",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "market_data_contract_records",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "market_data_source_registry",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "market_events",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "market_intelligence_artifacts",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "market_sentiment_calibrations",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "market_sentiment_entities",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "market_sentiment_items",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "market_sentiment_llm_execution_runs",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "market_sentiment_llm_runs",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "market_sentiment_observations",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "market_sentiment_quality_assessments",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "market_sentiment_source_checks",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "microstructure_calculation_runs",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "microstructure_order_book_snapshots",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "microstructure_trade_batches",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "paper_trading_fills",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "portfolio_asset_returns",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "portfolio_runs",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "quant_ai_sentiment_artifacts",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "quantitative_model_runs",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "report_schedules",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "risk_assessments",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "source_checkpoints",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "technical_analysis_runs",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "info",
+      "table": "volatility_surface_points",
+      "issue": "empty_table"
+    },
+    {
+      "severity": "warn",
+      "table": "data_quality_issues",
+      "column": "source_id",
+      "issue": "all_null",
+      "rows": 4372
+    },
+    {
+      "severity": "warn",
+      "table": "data_quality_issues",
+      "column": "resolved_at",
+      "issue": "all_null",
+      "rows": 4372
+    },
+    {
+      "severity": "info",
+      "table": "instrument_identity_registry",
+      "column": "instrument_type",
+      "issue": "mostly_null",
+      "nulls": 3993,
+      "total": 4655
+    },
+    {
+      "severity": "warn",
+      "table": "instrument_identity_registry",
+      "column": "country_code",
+      "issue": "all_null",
+      "rows": 4655
+    },
+    {
+      "severity": "warn",
+      "table": "instrument_identity_registry",
+      "column": "currency_code",
+      "issue": "all_null",
+      "rows": 4655
+    },
+    {
+      "severity": "info",
+      "table": "instruments",
+      "column": "instrument_type",
+      "issue": "mostly_null",
+      "nulls": 3993,
+      "total": 4655
+    },
+    {
+      "severity": "warn",
+      "table": "instruments",
+      "column": "active",
+      "issue": "all_null",
+      "rows": 4655
+    },
+    {
+      "severity": "info",
+      "table": "market_data_quality_issues",
+      "column": "resolved_at",
+      "issue": "mostly_null",
+      "nulls": 4519383,
+      "total": 4523595
+    },
+    {
+      "severity": "info",
+      "table": "market_data_records",
+      "column": "observation_time",
+      "issue": "mostly_null",
+      "nulls": 7340,
+      "total": 11269
+    },
+    {
+      "severity": "warn",
+      "table": "market_history_records",
+      "column": "source_calendar",
+      "issue": "all_null",
+      "rows": 4512043
+    },
+    {
+      "severity": "warn",
+      "table": "market_history_records",
+      "column": "price_unit",
+      "issue": "all_null",
+      "rows": 4512043
+    },
+    {
+      "severity": "warn",
+      "table": "market_history_records",
+      "column": "volume_unit",
+      "issue": "all_null",
+      "rows": 4512043
+    },
+    {
+      "severity": "warn",
+      "table": "market_history_records",
+      "column": "currency",
+      "issue": "all_null",
+      "rows": 4512043
+    },
+    {
+      "severity": "warn",
+      "table": "market_history_records",
+      "column": "last_price",
+      "issue": "all_null",
+      "rows": 4512043
+    },
+    {
+      "severity": "warn",
+      "table": "market_observations",
+      "column": "currency_unit",
+      "issue": "all_null",
+      "rows": 68
+    },
+    {
+      "severity": "warn",
+      "table": "market_sentiment_sources",
+      "column": "terms_url",
+      "issue": "all_null",
+      "rows": 1
+    },
+    {
+      "severity": "warn",
+      "table": "market_sentiment_sources",
+      "column": "access_basis",
+      "issue": "all_null",
+      "rows": 1
+    },
+    {
+      "severity": "warn",
+      "table": "market_sentiment_sources",
+      "column": "credential_env",
+      "issue": "all_null",
+      "rows": 1
+    },
+    {
+      "severity": "warn",
+      "table": "market_sentiment_sources",
+      "column": "retention_policy",
+      "issue": "all_null",
+      "rows": 1
+    },
+    {
+      "severity": "warn",
+      "table": "market_sentiment_sources",
+      "column": "last_rights_reviewed_at",
+      "issue": "all_null",
+      "rows": 1
+    }
+  ],
+  "fk_violations": [],
+  "freshness": {
+    "app_metadata": {
+      "updated_at": "2026-12-09T21:18:50.615Z"
+    },
+    "data_sources": {
+      "created_at": "2026-12-09T21:28:39.483820+00:00",
+      "updated_at": "2026-12-16T11:01:54.835549+00:00"
+    },
+    "indicator_definitions": {
+      "updated_at": "2026-12-11T05:24:57.608073+00:00"
+    },
+    "instrument_identity_aliases": {
+      "created_at": "2026-12-17T08:02:53.305150+00:00"
+    },
+    "instrument_identity_registry": {
+      "created_at": "2026-12-16T08:29:38.757696+00:00",
+      "updated_at": "2026-12-17T08:02:53.127481+00:00"
+    },
+    "instruments": {
+      "fetched_at": "2026-12-17T08:02:53.010093+00:00"
+    },
+    "market_data_records": {
+      "received_at": "2026-12-15T11:28:16.349345+00:00"
+    },
+    "market_history_records": {
+      "fetched_at": "2026-12-16T14:28:25.520972+00:00"
+    },
+    "market_observations": {
+      "fetched_at": "2026-12-14T14:38:00.916637+00:00"
+    },
+    "market_sentiment_sources": {
+      "created_at": "2026-12-14T07:57:11.069596+00:00"
+    },
+    "mother_indicator_execution_registry": {
+      "updated_at": "2026-12-11T06:01:06.832538+00:00"
+    },
+    "mother_indicator_references": {
+      "updated_at": "2026-12-11T18:14:08.662924+00:00"
+    },
+    "mother_indicator_specs": {
+      "updated_at": "2026-12-11T05:38:54.682600+00:00"
+    }
+  }
+}

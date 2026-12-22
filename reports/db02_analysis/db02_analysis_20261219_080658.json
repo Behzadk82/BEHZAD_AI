@@ -1,0 +1,279 @@
+{
+  "timestamp": "20261219_080658",
+  "tables": {
+    "instrument_identity_registry": {
+      "columns": [
+        "instrument_id",
+        "instrument_type",
+        "canonical_symbol",
+        "canonical_name",
+        "exchange_code",
+        "country_code",
+        "currency_code",
+        "identity_status",
+        "evidence_json",
+        "created_at",
+        "updated_at"
+      ],
+      "count": 4655,
+      "sample": [
+        {
+          "instrument_id": "10000395078956639",
+          "instrument_type": null,
+          "canonical_symbol": "طسپا1153",
+          "canonical_name": "اختيارف خساپا-1000-1405/11/28",
+          "exchange_code": null,
+          "country_code": null,
+          "currency_code": null,
+          "identity_status": "provisional",
+          "evidence_json": "{\"cIsin\": \"IROFSIPA1I76\", \"cSocCSAC\": null, \"cgrValCot\": \"31\", \"flow\": 3, \"identity_endpoint\": \"Instrument/GetInstrumentIdentity\", \"insCode\": \"10000395078956639\", \"instrumentID\": \"IROFSIPA1I71\", \"sector\": {\"cSecVal\": \"34 \", \"dEven\": 0, \"lSecVal\": \"خودرو و ساخت قطعات\"}, \"source_endpoint\": \"Instrument/GetInstrumentInfo\", \"source_id\": \"tsetmc_cdn_unofficial\", \"subSector\": null, \"yVal\": \"312\"}",
+          "created_at": "2026-12-14T16:51:21.454534+00:00",
+          "updated_at": "2026-12-16T19:53:44.359256+00:00"
+        },
+        {
+          "instrument_id": "10004708230026790",
+          "instrument_type": null,
+          "canonical_symbol": "وليوبانك",
+          "canonical_name": "صندوق س صنايع خط ارزش1-بخشي",
+          "exchange_code": "TSE",
+          "country_code": null,
+          "currency_code": null,
+          "identity_status": "provisional",
+          "evidence_json": "{\"cIsin\": \"IRT1KHAT0005\", \"cSocCSAC\": null, \"cgrValCot\": \"51\", \"flow\": 1, \"identity_endpoint\": \"Instrument/GetInstrumentIdentity\", \"insCode\": \"10004708230026790\", \"instrumentID\": \"IRT1KHAT0001\", \"sector\": {\"cSecVal\": \"68 \", \"dEven\": 0, \"lSecVal\": \"صندوق سرمايه گذاري قابل معامله\"}, \"source_endpoint\": \"Instrument/GetInstrumentInfo\", \"source_id\": \"tsetmc_cdn_unofficial\", \"subSector\": null, \"yVal\": \"305\"}",
+          "created_at": "2026-12-14T16:51:21.454534+00:00",
+          "updated_at": "2026-12-16T19:53:48.498988+00:00"
+        },
+        {
+          "instrument_id": "10024128313803797",
+          "instrument_type": null,
+          "canonical_symbol": "زگلدشت",
+          "canonical_name": "كشت و دام گلدشت نمونه اصفهان",
+          "exchange_code": "IFB",
+          "country_code": null,
+          "currency_code": null,
+          "identity_status": "provisional",
+          "evidence_json": "{\"cIsin\": \"IRO3GDSZ0006\", \"cSocCSAC\": null, \"cgrValCot\": \"1Z\", \"flow\": 2, \"identity_endpoint\": \"Instrument/GetInstrumentIdentity\", \"insCode\": \"10024128313803797\", \"instrumentID\": \"IRO3GDSZ0001\", \"sector\": {\"cSecVal\": \"01 \", \"dEven\": 0, \"lSecVal\": \"زراعت و خدمات وابسته\"}, \"source_endpoint\": \"Instrument/GetInstrumentInfo\", \"source_id\": \"tsetmc_cdn_unofficial\", \"subSector\": null, \"yVal\": \"303\"}",
+          "created_at": "2026-12-14T16:51:21.454534+00:00",
+          "updated_at": "2026-12-16T19:53:52.999715+00:00"
+        }
+      ],
+      "distinct_instrument_id": [
+        "10000395078956639",
+        "10004708230026790",
+        "10024128313803797",
+        "10030333639642873",
+        "10037611053902482",
+        "10049072316082064",
+        "10055255678920880",
+        "10063040211859748",
+        "10063150832439924",
+        "10072905863956558",
+        "10080818900276229",
+        "10098482000925815",
+        "10101256770523450",
+        "10105227348949681",
+        "1010587791093217",
+        "10114441830266109",
+        "10120557300120078",
+        "10138686402267043",
+        "10142453198848277",
+        "1014676522292487",
+        "10151972248146864",
+        "10171945867136336",
+        "10179978108591088",
+        "10180355064310195",
+        "10185222935315888",
+        "10236455588057352",
+        "10236792399367204",
+        "10240063580556346",
+        "10263462800402379",
+        "10266653449594815"
+      ],
+      "distinct_instrument_type": [
+        null,
+        "سهام"
+      ],
+      "distinct_identity_status": [
+        "provisional"
+      ],
+      "distribution_instrument_type": [
+        {
+          "instrument_type": null,
+          "n": 3993
+        },
+        {
+          "instrument_type": "سهام",
+          "n": 662
+        }
+      ]
+    },
+    "instruments": {
+      "columns": [
+        "instrument_id",
+        "symbol",
+        "name",
+        "isin",
+        "market",
+        "instrument_type",
+        "status",
+        "active",
+        "source_id",
+        "source_updated_at",
+        "fetched_at",
+        "raw_json"
+      ],
+      "count": 4655,
+      "sample": [
+        {
+          "instrument_id": "70160331666811226",
+          "symbol": "ضهرم9024",
+          "name": "اختيارخ اهرم-46000-1405/09/25",
+          "isin": "IRO9AHRM0G51",
+          "market": "بازار مشتقه",
+          "instrument_type": null,
+          "status": "unknown",
+          "active": null,
+          "source_id": "tsetmc_cdn_unofficial",
+          "source_updated_at": "0",
+          "fetched_at": "2026-12-17T07:39:51.198099+00:00",
+          "raw_json": "{\"_behzad_ai_identity\":{},\"_behzad_ai_instrument_info\":{\"baseVol\":1,\"cComVal\":\"8\",\"cIsin\":\"IRO9AHRM0G53\",\"cSocCSAC\":null,\"cValMne\":null,\"cgrValCot\":\"3A\",\"cgrValCotTitle\":\"-'\",\"contractSize\":1000,\"dEven\":0,\"eps\":{\"epsValue\":null,\"estimatedEPS\":null,\"psr\":0.0,\"sectorPE\":0.0},\"etfIssuedUnit\":0.0,\"etfUnitDeven\":0,\"faraDesc\":\"نوع صندوق: سهامي اهرمي\",\"flow\":3,\"flowTitle\":\"بازار مشتقه\",\"insCode\":\"70160331666811226\",\"instrumentID\":\"IRO9AHRM0G51\",\"kAjCapValCpsIdx\":\"\",\"lSoc30\":null,\"lVal18\":\"AHRM-O-14050925\",\"lVal18AFC\":\"ضهرم9024\",\"lVal30\":\"اختيارخ اهرم-46000-1405/09/25\",\"lastDate\":0,\"maxWeek\":80499.0,\"maxYear\":80499.0,\"minWeek\":71111.0,\"minYear\":22003.0,\"nav\":0.0,\"qTotTran5JAvg\":586.0,\"sector\":{\"cSecVal\":\"68 \",\"dEven\":0,\"lSecVal\":\"صندوق سرمايه گذاري قابل معامله\"},\"sourceID\":1,\"staticThreshold\":{\"dEven\":0,\"hEven\":0,\"insCode\":null,\"psGelStaMax\":500000.0,\"psGelStaMin\":1.0},\"topInst\":0,\"underSupervision\":0,\"yMarNSC\":null,\"yVal\":\"311\",\"zTitad\":1000.0},\"_behzad_ai_instrument_state\":{},\"baseVol\":1,\"cComVal\":\"8\",\"cIsin\":\"IRO9AHRM0G53\",\"cSocCSAC\":null,\"cValMne\":null,\"cgrValCot\":\"3A\",\"cgrValCotTitle\":\"-'\",\"contractSize\":1000,\"dEven\":0,\"eps\":{\"epsValue\":null,\"estimatedEPS\":null,\"psr\":0.0,\"sectorPE\":0.0},\"etfIssuedUnit\":0.0,\"etfUnitDeven\":0,\"faraDesc\":\"نوع صندوق: سهامي اهرمي\",\"flow\":3,\"flowTitle\":\"بازار مشتقه\",\"insCode\":\"70160331666811226\",\"instrumentID\":\"IRO9AHRM0G51\",\"kAjCapValCpsIdx\":\"\",\"lSoc30\":null,\"lVal18\":\"AHRM-O-14050925\",\"lVal18AFC\":\"ضهرم9024\",\"lVal30\":\"اختيارخ اهرم-46000-1405/09/25\",\"lastDate\":0,\"maxWeek\":80499.0,\"maxYear\":80499.0,\"minWeek\":71111.0,\"minYear\":22003.0,\"nav\":0.0,\"qTotTran5JAvg\":586.0,\"sector\":{\"cSecVal\":\"68 \",\"dEven\":0,\"lSecVal\":\"صندوق سرمايه گذاري قابل معامله\"},\"sourceID\":1,\"staticThreshold\":{\"dEven\":0,\"hEven\":0,\"insCode\":null,\"psGelStaMax\":500000.0,\"psGelStaMin\":1.0},\"topInst\":0,\"underSupervision\":0,\"yMarNSC\":null,\"yVal\":\"311\",\"zTitad\":1000.0}"
+        },
+        {
+          "instrument_id": "59046324684454732",
+          "symbol": "ضهرم9025",
+          "name": "اختيارخ اهرم-50000-1405/09/25",
+          "isin": "IRO9AHRM0G61",
+          "market": "بازار مشتقه",
+          "instrument_type": null,
+          "status": "unknown",
+          "active": null,
+          "source_id": "tsetmc_cdn_unofficial",
+          "source_updated_at": "0",
+          "fetched_at": "2026-12-17T06:44:39.990281+00:00",
+          "raw_json": "{\"_behzad_ai_identity\":{},\"_behzad_ai_instrument_info\":{\"baseVol\":1,\"cComVal\":\"8\",\"cIsin\":\"IRO9AHRM0G61\",\"cSocCSAC\":null,\"cValMne\":null,\"cgrValCot\":\"3A\",\"cgrValCotTitle\":\"-'\",\"contractSize\":1000,\"dEven\":0,\"eps\":{\"epsValue\":null,\"estimatedEPS\":null,\"psr\":0.0,\"sectorPE\":0.0},\"etfIssuedUnit\":0.0,\"etfUnitDeven\":0,\"faraDesc\":\"نوع صندوق: سهامي اهرمي\",\"flow\":3,\"flowTitle\":\"بازار مشتقه\",\"insCode\":\"59046324684454732\",\"instrumentID\":\"IRO9AHRM0G61\",\"kAjCapValCpsIdx\":\"\",\"lSoc30\":null,\"lVal18\":\"AHRM-O-14050925\",\"lVal18AFC\":\"ضهرم9025\",\"lVal30\":\"اختيارخ اهرم-50000-1405/09/25\",\"lastDate\":0,\"maxWeek\":77000.0,\"maxYear\":77000.0,\"minWeek\":60001.0,\"minYear\":19810.0,\"nav\":0.0,\"qTotTran5JAvg\":1543.0,\"sector\":{\"cSecVal\":\"68 \",\"dEven\":0,\"lSecVal\":\"صندوق سرمايه گذاري قابل معامله\"},\"sourceID\":1,\"staticThreshold\":{\"dEven\":0,\"hEven\":0,\"insCode\":null,\"psGelStaMax\":500000.0,\"psGelStaMin\":1.0},\"topInst\":0,\"underSupervision\":0,\"yMarNSC\":null,\"yVal\":\"311\",\"zTitad\":1000.0},\"_behzad_ai_instrument_state\":{},\"baseVol\":1,\"cComVal\":\"8\",\"cIsin\":\"IRO9AHRM0G61\",\"cSocCSAC\":null,\"cValMne\":null,\"cgrValCot\":\"3A\",\"cgrValCotTitle\":\"-'\",\"contractSize\":1000,\"dEven\":0,\"eps\":{\"epsValue\":null,\"estimatedEPS\":null,\"psr\":0.0,\"sectorPE\":0.0},\"etfIssuedUnit\":0.0,\"etfUnitDeven\":0,\"faraDesc\":\"نوع صندوق: سهامي اهرمي\",\"flow\":3,\"flowTitle\":\"بازار مشتقه\",\"insCode\":\"59046324684454732\",\"instrumentID\":\"IRO9AHRM0G61\",\"kAjCapValCpsIdx\":\"\",\"lSoc30\":null,\"lVal18\":\"AHRM-O-14050925\",\"lVal18AFC\":\"ضهرم9025\",\"lVal30\":\"اختيارخ اهرم-50000-1405/09/25\",\"lastDate\":0,\"maxWeek\":77000.0,\"maxYear\":77000.0,\"minWeek\":60001.0,\"minYear\":19810.0,\"nav\":0.0,\"qTotTran5JAvg\":1543.0,\"sector\":{\"cSecVal\":\"68 \",\"dEven\":0,\"lSecVal\":\"صندوق سرمايه گذاري قابل معامله\"},\"sourceID\":1,\"staticThreshold\":{\"dEven\":0,\"hEven\":0,\"insCode\":null,\"psGelStaMax\":500000.0,\"psGelStaMin\":1.0},\"topInst\":0,\"underSupervision\":0,\"yMarNSC\":null,\"yVal\":\"311\",\"zTitad\":1000.0}"
+        },
+        {
+          "instrument_id": "35875049744666675",
+          "symbol": "ضهرم9026",
+          "name": "اختيارخ اهرم-56000-1405/09/25",
+          "isin": "IRO9AHRM0G71",
+          "market": "بازار مشتقه",
+          "instrument_type": null,
+          "status": "unknown",
+          "active": null,
+          "source_id": "tsetmc_cdn_unofficial",
+          "source_updated_at": "0",
+          "fetched_at": "2026-12-17T04:59:53.833847+00:00",
+          "raw_json": "{\"_behzad_ai_identity\":{},\"_behzad_ai_instrument_info\":{\"baseVol\":1,\"cComVal\":\"8\",\"cIsin\":\"IRO9AHRM0G79\",\"cSocCSAC\":null,\"cValMne\":null,\"cgrValCot\":\"3A\",\"cgrValCotTitle\":\"-'\",\"contractSize\":1000,\"dEven\":0,\"eps\":{\"epsValue\":null,\"estimatedEPS\":null,\"psr\":0.0,\"sectorPE\":0.0},\"etfIssuedUnit\":0.0,\"etfUnitDeven\":0,\"faraDesc\":\"نوع صندوق: سهامي اهرمي\",\"flow\":3,\"flowTitle\":\"بازار مشتقه\",\"insCode\":\"35875049744666675\",\"instrumentID\":\"IRO9AHRM0G71\",\"kAjCapValCpsIdx\":\"\",\"lSoc30\":null,\"lVal18\":\"AHRM-O-14050925\",\"lVal18AFC\":\"ضهرم9026\",\"lVal30\":\"اختيارخ اهرم-56000-1405/09/25\",\"lastDate\":0,\"maxWeek\":70500.0,\"maxYear\":70500.0,\"minWeek\":59500.0,\"minYear\":14752.0,\"nav\":0.0,\"qTotTran5JAvg\":2652.0,\"sector\":{\"cSecVal\":\"68 \",\"dEven\":0,\"lSecVal\":\"صندوق سرمايه گذاري قابل معامله\"},\"sourceID\":1,\"staticThreshold\":{\"dEven\":0,\"hEven\":0,\"insCode\":null,\"psGelStaMax\":500000.0,\"psGelStaMin\":1.0},\"topInst\":0,\"underSupervision\":0,\"yMarNSC\":null,\"yVal\":\"311\",\"zTitad\":1000.0},\"_behzad_ai_instrument_state\":{},\"baseVol\":1,\"cComVal\":\"8\",\"cIsin\":\"IRO9AHRM0G79\",\"cSocCSAC\":null,\"cValMne\":null,\"cgrValCot\":\"3A\",\"cgrValCotTitle\":\"-'\",\"contractSize\":1000,\"dEven\":0,\"eps\":{\"epsValue\":null,\"estimatedEPS\":null,\"psr\":0.0,\"sectorPE\":0.0},\"etfIssuedUnit\":0.0,\"etfUnitDeven\":0,\"faraDesc\":\"نوع صندوق: سهامي اهرمي\",\"flow\":3,\"flowTitle\":\"بازار مشتقه\",\"insCode\":\"35875049744666675\",\"instrumentID\":\"IRO9AHRM0G71\",\"kAjCapValCpsIdx\":\"\",\"lSoc30\":null,\"lVal18\":\"AHRM-O-14050925\",\"lVal18AFC\":\"ضهرم9026\",\"lVal30\":\"اختيارخ اهرم-56000-1405/09/25\",\"lastDate\":0,\"maxWeek\":70500.0,\"maxYear\":70500.0,\"minWeek\":59500.0,\"minYear\":14752.0,\"nav\":0.0,\"qTotTran5JAvg\":2652.0,\"sector\":{\"cSecVal\":\"68 \",\"dEven\":0,\"lSecVal\":\"صندوق سرمايه گذاري قابل معامله\"},\"sourceID\":1,\"staticThreshold\":{\"dEven\":0,\"hEven\":0,\"insCode\":null,\"psGelStaMax\":500000.0,\"psGelStaMin\":1.0},\"topInst\":0,\"underSupervision\":0,\"yMarNSC\":null,\"yVal\":\"311\",\"zTitad\":1000.0}"
+        }
+      ],
+      "distribution_instrument_type": [
+        {
+          "instrument_type": null,
+          "n": 3993
+        },
+        {
+          "instrument_type": "سهام",
+          "n": 662
+        }
+      ]
+    },
+    "instrument_identity_aliases": {
+      "columns": [
+        "alias_id",
+        "instrument_id",
+        "namespace",
+        "alias_value",
+        "evidence_json",
+        "created_at"
+      ],
+      "count": 13957,
+      "sample": [
+        {
+          "alias_id": 1,
+          "instrument_id": "10000395078956639",
+          "namespace": "tsetmc_ins_code",
+          "alias_value": "10000395078956639",
+          "evidence_json": "{\"source\": \"TSETMC\", \"source_table\": \"instruments\", \"identity_status\": \"provisional\"}",
+          "created_at": "2026-12-14T16:51:21.454534+00:00"
+        },
+        {
+          "alias_id": 2,
+          "instrument_id": "10000395078956639",
+          "namespace": "tsetmc_symbol",
+          "alias_value": "طسپا1153",
+          "evidence_json": "{\"source\": \"TSETMC\", \"source_table\": \"instruments\", \"identity_status\": \"provisional\"}",
+          "created_at": "2026-12-14T16:51:21.454534+00:00"
+        },
+        {
+          "alias_id": 3,
+          "instrument_id": "10004708230026790",
+          "namespace": "tsetmc_ins_code",
+          "alias_value": "10004708230026790",
+          "evidence_json": "{\"source\": \"TSETMC\", \"source_table\": \"instruments\", \"identity_status\": \"provisional\"}",
+          "created_at": "2026-12-14T16:51:21.454534+00:00"
+        }
+      ]
+    },
+    "company_identity_registry": {
+      "columns": [
+        "company_id",
+        "canonical_name",
+        "national_id",
+        "registration_id",
+        "country_code",
+        "identity_status",
+        "evidence_json",
+        "created_at",
+        "updated_at"
+      ],
+      "count": 0
+    },
+    "identity_resolution_audit": {
+      "columns": [
+        "audit_id",
+        "entity_type",
+        "supplied_namespace",
+        "supplied_value",
+        "resolution_status",
+        "resolved_id",
+        "candidates_json",
+        "details_json",
+        "created_at"
+      ],
+      "count": 0
+    },
+    "instrument_company_links": {
+      "columns": [
+        "link_id",
+        "instrument_id",
+        "company_id",
+        "relationship_type",
+        "valid_from",
+        "valid_to",
+        "evidence_json",
+        "created_at"
+      ],
+      "count": 0
+    },
+    "industry_company_observations": {
+      "columns": [
+        "observation_id",
+        "entity_id",
+        "entity_type",
+        "period",
+        "source_id",
+        "unit",
+        "currency",
+        "frequency",
+        "quality_status",
+        "metrics_json",
+        "evidence_json",
+        "payload_hash",
+        "created_at"
+      ],
+      "count": 0
+    }
+  },
+  "orphan_check_error": "no such column: i.id"
+}

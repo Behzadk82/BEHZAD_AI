@@ -1,0 +1,137 @@
+===== BEHZAD_AI COMPLETE AUDIT =====
+DATE: Thu Dec 10 00:43:00 +0330 2026
+PROJECT: /storage/emulated/0/Download/BEHZAD_AI
+
+===== 1. DIRECTORIES AND FILES =====
+/storage/emulated/0/Download/BEHZAD_AI
+/storage/emulated/0/Download/BEHZAD_AI/BEHZAD_AI_AUDIT.txt
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/DECISIONS.md
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/MASTER_TASK_LIST.md
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/PHASE_STATUS.md
+/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/SESSION_LOG
+/storage/emulated/0/Download/BEHZAD_AI/README.md
+/storage/emulated/0/Download/BEHZAD_AI/config.py
+/storage/emulated/0/Download/BEHZAD_AI/database
+/storage/emulated/0/Download/BEHZAD_AI/database/backups
+/storage/emulated/0/Download/BEHZAD_AI/database/schema
+/storage/emulated/0/Download/BEHZAD_AI/docs
+/storage/emulated/0/Download/BEHZAD_AI/docs/CHANGELOG.md
+/storage/emulated/0/Download/BEHZAD_AI/docs/DATABASE_DESIGN.md
+/storage/emulated/0/Download/BEHZAD_AI/docs/HANDOVER.md
+/storage/emulated/0/Download/BEHZAD_AI/docs/PROJECT_STATUS.md
+/storage/emulated/0/Download/BEHZAD_AI/docs/ROADMAP.md
+/storage/emulated/0/Download/BEHZAD_AI/main.py
+/storage/emulated/0/Download/BEHZAD_AI/requirements.txt
+/storage/emulated/0/Download/BEHZAD_AI/src
+/storage/emulated/0/Download/BEHZAD_AI/src/ai
+/storage/emulated/0/Download/BEHZAD_AI/src/ai/evaluation.py
+/storage/emulated/0/Download/BEHZAD_AI/src/ai/features.py
+/storage/emulated/0/Download/BEHZAD_AI/src/ai/training.py
+/storage/emulated/0/Download/BEHZAD_AI/src/analysis
+/storage/emulated/0/Download/BEHZAD_AI/src/analysis/fundamental.py
+/storage/emulated/0/Download/BEHZAD_AI/src/analysis/macro.py
+/storage/emulated/0/Download/BEHZAD_AI/src/analysis/quantitative.py
+/storage/emulated/0/Download/BEHZAD_AI/src/analysis/technical.py
+/storage/emulated/0/Download/BEHZAD_AI/src/backtest
+/storage/emulated/0/Download/BEHZAD_AI/src/core
+/storage/emulated/0/Download/BEHZAD_AI/src/core/config.py
+/storage/emulated/0/Download/BEHZAD_AI/src/core/database.py
+/storage/emulated/0/Download/BEHZAD_AI/src/core/orchestrator.py
+/storage/emulated/0/Download/BEHZAD_AI/src/dashboard
+/storage/emulated/0/Download/BEHZAD_AI/src/data
+/storage/emulated/0/Download/BEHZAD_AI/src/data/cleaner.py
+/storage/emulated/0/Download/BEHZAD_AI/src/data/collectors.py
+/storage/emulated/0/Download/BEHZAD_AI/src/data/validator.py
+/storage/emulated/0/Download/BEHZAD_AI/src/paper_trading
+/storage/emulated/0/Download/BEHZAD_AI/src/reports
+/storage/emulated/0/Download/BEHZAD_AI/src/risk
+/storage/emulated/0/Download/BEHZAD_AI/tests
+
+===== 2. FILE SIZES =====
+-rw-rw----. 1 root everybody 0 Dec  9 17:18 /storage/emulated/0/Download/BEHZAD_AI/src/core/database.py
+-rw-rw----. 1 root everybody 0 Dec  9 17:18 /storage/emulated/0/Download/BEHZAD_AI/src/core/config.py
+-rw-rw----. 1 root everybody 0 Dec  9 17:18 /storage/emulated/0/Download/BEHZAD_AI/src/core/orchestrator.py
+-rw-rw----. 1 root everybody 0 Dec  9 17:18 /storage/emulated/0/Download/BEHZAD_AI/src/data/collectors.py
+-rw-rw----. 1 root everybody 0 Dec  9 17:18 /storage/emulated/0/Download/BEHZAD_AI/src/data/cleaner.py
+-rw-rw----. 1 root everybody 0 Dec  9 17:18 /storage/emulated/0/Download/BEHZAD_AI/src/data/validator.py
+-rw-rw----. 1 root everybody 0 Dec  9 17:18 /storage/emulated/0/Download/BEHZAD_AI/src/analysis/technical.py
+-rw-rw----. 1 root everybody 0 Dec  9 17:18 /storage/emulated/0/Download/BEHZAD_AI/src/analysis/fundamental.py
+-rw-rw----. 1 root everybody 0 Dec  9 17:18 /storage/emulated/0/Download/BEHZAD_AI/src/analysis/macro.py
+-rw-rw----. 1 root everybody 0 Dec  9 17:18 /storage/emulated/0/Download/BEHZAD_AI/src/analysis/quantitative.py
+-rw-rw----. 1 root everybody 0 Dec  9 17:18 /storage/emulated/0/Download/BEHZAD_AI/src/ai/features.py
+-rw-rw----. 1 root everybody 0 Dec  9 17:18 /storage/emulated/0/Download/BEHZAD_AI/src/ai/training.py
+-rw-rw----. 1 root everybody 0 Dec  9 17:18 /storage/emulated/0/Download/BEHZAD_AI/src/ai/evaluation.py
+-rw-rw----. 1 root everybody 0 Dec  9 17:18 /storage/emulated/0/Download/BEHZAD_AI/docs/ROADMAP.md
+-rw-rw----. 1 root everybody 0 Dec  9 17:18 /storage/emulated/0/Download/BEHZAD_AI/docs/DATABASE_DESIGN.md
+-rw-rw----. 1 root everybody 0 Dec  9 17:18 /storage/emulated/0/Download/BEHZAD_AI/docs/PROJECT_STATUS.md
+-rw-rw----. 1 root everybody 0 Dec  9 17:18 /storage/emulated/0/Download/BEHZAD_AI/docs/CHANGELOG.md
+-rw-rw----. 1 root everybody 0 Dec  9 17:18 /storage/emulated/0/Download/BEHZAD_AI/docs/HANDOVER.md
+-rw-rw----. 1 root everybody 0 Dec  9 17:18 /storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/MASTER_TASK_LIST.md
+-rw-rw----. 1 root everybody 0 Dec  9 17:18 /storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/PHASE_STATUS.md
+-rw-rw----. 1 root everybody 0 Dec  9 17:18 /storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/DECISIONS.md
+-rw-rw----. 1 root everybody 0 Dec  9 17:18 /storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/SESSION_LOG
+-rw-rw----. 1 root everybody 0 Dec  9 17:18 /storage/emulated/0/Download/BEHZAD_AI/main.py
+-rw-rw----. 1 root everybody 0 Dec  9 17:18 /storage/emulated/0/Download/BEHZAD_AI/config.py
+-rw-rw----. 1 root everybody 0 Dec  9 17:18 /storage/emulated/0/Download/BEHZAD_AI/requirements.txt
+-rw-rw----. 1 root everybody 0 Dec  9 17:18 /storage/emulated/0/Download/BEHZAD_AI/README.md
+
+===== 3. TEXT FILE CONTENTS =====
+
+[EMPTY OR NON-TEXT] src/core/database.py
+
+[EMPTY OR NON-TEXT] src/core/config.py
+
+[EMPTY OR NON-TEXT] src/core/orchestrator.py
+
+[EMPTY OR NON-TEXT] src/data/collectors.py
+
+[EMPTY OR NON-TEXT] src/data/cleaner.py
+
+[EMPTY OR NON-TEXT] src/data/validator.py
+
+[EMPTY OR NON-TEXT] src/analysis/technical.py
+
+[EMPTY OR NON-TEXT] src/analysis/fundamental.py
+
+[EMPTY OR NON-TEXT] src/analysis/macro.py
+
+[EMPTY OR NON-TEXT] src/analysis/quantitative.py
+
+[EMPTY OR NON-TEXT] src/ai/features.py
+
+[EMPTY OR NON-TEXT] src/ai/training.py
+
+[EMPTY OR NON-TEXT] src/ai/evaluation.py
+
+[EMPTY OR NON-TEXT] docs/ROADMAP.md
+
+[EMPTY OR NON-TEXT] docs/DATABASE_DESIGN.md
+
+[EMPTY OR NON-TEXT] docs/PROJECT_STATUS.md
+
+[EMPTY OR NON-TEXT] docs/CHANGELOG.md
+
+[EMPTY OR NON-TEXT] docs/HANDOVER.md
+
+[EMPTY OR NON-TEXT] PROJECT_CONTROL/MASTER_TASK_LIST.md
+
+[EMPTY OR NON-TEXT] PROJECT_CONTROL/PHASE_STATUS.md
+
+[EMPTY OR NON-TEXT] PROJECT_CONTROL/DECISIONS.md
+
+[EMPTY OR NON-TEXT] PROJECT_CONTROL/SESSION_LOG
+
+[EMPTY OR NON-TEXT] main.py
+
+[EMPTY OR NON-TEXT] config.py
+
+[EMPTY OR NON-TEXT] requirements.txt
+
+[EMPTY OR NON-TEXT] README.md
+
+===== 4. DATABASE FILES =====
+
+===== 5. ARCHIVES =====
+
+===== AUDIT COMPLETED =====

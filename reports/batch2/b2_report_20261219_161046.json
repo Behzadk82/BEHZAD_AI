@@ -1,0 +1,25 @@
+{
+  "timestamp": "20261219_161046",
+  "tables": {
+    "instruments": 4655,
+    "instrument_identity_registry": 4655,
+    "instrument_identity_aliases": 13957,
+    "industry_classifications": 54,
+    "instrument_identity_history": 0,
+    "market_history_records": 4512043,
+    "market_data_records": 11269,
+    "market_data_batches": 4658,
+    "market_data_quality_issues": 4523595,
+    "data_quality_issues": 4372,
+    "data_sources": 2,
+    "ingestion_runs": 5,
+    "schema_migrations": 31
+  },
+  "stocks": {
+    "total": 1726,
+    "lt_30": 521,
+    "lt_100": 992,
+    "lt_500": 1166,
+    "1000plus": 481
+  }
+}

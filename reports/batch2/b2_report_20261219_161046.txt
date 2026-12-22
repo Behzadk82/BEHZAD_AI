@@ -1,0 +1,50 @@
+═══ B2 — 20261219_161046 ═══
+
+【۰】 Process check
+  ✓
+
+【۱】 Rolling cleanup (keep newest)
+  rm: BEHZAD_AI_DB_BACKUP_0034_20261219_093737
+  keep: BEHZAD_AI_DB_BACKUP_B1_20261219_142217
+
+【۲】 Free: 20.8 GiB
+
+【۳】 B2 backup
+  /storage/emulated/0/BEHZAD_AI_DB_BACKUP_B2_20261219_161046/pre.db
+  SHA: 65bc16573f031f5c7deba27d53b857466154bdc2e73848d9a06a8d9cc119a113
+  integrity: ok
+
+【۵】 Apply fixes
+  before unresolved: 7340
+  resolved: 7340, remaining: 0
+
+【۶】 Comprehensive report
+          4655  instruments
+          4655  instrument_identity_registry
+         13957  instrument_identity_aliases
+            54  industry_classifications
+             0  instrument_identity_history
+       4512043  market_history_records
+         11269  market_data_records
+          4658  market_data_batches
+       4523595  market_data_quality_issues
+          4372  data_quality_issues
+             2  data_sources
+             5  ingestion_runs
+            31  schema_migrations
+
+  پوشش سهام:
+    کل: 1726
+    <30: 521  <100: 992  <500: 1166  1000+: 481
+    low coverage: /storage/emulated/0/Download/BEHZAD_AI/reports/batch2/low_coverage_stocks_20261219_161046.txt
+
+  آمادگی DB-02 (هویت):
+    instruments: 4655
+    registry:    4655
+    aliases:     13957
+    industries:  54
+
+  آمادگی DB-05 (تاریخچه):
+    history records: 4512043
+    سهام با 1000+ روز: 481
+    سهام با <100 روز: 992

@@ -1,0 +1,67 @@
+═══ B3-FIX3 — 20261220_075129 (batch=100, backup=YES) ═══
+  checkpoint: 78 done
+
+【۰】 Process check
+  ✓
+
+【۱】 Backup
+  free: 57.6 GiB
+  /storage/emulated/0/BEHZAD_AI_DB_BACKUP_B3FIX3_20261220_075129/pre.db (349s)
+  SHA: c6dfe3669e905a814827bfd5a357b53314fd7794e31d4c5ac693e158fba7fe0d
+  integrity: ok (1833s)
+
+【۲】 Connect + WAL
+
+【۳】 Batch
+  batch_id: 4662
+
+【۴】 Low-coverage stocks
+  total low-coverage: 992
+  placeholder records (volume=0): 2304030
+
+【۵】 Backfill 100 stocks (UPSERT)
+  fetching: 100
+  fetching from TSETMC...
+    20/100 fetched
+    40/100 fetched
+    60/100 fetched
+    80/100 fetched
+    100/100 fetched
+  fetched: 89 / 100
+  writing to DB...
+    20/100: upd=0 ins=0 skip=9 err=0
+    30/100: upd=0 ins=0 skip=19 err=0
+    40/100: upd=0 ins=0 skip=41 err=0
+    50/100: upd=0 ins=0 skip=61 err=0
+    60/100: upd=0 ins=0 skip=83 err=0
+    70/100: upd=0 ins=0 skip=103 err=0
+    80/100: upd=0 ins=0 skip=123 err=0
+    90/100: upd=0 ins=0 skip=143 err=0
+    100/100: upd=0 ins=0 skip=173 err=0
+  done: processed=89
+  upd=0 ins=0 skip=173 err=0
+
+【۶】 Verify
+  history total: 4512043
+  volume>0:      2208013
+  volume=0:      2304030
+  stocks done:   167
+  remaining:     825
+
+  نمونه سهام اصلاح‌شده در این اجرا (۵ مورد):
+    آكوباتري07      traded=3 / total=590
+    توسعه معادن072  traded=3 / total=445
+    آرين سلامت08    traded=3 / total=343
+    آلوم رول06      traded=3 / total=866
+    تابان22         traded=3 / total=351
+
+【۷】 integrity_check (10-20 min)
+  ok (3602s)
+
+【۸】 Rolling cleanup
+  rm: BEHZAD_AI_DB_BACKUP_B3FIX2_20261220_064659
+  kept: BEHZAD_AI_DB_BACKUP_B3FIX3_20261220_075129
+
+  SHA main:   40a2ce885f97a5a2265ba2e4a3bd5a60858b509068e3c6aaa571062463b74bbd
+  SHA backup: c6dfe3669e905a814827bfd5a357b53314fd7794e31d4c5ac693e158fba7fe0d
+  backup:     /storage/emulated/0/BEHZAD_AI_DB_BACKUP_B3FIX3_20261220_075129

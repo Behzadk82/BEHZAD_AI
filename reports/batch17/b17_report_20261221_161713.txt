@@ -1,0 +1,8 @@
+B17 ML MODEL — 20261221_161713
+
+Accuracy: 77.50%
+Precision: 78.54%
+Recall: 97.66%
+AUC: 0.565
+BUY: 30
+SELL_WARNING: 6

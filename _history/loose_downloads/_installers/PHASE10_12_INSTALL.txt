@@ -1,0 +1,1364 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -euo pipefail
+
+PROJECT="$HOME/storage/downloads/BEHZAD_AI"
+cd "$PROJECT"
+
+if [ ! -f main.py ] || [ ! -f src/core/database.py ]; then
+    echo "ERROR: Central BEHZAD_AI project not found"
+    exit 2
+fi
+
+echo "===== BEHZAD_AI PHASE 10-12 INSTALLATION ====="
+
+# --------------------------------------------------
+# 1. BACKUP
+# --------------------------------------------------
+
+BACKUP="database/backups/pre_phase10_12_$(date +%Y%m%d_%H%M%S)"
+mkdir -p "$BACKUP"
+
+for item in src tests docs PROJECT_CONTROL database/schema; do
+    if [ -e "$item" ]; then
+        cp -a "$item" "$BACKUP/"
+    fi
+done
+
+echo "BACKUP CREATED: $BACKUP"
+
+mkdir -p \
+    src/market_intelligence \
+    tests \
+    docs \
+    PROJECT_CONTROL/SESSION_LOG \
+    database/schema
+
+# --------------------------------------------------
+# 2. DATABASE MIGRATION 0007
+# --------------------------------------------------
+
+cat > database/schema/0007_market_industry_events.sql <<'SQL'
+CREATE TABLE IF NOT EXISTS market_intelligence_artifacts (
+    artifact_id TEXT PRIMARY KEY,
+    domain TEXT NOT NULL CHECK (
+        domain IN ('microstructure','industry','event')
+    ),
+    subject_key TEXT NOT NULL,
+    artifact_type TEXT NOT NULL,
+    data_hash TEXT NOT NULL,
+    payload_json TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    UNIQUE(domain,subject_key,artifact_type,data_hash)
+);
+
+CREATE INDEX IF NOT EXISTS idx_mi_domain_subject
+ON market_intelligence_artifacts(domain,subject_key);
+
+CREATE INDEX IF NOT EXISTS idx_mi_created
+ON market_intelligence_artifacts(created_at);
+SQL
+
+# --------------------------------------------------
+# 3. MARKET MICROSTRUCTURE
+# --------------------------------------------------
+
+cat > src/market_intelligence/microstructure.py <<'PY'
+"""Market microstructure tools. Inputs must be real data."""
+
+from collections import defaultdict
+from math import isfinite
+
+
+def _positive(x, name="value"):
+    x = float(x)
+    if not isfinite(x) or x <= 0:
+        raise ValueError(f"{name} must be positive and finite")
+    return x
+
+
+def _book_side(levels):
+    result = []
+    for level in levels:
+        price, size = float(level[0]), float(level[1])
+        if not isfinite(price) or not isfinite(size):
+            raise ValueError("non-finite order book value")
+        if price <= 0 or size < 0:
+            raise ValueError("invalid order book level")
+        result.append((price, size))
+    return result
+
+
+def validate_order_book(bids, asks):
+    b, a = _book_side(bids), _book_side(asks)
+
+    if not b or not a:
+        raise ValueError("both sides are required")
+
+    if any(b[i][0] < b[i+1][0] for i in range(len(b)-1)):
+        raise ValueError("bids must be sorted descending")
+
+    if any(a[i][0] > a[i+1][0] for i in range(len(a)-1)):
+        raise ValueError("asks must be sorted ascending")
+
+    if b[0][0] >= a[0][0]:
+        raise ValueError("crossed or locked order book")
+
+    return {"bids": b, "asks": a, "valid": True}
+
+
+def best_bid_ask(bids, asks):
+    book = validate_order_book(bids, asks)
+    return {
+        "bid": book["bids"][0][0],
+        "ask": book["asks"][0][0]
+    }
+
+
+def bid_ask_spread(bids, asks, relative=False):
+    q = best_bid_ask(bids, asks)
+    spread = q["ask"] - q["bid"]
+    mid = (q["ask"] + q["bid"]) / 2
+    return spread / mid if relative else spread
+
+
+def midpoint_price(bids, asks):
+    q = best_bid_ask(bids, asks)
+    return (q["ask"] + q["bid"]) / 2
+
+
+def microprice(bids, asks):
+    book = validate_order_book(bids, asks)
+    bp, bs = book["bids"][0]
+    ap, ass = book["asks"][0]
+    total = bs + ass
+
+    if total == 0:
+        return None
+
+    return (ap * bs + bp * ass) / total
+
+
+def depth_by_side(levels, levels_count=None):
+    side = _book_side(levels)
+
+    if levels_count is not None:
+        if levels_count < 1:
+            raise ValueError("levels_count must be positive")
+        side = side[:levels_count]
+
+    return sum(size for _, size in side)
+
+
+def order_book_imbalance(bids, asks, levels_count=None):
+    book = validate_order_book(bids, asks)
+    bd = depth_by_side(book["bids"], levels_count)
+    ad = depth_by_side(book["asks"], levels_count)
+    total = bd + ad
+
+    return None if total == 0 else (bd - ad) / total
+
+
+def weighted_depth(levels, reference_price, side="bid"):
+    ref = _positive(reference_price, "reference_price")
+
+    if side not in ("bid", "ask"):
+        raise ValueError("side must be bid or ask")
+
+    values = _book_side(levels)
+
+    return sum(
+        size / (1 + abs(price-ref)/ref)
+        for price, size in values
+    )
+
+
+def trade_imbalance(trades):
+    buy = sell = unknown = 0.0
+
+    for trade in trades:
+        qty = float(trade["quantity"])
+
+        if not isfinite(qty) or qty < 0:
+            raise ValueError("invalid trade quantity")
+
+        side = str(trade.get("side", "unknown")).lower()
+
+        if side in ("buy", "b", "buyer_initiated"):
+            buy += qty
+        elif side in ("sell", "s", "seller_initiated"):
+            sell += qty
+        else:
+            unknown += qty
+
+    total = buy + sell
+
+    return {
+        "buy_volume": buy,
+        "sell_volume": sell,
+        "unknown_volume": unknown,
+        "imbalance": None if total == 0 else (buy-sell)/total
+    }
+
+
+def volume_imbalance(buy_volume, sell_volume):
+    b, s = float(buy_volume), float(sell_volume)
+
+    if not isfinite(b) or not isfinite(s) or min(b, s) < 0:
+        raise ValueError("invalid volumes")
+
+    total = b + s
+    return None if total == 0 else (b-s)/total
+
+
+def vwap(trades):
+    numerator = denominator = 0.0
+
+    for trade in trades:
+        p = _positive(trade["price"], "price")
+        q = float(trade["quantity"])
+
+        if not isfinite(q) or q < 0:
+            raise ValueError("invalid quantity")
+
+        numerator += p*q
+        denominator += q
+
+    return None if denominator == 0 else numerator/denominator
+
+
+def twap(observations):
+    if not observations:
+        raise ValueError("observations required")
+
+    prices = [
+        _positive(x["price"], "price")
+        for x in observations
+    ]
+
+    return sum(prices)/len(prices)
+
+
+def execution_shortfall(
+    reference_price, execution_prices, quantities, side="buy"
+):
+    ref = _positive(reference_price, "reference_price")
+
+    if len(execution_prices) != len(quantities) or not execution_prices:
+        raise ValueError("matching non-empty arrays required")
+
+    if side not in ("buy", "sell"):
+        raise ValueError("side must be buy or sell")
+
+    qs = [float(q) for q in quantities]
+
+    if any(not isfinite(q) or q < 0 for q in qs):
+        raise ValueError("invalid quantities")
+
+    total = sum(qs)
+
+    if total <= 0:
+        raise ValueError("positive total quantity required")
+
+    avg = sum(
+        _positive(p, "execution_price") * q
+        for p, q in zip(execution_prices, qs)
+    ) / total
+
+    cost = avg-ref if side == "buy" else ref-avg
+
+    return {
+        "average_execution_price": avg,
+        "shortfall": cost,
+        "shortfall_bps": cost/ref*10000
+    }
+
+
+def slippage(reference_price, execution_price, side="buy"):
+    ref = _positive(reference_price)
+    exe = _positive(execution_price)
+
+    if side not in ("buy", "sell"):
+        raise ValueError("side must be buy or sell")
+
+    delta = exe-ref if side == "buy" else ref-exe
+
+    return {
+        "absolute": delta,
+        "bps": delta/ref*10000
+    }
+
+
+def participation_rate(order_quantity, market_volume):
+    q, v = float(order_quantity), float(market_volume)
+
+    if not isfinite(q) or not isfinite(v) or q < 0 or v <= 0:
+        raise ValueError("invalid quantity or market volume")
+
+    return q/v
+
+
+def market_impact(reference_price, execution_price, side="buy"):
+    return slippage(reference_price, execution_price, side)
+
+
+def volume_profile(trades, bin_size):
+    size = _positive(bin_size, "bin_size")
+    profile = defaultdict(float)
+
+    for trade in trades:
+        price = _positive(trade["price"])
+        qty = float(trade["quantity"])
+
+        if not isfinite(qty) or qty < 0:
+            raise ValueError("invalid quantity")
+
+        bucket = int(price/size)
+        profile[bucket*size] += qty
+
+    return dict(sorted(profile.items()))
+
+
+def point_of_control(profile):
+    if not profile:
+        return None
+
+    return max(profile.items(), key=lambda x: x[1])[0]
+
+
+def market_profile(observations, bin_size):
+    profile = volume_profile(observations, bin_size)
+
+    return {
+        "profile": profile,
+        "point_of_control": point_of_control(profile),
+        "total_volume": sum(profile.values())
+    }
+
+
+def auction_imbalance(buy_quantity, sell_quantity):
+    return volume_imbalance(buy_quantity, sell_quantity)
+
+
+def liquidity_summary(bids, asks, levels=5):
+    book = validate_order_book(bids, asks)
+    q = best_bid_ask(book["bids"], book["asks"])
+
+    return {
+        "best_bid": q["bid"],
+        "best_ask": q["ask"],
+        "spread": q["ask"]-q["bid"],
+        "relative_spread": bid_ask_spread(bids, asks, True),
+        "midpoint": midpoint_price(bids, asks),
+        "microprice": microprice(bids, asks),
+        "bid_depth": depth_by_side(book["bids"], levels),
+        "ask_depth": depth_by_side(book["asks"], levels),
+        "imbalance": order_book_imbalance(bids, asks, levels)
+    }
+
+
+def hidden_liquidity_status(has_order_level_feed):
+    return {
+        "available": bool(has_order_level_feed),
+        "result": None,
+        "reason": (
+            "Requires suitable order-level feed. "
+            "Cannot be inferred reliably from daily OHLCV data."
+        )
+    }
+PY
+
+# --------------------------------------------------
+# 4. INDUSTRY ANALYSIS
+# --------------------------------------------------
+
+cat > src/market_intelligence/industry.py <<'PY'
+"""Structured industry and company analysis."""
+
+
+def industry_lifecycle(stage, evidence=None):
+    allowed = {"emerging", "growth", "mature", "declining", "unknown"}
+
+    if stage not in allowed:
+        raise ValueError("invalid lifecycle stage")
+
+    return {
+        "stage": stage,
+        "evidence": evidence or [],
+        "verified": bool(evidence)
+    }
+
+
+def porter_five_forces(**forces):
+    keys = (
+        "new_entrants", "supplier_power", "buyer_power",
+        "substitutes", "competitive_rivalry"
+    )
+
+    result = {}
+
+    for key in keys:
+        value = forces.get(key)
+
+        if value is not None:
+            if (
+                not isinstance(value, (int, float))
+                or not 1 <= value <= 5
+            ):
+                raise ValueError("force scores must be 1..5")
+
+        result[key] = value
+
+    known = [v for v in result.values() if v is not None]
+
+    return {
+        "forces": result,
+        "mean_pressure": sum(known)/len(known) if known else None,
+        "coverage": len(known)/5
+    }
+
+
+def value_chain(activities):
+    if not isinstance(activities, dict):
+        raise ValueError("activities must be a mapping")
+
+    return {
+        "primary": activities.get("primary", []),
+        "support": activities.get("support", []),
+        "evidence": activities.get("evidence", [])
+    }
+
+
+def swot(
+    strengths=None, weaknesses=None,
+    opportunities=None, threats=None
+):
+    return {
+        "strengths": strengths or [],
+        "weaknesses": weaknesses or [],
+        "opportunities": opportunities or [],
+        "threats": threats or []
+    }
+
+
+def pestel(
+    political=None, economic=None, social=None,
+    technological=None, environmental=None, legal=None
+):
+    return {
+        "political": political or [],
+        "economic": economic or [],
+        "social": social or [],
+        "technological": technological or [],
+        "environmental": environmental or [],
+        "legal": legal or []
+    }
+
+
+def market_share(company_sales, total_market_sales):
+    total = float(total_market_sales)
+    sales = float(company_sales)
+
+    if not isfinite_number(total) or not isfinite_number(sales):
+        raise ValueError("invalid sales")
+
+    if total <= 0 or sales < 0:
+        raise ValueError("invalid sales")
+
+    return sales/total
+
+
+def isfinite_number(value):
+    from math import isfinite
+    return isfinite(float(value))
+
+
+def pricing_power(price_change, volume_change):
+    p, v = float(price_change), float(volume_change)
+
+    if not isfinite_number(p) or not isfinite_number(v):
+        raise ValueError("invalid changes")
+
+    if p == 0:
+        return {"proxy": None, "warning": "zero price change"}
+
+    return {
+        "proxy": v/p,
+        "warning": "Descriptive proxy; not a causal elasticity estimate."
+    }
+
+
+def capacity_utilization(actual_output, practical_capacity):
+    cap = float(practical_capacity)
+    out = float(actual_output)
+
+    if not isfinite_number(cap) or not isfinite_number(out):
+        raise ValueError("invalid output or capacity")
+
+    if cap <= 0 or out < 0:
+        raise ValueError("invalid output or capacity")
+
+    return out/cap
+
+
+def export_share(export_sales, total_sales):
+    total = float(total_sales)
+    export = float(export_sales)
+
+    if not isfinite_number(total) or not isfinite_number(export):
+        raise ValueError("invalid sales")
+
+    if total <= 0 or export < 0:
+        raise ValueError("invalid sales")
+
+    return export/total
+
+
+def input_cost_ratio(input_cost, revenue):
+    rev = float(revenue)
+    cost = float(input_cost)
+
+    if not isfinite_number(rev) or not isfinite_number(cost):
+        raise ValueError("invalid cost or revenue")
+
+    if rev <= 0 or cost < 0:
+        raise ValueError("invalid revenue or cost")
+
+    return cost/rev
+
+
+def concentration_hhi(shares):
+    vals = [float(x) for x in shares]
+
+    if not vals or any(not isfinite_number(x) or x < 0 for x in vals):
+        raise ValueError("non-negative shares required")
+
+    total = sum(vals)
+
+    if total <= 0:
+        raise ValueError("positive share total required")
+
+    normalized = [x/total for x in vals]
+
+    return sum(x*x for x in normalized)
+
+
+def peer_comparison(subject, peers, metrics):
+    if not peers:
+        raise ValueError("peer observations required")
+
+    result = {}
+
+    for metric in metrics:
+        values = [
+            float(p[metric])
+            for p in peers
+            if p.get(metric) is not None
+        ]
+
+        current = subject.get(metric)
+
+        result[metric] = {
+            "subject": current,
+            "peer_mean": sum(values)/len(values) if values else None,
+            "peer_count": len(values)
+        }
+
+    return result
+
+
+def stakeholder_map(
+    customers=None, suppliers=None, competitors=None,
+    regulators=None, evidence=None
+):
+    return {
+        "customers": customers or [],
+        "suppliers": suppliers or [],
+        "competitors": competitors or [],
+        "regulators": regulators or [],
+        "evidence": evidence or []
+    }
+
+
+def development_pipeline(projects):
+    return [
+        {
+            "name": project.get("name"),
+            "stage": project.get("stage", "unknown"),
+            "budget": project.get("budget"),
+            "expected_capacity": project.get("expected_capacity"),
+            "target_date": project.get("target_date"),
+            "evidence": project.get("evidence")
+        }
+        for project in projects
+    ]
+
+
+def industry_company_bundle(company, industry, peers=None):
+    return {
+        "company": company,
+        "industry": industry,
+        "peer_comparison": (
+            peer_comparison(company, peers, company.keys())
+            if peers else None
+        )
+    }
+PY
+
+# --------------------------------------------------
+# 5. EVENT ANALYSIS
+# --------------------------------------------------
+
+cat > src/market_intelligence/events.py <<'PY'
+"""Event registry and event-study calculations."""
+
+
+EVENT_TYPES = {
+    "quarterly_report", "monthly_report", "general_assembly",
+    "capital_increase", "dividend", "management_change",
+    "new_contract", "tender", "auction", "material_disclosure",
+    "trading_halt", "reopening", "ipo", "regulation_change",
+    "government_policy", "industry_news", "global_event", "other"
+}
+
+
+def normalize_event(event):
+    if not event.get("event_id") or not event.get("timestamp"):
+        raise ValueError("event_id and timestamp are required")
+
+    kind = event.get("event_type", "other")
+
+    if kind not in EVENT_TYPES:
+        kind = "other"
+
+    return {
+        "event_id": str(event["event_id"]),
+        "subject_key": str(event.get("subject_key", "MARKET")),
+        "event_type": kind,
+        "timestamp": str(event["timestamp"]),
+        "title": str(event.get("title", "")),
+        "source": event.get("source"),
+        "source_quality": event.get("source_quality", "unknown"),
+        "expected_value": event.get("expected_value"),
+        "actual_value": event.get("actual_value"),
+        "metadata": event.get("metadata", {})
+    }
+
+
+def classify_event(title):
+    text = str(title).lower()
+
+    rules = {
+        "quarterly_report": ["quarterly", "فصلی", "سه ماهه"],
+        "monthly_report": ["monthly", "ماهانه"],
+        "general_assembly": ["assembly", "مجمع"],
+        "capital_increase": ["capital increase", "افزایش سرمایه"],
+        "dividend": ["dividend", "سود تقسیمی", "تقسیم سود"],
+        "management_change": ["ceo", "مدیرعامل", "تغییر مدیر"],
+        "new_contract": ["contract", "قرارداد"],
+        "tender": ["tender", "مناقصه"],
+        "auction": ["مزایده", "auction"],
+        "material_disclosure": ["material disclosure", "افشای اطلاعات"],
+        "trading_halt": ["halt", "توقف نماد"],
+        "reopening": ["reopening", "بازگشایی"],
+        "ipo": ["ipo", "عرضه اولیه"],
+        "regulation_change": ["regulation", "مصوبه", "قانون"],
+        "government_policy": ["government policy", "سیاست دولت"],
+        "industry_news": ["industry", "صنعت"],
+        "global_event": ["global", "جهانی"]
+    }
+
+    hits = [
+        key for key, terms in rules.items()
+        if any(term in text for term in terms)
+    ]
+
+    return hits or ["other"]
+
+
+def expectation_surprise(expected, actual):
+    if expected is None or actual is None:
+        return {
+            "surprise": None,
+            "relative_surprise": None
+        }
+
+    e, a = float(expected), float(actual)
+
+    return {
+        "surprise": a-e,
+        "relative_surprise": None if e == 0 else (a-e)/abs(e)
+    }
+
+
+def event_window(observations, event_index, before=5, after=5):
+    if not 0 <= event_index < len(observations):
+        raise ValueError("event_index out of range")
+
+    if before < 0 or after < 0:
+        raise ValueError("window lengths must be non-negative")
+
+    lo = max(0, event_index-before)
+    hi = min(len(observations), event_index+after+1)
+
+    return {
+        "start_index": lo,
+        "end_index": hi-1,
+        "observations": observations[lo:hi]
+    }
+
+
+def abnormal_returns(asset_returns, benchmark_returns):
+    if len(asset_returns) != len(benchmark_returns) or not asset_returns:
+        raise ValueError("matching non-empty return series required")
+
+    return [
+        float(a)-float(b)
+        for a, b in zip(asset_returns, benchmark_returns)
+    ]
+
+
+def cumulative_abnormal_return(asset_returns, benchmark_returns):
+    return sum(abnormal_returns(asset_returns, benchmark_returns))
+
+
+def event_study(
+    asset_returns, benchmark_returns,
+    event_indices, before=1, after=1
+):
+    ar = abnormal_returns(asset_returns, benchmark_returns)
+    results = []
+
+    for idx in event_indices:
+        window = event_window(ar, idx, before, after)
+        values = window["observations"]
+
+        results.append({
+            "event_index": idx,
+            "start_index": window["start_index"],
+            "end_index": window["end_index"],
+            "abnormal_returns": values,
+            "car": sum(values)
+        })
+
+    return results
+
+
+def overlapping_events(events, tolerance_seconds=0):
+    # Timestamp comparison is exact in this version.
+    # Timezone normalization must happen before calling this function.
+    ordered = sorted(events, key=lambda e: e["timestamp"])
+    result = []
+
+    for i, current in enumerate(ordered):
+        for other in ordered[i+1:]:
+            if current["subject_key"] != other["subject_key"]:
+                continue
+
+            if current["timestamp"] == other["timestamp"]:
+                result.append({
+                    "event_a": current["event_id"],
+                    "event_b": other["event_id"],
+                    "overlap": True
+                })
+
+    return result
+
+
+def source_reliability(event):
+    quality = str(event.get("source_quality", "unknown")).lower()
+
+    scores = {
+        "official": 1.0,
+        "primary": 1.0,
+        "verified": .9,
+        "reputable": .75,
+        "secondary": .6,
+        "unknown": None
+    }
+
+    return {
+        "quality": quality,
+        "score": scores.get(quality)
+    }
+
+
+def event_reaction(event_price, prior_price):
+    p0, p1 = float(prior_price), float(event_price)
+
+    if p0 <= 0:
+        raise ValueError("prior price must be positive")
+
+    return {
+        "absolute_change": p1-p0,
+        "return": p1/p0-1
+    }
+
+
+def event_calendar(events):
+    return sorted(
+        [normalize_event(e) for e in events],
+        key=lambda e: e["timestamp"]
+    )
+
+
+def event_effect_summary(study_results):
+    values = [float(x["car"]) for x in study_results]
+
+    if not values:
+        return {
+            "count": 0,
+            "mean_car": None,
+            "positive_ratio": None
+        }
+
+    return {
+        "count": len(values),
+        "mean_car": sum(values)/len(values),
+        "positive_ratio": sum(v > 0 for v in values)/len(values)
+    }
+PY
+
+# --------------------------------------------------
+# 6. CENTRAL DATABASE SERVICE
+# --------------------------------------------------
+
+cat > src/market_intelligence/service.py <<'PY'
+"""Central database persistence for phases 10-12."""
+
+import hashlib
+import json
+import uuid
+
+from datetime import datetime, timezone
+from contextlib import closing
+
+from src.core.database import Database
+from src.core.config import load_settings
+
+
+class MarketIntelligenceService:
+
+    def __init__(self, db=None):
+        self.settings = None
+
+        if db is None:
+            self.settings = load_settings()
+            db = Database(
+                self.settings.database_path,
+                self.settings.busy_timeout_ms
+            )
+
+        self.db = db
+
+    def initialize(self):
+        settings = self.settings or load_settings()
+
+        return self.db.initialize(
+            settings.project_root / "database" / "schema"
+        )
+
+    def save(self, domain, subject_key, artifact_type, payload):
+        if domain not in {"microstructure", "industry", "event"}:
+            raise ValueError("invalid domain")
+
+        if not subject_key or not artifact_type:
+            raise ValueError("subject_key and artifact_type required")
+
+        raw = json.dumps(
+            payload,
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":"),
+            allow_nan=False
+        )
+
+        digest = hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+        with closing(self.db.connect()) as conn:
+            conn.execute(
+                """INSERT INTO market_intelligence_artifacts
+                (artifact_id,domain,subject_key,artifact_type,
+                 data_hash,payload_json,created_at)
+                VALUES(?,?,?,?,?,?,?)
+                ON CONFLICT(domain,subject_key,artifact_type,data_hash)
+                DO NOTHING""",
+                (
+                    str(uuid.uuid4()),
+                    domain,
+                    str(subject_key),
+                    str(artifact_type),
+                    digest,
+                    raw,
+                    datetime.now(timezone.utc).isoformat()
+                )
+            )
+            conn.commit()
+
+        return {
+            "domain": domain,
+            "subject_key": str(subject_key),
+            "artifact_type": str(artifact_type),
+            "data_hash": digest
+        }
+
+    def history(self, domain, subject_key, limit=50):
+        if domain not in {"microstructure", "industry", "event"}:
+            raise ValueError("invalid domain")
+
+        if not 1 <= int(limit) <= 500:
+            raise ValueError("limit must be 1..500")
+
+        rows = self.db.execute(
+            """SELECT artifact_id,domain,subject_key,artifact_type,
+            data_hash,payload_json,created_at
+            FROM market_intelligence_artifacts
+            WHERE domain=? AND subject_key=?
+            ORDER BY created_at DESC LIMIT ?""",
+            (domain, str(subject_key), int(limit))
+        )
+
+        for row in rows:
+            row["payload"] = json.loads(row.pop("payload_json"))
+
+        return rows
+PY
+
+cat > src/market_intelligence/__init__.py <<'PY'
+from . import microstructure, industry, events
+from .service import MarketIntelligenceService
+
+__all__ = [
+    "microstructure",
+    "industry",
+    "events",
+    "MarketIntelligenceService"
+]
+PY
+
+# --------------------------------------------------
+# 7. TESTS
+# --------------------------------------------------
+
+cat > tests/test_market_intelligence.py <<'PY'
+import tempfile
+import unittest
+
+from pathlib import Path
+
+from src.market_intelligence import microstructure as m
+from src.market_intelligence import industry as i
+from src.market_intelligence import events as e
+from src.market_intelligence.service import MarketIntelligenceService
+from src.core.database import Database
+
+
+class MicrostructureTests(unittest.TestCase):
+
+    def setUp(self):
+        self.bids = [(99, 10), (98, 20), (97, 30)]
+        self.asks = [(101, 12), (102, 18), (103, 25)]
+
+    def test_book_and_spread(self):
+        self.assertTrue(m.validate_order_book(
+            self.bids, self.asks
+        )["valid"])
+
+        self.assertEqual(
+            m.bid_ask_spread(self.bids, self.asks), 2
+        )
+
+        self.assertEqual(
+            m.midpoint_price(self.bids, self.asks), 100
+        )
+
+    def test_depth_and_imbalance(self):
+        self.assertEqual(
+            m.depth_by_side(self.bids, 2), 30
+        )
+
+        self.assertIsNotNone(
+            m.order_book_imbalance(self.bids, self.asks)
+        )
+
+        self.assertIsNotNone(
+            m.microprice(self.bids, self.asks)
+        )
+
+    def test_trades_and_execution(self):
+        trades = [
+            {"price": 100, "quantity": 5, "side": "buy"},
+            {"price": 101, "quantity": 3, "side": "sell"}
+        ]
+
+        self.assertAlmostEqual(m.vwap(trades), 100.375)
+
+        self.assertEqual(
+            m.trade_imbalance(trades)["buy_volume"], 5
+        )
+
+        self.assertGreater(
+            m.slippage(100, 101)["bps"], 0
+        )
+
+        self.assertGreater(
+            m.execution_shortfall(100, [101], [5])["shortfall"], 0
+        )
+
+    def test_profiles(self):
+        trades = [
+            {"price": 100, "quantity": 5},
+            {"price": 101, "quantity": 10}
+        ]
+
+        profile = m.volume_profile(trades, 1)
+
+        self.assertEqual(m.point_of_control(profile), 101)
+        self.assertEqual(
+            m.market_profile(trades, 1)["total_volume"], 15
+        )
+
+    def test_validation(self):
+        with self.assertRaises(ValueError):
+            m.validate_order_book([(101, 1)], [(100, 1)])
+
+        self.assertFalse(
+            m.hidden_liquidity_status(False)["available"]
+        )
+
+
+class IndustryTests(unittest.TestCase):
+
+    def test_porter_and_lifecycle(self):
+        result = i.porter_five_forces(
+            new_entrants=2,
+            supplier_power=3
+        )
+
+        self.assertEqual(result["coverage"], .4)
+
+        self.assertEqual(
+            i.industry_lifecycle("growth")["stage"], "growth"
+        )
+
+    def test_frameworks(self):
+        self.assertEqual(
+            i.swot(strengths=["brand"])["strengths"],
+            ["brand"]
+        )
+
+        self.assertIn("legal", i.pestel(legal=["rule"]))
+
+        self.assertEqual(
+            len(i.value_chain({"primary": ["sales"]})["primary"]),
+            1
+        )
+
+    def test_company_metrics(self):
+        self.assertAlmostEqual(i.market_share(20, 100), .2)
+        self.assertAlmostEqual(i.capacity_utilization(80, 100), .8)
+        self.assertAlmostEqual(i.export_share(25, 100), .25)
+        self.assertGreater(i.concentration_hhi([50, 50]), 0)
+
+    def test_peers_and_projects(self):
+        result = i.peer_comparison(
+            {"margin": .2},
+            [{"margin": .1}, {"margin": .3}],
+            ["margin"]
+        )
+
+        self.assertAlmostEqual(
+            result["margin"]["peer_mean"], .2
+        )
+
+        self.assertEqual(
+            len(i.development_pipeline([{"name": "P"}])), 1
+        )
+
+
+class EventTests(unittest.TestCase):
+
+    def test_normalize_and_classify(self):
+        event = e.normalize_event({
+            "event_id": "E1",
+            "timestamp": "2026-01-01",
+            "event_type": "capital_increase",
+            "subject_key": "ABC"
+        })
+
+        self.assertEqual(
+            event["event_type"], "capital_increase"
+        )
+
+        self.assertIn(
+            "capital_increase",
+            e.classify_event("افزایش سرمایه")
+        )
+
+    def test_surprise_and_reaction(self):
+        self.assertEqual(
+            e.expectation_surprise(10, 12)["surprise"], 2
+        )
+
+        self.assertAlmostEqual(
+            e.event_reaction(110, 100)["return"], .1
+        )
+
+    def test_event_study(self):
+        result = e.event_study(
+            [.02, .03, -.01],
+            [.01, .01, .01],
+            [1],
+            1,
+            1
+        )
+
+        self.assertEqual(len(result), 1)
+        self.assertAlmostEqual(result[0]["car"], .02)
+
+    def test_calendar_and_source(self):
+        events = [{
+            "event_id": "E1",
+            "timestamp": "2026-01-01",
+            "event_type": "other",
+            "source_quality": "official"
+        }]
+
+        self.assertEqual(len(e.event_calendar(events)), 1)
+
+        self.assertEqual(
+            e.source_reliability(events[0])["score"], 1.0
+        )
+
+
+class PersistenceTests(unittest.TestCase):
+
+    def test_central_database_storage(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            schema = root / "schema"
+            schema.mkdir()
+
+            migration = (
+                Path(__file__).resolve().parents[1]
+                / "database/schema/0007_market_industry_events.sql"
+            )
+
+            (schema / "0007_market_industry_events.sql").write_text(
+                migration.read_text(encoding="utf-8"),
+                encoding="utf-8"
+            )
+
+            db = Database(root / "central.sqlite3")
+            db.initialize(schema)
+
+            service = MarketIntelligenceService(db)
+
+            service.save(
+                "event",
+                "ABC",
+                "event_record",
+                {"event_id": "E1"}
+            )
+
+            rows = service.history("event", "ABC")
+
+            self.assertEqual(
+                rows[0]["payload"]["event_id"], "E1"
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()
+PY
+
+# --------------------------------------------------
+# 8. DOCUMENTATION
+# --------------------------------------------------
+
+cat > docs/PHASE10_12_CATALOG.md <<'MD'
+# BEHZAD_AI — PHASES 10 TO 12
+
+## Phase 10: Market Microstructure
+
+- Order book validation
+- Best bid and ask
+- Absolute and relative spread
+- Midpoint price
+- Microprice
+- Bid and ask depth
+- Order book imbalance
+- Weighted depth
+- Trade imbalance
+- Volume imbalance
+- VWAP
+- TWAP
+- Execution shortfall
+- Slippage
+- Participation rate
+- Market impact
+- Volume profile
+- Point of control
+- Market profile
+- Auction imbalance
+- Liquidity summary
+- Hidden liquidity feed availability status
+
+## Phase 11: Industry and Company Analysis
+
+- Industry lifecycle
+- Porter five forces
+- Value chain
+- SWOT
+- PESTEL
+- Market share
+- Pricing power proxy
+- Capacity utilization
+- Export share
+- Input cost ratio
+- HHI concentration
+- Peer comparison
+- Stakeholder map
+- Development pipeline
+
+## Phase 12: Event-Driven Analysis
+
+- Event normalization
+- Event classification
+- Expectation surprise
+- Event window
+- Abnormal returns
+- Cumulative abnormal returns
+- Event study
+- Overlapping event detection
+- Source reliability
+- Event reaction
+- Event calendar
+- Event effect summary
+
+## Limitations
+
+- Microstructure calculations require valid real order book and trade data.
+- Daily OHLCV data is not a substitute for order-level data.
+- SWOT and PESTEL are evidence-based frameworks, not automatic verification.
+- A simple event study does not establish causality.
+- Asset and benchmark returns must be time-aligned.
+- Overlap detection currently compares exact timestamp strings.
+- This package does not claim a new live data API connection.
+- TWAP currently uses the arithmetic mean of supplied observations;
+  it is not duration-weighted.
+MD
+
+cat > PROJECT_CONTROL/PHASE10_12_STATUS.md <<'MD'
+# PHASES 10-12 STATUS
+
+- Migration: 0007_market_industry_events.sql
+- Database: existing central SQLite database
+- Phase 10: Market microstructure
+- Phase 11: Industry and company analysis
+- Phase 12: Event-driven analysis
+- No new live API is claimed.
+- Order-book tools require actual order-level data.
+- Termux verification is pending execution.
+MD
+
+cat > PROJECT_CONTROL/SESSION_LOG/PHASE10_12.md <<'MD'
+# PHASE10_12
+
+Incremental package for phases 10, 11 and 12.
+
+Migration: 0007_market_industry_events.sql
+
+The existing central project and database are preserved.
+
+Functions requiring order-book feeds do not claim to work
+without actual order-level data.
+
+Installation and Termux tests must be verified after execution.
+MD
+
+# --------------------------------------------------
+# 9. FIX LEGACY MIGRATION EXPECTATIONS
+# --------------------------------------------------
+
+python - <<'PATCH'
+from pathlib import Path
+import re
+
+files = (
+    "test_core.py",
+    "test_data.py",
+    "test_indicators.py",
+    "test_indicators_advanced.py",
+    "test_quant_ai_sentiment.py"
+)
+
+patterns = (
+    (
+        r"""(["']migration_count["']\s*[,=:]\s*)6\b""",
+        r"\g<1>7"
+    ),
+    (
+        r"""(migration_count["']?\s*\]\s*,\s*)6\b""",
+        r"\g<1>7"
+    )
+)
+
+for name in files:
+    path = Path("tests") / name
+
+    if not path.exists():
+        print("NOT FOUND:", path)
+        continue
+
+    original = path.read_text(encoding="utf-8")
+    updated = original
+
+    for pattern, replacement in patterns:
+        updated = re.sub(pattern, replacement, updated)
+
+    updated = updated.replace(
+        '"0006_quant_ai_sentiment.sql"])',
+        '"0006_quant_ai_sentiment.sql", '
+        '"0007_market_industry_events.sql"])'
+    )
+
+    if updated != original:
+        path.write_text(updated, encoding="utf-8")
+        print("UPDATED:", path)
+    else:
+        print("UNCHANGED:", path)
+
+print("LEGACY_TEST_EXPECTATIONS_CHECKED")
+PATCH
+
+# --------------------------------------------------
+# 10. COMPILE
+# --------------------------------------------------
+
+echo
+echo "===== PYTHON COMPILE CHECK ====="
+
+python -m compileall -q src tests
+
+echo "COMPILE_OK"
+
+# --------------------------------------------------
+# 11. UNIT TESTS
+# --------------------------------------------------
+
+echo
+echo "===== UNIT TESTS ====="
+
+python -m unittest discover -s tests -v
+
+# --------------------------------------------------
+# 12. CENTRAL DATABASE HEALTH
+# --------------------------------------------------
+
+echo
+echo "===== CENTRAL DATABASE HEALTH ====="
+
+python main.py health
+
+echo
+echo "PHASE10_12_INSTALL_CHECKS_FINISHED"

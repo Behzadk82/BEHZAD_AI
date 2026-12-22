@@ -1,0 +1,142 @@
+[
+  {
+    "rank": 1,
+    "symbol": "شمس3",
+    "instrument_id": "13354246340288764",
+    "change_pct": 22.734,
+    "close_price": 16790.0
+  },
+  {
+    "rank": 2,
+    "symbol": "كلر2",
+    "instrument_id": "23746751854800589",
+    "change_pct": 20.532,
+    "close_price": 19490.0
+  },
+  {
+    "rank": 3,
+    "symbol": "توريل3",
+    "instrument_id": "20932846474695606",
+    "change_pct": 18.539,
+    "close_price": 6330.0
+  },
+  {
+    "rank": 4,
+    "symbol": "فسبزوار2",
+    "instrument_id": "20897521441507485",
+    "change_pct": 17.404,
+    "close_price": 161900.0
+  },
+  {
+    "rank": 5,
+    "symbol": "ونفت3",
+    "instrument_id": "923771798610559",
+    "change_pct": 15.691,
+    "close_price": 16000.0
+  },
+  {
+    "rank": 6,
+    "symbol": "زمگسا3",
+    "instrument_id": "68366254579129829",
+    "change_pct": 15.216,
+    "close_price": 157500.0
+  },
+  {
+    "rank": 7,
+    "symbol": "ونوين2",
+    "instrument_id": "33892797747624170",
+    "change_pct": 14.055,
+    "close_price": 4950.0
+  },
+  {
+    "rank": 8,
+    "symbol": "ثتران3",
+    "instrument_id": "6356434358133355",
+    "change_pct": 13.108,
+    "close_price": 16050.0
+  },
+  {
+    "rank": 9,
+    "symbol": "شاملا2",
+    "instrument_id": "24586341262225665",
+    "change_pct": 12.88,
+    "close_price": 69850.0
+  },
+  {
+    "rank": 10,
+    "symbol": "سدشت3",
+    "instrument_id": "36856121864479208",
+    "change_pct": 12.67,
+    "close_price": 52290.0
+  },
+  {
+    "rank": 11,
+    "symbol": "قلرست3",
+    "instrument_id": "27459180508571926",
+    "change_pct": 12.312,
+    "close_price": 34300.0
+  },
+  {
+    "rank": 12,
+    "symbol": "دكپسول3",
+    "instrument_id": "48405354611439815",
+    "change_pct": 11.779,
+    "close_price": 269500.0
+  },
+  {
+    "rank": 13,
+    "symbol": "ثروت",
+    "instrument_id": "27812005859539773",
+    "change_pct": 10.0,
+    "close_price": 2240048.0
+  },
+  {
+    "rank": 14,
+    "symbol": "زفكا3",
+    "instrument_id": "30039620801044704",
+    "change_pct": 9.829,
+    "close_price": 12180.0
+  },
+  {
+    "rank": 15,
+    "symbol": "فولادح",
+    "instrument_id": "37018498887928862",
+    "change_pct": 9.434,
+    "close_price": 174.0
+  },
+  {
+    "rank": 16,
+    "symbol": "كمان",
+    "instrument_id": "58965710006903807",
+    "change_pct": 9.405,
+    "close_price": 1085036.0
+  },
+  {
+    "rank": 17,
+    "symbol": "كگاز3",
+    "instrument_id": "42137912699349379",
+    "change_pct": 9.217,
+    "close_price": 72400.0
+  },
+  {
+    "rank": 18,
+    "symbol": "توسن3",
+    "instrument_id": "50929026335709857",
+    "change_pct": 9.201,
+    "close_price": 34420.0
+  },
+  {
+    "rank": 19,
+    "symbol": "كيانا3",
+    "instrument_id": "1838821581145108",
+    "change_pct": 9.062,
+    "close_price": 13720.0
+  },
+  {
+    "rank": 20,
+    "symbol": "غنوش3",
+    "instrument_id": "12255063015224971",
+    "change_pct": 8.995,
+    "close_price": 25810.0
+  }
+]

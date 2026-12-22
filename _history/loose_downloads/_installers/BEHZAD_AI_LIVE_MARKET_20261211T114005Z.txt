@@ -1,0 +1,23 @@
+
+======================================================================
+DATABASE INITIALIZATION
+======================================================================
+{
+  "applied_migrations": [],
+  "database": "/storage/emulated/0/Download/BEHZAD_AI/database/behzad_ai.sqlite3"
+}
+
+======================================================================
+SOURCE REGISTRATION
+======================================================================
+{
+  "registered": 2
+}
+
+======================================================================
+EXECUTION ERROR
+======================================================================
+{
+  "error": "no such column: last_status",
+  "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 37, in <module>\nsqlite3.OperationalError: no such column: last_status\n"
+}

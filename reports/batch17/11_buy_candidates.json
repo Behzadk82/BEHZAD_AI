@@ -1,0 +1,302 @@
+[
+  {
+    "symbol": "فخاسح",
+    "prediction_score": 94.06,
+    "predicted_prob": 0.9406,
+    "ret_5d": -0.0575,
+    "ret_20d": 0.2944,
+    "ret_60d": -0.5856,
+    "drawdown_20": -0.094,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "فولادح",
+    "prediction_score": 92.09,
+    "predicted_prob": 0.9209,
+    "ret_5d": -0.1635,
+    "ret_20d": 1.2025,
+    "ret_60d": -0.8782,
+    "drawdown_20": -0.3308,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "بارپايه روزانه 140",
+    "prediction_score": 89.89,
+    "predicted_prob": 0.8989,
+    "ret_5d": -0.0024,
+    "ret_20d": 3.3613,
+    "ret_60d": -0.9851,
+    "drawdown_20": -0.0276,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "بارپايه روزانه 140",
+    "prediction_score": 88.87,
+    "predicted_prob": 0.8887,
+    "ret_5d": -0.003,
+    "ret_20d": 3.3341,
+    "ret_60d": -0.9835,
+    "drawdown_20": -0.0282,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "سپيد",
+    "prediction_score": 83.36,
+    "predicted_prob": 0.8336,
+    "ret_5d": 0.0779,
+    "ret_20d": -0.6269,
+    "ret_60d": -0.6198,
+    "drawdown_20": -0.6796,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "پارسان2",
+    "prediction_score": 82.47,
+    "predicted_prob": 0.8247,
+    "ret_5d": 0.0428,
+    "ret_20d": 0.2456,
+    "ret_60d": -0.247,
+    "drawdown_20": 0.0,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "كپشير",
+    "prediction_score": 79.77,
+    "predicted_prob": 0.7977,
+    "ret_5d": 0.0497,
+    "ret_20d": 0.1402,
+    "ret_60d": 0.5446,
+    "drawdown_20": 0.0,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "ونوين2",
+    "prediction_score": 78.24,
+    "predicted_prob": 0.7824,
+    "ret_5d": 0.3983,
+    "ret_20d": 0.3378,
+    "ret_60d": 0.4719,
+    "drawdown_20": 0.0,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "دوايكس",
+    "prediction_score": 78.16,
+    "predicted_prob": 0.7816,
+    "ret_5d": 0.0473,
+    "ret_20d": 0.2562,
+    "ret_60d": 0.7491,
+    "drawdown_20": -0.0082,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "فزرين",
+    "prediction_score": 77.97,
+    "predicted_prob": 0.7797,
+    "ret_5d": 0.039,
+    "ret_20d": -0.2291,
+    "ret_60d": -0.1338,
+    "drawdown_20": -0.2836,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "وطوبي",
+    "prediction_score": 76.64,
+    "predicted_prob": 0.7664,
+    "ret_5d": 0.0171,
+    "ret_20d": 0.0093,
+    "ret_60d": 0.1555,
+    "drawdown_20": -0.0121,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "توان",
+    "prediction_score": 76.45,
+    "predicted_prob": 0.7645,
+    "ret_5d": 0.1133,
+    "ret_20d": 0.4975,
+    "ret_60d": 1.1307,
+    "drawdown_20": -0.0229,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "دكيمي",
+    "prediction_score": 76.23,
+    "predicted_prob": 0.7623,
+    "ret_5d": 0.153,
+    "ret_20d": 0.1987,
+    "ret_60d": 0.4247,
+    "drawdown_20": 0.0,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "رويش",
+    "prediction_score": 75.98,
+    "predicted_prob": 0.7598,
+    "ret_5d": 0.0114,
+    "ret_20d": 0.1157,
+    "ret_60d": 0.357,
+    "drawdown_20": -0.0651,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "چدن",
+    "prediction_score": 75.33,
+    "predicted_prob": 0.7533,
+    "ret_5d": -0.0165,
+    "ret_20d": 0.4571,
+    "ret_60d": 0.6643,
+    "drawdown_20": -0.0206,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "سيسكو",
+    "prediction_score": 75.23,
+    "predicted_prob": 0.7523,
+    "ret_5d": 0.067,
+    "ret_20d": 0.2182,
+    "ret_60d": 0.2084,
+    "drawdown_20": 0.0,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "وآوا",
+    "prediction_score": 75.11,
+    "predicted_prob": 0.7511,
+    "ret_5d": 0.1508,
+    "ret_20d": 0.3237,
+    "ret_60d": 0.0802,
+    "drawdown_20": 0.0,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "شراز",
+    "prediction_score": 74.79,
+    "predicted_prob": 0.7479,
+    "ret_5d": 0.0841,
+    "ret_20d": 0.1134,
+    "ret_60d": 0.3284,
+    "drawdown_20": 0.0,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "سيمرغ",
+    "prediction_score": 74.4,
+    "predicted_prob": 0.744,
+    "ret_5d": 0.0649,
+    "ret_20d": 0.2009,
+    "ret_60d": 0.3622,
+    "drawdown_20": 0.0,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "ثغرب",
+    "prediction_score": 74.31,
+    "predicted_prob": 0.7431,
+    "ret_5d": 0.1365,
+    "ret_20d": -0.1409,
+    "ret_60d": 0.2464,
+    "drawdown_20": -0.1148,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "فاما",
+    "prediction_score": 73.97,
+    "predicted_prob": 0.7397,
+    "ret_5d": 0.0539,
+    "ret_20d": 0.5318,
+    "ret_60d": 0.317,
+    "drawdown_20": 0.0,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "حگهر",
+    "prediction_score": 73.87,
+    "predicted_prob": 0.7387,
+    "ret_5d": 0.1528,
+    "ret_20d": 0.2991,
+    "ret_60d": 0.5141,
+    "drawdown_20": 0.0,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "وتوصا",
+    "prediction_score": 73.79,
+    "predicted_prob": 0.7379,
+    "ret_5d": -0.0926,
+    "ret_20d": 0.1806,
+    "ret_60d": 0.4006,
+    "drawdown_20": -0.1174,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "سرچشمه",
+    "prediction_score": 73.67,
+    "predicted_prob": 0.7367,
+    "ret_5d": 0.1027,
+    "ret_20d": 0.2396,
+    "ret_60d": 0.7872,
+    "drawdown_20": 0.0,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "حفارس",
+    "prediction_score": 73.45,
+    "predicted_prob": 0.7345,
+    "ret_5d": 0.0039,
+    "ret_20d": 0.3442,
+    "ret_60d": 1.307,
+    "drawdown_20": -0.0209,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "تنوين",
+    "prediction_score": 73.26,
+    "predicted_prob": 0.7326,
+    "ret_5d": 0.0909,
+    "ret_20d": 0.2745,
+    "ret_60d": 0.3828,
+    "drawdown_20": 0.0,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "كماسه",
+    "prediction_score": 73.15,
+    "predicted_prob": 0.7315,
+    "ret_5d": 0.1558,
+    "ret_20d": 0.2833,
+    "ret_60d": 0.1739,
+    "drawdown_20": 0.0,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "شكلر",
+    "prediction_score": 73.1,
+    "predicted_prob": 0.731,
+    "ret_5d": -0.062,
+    "ret_20d": -0.4118,
+    "ret_60d": -0.2333,
+    "drawdown_20": -0.0897,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "تاپيكو",
+    "prediction_score": 73.08,
+    "predicted_prob": 0.7308,
+    "ret_5d": 0.0045,
+    "ret_20d": 0.1221,
+    "ret_60d": 0.1963,
+    "drawdown_20": -0.0102,
+    "confidence_bin": "high"
+  },
+  {
+    "symbol": "پارتا",
+    "prediction_score": 73.06,
+    "predicted_prob": 0.7306,
+    "ret_5d": 0.064,
+    "ret_20d": 0.4359,
+    "ret_60d": 0.7123,
+    "drawdown_20": 0.0,
+    "confidence_bin": "high"
+  }
+]
