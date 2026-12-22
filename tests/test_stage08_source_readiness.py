@@ -117,5 +117,5 @@ def test_configured_numeric_coverage_threshold_is_respected(tmp_path):
     out = Stage08SourceReadinessProfiler(
         str(path), numeric_coverage_threshold=0.5
     ).profile()
-    candidates = {x["path"] for x in out["groups"][0]["mapping_candidates"]}
+    candidates = set(out["groups"][0]["mapping_candidates"])
     assert candidates == {"close"}
