@@ -49,7 +49,7 @@ def _source_date_shape(value: Any) -> str:
     return "eight_digits_unverified_calendar" if len(raw) == 8 and raw.isdigit() else "invalid_shape"
 
 
-def _numeric_profile(rows: list[dict[str, Any]], payload_key: str) -> tuple[list[dict], int]:
+def _numeric_profile(rows: list[dict[str, Any]], payload_key: str, threshold: float) -> tuple[list[dict], int]:
     field_stats: dict[str, int] = {}
     invalid_json = 0
     for row in rows:
@@ -69,7 +69,7 @@ def _numeric_profile(rows: list[dict[str, Any]], payload_key: str) -> tuple[list
             "numeric_rows": count,
             "sample_rows": sample_count,
             "coverage": round(coverage, 6),
-            "mapping_candidate": coverage >= 0.80,
+            "mapping_candidate": coverage >= threshold,
         })
     return fields, invalid_json
 
@@ -110,7 +110,7 @@ class Stage08SourceReadinessProfiler:
                                 "missing": 0, "invalid": 0}
             for row in rows:
                 timestamp_counts[_timestamp_state(row.get("observed_at") or row.get("fetched_at"))] += 1
-            fields, invalid_json = _numeric_profile(rows, "payload_json")
+            fields, invalid_json = _numeric_profile(rows, "payload_json", self.numeric_coverage_threshold)
             profiles.append({
                 "instrument_id": group["instrument_id"],
                 "observation_type": group["observation_type"],
@@ -163,7 +163,7 @@ class Stage08SourceReadinessProfiler:
             date_counts = {"eight_digits_unverified_calendar": 0, "missing": 0, "invalid_shape": 0}
             for row in rows:
                 date_counts[_source_date_shape(row.get("source_date_raw"))] += 1
-            fields, invalid_json = _numeric_profile(rows, "normalized_json")
+            fields, invalid_json = _numeric_profile(rows, "normalized_json", self.numeric_coverage_threshold)
             profiles.append({
                 "instrument_id": group["instrument_id"],
                 "source_id": group["source_id"],
