@@ -1,7 +1,8 @@
-"""Read-only profiling of real Stage 08 source observations.
+"""Read-only profiling of real Stage 08 source data in the central database.
 
-This module never inserts, updates, deletes, imputes, or trains. It reports
-field-path coverage to support an explicitly reviewed feature/target mapping.
+The profiler inspects both observation rows and source-native daily-history
+records. It never converts an unverified source calendar or trains from rows
+whose market-time semantics have not been explicitly validated.
 """
 from __future__ import annotations
 
@@ -24,7 +25,6 @@ def _flatten_numeric_paths(value: Any, prefix: str = "") -> dict[str, float]:
         if isinstance(child, dict):
             found.update(_flatten_numeric_paths(child, path))
         elif isinstance(child, (int, float)) and not isinstance(child, bool):
-            # JSON numeric values are finite by specification, but guard anyway.
             number = float(child)
             if number == number and abs(number) != float("inf"):
                 found[path] = number
@@ -41,8 +41,41 @@ def _timestamp_state(value: Any) -> str:
     return "timezone_aware" if parsed.tzinfo is not None else "timezone_missing"
 
 
+def _source_date_shape(value: Any) -> str:
+    """Validate only the stored shape; never infer Gregorian/Jalali semantics."""
+    if value is None or not str(value).strip():
+        return "missing"
+    raw = str(value).strip()
+    return "eight_digits_unverified_calendar" if len(raw) == 8 and raw.isdigit() else "invalid_shape"
+
+
+def _numeric_profile(rows: list[dict[str, Any]], payload_key: str, threshold: float) -> tuple[list[dict], int]:
+    field_stats: dict[str, int] = {}
+    invalid_json = 0
+    for row in rows:
+        try:
+            payload = json.loads(row.get(payload_key))
+        except (TypeError, json.JSONDecodeError):
+            invalid_json += 1
+            continue
+        for path in _flatten_numeric_paths(payload):
+            field_stats[path] = field_stats.get(path, 0) + 1
+    sample_count = len(rows)
+    fields = []
+    for path, count in sorted(field_stats.items()):
+        coverage = count / sample_count if sample_count else 0.0
+        fields.append({
+            "path": path,
+            "numeric_rows": count,
+            "sample_rows": sample_count,
+            "coverage": round(coverage, 6),
+            "mapping_candidate": coverage >= threshold,
+        })
+    return fields, invalid_json
+
+
 class Stage08SourceReadinessProfiler:
-    """Inspect the existing central market_observations table without writes."""
+    """Inspect central market tables without writes or calendar inference."""
 
     def __init__(self, database_path: str, *, sample_limit: int = 1000,
                  numeric_coverage_threshold: float = 0.80):
@@ -54,23 +87,7 @@ class Stage08SourceReadinessProfiler:
         self.sample_limit = int(sample_limit)
         self.numeric_coverage_threshold = float(numeric_coverage_threshold)
 
-    def profile(self) -> dict[str, Any]:
-        if not self.db.path.is_file():
-            return {"status": "DATABASE_MISSING", "database_path": str(self.db.path),
-                    "observation_count": 0, "groups": [], "writes_performed": False}
-        health = self.db.health_check()
-        if not health.get("ok"):
-            return {"status": "DATABASE_UNHEALTHY", "database_health": health,
-                    "observation_count": None, "groups": [], "writes_performed": False}
-        table_rows = self.db.execute(
-            "SELECT name FROM sqlite_master WHERE type='table' AND name='market_observations'")
-        if not table_rows:
-            return {"status": "MARKET_OBSERVATIONS_TABLE_MISSING",
-                    "database_path": str(self.db.path), "observation_count": None,
-                    "groups": [], "writes_performed": False}
-
-        total_rows = self.db.execute("SELECT COUNT(*) AS n FROM market_observations")
-        total = int(total_rows[0]["n"])
+    def _profile_observations(self, total: int) -> list[dict[str, Any]]:
         grouped = self.db.execute("""
             SELECT instrument_id, observation_type, source_id, COUNT(*) AS row_count,
                    MIN(COALESCE(observed_at, fetched_at)) AS first_seen,
@@ -89,52 +106,128 @@ class Stage08SourceReadinessProfiler:
                 LIMIT ?
             """, (group["instrument_id"], group["observation_type"],
                   group["source_id"], self.sample_limit))
-            field_stats: dict[str, dict[str, int]] = {}
-            invalid_json = 0
             timestamp_counts = {"timezone_aware": 0, "timezone_missing": 0,
                                 "missing": 0, "invalid": 0}
             for row in rows:
-                ts = row.get("observed_at") or row.get("fetched_at")
-                timestamp_counts[_timestamp_state(ts)] += 1
-                try:
-                    payload = json.loads(row["payload_json"])
-                except (TypeError, json.JSONDecodeError):
-                    invalid_json += 1
-                    continue
-                for path, _number in _flatten_numeric_paths(payload).items():
-                    stat = field_stats.setdefault(path, {"numeric_rows": 0})
-                    stat["numeric_rows"] += 1
-            sample_count = len(rows)
-            numeric_fields = []
-            for path, stat in sorted(field_stats.items()):
-                count = stat["numeric_rows"]
-                coverage = count / sample_count if sample_count else 0.0
-                numeric_fields.append({"path": path, "numeric_rows": count,
-                                       "sample_rows": sample_count,
-                                       "coverage": round(coverage, 6),
-                                       "mapping_candidate": coverage >= self.numeric_coverage_threshold})
+                timestamp_counts[_timestamp_state(row.get("observed_at") or row.get("fetched_at"))] += 1
+            fields, invalid_json = _numeric_profile(rows, "payload_json", self.numeric_coverage_threshold)
             profiles.append({
                 "instrument_id": group["instrument_id"],
                 "observation_type": group["observation_type"],
                 "source_id": group["source_id"],
                 "row_count": int(group["row_count"]),
-                "sampled_rows": sample_count,
-                "first_seen": group["first_seen"], "last_seen": group["last_seen"],
+                "sampled_rows": len(rows),
+                "first_seen": group["first_seen"],
+                "last_seen": group["last_seen"],
                 "invalid_json_rows_in_sample": invalid_json,
                 "timestamp_quality_in_sample": timestamp_counts,
-                "numeric_fields": numeric_fields,
-                "mapping_candidates": [x["path"] for x in numeric_fields if x["mapping_candidate"]],
+                "numeric_fields": fields,
+                "mapping_candidates": [x["path"] for x in fields if x["mapping_candidate"]],
                 "target_mapping": "REQUIRES_EXPLICIT_REVIEW",
             })
+        return profiles
+
+    def _profile_daily_history(self) -> dict[str, Any]:
+        exists = self.db.execute(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name='market_history_records'")
+        if not exists:
+            return {"table_available": False, "record_count": 0, "groups": []}
+
+        totals = self.db.execute("""
+            SELECT COUNT(*) AS total,
+                   SUM(CASE WHEN source_date_raw IS NULL OR TRIM(source_date_raw)='' THEN 1 ELSE 0 END) AS missing_date,
+                   SUM(CASE WHEN source_date_raw IS NOT NULL AND
+                       (LENGTH(TRIM(source_date_raw))<>8 OR TRIM(source_date_raw) GLOB '*[^0-9]*')
+                       THEN 1 ELSE 0 END) AS invalid_date_shape
+            FROM market_history_records
+        """)[0]
+        grouped = self.db.execute("""
+            SELECT instrument_id, source_id, source_calendar, COUNT(*) AS row_count,
+                   MIN(source_date_raw) AS source_date_min,
+                   MAX(source_date_raw) AS source_date_max
+            FROM market_history_records
+            GROUP BY instrument_id, source_id, source_calendar
+            ORDER BY instrument_id, source_id, source_calendar
+        """)
+        profiles = []
+        for group in grouped:
+            rows = self.db.execute("""
+                SELECT history_id, source_date_raw, source_calendar, normalized_json
+                FROM market_history_records
+                WHERE instrument_id=? AND source_id=?
+                  AND ((source_calendar IS NULL AND ? IS NULL) OR source_calendar=?)
+                ORDER BY source_date_raw, history_id
+                LIMIT ?
+            """, (group["instrument_id"], group["source_id"], group["source_calendar"],
+                  group["source_calendar"], self.sample_limit))
+            date_counts = {"eight_digits_unverified_calendar": 0, "missing": 0, "invalid_shape": 0}
+            for row in rows:
+                date_counts[_source_date_shape(row.get("source_date_raw"))] += 1
+            fields, invalid_json = _numeric_profile(rows, "normalized_json", self.numeric_coverage_threshold)
+            profiles.append({
+                "instrument_id": group["instrument_id"],
+                "source_id": group["source_id"],
+                "source_calendar": group["source_calendar"],
+                "row_count": int(group["row_count"]),
+                "sampled_rows": len(rows),
+                "source_date_raw_min": group["source_date_min"],
+                "source_date_raw_max": group["source_date_max"],
+                "source_date_shape_in_sample": date_counts,
+                "invalid_normalized_json_rows_in_sample": invalid_json,
+                "numeric_fields": fields,
+                "mapping_candidates": [x["path"] for x in fields if x["mapping_candidate"]],
+                "market_time_mapping": "BLOCKED_UNTIL_SOURCE_CALENDAR_AND_DATE_SEMANTICS_VERIFIED",
+                "training_eligible": False,
+            })
         return {
-            "status": "AWAITING_SOURCE" if total == 0 else "SOURCE_PRESENT_MAPPING_REVIEW_REQUIRED",
-            "database_path": str(self.db.path), "database_health": health,
-            "observation_count": total, "source_group_count": len(profiles),
+            "table_available": True,
+            "record_count": int(totals["total"] or 0),
+            "missing_source_date_count": int(totals["missing_date"] or 0),
+            "invalid_source_date_shape_count": int(totals["invalid_date_shape"] or 0),
+            "groups": profiles,
+            "calendar_inferred": False,
+            "training_eligible": False,
+        }
+
+    def profile(self) -> dict[str, Any]:
+        if not self.db.path.is_file():
+            return {"status": "DATABASE_MISSING", "database_path": str(self.db.path),
+                    "observation_count": 0, "history_record_count": 0,
+                    "groups": [], "daily_history": {"table_available": False, "record_count": 0, "groups": []},
+                    "writes_performed": False}
+        health = self.db.health_check()
+        if not health.get("ok"):
+            return {"status": "DATABASE_UNHEALTHY", "database_health": health,
+                    "observation_count": None, "history_record_count": None,
+                    "groups": [], "writes_performed": False}
+        names = {row["name"] for row in self.db.execute(
+            "SELECT name FROM sqlite_master WHERE type='table'")}
+        if "market_observations" not in names:
+            return {"status": "MARKET_OBSERVATIONS_TABLE_MISSING",
+                    "database_path": str(self.db.path), "observation_count": None,
+                    "history_record_count": None, "groups": [], "writes_performed": False}
+
+        total_rows = self.db.execute("SELECT COUNT(*) AS n FROM market_observations")
+        observation_count = int(total_rows[0]["n"])
+        profiles = self._profile_observations(observation_count)
+        daily_history = self._profile_daily_history()
+        history_count = int(daily_history.get("record_count", 0))
+        status = ("AWAITING_SOURCE" if observation_count == 0 and history_count == 0
+                  else "SOURCE_PRESENT_MAPPING_REVIEW_REQUIRED")
+        return {
+            "status": status,
+            "database_path": str(self.db.path),
+            "database_health": health,
+            "observation_count": observation_count,
+            "source_group_count": len(profiles),
+            "groups": profiles,
+            "daily_history": daily_history,
+            "history_record_count": history_count,
             "sample_limit_per_group": self.sample_limit,
             "numeric_coverage_threshold": self.numeric_coverage_threshold,
-            "groups": profiles,
             "writes_performed": False,
             "training_performed": False,
             "synthetic_data_used": False,
             "target_selection": "NOT_INFERRED",
+            "training_eligible": False,
         }
