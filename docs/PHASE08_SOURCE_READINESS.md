@@ -1,12 +1,17 @@
 # Stage 08 — Real-source readiness profiling
 
-This addition profiles only existing rows in the central `market_observations` table. It reports instrument / observation-type / source groups, timestamp quality, invalid JSON counts, and nested numeric field-path coverage. It does not expose payload values.
+The read-only profiler inspects both source-backed market tables in the central SQLite database:
+
+- `market_observations`: instrument / observation-type / source groups, timestamp quality, invalid JSON, and nested numeric field-path coverage.
+- `market_history_records`: instrument / source / source-calendar groups, source-native date shape, normalized numeric-field coverage, and malformed normalized JSON.
+
+The daily-history path is deliberately conservative. TSETMC's stored eight-digit date is reported as an unverified source-native value. The profiler does not convert it to Gregorian/Jalali, assign a timezone, infer a trading calendar, or claim that daily-history rows are training-ready. Feature candidates are not automatically selected as model inputs, and no target is inferred.
 
 - No database is created and no migration is applied.
 - No rows are inserted, updated, deleted, imputed, or fabricated.
-- Numeric field paths are mapping candidates only; they are not automatically assigned as features or targets.
-- A target must be selected explicitly by the project owner after reviewing its meaning, units, timing, and leakage risk.
-- Training and out-of-sample evaluation remain blocked until a real source group and explicit mapping are available.
+- No raw market payload values are printed in the report.
+- A target must be selected explicitly after reviewing its economic meaning, units, timing, and leakage risk.
+- Training and out-of-sample evaluation remain blocked until a real source group and explicit, validated market-time mapping are available.
 
 Run from the project root:
 
@@ -14,4 +19,4 @@ Run from the project root:
 python scripts/stage08_source_readiness.py --project-root "$PWD"
 ```
 
-The installer also writes `PROJECT_CONTROL/STAGE08_SOURCE_READINESS_REPORT.json`.
+The report includes separate `observation_count` and `history_record_count` fields. `SOURCE_PRESENT_MAPPING_REVIEW_REQUIRED` means data exists for review; it does not mean source acceptance or model-training acceptance has passed.
