@@ -14,13 +14,24 @@ def _database(path, rows):
         observation_type TEXT NOT NULL, observed_at TEXT, fetched_at TEXT NOT NULL,
         source_id TEXT NOT NULL, payload_json TEXT NOT NULL, payload_hash TEXT NOT NULL
       );
+      CREATE TABLE market_history_records(
+        history_id INTEGER PRIMARY KEY, instrument_id TEXT NOT NULL, symbol TEXT NOT NULL,
+        source_id TEXT NOT NULL, source_record_id TEXT, source_date_raw TEXT,
+        source_calendar TEXT, open_price REAL, high_price REAL, low_price REAL,
+        close_price REAL, previous_close REAL, volume REAL, value REAL,
+        trade_count REAL, price_unit TEXT, volume_unit TEXT, currency TEXT,
+        adjustment_status TEXT NOT NULL, raw_json TEXT NOT NULL,
+        normalized_json TEXT NOT NULL, content_hash TEXT NOT NULL,
+        quality_status TEXT NOT NULL, batch_id INTEGER NOT NULL, fetched_at TEXT NOT NULL
+      );
     """)
     for i, payload in enumerate(rows):
         stamp = datetime(2026, 1, 1, tzinfo=timezone.utc).isoformat()
         conn.execute("INSERT INTO market_observations VALUES(?,?,?,?,?,?,?,?)",
             (f"o{i}", "INS-1", "daily_bar", stamp, stamp, "SRC-1",
              json.dumps(payload), f"h{i}"))
-    conn.commit(); conn.close()
+    conn.commit()
+    conn.close()
 
 
 def test_empty_database_reports_awaiting_source_without_writes(tmp_path):
@@ -30,6 +41,7 @@ def test_empty_database_reports_awaiting_source_without_writes(tmp_path):
     out = Stage08SourceReadinessProfiler(str(path)).profile()
     assert out["status"] == "AWAITING_SOURCE"
     assert out["observation_count"] == 0
+    assert out["history_record_count"] == 0
     assert out["writes_performed"] is False
     assert path.read_bytes() == before
 
@@ -46,6 +58,7 @@ def test_profiles_nested_numeric_fields_and_never_infers_target(tmp_path):
     assert out["target_selection"] == "NOT_INFERRED"
     assert group["target_mapping"] == "REQUIRES_EXPLICIT_REVIEW"
     assert out["synthetic_data_used"] is False
+    assert out["training_eligible"] is False
 
 
 def test_invalid_json_and_timezone_quality_are_reported(tmp_path):
@@ -55,8 +68,54 @@ def test_invalid_json_and_timezone_quality_are_reported(tmp_path):
     conn.execute("INSERT INTO market_observations VALUES(?,?,?,?,?,?,?,?)",
         ("bad", "INS-1", "daily_bar", "2026-01-02T00:00:00", "2026-01-02T00:00:01",
          "SRC-1", "{bad json", "bad-hash"))
-    conn.commit(); conn.close()
+    conn.commit()
+    conn.close()
     out = Stage08SourceReadinessProfiler(str(path)).profile()
     group = out["groups"][0]
     assert group["invalid_json_rows_in_sample"] == 1
     assert group["timestamp_quality_in_sample"]["timezone_missing"] == 1
+
+
+def test_daily_history_is_profiled_without_calendar_or_training_inference(tmp_path):
+    path = tmp_path / "central.sqlite3"
+    _database(path, [])
+    conn = sqlite3.connect(path)
+    for i in range(12):
+        conn.execute("""
+            INSERT INTO market_history_records(
+              history_id,instrument_id,symbol,source_id,source_date_raw,source_calendar,
+              open_price,high_price,low_price,close_price,volume,adjustment_status,
+              raw_json,normalized_json,content_hash,quality_status,batch_id,fetched_at
+            ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+        """, (i + 1, "INS-1", "نماد", "TSETMC", f"140201{i+1:02d}", None,
+              100+i, 110+i, 95+i, 105+i, 1000+i, "unknown", "{}",
+              json.dumps({"open_price": 100+i, "high_price": 110+i,
+                          "low_price": 95+i, "close_price": 105+i, "volume": 1000+i}),
+              f"hash-{i}", "unverified", 1, "2026-12-16T10:00:00+00:00"))
+    conn.commit()
+    conn.close()
+
+    out = Stage08SourceReadinessProfiler(str(path)).profile()
+    assert out["status"] == "SOURCE_PRESENT_MAPPING_REVIEW_REQUIRED"
+    assert out["observation_count"] == 0
+    assert out["history_record_count"] == 12
+    history = out["daily_history"]
+    assert history["calendar_inferred"] is False
+    assert history["training_eligible"] is False
+    group = history["groups"][0]
+    assert group["source_date_shape_in_sample"]["eight_digits_unverified_calendar"] == 12
+    assert group["market_time_mapping"] == "BLOCKED_UNTIL_SOURCE_CALENDAR_AND_DATE_SEMANTICS_VERIFIED"
+    assert {x["path"] for x in group["mapping_candidates"]} == set()
+    assert {x["path"] for x in group["numeric_fields"]} == {
+        "close_price", "high_price", "low_price", "open_price", "volume"
+    }
+
+
+def test_configured_numeric_coverage_threshold_is_respected(tmp_path):
+    path = tmp_path / "central.sqlite3"
+    _database(path, [{"close": 1}, {"close": 2}, {"volume": 10}])
+    out = Stage08SourceReadinessProfiler(
+        str(path), numeric_coverage_threshold=0.5
+    ).profile()
+    candidates = {x["path"] for x in out["groups"][0]["mapping_candidates"]}
+    assert candidates == {"close", "volume"}
