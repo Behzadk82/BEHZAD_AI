@@ -90,3 +90,12 @@ Commit `a5cc72e1edfcebd33e7d434206ceaebf60e62e60`: Python 3.11/3.12/3.13 هرک�
 
 - اجرای کامل تاریخچه در Termux با PID `9631` شروع شده است؛ گزارش نهایی/لاگ پایان هنوز در این گفتگو دریافت نشده و DB-05 پوشش کامل اعلام نمی‌شود.
 - معیار پذیرش همچنان تعداد ابزارهای واجد شرایط، checkpoint هر ابزار، رکوردهای ناقص/ردشده، بازه تاریخ منبع و کنترل تقویم معتبر است؛ تعداد رکورد درج‌شده به‌تنهایی کافی نیست.
+
+
+## به‌روزرسانی وضعیت و تحویل — 2026-12-24
+
+مرجع واحد وضعیت اجرایی و گام بعدی: `PROJECT_CONTROL/CURRENT_EXECUTION_STATE.md`. این فایل پس از بازبینی مستقیم مخزن main در 2026-12-24 ایجاد شد. آخرین commit مشاهده‌شده `6510990764338d37b8fcb5936d04a18d0a4550a8` (2026-12-22) است؛ CI آن موفق است و اصلاح معنای high/low داده TSETMC را شامل می‌شود. commit قبلی `1d37bb63a7f23d1ce1803fd4f6404d7e546fa612` پروفایل read-only تاریخچه روزانه را به Stage 08 افزوده و CI آن نیز موفق است.
+
+این commitها به‌خودی‌خود پذیرش Termux/SQLite گوشی محسوب نمی‌شوند. Stage 08 همچنان IN_PROGRESS است؛ گزارش دستگاهی قبلی 0 observation و SOURCE_ACCEPTANCE=AWAITING_SOURCE / INFRASTRUCTURE_ACCEPTANCE=AWAITING_INFRASTRUCTURE نشان می‌دهد و باید پس از اجرای profiler جدید روی SQLite واقعی به‌روز شود. DB-02، DB-04 و DB-05 نیز طبق شواهد بخش CURRENT_EXECUTION_STATE در وضعیت IN_PROGRESS باقی می‌مانند تا اجرای محلی و پوشش واقعی تأیید شود.
+
+اولویت اجرایی پس از Stage 08: همگام‌سازی کنترل‌شده کد در Termux بدون overwrite کردن SQLite، اجرای read-only profiler جدید Stage 08، اجرای dry-run برای DB-04، و استخراج وضعیت checkpoint/پوشش DB-05. جزئیات و ترتیب دقیق در فایل CURRENT_EXECUTION_STATE ثبت شده است. این به‌روزرسانی جایگزین شناسه‌ها یا ترتیب master roadmap نیست.
