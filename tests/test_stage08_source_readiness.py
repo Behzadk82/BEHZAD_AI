@@ -3,6 +3,7 @@ import sqlite3
 from datetime import datetime, timezone
 
 from src.ai_ecosystem.source_readiness import Stage08SourceReadinessProfiler
+from src.core.database import Database
 
 
 def _database(path, rows):
@@ -119,3 +120,60 @@ def test_configured_numeric_coverage_threshold_is_respected(tmp_path):
     ).profile()
     candidates = set(out["groups"][0]["mapping_candidates"])
     assert candidates == {"close"}
+
+
+
+def test_profiler_uses_read_only_gateway_without_running_quick_check(tmp_path, monkeypatch):
+    path = tmp_path / "central.sqlite3"
+    _database(path, [{"close": 10}])
+
+    def forbidden_health_check(self):
+        raise AssertionError("full quick_check must not run during source profiling")
+
+    monkeypatch.setattr(Database, "health_check", forbidden_health_check)
+    before = path.read_bytes()
+    out = Stage08SourceReadinessProfiler(str(path)).profile()
+
+    assert out["database_health"]["integrity"] == "NOT_CHECKED_READ_ONLY_PROFILE"
+    assert out["database_health"]["integrity_check_performed"] is False
+    assert out["read_only"] is True
+    assert out["writes_performed"] is False
+    assert path.read_bytes() == before
+
+
+def test_profiler_supports_history_only_database(tmp_path):
+    path = tmp_path / "central.sqlite3"
+    _database(path, [])
+    conn = sqlite3.connect(path)
+    conn.execute("DROP TABLE market_observations")
+    conn.execute("""
+        INSERT INTO market_history_records(
+            history_id,instrument_id,symbol,source_id,source_date_raw,source_calendar,
+            open_price,high_price,low_price,close_price,volume,adjustment_status,
+            raw_json,normalized_json,content_hash,quality_status,batch_id,fetched_at
+        ) VALUES(1,'INS-1','نماد','TSETMC','14020101',NULL,10,11,9,10,100,
+                 'unknown','{}','{\\"close_price\\":10,\\"volume\\":100}',
+                 'history-hash','unverified',1,'2026-12-24T10:00:00+00:00')
+    """)
+    conn.commit()
+    conn.close()
+
+    out = Stage08SourceReadinessProfiler(str(path)).profile()
+    assert out["status"] == "SOURCE_PRESENT_MAPPING_REVIEW_REQUIRED"
+    assert out["observation_count"] == 0
+    assert out["history_record_count"] == 1
+    assert out["daily_history"]["table_available"] is True
+
+
+def test_database_readonly_connection_blocks_mutations_and_does_not_create_missing_db(tmp_path):
+    path = tmp_path / "central.sqlite3"
+    _database(path, [])
+    db = Database(path)
+    with db.connect_readonly() as conn:
+        with pytest.raises(sqlite3.OperationalError, match="readonly"):
+            conn.execute("DELETE FROM market_observations")
+
+    missing = tmp_path / "missing" / "central.sqlite3"
+    with pytest.raises(Exception, match="Database not found"):
+        Database(missing).connect_readonly()
+    assert not missing.parent.exists()

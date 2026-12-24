@@ -88,7 +88,7 @@ class Stage08SourceReadinessProfiler:
         self.numeric_coverage_threshold = float(numeric_coverage_threshold)
 
     def _profile_observations(self, total: int) -> list[dict[str, Any]]:
-        grouped = self.db.execute("""
+        grouped = self.db.execute_readonly("""
             SELECT instrument_id, observation_type, source_id, COUNT(*) AS row_count,
                    MIN(COALESCE(observed_at, fetched_at)) AS first_seen,
                    MAX(COALESCE(observed_at, fetched_at)) AS last_seen
@@ -98,7 +98,7 @@ class Stage08SourceReadinessProfiler:
         """)
         profiles = []
         for group in grouped:
-            rows = self.db.execute("""
+            rows = self.db.execute_readonly("""
                 SELECT observation_id, observed_at, fetched_at, payload_json
                 FROM market_observations
                 WHERE instrument_id=? AND observation_type=? AND source_id=?
@@ -128,12 +128,12 @@ class Stage08SourceReadinessProfiler:
         return profiles
 
     def _profile_daily_history(self) -> dict[str, Any]:
-        exists = self.db.execute(
+        exists = self.db.execute_readonly(
             "SELECT name FROM sqlite_master WHERE type='table' AND name='market_history_records'")
         if not exists:
             return {"table_available": False, "record_count": 0, "groups": []}
 
-        totals = self.db.execute("""
+        totals = self.db.execute_readonly("""
             SELECT COUNT(*) AS total,
                    SUM(CASE WHEN source_date_raw IS NULL OR TRIM(source_date_raw)='' THEN 1 ELSE 0 END) AS missing_date,
                    SUM(CASE WHEN source_date_raw IS NOT NULL AND
@@ -141,7 +141,7 @@ class Stage08SourceReadinessProfiler:
                        THEN 1 ELSE 0 END) AS invalid_date_shape
             FROM market_history_records
         """)[0]
-        grouped = self.db.execute("""
+        grouped = self.db.execute_readonly("""
             SELECT instrument_id, source_id, source_calendar, COUNT(*) AS row_count,
                    MIN(source_date_raw) AS source_date_min,
                    MAX(source_date_raw) AS source_date_max
@@ -151,7 +151,7 @@ class Stage08SourceReadinessProfiler:
         """)
         profiles = []
         for group in grouped:
-            rows = self.db.execute("""
+            rows = self.db.execute_readonly("""
                 SELECT history_id, source_date_raw, source_calendar, normalized_json
                 FROM market_history_records
                 WHERE instrument_id=? AND source_id=?
@@ -187,6 +187,8 @@ class Stage08SourceReadinessProfiler:
             "groups": profiles,
             "calendar_inferred": False,
             "training_eligible": False,
+            "read_only": True,
+            "integrity_check_performed": False,
         }
 
     def profile(self) -> dict[str, Any]:
@@ -195,21 +197,28 @@ class Stage08SourceReadinessProfiler:
                     "observation_count": 0, "history_record_count": 0,
                     "groups": [], "daily_history": {"table_available": False, "record_count": 0, "groups": []},
                     "writes_performed": False}
-        health = self.db.health_check()
+        health = self.db.read_only_health_check()
         if not health.get("ok"):
             return {"status": "DATABASE_UNHEALTHY", "database_health": health,
                     "observation_count": None, "history_record_count": None,
                     "groups": [], "writes_performed": False}
-        names = {row["name"] for row in self.db.execute(
+        names = {row["name"] for row in self.db.execute_readonly(
             "SELECT name FROM sqlite_master WHERE type='table'")}
-        if "market_observations" not in names:
-            return {"status": "MARKET_OBSERVATIONS_TABLE_MISSING",
+        has_observations = "market_observations" in names
+        has_daily_history = "market_history_records" in names
+        if not has_observations and not has_daily_history:
+            return {"status": "MARKET_DATA_TABLES_MISSING",
                     "database_path": str(self.db.path), "observation_count": None,
-                    "history_record_count": None, "groups": [], "writes_performed": False}
+                    "history_record_count": None, "groups": [],
+                    "writes_performed": False, "read_only": True}
 
-        total_rows = self.db.execute("SELECT COUNT(*) AS n FROM market_observations")
-        observation_count = int(total_rows[0]["n"])
-        profiles = self._profile_observations(observation_count)
+        if has_observations:
+            total_rows = self.db.execute_readonly("SELECT COUNT(*) AS n FROM market_observations")
+            observation_count = int(total_rows[0]["n"])
+            profiles = self._profile_observations(observation_count)
+        else:
+            observation_count = 0
+            profiles = []
         daily_history = self._profile_daily_history()
         history_count = int(daily_history.get("record_count", 0))
         status = ("AWAITING_SOURCE" if observation_count == 0 and history_count == 0

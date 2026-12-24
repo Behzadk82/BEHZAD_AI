@@ -27,6 +27,48 @@ class Database:
         conn.execute(f"PRAGMA busy_timeout = {self.busy_timeout_ms}")
         return conn
 
+    def connect_readonly(self) -> sqlite3.Connection:
+        """Open an existing database without creating files or permitting writes."""
+        if not self.path.is_file():
+            raise DatabaseError(f"Database not found: {self.path}")
+        uri = self.path.as_uri() + "?mode=ro"
+        conn = sqlite3.connect(uri, uri=True, timeout=self.busy_timeout_ms / 1000)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA query_only = ON")
+        conn.execute("PRAGMA foreign_keys = ON")
+        conn.execute(f"PRAGMA busy_timeout = {self.busy_timeout_ms}")
+        return conn
+
+    def execute_readonly(self, sql: str, parameters: tuple = ()) -> list[dict[str, Any]]:
+        """Execute a query through a SQLite read-only, query-only connection."""
+        with closing(self.connect_readonly()) as conn:
+            cursor = conn.execute(sql, parameters)
+            if cursor.description is None:
+                return []
+            return [dict(row) for row in cursor.fetchall()]
+
+    def read_only_health_check(self) -> dict[str, Any]:
+        """Check read-only connectivity and schema metadata without PRAGMA quick_check."""
+        if not self.path.is_file():
+            return {"ok": False, "database_exists": False, "path": str(self.path)}
+        try:
+            with closing(self.connect_readonly()) as conn:
+                version_count = conn.execute(
+                    "SELECT COUNT(*) FROM schema_migrations"
+                ).fetchone()[0] if self._table_exists(conn, "schema_migrations") else 0
+                schema_version = conn.execute("PRAGMA schema_version").fetchone()[0]
+            return {
+                "ok": True,
+                "database_exists": True,
+                "integrity": "NOT_CHECKED_READ_ONLY_PROFILE",
+                "integrity_check_performed": False,
+                "migration_count": version_count,
+                "schema_version": schema_version,
+                "path": str(self.path),
+            }
+        except sqlite3.Error as exc:
+            return {"ok": False, "database_exists": True, "error": str(exc), "path": str(self.path)}
+
     def initialize(self, migrations_dir: str | Path) -> list[str]:
         migration_dir = Path(migrations_dir).resolve()
         if not migration_dir.is_dir():
