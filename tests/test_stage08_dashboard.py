@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from src.core.database import Database
@@ -23,6 +24,16 @@ class Stage08DashboardTests(unittest.TestCase):
 
     def tearDown(self):
         self.temp.cleanup()
+
+    def test_dashboard_snapshot_uses_only_read_only_database_queries(self):
+        with patch.object(Database, "execute", side_effect=AssertionError("read/write query path must not be used")):
+            snapshot = dashboard_snapshot(self.integration)
+        self.assertEqual(snapshot["model_count"], 0)
+
+    def test_dashboard_limit_is_bounded(self):
+        for limit in (0, 501, True, 1.5):
+            with self.subTest(limit=limit), self.assertRaises(ValueError):
+                dashboard_snapshot(self.integration, limit=limit)
 
     def test_dashboard_uses_latest_persisted_monitoring_alerts(self):
         self.integration.service.save("ai", "model-alpha", "ml_model_run", {
