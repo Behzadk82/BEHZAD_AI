@@ -3,9 +3,8 @@ from __future__ import annotations
 import hashlib
 import json
 import math
-import sqlite3
 from datetime import datetime, timezone
-from pathlib import Path
+from src.core.database import Database
 from typing import Any, Mapping
 
 
@@ -61,73 +60,20 @@ class MarketDataContractService:
     """
 
     def __init__(self, database_path):
-        self.database_path = str(database_path)
-        self._initialize()
+        """Use the central gateway; schema changes are owned by numbered migrations.
+
+        Construction is intentionally side-effect free: it never creates a database
+        or executes DDL. Apply database/schema migrations separately after backup,
+        dry-run and explicit operational approval.
+        """
+        self.database = (
+            database_path if isinstance(database_path, Database)
+            else Database(database_path)
+        )
+        self.database_path = str(self.database.path)
 
     def _connect(self):
-        conn = sqlite3.connect(self.database_path)
-        conn.row_factory = sqlite3.Row
-        conn.execute("PRAGMA foreign_keys=ON")
-        return conn
-
-    def _initialize(self):
-        with self._connect() as conn:
-            conn.executescript("""
-            CREATE TABLE IF NOT EXISTS market_data_source_registry (
-                source_id TEXT PRIMARY KEY,
-                source_name TEXT NOT NULL,
-                source_type TEXT,
-                endpoint TEXT,
-                declared_timezone TEXT,
-                declared_price_unit TEXT,
-                declared_volume_unit TEXT,
-                is_active INTEGER,
-                metadata_json TEXT NOT NULL,
-                created_at TEXT NOT NULL,
-                updated_at TEXT NOT NULL
-            );
-
-            CREATE TABLE IF NOT EXISTS market_data_contract_records (
-                record_id INTEGER PRIMARY KEY AUTOINCREMENT,
-                record_hash TEXT NOT NULL UNIQUE,
-                source_id TEXT NOT NULL,
-                instrument_id TEXT NOT NULL,
-                observed_at TEXT NOT NULL,
-                interval_code TEXT,
-                open_value REAL,
-                high_value REAL,
-                low_value REAL,
-                close_value REAL,
-                volume_value REAL,
-                value_value REAL,
-                price_unit TEXT,
-                volume_unit TEXT,
-                adjustment_status TEXT,
-                currency TEXT,
-                raw_payload TEXT NOT NULL,
-                normalized_payload TEXT NOT NULL,
-                quality_status TEXT NOT NULL,
-                quality_issues TEXT NOT NULL,
-                received_at TEXT NOT NULL
-            );
-
-            CREATE INDEX IF NOT EXISTS idx_md_contract_instrument_time
-            ON market_data_contract_records(instrument_id, observed_at);
-
-            CREATE INDEX IF NOT EXISTS idx_md_contract_source_time
-            ON market_data_contract_records(source_id, observed_at);
-
-            CREATE TABLE IF NOT EXISTS market_data_contract_audit_log (
-                audit_id INTEGER PRIMARY KEY AUTOINCREMENT,
-                event_type TEXT NOT NULL,
-                source_id TEXT,
-                instrument_id TEXT,
-                record_hash TEXT,
-                status TEXT NOT NULL,
-                details_json TEXT NOT NULL,
-                created_at TEXT NOT NULL
-            );
-            """)
+        return self.database.connect()
 
     def register_source(
         self,
@@ -178,21 +124,41 @@ class MarketDataContractService:
         return source_id
 
     def _instrument_exists(self, conn, instrument_id):
-        row = conn.execute(
-            "SELECT name FROM sqlite_master WHERE type='table' AND name='instruments'"
-        ).fetchone()
-        if not row:
-            return None
-        columns = {r["name"] for r in conn.execute("PRAGMA table_info(instruments)")}
-        candidates = ("instrument_id", "id", "symbol_id")
-        key = next((name for name in candidates if name in columns), None)
-        if key is None:
-            return None
-        found = conn.execute(
-            f'SELECT 1 FROM instruments WHERE "{key}"=? LIMIT 1',
-            (instrument_id,)
-        ).fetchone()
-        return bool(found)
+        """Resolve only against installed identity registries; never synthesize IDs."""
+        tables = {
+            row["name"] for row in conn.execute(
+                "SELECT name FROM sqlite_master WHERE type='table'"
+            )
+        }
+        if "instrument_identity_registry" in tables:
+            found = conn.execute(
+                "SELECT 1 FROM instrument_identity_registry "
+                "WHERE instrument_id=? LIMIT 1",
+                (instrument_id,),
+            ).fetchone()
+            if found:
+                return True
+        if "instruments" in tables:
+            columns = {
+                row["name"] for row in conn.execute(
+                    "PRAGMA table_info(instruments)"
+                )
+            }
+            key = next(
+                (name for name in ("instrument_id", "id", "symbol_id")
+                 if name in columns),
+                None,
+            )
+            if key is not None:
+                found = conn.execute(
+                    f'SELECT 1 FROM instruments WHERE "{key}"=? LIMIT 1',
+                    (instrument_id,),
+                ).fetchone()
+                if found:
+                    return True
+        if "instrument_identity_registry" in tables or "instruments" in tables:
+            return False
+        return None
 
     def validate_record(self, record: Mapping[str, Any]):
         if not isinstance(record, Mapping):
