@@ -133,6 +133,13 @@ class Stage08SourceReadinessProfiler:
         if not exists:
             return {"table_available": False, "record_count": 0, "groups": []}
 
+        # Inspect the actual table contract before profiling optional quality fields.
+        # All identifiers below come from this fixed allow-list, never from user input.
+        table_columns = {
+            row["name"] for row in self.db.execute_readonly(
+                "PRAGMA table_info(market_history_records)"
+            )
+        }
         totals = self.db.execute_readonly("""
             SELECT COUNT(*) AS total,
                    SUM(CASE WHEN source_date_raw IS NULL OR TRIM(source_date_raw)='' THEN 1 ELSE 0 END) AS missing_date,
@@ -141,6 +148,54 @@ class Stage08SourceReadinessProfiler:
                        THEN 1 ELSE 0 END) AS invalid_date_shape
             FROM market_history_records
         """)[0]
+
+        coverage_candidates = (
+            "open_price", "high_price", "low_price", "close_price", "volume",
+            "value", "trade_count", "price_unit", "volume_unit", "currency",
+            "source_calendar", "quality_status", "adjustment_status",
+            "raw_json", "normalized_json",
+        )
+        coverage_fields = [name for name in coverage_candidates if name in table_columns]
+        if coverage_fields:
+            expressions = ["COUNT(*) AS total"]
+            expressions.extend(
+                f"SUM(CASE WHEN {name} IS NOT NULL"
+                + (f" AND TRIM(CAST({name} AS TEXT))<>''" if name in {
+                    "price_unit", "volume_unit", "currency", "source_calendar",
+                    "quality_status", "adjustment_status", "raw_json", "normalized_json"
+                } else "")
+                + f" THEN 1 ELSE 0 END) AS {name}_present"
+                for name in coverage_fields
+            )
+            coverage_row = self.db.execute_readonly(
+                "SELECT " + ", ".join(expressions) + " FROM market_history_records"
+            )[0]
+            total_for_coverage = int(coverage_row["total"] or 0)
+            field_coverage = {
+                name: {
+                    "present_rows": int(coverage_row[f"{name}_present"] or 0),
+                    "missing_rows": total_for_coverage - int(coverage_row[f"{name}_present"] or 0),
+                    "coverage": round(
+                        int(coverage_row[f"{name}_present"] or 0) / total_for_coverage, 6
+                    ) if total_for_coverage else 0.0,
+                }
+                for name in coverage_fields
+            }
+        else:
+            field_coverage = {}
+
+        def value_distribution(column: str) -> list[dict[str, Any]]:
+            if column not in table_columns:
+                return []
+            rows = self.db.execute_readonly(
+                f"SELECT {column} AS value, COUNT(*) AS row_count "
+                f"FROM market_history_records GROUP BY {column} ORDER BY {column}"
+            )
+            return [
+                {"value": row["value"], "row_count": int(row["row_count"])}
+                for row in rows
+            ]
+
         grouped = self.db.execute_readonly("""
             SELECT instrument_id, source_id, source_calendar, COUNT(*) AS row_count,
                    MIN(source_date_raw) AS source_date_min,
@@ -184,6 +239,10 @@ class Stage08SourceReadinessProfiler:
             "record_count": int(totals["total"] or 0),
             "missing_source_date_count": int(totals["missing_date"] or 0),
             "invalid_source_date_shape_count": int(totals["invalid_date_shape"] or 0),
+            "field_coverage": field_coverage,
+            "quality_status_distribution": value_distribution("quality_status"),
+            "adjustment_status_distribution": value_distribution("adjustment_status"),
+            "coverage_scope": "ALL_ROWS_IN_MARKET_HISTORY_RECORDS",
             "groups": profiles,
             "calendar_inferred": False,
             "training_eligible": False,
