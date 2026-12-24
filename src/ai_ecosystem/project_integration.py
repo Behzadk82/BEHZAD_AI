@@ -163,13 +163,13 @@ class Stage08ProjectIntegration:
             source_id: str | None = None, model_name: str, model_version: str = '1.0.0', task: str = 'regression',
             test_fraction: float = 0.2, parameters: dict | None = None,
             min_rows: int = 30, missing_policy: str = 'reject',
-            random_seed: int | None = None) -> dict[str, Any]:
+            random_seed: int | None = None, gap: int = 0) -> dict[str, Any]:
         dataset = self.load_market_dataset(instrument_id=instrument_id,
             observation_type=observation_type, feature_keys=feature_keys,
             target_key=target_key, source_id=source_id, min_rows=min_rows, missing_policy=missing_policy)
         result = train_chronological(estimator, dataset['X'], dataset['y'], task=task,
             test_fraction=test_fraction, model_name=model_name, model_version=model_version,
-            feature_names=dataset['feature_names'], parameters=parameters or {},
+            feature_names=dataset['feature_names'], parameters=parameters or {}, gap=gap,
             random_seed=random_seed,
             environment={'python': __import__('sys').version, 'platform': __import__('platform').platform()},
             limitations=['Training data selected from central market_observations table.',
