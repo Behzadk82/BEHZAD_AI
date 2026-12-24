@@ -8,8 +8,8 @@ from .evaluation.metrics import regression_metrics, classification_metrics
 def train_chronological(estimator, X, y, *, task="regression", test_fraction=0.2,
                         model_name="unnamed", model_version="0.1.0", feature_names=None,
                         parameters=None, code_version=None, random_seed=None, environment=None,
-                        limitations=None):
-    split=chronological_holdout(X,y,test_fraction)
+                        limitations=None, gap=0):
+    split=chronological_holdout(X,y,test_fraction,gap=gap)
     fit=fit_optional_estimator(estimator,split["X_train"],split["y_train"],split["X_test"],task=task)
     metrics=(regression_metrics(split["y_test"],fit["predictions"]) if task=="regression"
              else classification_metrics(split["y_test"],fit["predictions"]))
@@ -17,7 +17,7 @@ def train_chronological(estimator, X, y, *, task="regression", test_fraction=0.2
         feature_names=feature_names or [f"feature_{i}" for i in range(len(X[0]))],
         parameters=parameters or {},dataset_hash=dataset_fingerprint(X,y),code_version=code_version,
         random_seed=random_seed,environment=environment,limitations=limitations)
-    return {"model_card":card,"split":{k:split[k] for k in ("split","train_indices","test_indices","leakage_guard")},
+    return {"model_card":card,"split":{k:split[k] for k in ("split","train_indices","gap_indices","test_indices","gap","leakage_guard")},
             "metrics":metrics,"predictions":fit["predictions"],"estimator":estimator}
 
 
