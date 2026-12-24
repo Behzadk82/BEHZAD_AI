@@ -39,7 +39,7 @@ def main(argv: list[str] | None = None) -> int:
             report["report_path"] = str(output_path)
         rendered = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True)
         if args.output:
-            output_path.write_text(rendered + "\\n", encoding="utf-8")
+            output_path.write_text(rendered + "\n", encoding="utf-8")
         print(rendered)
         if report.get("status") in {"DATABASE_MISSING", "DATABASE_UNHEALTHY", "MARKET_DATA_TABLES_MISSING"}:
             return 2
