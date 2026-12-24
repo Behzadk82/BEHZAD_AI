@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "BEHZAD_AI",
   "updated_at_utc": "2026-12-25",
-  "scope": "PARTIAL_REGISTRY_STAGE_08_ONLY",
+  "scope": "PARTIAL_REGISTRY_STAGE_08_AND_CROSS_LAYER_BATCH_01",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
     {
@@ -17,8 +17,15 @@
         "src/core/database.py",
         "tests/test_stage08_source_readiness.py"
       ],
-      "inputs": ["existing central SQLite database path"],
-      "outputs": ["source group inventory", "timestamp and JSON quality", "numeric mapping candidates", "market-history coverage"],
+      "inputs": [
+        "existing central SQLite database path"
+      ],
+      "outputs": [
+        "source group inventory",
+        "timestamp and JSON quality",
+        "numeric mapping candidates",
+        "market-history coverage"
+      ],
       "safety": {
         "sqlite_mode": "read-only",
         "query_only": true,
@@ -77,13 +84,107 @@
         "sqlite_immutability_test": "ADDED_CI_PENDING",
         "termux": "NOT_RUN"
       }
+    },
+    {
+      "id": "BATCH01-CENTRAL-DATABASE-CONTRACT-GATEWAY",
+      "name": "Central gateway for market-data contract storage",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/core/market_data_contracts.py",
+        "src/core/database.py",
+        "database/schema/0034_market_data_contract_registry.sql",
+        "tests/test_market_data_contracts.py"
+      ],
+      "safety": {
+        "constructor_side_effects": false,
+        "implicit_database_creation": false,
+        "implicit_ddl": false,
+        "production_migration_applied": false
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "termux": "NOT_RUN",
+        "production_database": "UNCHANGED"
+      }
+    },
+    {
+      "id": "BATCH01-STABLE-INSTRUMENT-IDENTITY",
+      "name": "Resolve market-data instrument references through stable identity registry first",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/core/market_data_contracts.py",
+        "database/schema/0033_instrument_identity_registry.sql",
+        "tests/test_market_data_contracts.py"
+      ],
+      "safety": {
+        "synthetic_identity_creation": false,
+        "legacy_table_fallback": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "termux": "NOT_RUN",
+        "real_source_semantics": "AWAITING_REVIEW"
+      }
+    },
+    {
+      "id": "BATCH01-MARKET-DATA-CONTRACT-SCHEMA",
+      "name": "Migration-owned source registry, canonical contract records and audit log",
+      "status": "IMPLEMENTED_NOT_APPLIED",
+      "files": [
+        "database/schema/0034_market_data_contract_registry.sql",
+        "src/core/market_data_contracts.py",
+        "tests/test_market_data_contracts.py"
+      ],
+      "safety": {
+        "migration_file_added": true,
+        "migration_applied": false,
+        "backup_required_before_apply": true
+      }
+    },
+    {
+      "id": "BATCH01-MARKET-DATA-INGESTION-BOUNDARY",
+      "name": "Centralized market-data contract persistence boundary",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/core/market_data_contracts.py",
+        "src/core/market_data_service.py",
+        "tests/test_market_data_contracts.py",
+        "tests/test_market_data_service.py"
+      ],
+      "safety": {
+        "single_gateway": true,
+        "raw_payload_preserved": true,
+        "missing_metadata_inferred": false
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "device_db": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH01-TEMPORAL-ML-EVALUATION",
+      "name": "Chronological holdout with explicit purged gap",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/ai_ecosystem/evaluation/splits.py",
+        "tests/test_temporal_splits.py"
+      ],
+      "safety": {
+        "shuffle": false,
+        "gap_rows_excluded": true,
+        "automatic_target_selection": false
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "out_of_sample_validation": "NOT_RUN"
+      }
     }
   ],
   "global_gates": {
     "stage_08": "IN_PROGRESS",
     "real_source_acceptance": "AWAITING_DEVICE_AND_SEMANTIC_REVIEW",
     "infrastructure_acceptance": "AWAITING_DEPLOYMENT_EVIDENCE",
-    "model_training": "BLOCKED",
+    "model_training": "BLOCKED_UNTIL_REAL_SOURCE_AND_TARGET_ACCEPTANCE",
     "database_migration": "NOT_AUTHORIZED",
     "stage_09": "BLOCKED_UNTIL_STAGE_08_ACCEPTANCE"
   },
@@ -95,6 +196,8 @@
   "notes": [
     "This registry is intentionally partial and covers Stage 08 only.",
     "No canonical 240-task number or title has been guessed.",
-    "IN_PROGRESS is not equivalent to VERIFIED or COMPLETED."
+    "IN_PROGRESS is not equivalent to VERIFIED or COMPLETED.",
+    "Batch 01 updates five connected implementation layers together; statuses remain pending until CI and device acceptance.",
+    "Migration 0034 is committed as code only; it has not been applied to any operational SQLite database."
   ]
 }
