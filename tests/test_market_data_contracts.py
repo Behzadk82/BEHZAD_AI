@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from src.core.database import Database
 from src.core.market_data_contracts import (
     ContractError,
     MarketDataContractService,
@@ -14,6 +15,9 @@ class MarketDataContractTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.db = Path(self.temp.name) / "test.sqlite3"
+        migration = Path("database/schema/0034_market_data_contract_registry.sql")
+        with sqlite3.connect(self.db) as conn:
+            conn.executescript(migration.read_text(encoding="utf-8"))
         self.service = MarketDataContractService(self.db)
         self.service.register_source(
             "test_source",
@@ -43,6 +47,36 @@ class MarketDataContractTests(unittest.TestCase):
             "currency": None,
             "raw_payload": {"original": "payload", "source_value": 110},
         }
+
+    def test_service_uses_central_database_gateway(self):
+        database = Database(self.db)
+        service = MarketDataContractService(database)
+        self.assertIs(service.database, database)
+        self.assertEqual(service.database_path, str(database.path))
+
+    def test_constructor_does_not_create_or_migrate_database(self):
+        missing = Path(self.temp.name) / "not-created.sqlite3"
+        service = MarketDataContractService(missing)
+        self.assertFalse(missing.exists())
+        self.assertEqual(service.database_path, str(missing.resolve()))
+
+    def test_identity_registry_is_preferred_over_legacy_symbol_table(self):
+        with sqlite3.connect(self.db) as conn:
+            conn.execute("""
+                CREATE TABLE instrument_identity_registry (
+                    instrument_id TEXT PRIMARY KEY
+                )
+            """)
+            conn.execute(
+                "INSERT INTO instrument_identity_registry(instrument_id) VALUES (?)",
+                ("stable-001",),
+            )
+        result = self.service.ingest_record({
+            **self.sample(),
+            "instrument_id": "stable-001",
+        })
+        self.assertEqual(result["quality_status"], "valid")
+        self.assertNotIn("instrument_id_not_found", result["quality_issues"])
 
     def test_source_registration(self):
         status = self.service.source_status("test_source")
