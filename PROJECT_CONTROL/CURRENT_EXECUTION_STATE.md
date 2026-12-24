@@ -85,3 +85,23 @@ Branch: main
 - `docs/PROJECT_STATUS.md` — commit `f12252c66817f5fab62a915c40221bff8ea02f45` (ارجاع از سابقه وضعیت به مرجع جاری).
 
 این تغییرات مستندسازی و تحویل هستند؛ آن‌ها را با اجرای کد، تست Termux یا به‌روزرسانی SQLite اشتباه نگیرید. کار عملیاتی بعدی همچنان نیازمند sync کنترل‌شده روی گوشی و گزارش اجرای واقعی است.
+
+## به‌روزرسانی اجرایی — 2026-12-25 (شاخه مستقل Stage 08)
+
+این بخش وضعیت تغییرات انجام‌شده روی شاخه `agent/stage08-readonly-profiler` را ثبت می‌کند؛ هنوز به معنی ادغام در `main` یا پذیرش روی Termux نیست.
+
+- PR مرتبط: https://github.com/Behzadk82/BEHZAD_AI/pull/5
+- تغییر کد در `src/ai_ecosystem/source_readiness.py`: پروفایل کامل پوشش ستون‌های OHLCV، value، trade_count، price_unit، volume_unit، currency، source_calendar، quality_status، adjustment_status و JSONها؛ به‌علاوه توزیع وضعیت کیفیت و تعدیل.
+- پوشش ستون‌ها بر اساس تمام ردیف‌های `market_history_records` محاسبه می‌شود؛ نمونه‌گیری محدود فقط برای تحلیل گروه‌ها و فیلدهای عددی payload استفاده می‌شود.
+- تغییر آزمون در `tests/test_stage08_source_readiness.py`: بررسی coverage واقعی، توزیع quality/adjustment و ثابت ماندن بایت‌های SQLite پس از profiling.
+- مستند `docs/PHASE08_SOURCE_READINESS.md` به‌روزرسانی شد تا خروجی‌های جدید و فرمان CLI فعلی را توضیح دهد.
+- commitهای شاخه در این نوبت: `2f184782cf088e1ecbee506521606b69b8276826`، `8c72a7f4dcf53528093ab4d0a6d749ed391cb922` و `1ac5a2302e9561a84d1d05497bc62b55ffc78886`.
+- وضعیت تست پس از این تغییرات: منتظر GitHub Actions برای commit نهایی شاخه؛ تا زمان دریافت نتیجه، NOT_RUN/CI_PENDING محسوب می‌شود.
+- وضعیت Termux و SQLite دستگاه: NOT_RUN در این نشست؛ هیچ پایگاه داده‌ای باز یا تغییر داده نشده است.
+- پذیرش داده و آموزش مدل: همچنان AWAITING_REAL_SOURCE_MAPPING_AND_TRAINING؛ هیچ feature یا target خودکار انتخاب نشده است.
+
+### گام بعدی
+1. دریافت نتیجه GitHub Actions برای آخرین commit شاخه.
+2. در صورت PASS، اجرای فرمان profiler روی Termux با مسیر واقعی DB و ذخیره گزارش بیرون از SQLite.
+3. بررسی گزارش واقعی و سپس اصلاحات بعدی DB-02 تا DB-05؛ هیچ migration یا apply بدون backup و تأیید صریح انجام نشود.
+
