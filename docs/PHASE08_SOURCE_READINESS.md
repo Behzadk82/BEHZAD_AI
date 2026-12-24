@@ -3,7 +3,7 @@
 The read-only profiler inspects both source-backed market tables in the central SQLite database:
 
 - `market_observations`: instrument / observation-type / source groups, timestamp quality, invalid JSON, and nested numeric field-path coverage.
-- `market_history_records`: instrument / source / source-calendar groups, source-native date shape, normalized numeric-field coverage, and malformed normalized JSON.
+- `market_history_records`: instrument / source / source-calendar groups, source-native date shape, normalized numeric-field coverage, malformed normalized JSON, whole-table field coverage for OHLCV/value/trade-count/units/currency, and quality/adjustment status distributions.
 
 The daily-history path is deliberately conservative. TSETMC's stored eight-digit date is reported as an unverified source-native value. The profiler does not convert it to Gregorian/Jalali, assign a timezone, infer a trading calendar, or claim that daily-history rows are training-ready. Feature candidates are not automatically selected as model inputs, and no target is inferred.
 
@@ -13,10 +13,12 @@ The daily-history path is deliberately conservative. TSETMC's stored eight-digit
 - A target must be selected explicitly after reviewing its economic meaning, units, timing, and leakage risk.
 - Training and out-of-sample evaluation remain blocked until a real source group and explicit, validated market-time mapping are available.
 
-Run from the project root:
+Run from the project root (the profiler opens the selected database read-only):
 
 ```bash
-python scripts/stage08_source_readiness.py --project-root "$PWD"
+python scripts/stage08_market_data_preflight.py --database "$BEHZAD_AI_DB" --output reports/stage08_source_readiness.json
 ```
+
+`field_coverage` is calculated over every row in `market_history_records`, not only the per-group sample. `quality_status_distribution` and `adjustment_status_distribution` report the stored categories without reclassifying records. Missing units/currency remain missing; no defaults are inferred. The report file is a separate filesystem output and is not written into SQLite.
 
 The report includes separate `observation_count` and `history_record_count` fields. `SOURCE_PRESENT_MAPPING_REVIEW_REQUIRED` means data exists for review; it does not mean source acceptance or model-training acceptance has passed.
