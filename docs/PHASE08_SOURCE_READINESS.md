@@ -16,7 +16,7 @@ The daily-history path is deliberately conservative. TSETMC's stored eight-digit
 Run from the project root (the profiler opens the selected database read-only):
 
 ```bash
-python scripts/stage08_market_data_preflight.py --database "$BEHZAD_AI_DB" --output reports/stage08_source_readiness.json
+python scripts/stage08_market_data_preflight.py --database "$BEHZAD_AI_DB_PATH" --output reports/stage08_source_readiness.json
 ```
 
 `field_coverage` is calculated over every row in `market_history_records`, not only the per-group sample. `quality_status_distribution` and `adjustment_status_distribution` report the stored categories without reclassifying records. Missing units/currency remain missing; no defaults are inferred. The report file is a separate filesystem output and is not written into SQLite.
