@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "project": "BEHZAD_AI",
+  "updated_at_utc": "2026-12-25",
+  "scope": "PARTIAL_REGISTRY_STAGE_08_ONLY",
+  "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
+  "capabilities": [
+    {
+      "id": "STAGE08-SOURCE-READINESS-PROFILER",
+      "name": "Read-only source readiness profiling",
+      "status": "IN_PROGRESS",
+      "stage": "08",
+      "roadmap_reference": "PHASE08_STATUS.md",
+      "files": [
+        "scripts/stage08_market_data_preflight.py",
+        "src/ai_ecosystem/source_readiness.py",
+        "src/core/database.py",
+        "tests/test_stage08_source_readiness.py"
+      ],
+      "inputs": ["existing central SQLite database path"],
+      "outputs": ["source group inventory", "timestamp and JSON quality", "numeric mapping candidates", "market-history coverage"],
+      "safety": {
+        "sqlite_mode": "read-only",
+        "query_only": true,
+        "writes_performed": false,
+        "database_creation_allowed": false,
+        "migrations_allowed": false,
+        "synthetic_market_data_allowed": false,
+        "target_inference_allowed": false
+      },
+      "acceptance": {
+        "unit_and_ci": "PENDING_LATEST_BRANCH_RUN",
+        "termux_device": "NOT_RUN",
+        "real_source_semantics": "AWAITING_REVIEW",
+        "training": "BLOCKED"
+      },
+      "evidence": [
+        "https://github.com/Behzadk82/BEHZAD_AI/pull/5",
+        "tests/test_stage08_source_readiness.py",
+        "docs/PHASE08_SOURCE_READINESS.md"
+      ]
+    },
+    {
+      "id": "STAGE08-MARKET-HISTORY-FIELD-COVERAGE",
+      "name": "Whole-table OHLCV, unit, currency, quality and adjustment coverage",
+      "status": "IN_PROGRESS",
+      "stage": "08",
+      "files": [
+        "src/ai_ecosystem/source_readiness.py",
+        "tests/test_stage08_source_readiness.py"
+      ],
+      "coverage_scope": "ALL_ROWS_IN_MARKET_HISTORY_RECORDS",
+      "fields": [
+        "open_price",
+        "high_price",
+        "low_price",
+        "close_price",
+        "volume",
+        "value",
+        "trade_count",
+        "price_unit",
+        "volume_unit",
+        "currency",
+        "source_calendar",
+        "quality_status",
+        "adjustment_status",
+        "raw_json",
+        "normalized_json"
+      ],
+      "outputs": [
+        "field_coverage",
+        "quality_status_distribution",
+        "adjustment_status_distribution"
+      ],
+      "acceptance": {
+        "unit_test": "ADDED_CI_PENDING",
+        "sqlite_immutability_test": "ADDED_CI_PENDING",
+        "termux": "NOT_RUN"
+      }
+    }
+  ],
+  "global_gates": {
+    "stage_08": "IN_PROGRESS",
+    "real_source_acceptance": "AWAITING_DEVICE_AND_SEMANTIC_REVIEW",
+    "infrastructure_acceptance": "AWAITING_DEPLOYMENT_EVIDENCE",
+    "model_training": "BLOCKED",
+    "database_migration": "NOT_AUTHORIZED",
+    "stage_09": "BLOCKED_UNTIL_STAGE_08_ACCEPTANCE"
+  },
+  "database_policy": {
+    "one_operational_sqlite": true,
+    "database_file_in_code_zip": false,
+    "production_database_modified_by_this_update": false
+  },
+  "notes": [
+    "This registry is intentionally partial and covers Stage 08 only.",
+    "No canonical 240-task number or title has been guessed.",
+    "IN_PROGRESS is not equivalent to VERIFIED or COMPLETED."
+  ]
+}
