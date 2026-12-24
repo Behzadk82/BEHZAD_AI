@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "BEHZAD_AI",
   "updated_at_utc": "2026-12-25",
-  "scope": "PARTIAL_REGISTRY_STAGE_08_AND_CROSS_LAYER_BATCH_01",
+  "scope": "PARTIAL_REGISTRY_STAGE_08_AND_CROSS_LAYER_BATCHES_01_02",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
     {
@@ -178,6 +178,99 @@
         "ci": "PENDING",
         "out_of_sample_validation": "NOT_RUN"
       }
+    },
+    {
+      "id": "BATCH02-BOUNDED-DATA-INGESTION",
+      "name": "Bound JSON provider response sizes",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/data/http.py",
+        "tests/test_data_http.py"
+      ],
+      "safety": {
+        "max_response_bytes_configurable": true,
+        "content_length_checked": true,
+        "actual_body_bounded": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "live_provider": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH02-CODAL-CENTRAL-GATEWAY",
+      "name": "Codal financial concept mapping through central database gateway",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/core/codal_concepts.py",
+        "tests/test_stage01_codal_concept_mapping.py"
+      ],
+      "safety": {
+        "writes_use_central_gateway": true,
+        "label_resolution_read_only": true,
+        "fuzzy_mapping": false,
+        "verified_mapping_required": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "operational_database": "NOT_OPENED"
+      }
+    },
+    {
+      "id": "BATCH02-INDICATOR-NUMERIC-CONTRACT",
+      "name": "Strict indicator input and numeric output validation",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/indicators/advanced_service.py",
+        "tests/test_indicators.py"
+      ],
+      "safety": {
+        "boolean_numeric_output_rejected": true,
+        "nonfinite_output_rejected": true,
+        "missing_values_preserved": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "indicator_catalog_regression": "PENDING"
+      }
+    },
+    {
+      "id": "BATCH02-AI-PURGED-WORKFLOW",
+      "name": "Expose purged gap through chronological AI training workflow",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/ai_ecosystem/workflows.py",
+        "src/ai_ecosystem/evaluation/splits.py",
+        "tests/test_ai_workflow_gap.py"
+      ],
+      "safety": {
+        "chronological_order": true,
+        "gap_rows_excluded_from_train_and_test": true,
+        "automatic_target_selection": false
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "out_of_sample_real_data": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH02-API-DASHBOARD-CONTRACT",
+      "name": "Align in-memory model API with dashboard response and validate prediction payloads",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/ai_ecosystem/serving/app.py",
+        "frontend/src/ModelHealthDashboardContainer.tsx",
+        "tests/test_stage08_api_dashboard_contract.py"
+      ],
+      "safety": {
+        "market_data_persistence": "DISABLED",
+        "real_order_submission": "DISABLED",
+        "prediction_input_shape_validated": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "container_smoke": "PENDING"
+      }
     }
   ],
   "global_gates": {
@@ -198,6 +291,8 @@
     "No canonical 240-task number or title has been guessed.",
     "IN_PROGRESS is not equivalent to VERIFIED or COMPLETED.",
     "Batch 01 updates five connected implementation layers together; statuses remain pending until CI and device acceptance.",
-    "Migration 0034 is committed as code only; it has not been applied to any operational SQLite database."
+    "Migration 0034 is committed as code only; it has not been applied to any operational SQLite database.",
+    "Batch 02 adds five coordinated product-layer changes: bounded data acquisition, Codal gateway, indicator contracts, purged AI workflow and API/dashboard contract.",
+    "All new statuses are awaiting CI; no live source, Termux, or operational database execution is claimed."
   ]
 }
