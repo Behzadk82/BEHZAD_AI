@@ -45,3 +45,16 @@ Acceptance: endpoint contract and invalid-payload regression tests. Container sm
 - The canonical 240-task master list was not modified.
 - CI: PENDING until the workflow run completes.
 - Termux/device verification: NOT_RUN.
+
+
+## Persistent API and dashboard runtime correction
+
+The Docker image starts `src.ai_ecosystem.serving.project_app:app`. The project therefore also updates the actual persistent API path rather than relying only on the separate optional in-memory inference app:
+
+- Stage 08 source inventory and dataset loading use `Database.execute_readonly`.
+- Dashboard snapshots use read-only SQLite connections, validate the result limit (1–500), and fetch only the newest monitoring artifact per model.
+- Persistent API health uses `read_only_health_check`; it reports that a full integrity scan was not performed rather than opening a write-capable connection.
+- The purge gap is propagated through `Stage08ProjectIntegration.train_from_market_observations` to the chronological workflow.
+- Regression tests cover read-only query use, bounded dashboard results, API health semantics, and gap propagation through the persisted integration.
+
+The separate `serving.app` remains an optional in-memory inference API; it is not the Docker persistent API entrypoint.
