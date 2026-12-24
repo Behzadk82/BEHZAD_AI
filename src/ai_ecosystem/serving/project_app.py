@@ -29,10 +29,16 @@ def health():
     try:
         integration = Stage08ProjectIntegration()
         integration._require_tables()
-        check = integration.db.health_check()
+        check = integration.db.read_only_health_check()
         if not check.get("ok"):
-            raise RuntimeError("central database health check failed")
-        return {"status": "ok", "database": "central_sqlite", "persistence": "enabled"}
+            raise RuntimeError("central database read-only health check failed")
+        return {
+            "status": "ok",
+            "database": "central_sqlite",
+            "persistence": "enabled",
+            "integrity": check.get("integrity", "NOT_CHECKED_READ_ONLY_PROFILE"),
+            "integrity_check_performed": check.get("integrity_check_performed", False),
+        }
     except Exception as exc:
         raise HTTPException(status_code=503, detail=f"Stage 08 health unavailable: {type(exc).__name__}")
 
