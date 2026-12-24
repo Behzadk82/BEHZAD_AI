@@ -36,7 +36,10 @@ class Stage08DashboardTests(unittest.TestCase):
                 dashboard_snapshot(self.integration, limit=limit)
 
     def test_persistent_api_health_uses_read_only_profile(self):
-        from src.ai_ecosystem.serving import project_app
+        try:
+            from src.ai_ecosystem.serving import project_app
+        except RuntimeError:
+            self.skipTest("FastAPI server profile is not installed in the base test environment")
         with patch("src.ai_ecosystem.serving.project_app.Stage08ProjectIntegration",
                    return_value=self.integration):
             with patch.object(Database, "health_check",
