@@ -2,13 +2,31 @@
 from __future__ import annotations
 
 
-def chronological_holdout(X, y, test_fraction=0.2):
+def chronological_holdout(X, y, test_fraction=0.2, *, gap=0):
+    """Split ordered observations without shuffling; optionally purge rows at the boundary."""
     if len(X)!=len(y) or len(X)<5 or not 0<test_fraction<0.5:
         raise ValueError("X/y must match, contain >=5 rows, and test_fraction must be in (0,0.5)")
-    cut=max(2,min(len(X)-1,int(len(X)*(1-test_fraction))))
-    return {"X_train":list(X[:cut]),"X_test":list(X[cut:]),"y_train":list(y[:cut]),"y_test":list(y[cut:]),
-            "train_indices":list(range(cut)),"test_indices":list(range(cut,len(X))),
-            "split":"chronological_no_shuffle","leakage_guard":cut-1 < cut}
+    if isinstance(gap, bool) or not isinstance(gap, int) or gap < 0:
+        raise ValueError("gap must be a non-negative integer")
+    train_end=max(2,min(len(X)-1,int(len(X)*(1-test_fraction))))
+    test_start=train_end+gap
+    if test_start>=len(X):
+        raise ValueError("gap leaves no test observations")
+    train_indices=list(range(train_end))
+    gap_indices=list(range(train_end,test_start))
+    test_indices=list(range(test_start,len(X)))
+    return {
+        "X_train":list(X[:train_end]),
+        "X_test":list(X[test_start:]),
+        "y_train":list(y[:train_end]),
+        "y_test":list(y[test_start:]),
+        "train_indices":train_indices,
+        "gap_indices":gap_indices,
+        "test_indices":test_indices,
+        "split":"chronological_no_shuffle",
+        "gap":gap,
+        "leakage_guard":max(train_indices)<min(test_indices),
+    }
 
 
 def walk_forward_splits(n_samples: int, *, min_train_size: int, test_size: int, step: int | None=None, gap: int=0):
