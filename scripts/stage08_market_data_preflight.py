@@ -33,13 +33,13 @@ def main(argv: list[str] | None = None) -> int:
             numeric_coverage_threshold=args.numeric_coverage_threshold,
         )
         report = profiler.profile()
-        rendered = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True)
         if args.output:
             output_path = Path(args.output).expanduser().resolve()
             output_path.parent.mkdir(parents=True, exist_ok=True)
-            output_path.write_text(rendered + "\\n", encoding="utf-8")
             report["report_path"] = str(output_path)
-            rendered = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True)
+        rendered = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True)
+        if args.output:
+            output_path.write_text(rendered + "\\n", encoding="utf-8")
         print(rendered)
         if report.get("status") in {"DATABASE_MISSING", "DATABASE_UNHEALTHY", "MARKET_DATA_TABLES_MISSING"}:
             return 2

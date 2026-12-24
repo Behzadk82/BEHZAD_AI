@@ -239,4 +239,6 @@ class Stage08SourceReadinessProfiler:
             "synthetic_data_used": False,
             "target_selection": "NOT_INFERRED",
             "training_eligible": False,
+            "read_only": True,
+            "integrity_check_performed": False,
         }

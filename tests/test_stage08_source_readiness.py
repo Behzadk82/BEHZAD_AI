@@ -152,9 +152,8 @@ def test_profiler_supports_history_only_database(tmp_path):
             open_price,high_price,low_price,close_price,volume,adjustment_status,
             raw_json,normalized_json,content_hash,quality_status,batch_id,fetched_at
         ) VALUES(1,'INS-1','نماد','TSETMC','14020101',NULL,10,11,9,10,100,
-                 'unknown','{}','{\\"close_price\\":10,\\"volume\\":100}',
-                 'history-hash','unverified',1,'2026-12-24T10:00:00+00:00')
-    """)
+                 'unknown','{}',?,'history-hash','unverified',1,'2026-12-24T10:00:00+00:00')
+    """, (json.dumps({"close_price": 10, "volume": 100}),))
     conn.commit()
     conn.close()
 
