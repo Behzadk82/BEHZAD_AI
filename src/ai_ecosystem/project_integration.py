@@ -67,7 +67,7 @@ class Stage08ProjectIntegration:
     def _require_tables(self) -> None:
         if not self.database_path.is_file():
             raise Stage08IntegrationError(f'Central database not found: {self.database_path}')
-        rows = self.db.execute("SELECT name FROM sqlite_master WHERE type='table'")
+        rows = self.db.execute_readonly("SELECT name FROM sqlite_master WHERE type='table'")
         names = {x['name'] for x in rows}
         required = {'market_observations', 'quant_ai_sentiment_artifacts'}
         missing = sorted(required - names)
@@ -76,7 +76,7 @@ class Stage08ProjectIntegration:
 
     def source_inventory(self) -> dict[str, Any]:
         self._require_tables()
-        rows = self.db.execute("""
+        rows = self.db.execute_readonly("""
             SELECT instrument_id, observation_type, source_id,
                    COUNT(*) AS observation_count,
                    MIN(COALESCE(observed_at, fetched_at)) AS first_seen,
@@ -107,7 +107,7 @@ class Stage08ProjectIntegration:
             raise ValueError('feature keys must be unique and separate from target key')
         if missing_policy not in {'reject', 'drop_rows'}:
             raise ValueError("missing_policy must be 'reject' or 'drop_rows'")
-        rows = self.db.execute("""
+        rows = self.db.execute_readonly("""
             SELECT observation_id, instrument_id, observation_type, observed_at,
                    fetched_at, source_id, payload_json
             FROM market_observations
