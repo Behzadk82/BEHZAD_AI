@@ -177,3 +177,56 @@ def test_database_readonly_connection_blocks_mutations_and_does_not_create_missi
     with pytest.raises(Exception, match="Database not found"):
         Database(missing).connect_readonly()
     assert not missing.parent.exists()
+
+def test_daily_history_reports_full_table_field_and_quality_coverage(tmp_path):
+    path = tmp_path / "central.sqlite3"
+    _database(path, [])
+    conn = sqlite3.connect(path)
+    rows = [
+        (1, "INS-1", "نماد", "TSETMC", "14020101", None, 10, 11, 9, 10, 100,
+         "unadjusted", "{}", json.dumps({"close_price": 10}), "h1", "accepted", 1,
+         "2026-12-24T10:00:00+00:00", "IRR", "shares", "IRR"),
+        (2, "INS-1", "نماد", "TSETMC", "14020102", None, 11, 12, 10, 11, 110,
+         "unknown", "{}", json.dumps({"close_price": 11}), "h2", "accepted", 1,
+         "2026-12-24T10:01:00+00:00", None, None, None),
+        (3, "INS-1", "نماد", "TSETMC", "14020103", None, 12, 13, 11, 12, 120,
+         "unknown", "{}", json.dumps({"close_price": 12}), "h3", "rejected", 1,
+         "2026-12-24T10:02:00+00:00", "IRR", "shares", "IRR"),
+    ]
+    for row in rows:
+        conn.execute("""
+            INSERT INTO market_history_records(
+              history_id,instrument_id,symbol,source_id,source_date_raw,source_calendar,
+              open_price,high_price,low_price,close_price,volume,adjustment_status,
+              raw_json,normalized_json,content_hash,quality_status,batch_id,fetched_at,
+              price_unit,volume_unit,currency
+            ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+        """, row)
+    conn.commit()
+    conn.close()
+
+    before = path.read_bytes()
+    out = Stage08SourceReadinessProfiler(str(path)).profile()
+    history = out["daily_history"]
+
+    assert history["record_count"] == 3
+    assert history["coverage_scope"] == "ALL_ROWS_IN_MARKET_HISTORY_RECORDS"
+    assert history["field_coverage"]["close_price"] == {
+        "present_rows": 3, "missing_rows": 0, "coverage": 1.0
+    }
+    assert history["field_coverage"]["price_unit"] == {
+        "present_rows": 2, "missing_rows": 1, "coverage": round(2 / 3, 6)
+    }
+    assert history["field_coverage"]["currency"]["present_rows"] == 2
+    assert history["quality_status_distribution"] == [
+        {"value": "accepted", "row_count": 2},
+        {"value": "rejected", "row_count": 1},
+    ]
+    assert history["adjustment_status_distribution"] == [
+        {"value": "unadjusted", "row_count": 1},
+        {"value": "unknown", "row_count": 2},
+    ]
+    assert history["read_only"] is True
+    assert out["writes_performed"] is False
+    assert path.read_bytes() == before
+
