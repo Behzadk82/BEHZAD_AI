@@ -105,3 +105,25 @@ Branch: main
 2. در صورت PASS، اجرای فرمان profiler روی Termux با مسیر واقعی DB و ذخیره گزارش بیرون از SQLite.
 3. بررسی گزارش واقعی و سپس اصلاحات بعدی DB-02 تا DB-05؛ هیچ migration یا apply بدون backup و تأیید صریح انجام نشود.
 
+
+
+## بسته ارتقای هماهنگ پنج‌بخشی — 2026-12-25
+
+این بسته روی همان شاخه مستقل PR #5 ثبت شد و پنج لایه مرتبط را به‌صورت هماهنگ بهبود می‌دهد:
+
+1. **Database Gateway:** سرویس قرارداد داده بازار به درگاه مرکزی SQLite متصل شد؛ ساخت DB و اجرای DDL از سازنده سرویس حذف شد.
+2. **هویت پایدار ابزار:** اعتبارسنجی وجود instrument ابتدا رجیستری `instrument_identity_registry` را بررسی می‌کند و سپس به جدول سازگاری قدیمی رجوع می‌کند؛ هیچ شناسه‌ای ساخته یا حدس زده نمی‌شود.
+3. **قرارداد و کیفیت داده:** ساختار source registry، contract records و audit log در migration افزایشی `0034_market_data_contract_registry.sql` ثبت شد.
+4. **پایداری ingest:** مسیر ذخیره قرارداد بازار فقط از اتصال مرکزی استفاده می‌کند و اجرای migration را به ابزار مهاجرت جداگانه واگذار می‌کند.
+5. **AI/ML و جلوگیری از leakage:** `chronological_holdout` امکان gap/purge بین train و test دارد و ردیف‌های gap را از هر دو مجموعه حذف و صریحاً گزارش می‌کند.
+
+فایل‌های تغییر یافته:
+- `src/core/market_data_contracts.py`
+- `database/schema/0034_market_data_contract_registry.sql`
+- `tests/test_market_data_contracts.py`
+- `src/ai_ecosystem/evaluation/splits.py`
+- `tests/test_temporal_splits.py`
+
+آزمون‌های جدید اضافه شده‌اند؛ نتیجه CI برای آخرین commit هنوز دریافت نشده و تا آن زمان `CI_PENDING` است. اجرای Termux و SQLite دستگاه `NOT_RUN` است. migration شماره 0034 فقط در مخزن ثبت شده و روی پایگاه عملیاتی اجرا نشده است. هیچ داده خامی جابه‌جا یا حذف نشده و فهرست مادر 240 وظیفه تغییر نکرده است.
+
+آخرین commit این بسته: `f8e16bcd435a54e66deb06ca40f378fec416c05a`.
