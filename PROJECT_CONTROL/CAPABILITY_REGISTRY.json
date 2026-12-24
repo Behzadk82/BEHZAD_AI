@@ -241,7 +241,9 @@
       "files": [
         "src/ai_ecosystem/workflows.py",
         "src/ai_ecosystem/evaluation/splits.py",
-        "tests/test_ai_workflow_gap.py"
+        "src/ai_ecosystem/project_integration.py",
+        "tests/test_ai_workflow_gap.py",
+        "tests/test_stage08_project_integration.py"
       ],
       "safety": {
         "chronological_order": true,
@@ -259,8 +261,12 @@
       "status": "IMPLEMENTED_AWAITING_CI",
       "files": [
         "src/ai_ecosystem/serving/app.py",
+        "src/ai_ecosystem/serving/project_app.py",
+        "src/ai_ecosystem/project_dashboard.py",
+        "src/ai_ecosystem/project_integration.py",
         "frontend/src/ModelHealthDashboardContainer.tsx",
-        "tests/test_stage08_api_dashboard_contract.py"
+        "tests/test_stage08_api_dashboard_contract.py",
+        "tests/test_stage08_dashboard.py"
       ],
       "safety": {
         "market_data_persistence": "DISABLED",
@@ -293,6 +299,8 @@
     "Batch 01 updates five connected implementation layers together; statuses remain pending until CI and device acceptance.",
     "Migration 0034 is committed as code only; it has not been applied to any operational SQLite database.",
     "Batch 02 adds five coordinated product-layer changes: bounded data acquisition, Codal gateway, indicator contracts, purged AI workflow and API/dashboard contract.",
-    "All new statuses are awaiting CI; no live source, Termux, or operational database execution is claimed."
+    "All new statuses are awaiting CI; no live source, Termux, or operational database execution is claimed.",
+    "The actual Docker API entrypoint is serving.project_app; its health and dashboard read paths now use read-only Database methods. The optional in-memory serving.app remains a separate inference surface.",
+    "The purge gap is now propagated through Stage08ProjectIntegration.train_from_market_observations as well as the in-memory workflow."
   ]
 }
