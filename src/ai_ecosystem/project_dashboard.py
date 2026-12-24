@@ -16,22 +16,22 @@ def dashboard_snapshot(integration: Stage08ProjectIntegration | None = None, lim
         ORDER BY created_at DESC LIMIT ?
     """, (int(limit),))
     monitoring_rows = integration.db.execute_readonly("""
-        SELECT current.subject_key, current.payload_json, current.created_at
-        FROM quant_ai_sentiment_artifacts AS current
-        WHERE current.domain='ai' AND current.artifact_type='ml_monitoring'
+        SELECT current_record.subject_key, current_record.payload_json, current_record.created_at
+        FROM quant_ai_sentiment_artifacts AS current_record
+        WHERE current_record.domain='ai' AND current_record.artifact_type='ml_monitoring'
           AND NOT EXISTS (
               SELECT 1
-              FROM quant_ai_sentiment_artifacts AS newer
-              WHERE newer.domain=current.domain
-                AND newer.artifact_type=current.artifact_type
-                AND newer.subject_key=current.subject_key
+              FROM quant_ai_sentiment_artifacts AS newer_record
+              WHERE newer_record.domain=current_record.domain
+                AND newer_record.artifact_type=current_record.artifact_type
+                AND newer_record.subject_key=current_record.subject_key
                 AND (
-                    newer.created_at > current.created_at
-                    OR (newer.created_at = current.created_at
-                        AND newer.artifact_id > current.artifact_id)
+                    newer_record.created_at > current_record.created_at
+                    OR (newer_record.created_at = current_record.created_at
+                        AND newer_record.artifact_id > current_record.artifact_id)
                 )
           )
-        ORDER BY current.created_at DESC, current.artifact_id DESC
+        ORDER BY current_record.created_at DESC, current_record.artifact_id DESC
         LIMIT ?
     """, (int(limit),))
     latest_monitoring = {}
