@@ -35,6 +35,17 @@ class Stage08DashboardTests(unittest.TestCase):
             with self.subTest(limit=limit), self.assertRaises(ValueError):
                 dashboard_snapshot(self.integration, limit=limit)
 
+    def test_persistent_api_health_uses_read_only_profile(self):
+        from src.ai_ecosystem.serving import project_app
+        with patch("src.ai_ecosystem.serving.project_app.Stage08ProjectIntegration",
+                   return_value=self.integration):
+            with patch.object(Database, "health_check",
+                              side_effect=AssertionError("write-capable health check must not be used")):
+                payload = project_app.health()
+        self.assertEqual(payload["database"], "central_sqlite")
+        self.assertEqual(payload["integrity"], "NOT_CHECKED_READ_ONLY_PROFILE")
+        self.assertFalse(payload["integrity_check_performed"])
+
     def test_dashboard_uses_latest_persisted_monitoring_alerts(self):
         self.integration.service.save("ai", "model-alpha", "ml_model_run", {
             "model_name": "model-alpha",
