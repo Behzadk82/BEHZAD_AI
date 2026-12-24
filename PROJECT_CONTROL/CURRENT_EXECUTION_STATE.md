@@ -150,3 +150,16 @@ Branch: main
 
 شاخه: `agent/coordinated-batch-02`
 وضعیت: کدنویسی ثبت شده؛ منتظر CI و بازبینی.
+
+
+### تکمیل اتصال API پایدار و داشبورد در بسته ۲
+
+در بازبینی مسیر واقعی استقرار مشخص شد Docker از `src.ai_ecosystem.serving.project_app:app` استفاده می‌کند، نه از اپ اختیاری حافظه‌ای `serving.app`. بنابراین مسیر واقعی نیز اصلاح شد:
+
+- `Stage08ProjectIntegration` برای inventory و بارگذاری dataset از `execute_readonly` استفاده می‌کند.
+- `dashboard_snapshot` اکنون فقط query خواندنی اجرا می‌کند، limit را به بازه 1..500 محدود می‌کند و آخرین رکورد monitoring هر مدل را با query محدود برمی‌گرداند.
+- endpoint سلامت API پایدار از `read_only_health_check` استفاده می‌کند و صریحاً اعلام می‌کند integrity scan انجام نشده است.
+- gap به `train_from_market_observations` نیز منتقل شد؛ بنابراین از مسیر یکپارچه Stage08 قابل تنظیم است.
+- آزمون‌های جدید این مسیر را با پایگاه موقت و کنترل عدم استفاده از query نوشتنی پوشش می‌دهند.
+
+این تکمیل نیز فقط در کد/آزمون مخزن است؛ پایگاه عملیاتی یا دستگاه اجرا نشده است.
