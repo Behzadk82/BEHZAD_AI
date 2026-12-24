@@ -2,6 +2,8 @@ import unittest,tempfile
 from pathlib import Path
 from src.indicators.engine import *
 from src.indicators.service import IndicatorService
+from src.indicators import registry
+from unittest.mock import patch
 from src.core.database import Database
 
 class EngineTests(unittest.TestCase):
@@ -23,6 +25,31 @@ class EngineTests(unittest.TestCase):
   with self.assertRaises(IndicatorInputError): obv([1,2],[1])
  def test_no_nan(self):
   with self.assertRaises(IndicatorInputError): sma([1,float("nan")],2)
+
+class IndicatorOutputValidationTests(unittest.TestCase):
+ def test_boolean_outputs_are_rejected_as_non_numeric(self):
+  service = IndicatorService.__new__(IndicatorService)
+  metadata = ("test", "values", "none", "test-only indicator")
+  with patch.dict(registry.FUNCTIONS, {"TEST_BOOL": lambda: {"value": [True]}}), \
+       patch.dict(registry.INDICATORS, {"TEST_BOOL": metadata}):
+   with self.assertRaisesRegex(ValueError, "Boolean value"):
+    service.calculate("TEST_BOOL", {}, persist=False)
+
+ def test_timeframe_must_be_explicit_and_non_empty(self):
+  service = IndicatorService.__new__(IndicatorService)
+  with self.assertRaisesRegex(ValueError, "timeframe"):
+   service.calculate("SMA", {"values": [1, 2, 3]}, {"period": 2},
+                     timeframe=" ", persist=False)
+
+ def test_numeric_string_outputs_are_normalized_to_floats(self):
+  service = IndicatorService.__new__(IndicatorService)
+  metadata = ("test", "values", "none", "test-only indicator")
+  with patch.dict(registry.FUNCTIONS, {"TEST_STRING": lambda: {"value": ["1.5", None]}}), \
+       patch.dict(registry.INDICATORS, {"TEST_STRING": metadata}):
+   result = service.calculate("TEST_STRING", {}, persist=False)
+  self.assertEqual(result["outputs"]["value"], [1.5, None])
+  self.assertIsInstance(result["outputs"]["value"][0], float)
+
 
 class PersistenceTests(unittest.TestCase):
  def test_migration_catalog_and_single_db(self):
