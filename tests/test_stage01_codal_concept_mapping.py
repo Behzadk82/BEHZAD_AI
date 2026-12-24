@@ -26,6 +26,22 @@ class CodalConceptMappingTests(unittest.TestCase):
         self.assertEqual(normalize_label('جمع\nدارایی‌ها'), normalize_label('جمع دارایی\nها'))
         self.assertNotEqual(normalize_label('دارایی'), normalize_label('بدهی'))
 
+    def test_database_gateway_object_is_supported_and_resolution_is_read_only(self):
+        database = Database(self.db)
+        register_concept(database, 'ASSETS_TOTAL', canonical_name='Total assets',
+                         statement_type='balance_sheet', definition='Total assets',
+                         reference='taxonomy-ref')
+        register_label_mapping(database, 'جمع دارایی‌ها', 'ASSETS_TOTAL',
+                               evidence_reference='verified-source-section',
+                               reviewed_by='analyst', status='verified')
+        result = resolve_label(database, 'جمع دارایی ها')
+        self.assertEqual(result['canonical_concept_id'], 'ASSETS_TOTAL')
+        with database.connect_readonly() as conn:
+            self.assertEqual(
+                conn.execute('SELECT COUNT(*) FROM codal_financial_concept_map').fetchone()[0],
+                1,
+            )
+
     def test_unmapped_label_stays_unmapped(self):
         result = resolve_label(self.db, 'جمع دارایی‌ها')
         self.assertEqual(result['mapping_status'], 'unmapped')
