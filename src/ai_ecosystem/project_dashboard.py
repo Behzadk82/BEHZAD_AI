@@ -5,20 +5,35 @@ from .project_integration import Stage08ProjectIntegration
 
 
 def dashboard_snapshot(integration: Stage08ProjectIntegration | None = None, limit: int = 200):
+    if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= 500:
+        raise ValueError("limit must be an integer in the range 1..500")
     integration = integration or Stage08ProjectIntegration()
     integration._require_tables()
-    rows = integration.db.execute("""
+    rows = integration.db.execute_readonly("""
         SELECT artifact_id, subject_key, payload_json, created_at
         FROM quant_ai_sentiment_artifacts
         WHERE domain='ai' AND artifact_type='ml_model_run'
         ORDER BY created_at DESC LIMIT ?
     """, (int(limit),))
-    monitoring_rows = integration.db.execute("""
-        SELECT subject_key, payload_json, created_at
-        FROM quant_ai_sentiment_artifacts
-        WHERE domain='ai' AND artifact_type='ml_monitoring'
-        ORDER BY created_at DESC, artifact_id DESC
-    """)
+    monitoring_rows = integration.db.execute_readonly("""
+        SELECT current.subject_key, current.payload_json, current.created_at
+        FROM quant_ai_sentiment_artifacts AS current
+        WHERE current.domain='ai' AND current.artifact_type='ml_monitoring'
+          AND NOT EXISTS (
+              SELECT 1
+              FROM quant_ai_sentiment_artifacts AS newer
+              WHERE newer.domain=current.domain
+                AND newer.artifact_type=current.artifact_type
+                AND newer.subject_key=current.subject_key
+                AND (
+                    newer.created_at > current.created_at
+                    OR (newer.created_at = current.created_at
+                        AND newer.artifact_id > current.artifact_id)
+                )
+          )
+        ORDER BY current.created_at DESC, current.artifact_id DESC
+        LIMIT ?
+    """, (int(limit),))
     latest_monitoring = {}
     for item in monitoring_rows:
         key = str(item['subject_key'])
