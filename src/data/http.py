@@ -9,10 +9,11 @@ class SourceError(RuntimeError):
     pass
 
 class JsonHttpClient:
-    def __init__(self, timeout: float = 20.0, retries: int = 2, user_agent: str = "BEHZAD_AI/0.2 (data research client)", min_interval: float = 0.6):
-        if timeout <= 0 or retries < 0 or min_interval < 0:
+    def __init__(self, timeout: float = 20.0, retries: int = 2, user_agent: str = "BEHZAD_AI/0.2 (data research client)", min_interval: float = 0.6, max_response_bytes: int = 16 * 1024 * 1024):
+        if timeout <= 0 or retries < 0 or min_interval < 0 or max_response_bytes <= 0:
             raise ValueError("Invalid HTTP client limits")
         self.timeout, self.retries, self.user_agent, self.min_interval = timeout, retries, user_agent, min_interval
+        self.max_response_bytes = int(max_response_bytes)
         self._last_request = 0.0
 
     def get_json(self, url: str, params: dict | None = None):
@@ -26,7 +27,16 @@ class JsonHttpClient:
             try:
                 with urlopen(req, timeout=self.timeout) as response:
                     self._last_request = time.monotonic()
-                    body = response.read()
+                    declared_length = response.headers.get("Content-Length")
+                    if declared_length:
+                        try:
+                            if int(declared_length) > self.max_response_bytes:
+                                raise SourceError("JSON response exceeds configured size limit")
+                        except ValueError:
+                            pass
+                    body = response.read(self.max_response_bytes + 1)
+                if len(body) > self.max_response_bytes:
+                    raise SourceError("JSON response exceeds configured size limit")
                 try:
                     return json.loads(body.decode("utf-8-sig"))
                 except (UnicodeDecodeError, json.JSONDecodeError) as exc:
