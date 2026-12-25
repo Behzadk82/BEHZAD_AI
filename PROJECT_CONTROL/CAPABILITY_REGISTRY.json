@@ -1498,7 +1498,7 @@
     {
       "id": "BATCH16-VERSIONED-CHECKPOINTS",
       "name": "Process-local compare-and-swap checkpoints with monotonic cursor and hash validation",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "04",
       "files": [
         "src/data/checkpoints.py",
@@ -1510,13 +1510,14 @@
         "durability": "PROCESS_LOCAL_NOT_PERSISTED"
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD"
+        "ci": "PASS_ON_2e4d00a41eff9c1883955fc515b840c06a6e1eca",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH16-BOUNDED-RETRY-POLICY",
       "name": "Transient/permanent error classification with capped deterministic retry decisions",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "04",
       "files": [
         "src/data/retry_policy.py"
@@ -1526,13 +1527,14 @@
         "automatic_retries": false
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD"
+        "ci": "PASS_ON_2e4d00a41eff9c1883955fc515b840c06a6e1eca",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH16-DETERMINISTIC-SCHEDULING",
       "name": "Timezone-aware due-source planning with minimum intervals and due-source caps",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "04",
       "files": [
         "src/data/scheduling.py"
@@ -1542,13 +1544,14 @@
         "timers": false
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD"
+        "ci": "PASS_ON_2e4d00a41eff9c1883955fc515b840c06a6e1eca",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH16-INGESTION-RECONCILIATION",
       "name": "Count-balance reconciliation across capture staging quarantine and persistence",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "04",
       "files": [
         "src/data/reconciliation.py"
@@ -1558,13 +1561,14 @@
         "discrepancies_explicit": true
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD"
+        "ci": "PASS_ON_2e4d00a41eff9c1883955fc515b840c06a6e1eca",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH16-ACQUISITION-CONTROL-API",
       "name": "Read-only acquisition schedule retry and reconciliation API with Persian RTL panel",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "04",
       "files": [
         "src/data/acquisition_control.py",
@@ -1579,8 +1583,9 @@
         "real_order_execution": false
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD",
-        "dashboard_deployment": "NOT_RUN"
+        "ci": "PASS_ON_2e4d00a41eff9c1883955fc515b840c06a6e1eca",
+        "dashboard_deployment": "NOT_RUN",
+        "termux": "NOT_RUN"
       }
     }
   ],
@@ -1632,6 +1637,7 @@
     "Batch 14 adds raw response envelopes, versioned staging, quarantine, offline replay and injected central-gateway persistence. CI pending.",
     "Batch 14 full CI PASS on ff7ffabbd151e955cdb855c706808230fdf2f4d3; run 51724877684. Batch 15 pending CI.",
     "Batch 15 source governance implementation completed in feature branch agent/coordinated-batch-15. CI pending. Default TSETMC and Codal source entries remain unofficial and awaiting review.",
-    "Batch 15 full CI PASS on 5b62e95586589ff343c6530daa2aba421a43fe0c; run 51725550696. Batch 16 pending CI."
+    "Batch 15 full CI PASS on 5b62e95586589ff343c6530daa2aba421a43fe0c; run 51725550696. Batch 16 pending CI.",
+    "Batch 16 corrected CI PASS on 2e4d00a41eff9c1883955fc515b840c06a6e1eca; GitHub Actions run 51726273152. The previous PR #20 was closed as superseded by PR #21."
   ]
 }
