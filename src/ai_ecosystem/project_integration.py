@@ -195,11 +195,7 @@ class Stage08ProjectIntegration:
             record = {
                 'run_id': run_id, 'model_name': model_name, 'model_version': model_version,
                 'task': task, 'model_card': result['model_card'], 'split': result['split'],
-                'metrics': result['metrics'], 'dataset': {k: dataset[k] for k in (
-                    'instrument_id','observation_type','observation_count','source_row_count',
-                    'feature_names','target_name','source_ids','first_observed_at',
-                    'last_observed_at','dataset_hash','missing_policy')},
-                'dataset_target_horizon_bars': target_horizon_bars,
+                'metrics': result['metrics'],
                 'dataset': {**{k: dataset[k] for k in (
                     'instrument_id','observation_type','observation_count','source_row_count',
                     'feature_names','target_name','source_ids','first_observed_at',
