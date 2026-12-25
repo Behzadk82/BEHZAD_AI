@@ -138,6 +138,24 @@ def assess_research_dataset(
         except DatasetAcceptanceError as exc:
             reasons.append(f"timestamp_validation_failed:{exc}")
 
+    alignment = dataset.get("target_alignment")
+    if not isinstance(alignment, list) or len(alignment) != len(X):
+        reasons.append("target_alignment_evidence_missing_or_invalid")
+    elif isinstance(horizon, int) and not isinstance(horizon, bool):
+        for index, item in enumerate(alignment):
+            if not isinstance(item, dict):
+                reasons.append(f"target_alignment_row_{index}_invalid")
+                break
+            source_index = item.get("source_row_index")
+            target_index = item.get("target_row_index")
+            if (
+                isinstance(source_index, bool) or not isinstance(source_index, int)
+                or isinstance(target_index, bool) or not isinstance(target_index, int)
+                or target_index - source_index != horizon
+            ):
+                reasons.append(f"target_alignment_row_{index}_horizon_mismatch")
+                break
+
     supplied_hash = dataset.get("dataset_hash")
     calculated_hash = None
     if X and target:
@@ -161,7 +179,7 @@ def assess_research_dataset(
             "source_authorized": source_authorized,
             "calendar_verified": calendar_verified,
             "price_basis_verified": price_basis_verified,
-            "timestamps_timezone_aware": not any("timestamp_validation_failed" in item for item in reasons),
+            "timestamps_timezone_aware": not any("timestamp" in item for item in reasons),
             "numeric_values_finite": not any("numeric_dataset_invalid" in item for item in reasons),
         },
         "scope": "research_dataset_acceptance_only_no_real_order_execution",
@@ -171,6 +189,8 @@ def assess_research_dataset(
 def build_dataset_manifest(dataset: dict[str, Any], acceptance: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(dataset, dict) or not isinstance(acceptance, dict):
         raise DatasetAcceptanceError("dataset and acceptance must be mappings")
+    feature_times = dataset.get("feature_times") or []
+    target_times = dataset.get("target_times") or []
     manifest = {
         "schema_version": "1.0",
         "dataset_hash": acceptance.get("dataset_hash"),
@@ -181,10 +201,10 @@ def build_dataset_manifest(dataset: dict[str, Any], acceptance: dict[str, Any]) 
         "target_definition": dataset.get("target_definition"),
         "target_horizon_bars": dataset.get("target_horizon_bars"),
         "price_basis": dataset.get("price_basis"),
-        "feature_time_start": dataset.get("feature_times", [None])[0],
-        "feature_time_end": dataset.get("feature_times", [None])[-1],
-        "target_time_start": dataset.get("target_times", [None])[0],
-        "target_time_end": dataset.get("target_times", [None])[-1],
+        "feature_time_start": feature_times[0] if feature_times else None,
+        "feature_time_end": feature_times[-1] if feature_times else None,
+        "target_time_start": target_times[0] if target_times else None,
+        "target_time_end": target_times[-1] if target_times else None,
         "sample_count": acceptance.get("sample_count"),
         "evidence": acceptance.get("evidence"),
         "rejection_reasons": acceptance.get("reasons"),
