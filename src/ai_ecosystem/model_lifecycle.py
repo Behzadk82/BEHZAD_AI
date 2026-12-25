@@ -261,7 +261,7 @@ class PersistentModelLifecycle:
         if approved is not True:
             raise PermissionError("explicit operator approval is required for research-model rollback")
         events = self._events(model_name)
-        current = events[-1] if events else None
+        current = self._active_event(model_name)
         if not current or not current.get("active_run_id"):
             raise ModelLifecycleError("no active research model is available to roll back")
         target = target_run_id or current.get("previous_active_run_id")
