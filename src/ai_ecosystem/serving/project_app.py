@@ -288,3 +288,41 @@ def source_staging_preview(request: SourceStagingPreviewRequest):
         raise HTTPException(status_code=422, detail=str(exc))
     except Exception as exc:
         raise HTTPException(status_code=503, detail=f"source staging preview unavailable: {type(exc).__name__}")
+
+
+
+class SourceCapturePreviewRequest(BaseModel):
+    source_id: str
+    endpoint: str
+    fetched_at: str
+    payload: dict | list
+    http_status: int = 200
+    content_type: str = "application/json"
+    request_params: dict = Field(default_factory=dict)
+    response_bytes: int | None = None
+    max_response_bytes: int = 16777216
+
+
+@app.post("/data/capture-preview")
+def source_capture_preview(request: SourceCapturePreviewRequest):
+    """Build a bounded, redacted source envelope from caller-supplied response data."""
+    try:
+        from src.data.ingestion_pipeline import capture_source_response
+        envelope = capture_source_response(
+            source_id=request.source_id, endpoint=request.endpoint,
+            fetched_at=request.fetched_at, payload=request.payload,
+            http_status=request.http_status, content_type=request.content_type,
+            request_params=request.request_params,
+            response_bytes=request.response_bytes,
+            max_response_bytes=request.max_response_bytes,
+        )
+        return {
+            "envelope": envelope,
+            "read_only": True,
+            "persistence": "disabled",
+            "network_access": "disabled",
+        }
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"source capture preview unavailable: {type(exc).__name__}")
