@@ -42,9 +42,10 @@ def _ids(values, field):
         raise ProvenanceError(f"{field} must be a sequence of non-empty IDs") from exc
     if any(not isinstance(item, str) or not item.strip() for item in items):
         raise ProvenanceError(f"{field} must contain non-empty string IDs")
-    if len(set(items)) != len(items):
+    normalized = [item.strip() for item in items]
+    if len(set(normalized)) != len(normalized):
         raise ProvenanceError(f"{field} must not contain duplicate IDs")
-    return sorted(item.strip() for item in items)
+    return sorted(normalized)
 
 
 def metric_provenance(
