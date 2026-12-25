@@ -1,0 +1,9 @@
+.source-staging{direction:rtl;font:14px/1.7 system-ui,sans-serif;max-width:1100px;margin:24px auto;padding:20px;border:1px solid #d8dee8;border-radius:12px;color:#18212f}
+.source-staging h2{font-size:1.25rem}.source-staging h3{font-size:1.05rem}
+.source-staging form{display:grid;gap:10px}
+.source-staging textarea,.source-staging input{width:100%;font:12px/1.5 ui-monospace,monospace;padding:10px;border:1px solid #98a2b3;border-radius:8px;direction:ltr;text-align:left}
+.source-staging textarea{resize:vertical}
+.source-staging label{display:block}
+.source-staging button{justify-self:start;padding:9px 16px;border:0;border-radius:8px;background:#1f4b99;color:white}
+.source-staging button:disabled{opacity:.5}
+.source-staging pre{overflow:auto;max-height:420px;padding:12px;background:#f4f6f8;border-radius:8px;direction:ltr;text-align:left}
