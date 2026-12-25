@@ -59,7 +59,11 @@ def dataset_fingerprint(X, y):
     if isinstance(X, (str, bytes)):
         raise ValueError("X must be a non-empty numeric matrix")
     try:
-        rows = [list(row) for row in X]
+        rows = []
+        for row in X:
+            if isinstance(row, (str, bytes)):
+                raise ValueError("X rows must be numeric sequences, not strings")
+            rows.append(list(row))
     except (TypeError, ValueError) as exc:
         raise ValueError("X must be a non-empty numeric matrix") from exc
     if not rows or not rows[0]:
