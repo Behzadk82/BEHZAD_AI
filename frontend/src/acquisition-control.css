@@ -1,0 +1,7 @@
+.acquisition-control{direction:rtl;font:14px/1.7 system-ui,sans-serif;max-width:1100px;margin:24px auto;padding:20px;border:1px solid #d8dee8;border-radius:12px;color:#18212f}
+.acquisition-control h2{font-size:1.25rem}.acquisition-control h3{font-size:1.05rem}
+.acquisition-control form{display:grid;gap:10px}
+.acquisition-control textarea{width:100%;min-height:180px;resize:vertical;font:12px/1.5 ui-monospace,monospace;padding:10px;border:1px solid #98a2b3;border-radius:8px;direction:ltr;text-align:left}
+.acquisition-control button{justify-self:start;padding:9px 16px;border:0;border-radius:8px;background:#1f4b99;color:white}
+.acquisition-control button:disabled{opacity:.5}
+.acquisition-control pre{overflow:auto;max-height:360px;padding:12px;background:#f4f6f8;border-radius:8px;direction:ltr;text-align:left}
