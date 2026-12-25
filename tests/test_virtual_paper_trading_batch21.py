@@ -144,3 +144,11 @@ def test_virtual_rebalance_blocks_post_cost_cash_reserve_breach_before_writes():
     assert result["fills"] == []
     assert "post_cost_minimum_cash_weight_not_met" in result["risk_gate"]["violations"]
     assert ledger.snapshot()["cash"] == 10000
+
+
+
+def test_virtual_ledger_detects_hash_chain_tampering():
+    ledger = VirtualPortfolioLedger(starting_cash=5000, currency="IRR")
+    ledger.events[0]["cash_delta"] = 4000
+    assert ledger.verify_chain()["status"] == "INVALID"
+    assert ledger.reconcile()["status"] == "DISCREPANCY"
