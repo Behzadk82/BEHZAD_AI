@@ -384,6 +384,21 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - Tests added: tests/test_stage08_unified_research_orchestration.py. CI result: PENDING at commit preparation.
 - API: POST /research/snapshot is implemented in src/ai_ecosystem/serving/project_app.py; it computes in memory and returns the versioned read-only response envelope.
 - Dashboard: frontend/src/ResearchSnapshotPanel.tsx is mounted from frontend/src/main.tsx; it is Persian RTL, accepts caller-supplied JSON and renders report coverage, sections, limitations and execution-safety metadata.
-- Operational SQLite: NOT_OPENED=YES? NO — no operational database was opened, created, migrated or modified. Migration files unchanged.
+- Operational SQLite: DATABASE_OPENED=NO; DATABASE_MODIFIED=NO; migration NOT_APPLIED. No operational database was opened, created, migrated or modified.
 - Real sources/model training: NOT_RUN. Termux/device: NOT_RUN. Order execution: NOT_SUPPORTED.
 - Canonical PROJECT_CONTROL/MASTER_TASK_LIST.md: NOT_MODIFIED.
+
+
+## Batch 12 — research model lifecycle, calibration and monitoring
+
+- Branch: agent/coordinated-batch-12; cumulative base: agent/coordinated-batch-11.
+- Area 1: candidate/baseline release gates compare same dataset hash/task, chronological holdout, leakage guard, target-horizon purge gap, OOS sample count, finite metrics, explicit source authorization and verified model artifact SHA-256.
+- Area 2: walk-forward fold metric aggregation reports per-fold values, mean, population dispersion, min/max; aggregation does not decide promotion.
+- Area 3: probability calibration computes Brier score, reliability bins and ECE; threshold diagnostics accept explicit operator cutoffs only and do not optimize thresholds.
+- Area 4: feature monitoring computes per-feature PSI/standardized mean shift, requires matching feature sets and timezone-aware timestamps, and persists through the existing central artifact service.
+- Area 5: API routes and dashboard adapter expose lifecycle state, candidate assessment, approval-token-gated promotion/rollback, feature drift records and release-gate details.
+- Tests added: tests/test_stage08_model_lifecycle.py and tests/test_stage08_calibration_monitoring_batch12.py. CI: PENDING exact latest SHA.
+- Operational SQLite: DATABASE_OPENED=NO; DATABASE_MODIFIED=NO. No migration applied. No live market source or production model training run.
+- Termux/device and dashboard deployment: NOT_RUN. Real order submission: NOT_SUPPORTED.
+- Canonical PROJECT_CONTROL/MASTER_TASK_LIST.md: NOT_MODIFIED; its exact blob SHA is checked separately against the base branch.
+- Docs: docs/CROSS_LAYER_BATCH_12.md.
