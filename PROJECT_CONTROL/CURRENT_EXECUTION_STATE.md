@@ -477,6 +477,19 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - Area 3: corporate-action adjustment requires action ID, factor, source reference, publication/receipt/processing availability, coverage confirmation and explicit factor convention; volume adjustment remains not performed.
 - Area 4: performance/risk report includes NAV, total/annualized return, volatility, max drawdown, costs, trade count, risk metrics and aligned benchmark comparison.
 - Area 5: in-memory POST /backtest/research-preview API and Persian RTL research backtest panel.
-- Tests: tests/test_research_backtesting_batch18.py added. CI pending exact Batch 18 PR head.
+- Tests: tests/test_research_backtesting_batch18.py added. CI PASS on corrected Batch 18 head 9b2f57dfa8a59f6d3e4040a95fefbbde09dafcbc; GitHub Actions run 51728170520 passed all five jobs.
 - Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live data NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
+- Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
+
+
+## Batch 19 — portfolio risk governance and stress testing
+
+- Branch: agent/coordinated-batch-19; cumulative base: agent/coordinated-batch-18-ci2.
+- Area 1: sample covariance with explicit diagonal shrinkage and symmetry/positive-semidefinite validation.
+- Area 2: marginal/component portfolio risk contributions with reconciliation to total volatility.
+- Area 3: deterministic long-only risk-budget allocation with bounded-simplex weight constraints and convergence diagnostics.
+- Area 4: maximum asset/group exposure constraints and deterministic per-asset stress scenarios with P&L attribution.
+- Area 5: in-memory POST /portfolio/research-risk-preview API and Persian RTL panel.
+- Tests: tests/test_portfolio_research_risk_batch19.py added. CI pending exact Batch 19 PR head.
+- Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live market data NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
 - Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
