@@ -53,7 +53,6 @@ def build_integrated_research_report(
     sections = {
         "market_indicators": _component("market_indicators", market_snapshot, instrument_id),
         "fundamental_features": _component("fundamental_features", fundamental_snapshot, instrument_id),
-        "event_study": _component("event_study", event_study_snapshot, instrument_id),
     }
     model_section = _component("model_evaluation", model_evaluation, instrument_id)
     if model_section["status"] == "available":
@@ -71,6 +70,7 @@ def build_integrated_research_report(
             model_section["status"] = "not_oos_accepted"
             model_section["issues"].append("model_evaluation_requires_chronological_oos_and_leakage_guard")
     sections["model_evaluation"] = model_section
+    sections["event_study"] = _component("event_study", event_study_snapshot, instrument_id)
 
     issues = [
         issue
