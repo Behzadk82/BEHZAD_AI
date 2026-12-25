@@ -52,6 +52,8 @@ def _finite_matrix(values, name):
         result.append(current)
     if not result:
         raise DatasetAcceptanceError(f"{name} must not be empty")
+    if len(result) > 100000 or (width or 0) > 1000:
+        raise DatasetAcceptanceError(f"{name} exceeds the 100000-row or 1000-column safety limit")
     return result
 
 
@@ -76,17 +78,21 @@ def assess_research_dataset(
     feature_names = dataset.get("feature_names")
     if not isinstance(instrument_id, str) or not instrument_id.strip():
         reasons.append("stable_instrument_identity_missing")
-    if not isinstance(source_ids, list) or not source_ids or any(
+    if not isinstance(source_ids, list) or not source_ids or len(source_ids) > 100 or any(
         not isinstance(item, str) or not item.strip() for item in source_ids
-    ):
-        reasons.append("source_lineage_missing")
+    ) or len(set(source_ids)) != len(source_ids):
+        reasons.append("source_lineage_missing_or_invalid")
+    if not isinstance(dataset.get("source_authorization_reference"), str) or not dataset["source_authorization_reference"].strip():
+        reasons.append("source_authorization_reference_missing")
     if not source_authorized:
         reasons.append("source_authorization_not_verified")
+    if not isinstance(dataset.get("source_calendar"), str) or not dataset["source_calendar"].strip():
+        reasons.append("source_calendar_identity_missing")
     if not calendar_verified:
         reasons.append("source_calendar_not_verified")
     if not price_basis_verified:
         reasons.append("price_basis_not_verified")
-    if not isinstance(feature_names, list) or not feature_names or any(
+    if not isinstance(feature_names, list) or not feature_names or len(feature_names) > 1000 or any(
         not isinstance(name, str) or not name.strip() for name in feature_names
     ) or len(set(feature_names)) != len(feature_names):
         reasons.append("feature_schema_missing_or_invalid")
@@ -197,7 +203,9 @@ def build_dataset_manifest(dataset: dict[str, Any], acceptance: dict[str, Any]) 
         "dataset_hash": acceptance.get("dataset_hash"),
         "acceptance_status": acceptance.get("status"),
         "instrument_id": dataset.get("instrument_id"),
-        "source_ids": dataset.get("source_ids"),
+        "source_ids": sorted(dataset.get("source_ids") or []),
+        "source_authorization_reference": dataset.get("source_authorization_reference"),
+        "source_calendar": dataset.get("source_calendar"),
         "feature_names": dataset.get("feature_names"),
         "target_definition": dataset.get("target_definition"),
         "target_horizon_bars": dataset.get("target_horizon_bars"),
@@ -206,6 +214,10 @@ def build_dataset_manifest(dataset: dict[str, Any], acceptance: dict[str, Any]) 
         "feature_time_end": feature_times[-1] if feature_times else None,
         "target_time_start": target_times[0] if target_times else None,
         "target_time_end": target_times[-1] if target_times else None,
+        "target_alignment_sha256": hashlib.sha256(json.dumps(
+            dataset.get("target_alignment") or [], sort_keys=True,
+            separators=(",", ":"), allow_nan=False
+        ).encode("utf-8")).hexdigest(),
         "sample_count": acceptance.get("sample_count"),
         "evidence": acceptance.get("evidence"),
         "rejection_reasons": acceptance.get("reasons"),
