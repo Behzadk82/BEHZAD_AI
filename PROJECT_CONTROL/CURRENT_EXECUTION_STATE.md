@@ -324,3 +324,16 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داده واقعی یا پایگاه عملیاتی استفاده نشده است. Termux/device `NOT_RUN`، migration `NOT_APPLIED`، سفارش واقعی `NOT_SUPPORTED` و master list 240 وظیفه تغییر نکرده است.
 
 شاخه: `agent/coordinated-batch-09`.
+
+
+### پذیرش CI بسته هشتم
+
+بسته هشتم در SHA `8c4abd6c56bf54896ff5f0e45828b44dfd92c8cc` با موفقیت کامل CI شد:
+- Python 3.11: PASS
+- Python 3.12: PASS
+- Python 3.13: PASS
+- ساخت تصویر API پایدار: PASS
+- ساخت داشبورد: PASS
+- GitHub Actions Run: `51693390459`
+
+این پذیرش مربوط به کد بسته هشتم در SHA مشخص‌شده است؛ اجرای Termux و پذیرش داده واقعی جداگانه باقی می‌ماند.
