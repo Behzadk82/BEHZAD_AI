@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import math
 
 
 def _aware(value, name):
@@ -29,7 +30,7 @@ def validate_strategy_signal(signal):
         raise ValueError("confidence must be finite numeric")
     if not 0 <= float(confidence) <= 1:
         raise ValueError("confidence must be in [0,1]")
-    if not __import__("math").isfinite(float(confidence)):
+    if not math.isfinite(float(confidence)):
         raise ValueError("confidence must be finite")
     generated = _aware(signal.get("generated_at"), "generated_at")
     available = _aware(signal.get("available_at"), "available_at")
