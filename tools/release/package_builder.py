@@ -9,9 +9,12 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 
 MANIFEST_NAME = "BEHZAD_AI_PACKAGE_MANIFEST.json"
-ALLOWED_DIRS = ("src", "tests", "tools", "docs", "PROJECT_CONTROL", "frontend/src", "frontend/public")
+ALLOWED_DIRS = ("src", "tests", "tools", "docs", "PROJECT_CONTROL", "dashboard", "static", "frontend/src", "frontend/public")
 ALLOWED_ROOT_FILES = {
-    "README.md", "requirements.txt", "pyproject.toml",
+    "README.md", "requirements.txt", "pyproject.toml", "setup.py",
+    "pytest.ini", "setup.cfg", "tox.ini", "conftest.py",
+    "main.py", "cli.py", "run_all.py", "run_daily_update.py",
+    "behzad_STAGE101_FULL.sh",
     "frontend/package.json", "frontend/package-lock.json",
     "frontend/vite.config.ts", "frontend/tsconfig.json", "frontend/index.html",
 }
@@ -19,7 +22,7 @@ EXCLUDED_PARTS = {
     ".git", ".venv", "venv", "node_modules", "__pycache__", "database",
     "data", "logs", "backups", ".update_backups", ".pytest_cache",
 }
-EXCLUDED_SUFFIXES = {".db", ".sqlite", ".sqlite3", ".wal", ".shm", ".pem", ".key"}
+EXCLUDED_SUFFIXES = {".db", ".sqlite", ".sqlite3", ".wal", ".shm", ".pem", ".key", ".p12", ".pfx"}
 EXCLUDED_NAMES = {".env", ".env.local", ".env.production", "id_rsa", "id_ed25519"}
 
 
