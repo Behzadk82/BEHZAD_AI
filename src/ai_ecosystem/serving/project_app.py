@@ -370,3 +370,41 @@ def source_readiness(request: SourceReadinessRequest):
         raise HTTPException(status_code=422, detail=str(exc))
     except Exception as exc:
         raise HTTPException(status_code=503, detail=f"source readiness unavailable: {type(exc).__name__}")
+
+
+
+class AcquisitionControlPlanRequest(BaseModel):
+    definitions: list[dict]
+    last_attempts: dict[str, str] = Field(default_factory=dict)
+    now: str | None = None
+    max_due: int = 20
+    prior_failures: dict[str, dict] = Field(default_factory=dict)
+    max_attempts: int = 3
+    reconciliation: dict | None = None
+
+
+@app.post("/data/acquisition-control-plan")
+def acquisition_control_plan(request: AcquisitionControlPlanRequest):
+    """Plan due sources, retry decisions and count reconciliation without side effects."""
+    try:
+        from src.data.acquisition_control import build_acquisition_control_plan
+        result = build_acquisition_control_plan(
+            request.definitions,
+            last_attempts=request.last_attempts,
+            now=request.now,
+            max_due=request.max_due,
+            prior_failures=request.prior_failures,
+            max_attempts=request.max_attempts,
+            reconciliation=request.reconciliation,
+        )
+        return {
+            "plan": result,
+            "read_only": True,
+            "network_calls": 0,
+            "database_writes": 0,
+            "order_execution": False,
+        }
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"acquisition control plan unavailable: {type(exc).__name__}")
