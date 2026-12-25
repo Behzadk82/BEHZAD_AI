@@ -56,7 +56,7 @@ def test_quality_profile_scores_dimensions_and_quarantines_duplicate_rows():
         now="2026-12-25T11:00:00Z",
     )
     assert duplicated["status"] == "BLOCKED"
-    assert "duplicate_record_key" in duplicated["quarantine"][1]["reason_codes"]
+    assert "duplicate_record_key" in duplicated["quarantine"][0]["reason_codes"]
 
 
 def test_quality_profile_rejects_nonfinite_values_and_future_timestamps():
