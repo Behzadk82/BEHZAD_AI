@@ -39,7 +39,7 @@ def test_feature_importance_validates_values_and_feature_identity():
         {"feature": "volume", "importance": 0.8},
         {"feature": "close", "importance": 0.2},
     ]
-    assert model_feature_importance(CoefficientEstimator(), ["a", "b"])[0]["importance"] == 3.5
+    assert model_feature_importance(CoefficientEstimator(), ["a", "b"])[0]["importance"] == 3.0
     bad = type("Bad", (), {"feature_importances_": [True]})()
     with pytest.raises(ValueError, match="boolean"):
         model_feature_importance(bad)
@@ -54,6 +54,10 @@ def test_dataset_fingerprint_is_deterministic_and_rejects_nonfinite_values():
     assert len(first) == 64
     with pytest.raises(ValueError, match="non-finite"):
         dataset_fingerprint([[float("nan")]], [1])
+    with pytest.raises(ValueError, match="boolean"):
+        dataset_fingerprint([[True]], [1])
+    with pytest.raises(ValueError, match="same number"):
+        dataset_fingerprint([[1.0], [2.0]], [1])
 
 
 def test_model_card_requires_explicit_valid_metadata():
