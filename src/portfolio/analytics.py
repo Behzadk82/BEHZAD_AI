@@ -1,7 +1,7 @@
 """Portfolio benchmark, CAPM, factor and active-share analytics."""
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Mapping
 from math import isfinite, sqrt
 
 
@@ -18,9 +18,13 @@ def _finite(value, name):
 
 
 def _series(values, name):
-    if not isinstance(values, Sequence) or isinstance(values, (str, bytes)):
+    if isinstance(values, (str, bytes)) or not hasattr(values, "__iter__"):
         raise ValueError(f"{name} must be a numeric sequence")
-    return [_finite(value, name) for value in values]
+    try:
+        materialized = list(values)
+    except TypeError as exc:
+        raise ValueError(f"{name} must be a numeric sequence") from exc
+    return [_finite(value, name) for value in materialized]
 
 
 def _paired(a, b):
