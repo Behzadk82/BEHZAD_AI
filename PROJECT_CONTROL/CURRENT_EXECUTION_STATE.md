@@ -490,6 +490,19 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - Area 3: deterministic long-only risk-budget allocation with bounded-simplex weight constraints and convergence diagnostics.
 - Area 4: maximum asset/group exposure constraints and deterministic per-asset stress scenarios with P&L attribution.
 - Area 5: in-memory POST /portfolio/research-risk-preview API and Persian RTL panel.
-- Tests: tests/test_portfolio_research_risk_batch19.py added. CI pending exact Batch 19 PR head.
+- Tests: tests/test_portfolio_research_risk_batch19.py added. CI PASS on corrected Batch 19 head 350b8b0e2ad1484b36a46d987d6e9e2b28388695; GitHub Actions run 51728763033 passed all five jobs.
+- Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live market data NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
+- Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
+
+
+## Batch 20 — research strategy signals, portfolio weights and attribution
+
+- Branch: agent/coordinated-batch-20; cumulative base: agent/coordinated-batch-19-ci.
+- Area 1: strict strategy signal contract with stable instrument/model identity, model version, dataset and feature-schema hashes, generated/available timestamps and confidence.
+- Area 2: long-only hysteresis rule engine with entry/exit thresholds, maximum active positions, per-asset cap and explicit cash residual.
+- Area 3: chronological strategy-weight to next-bar backtest adapter; weights must sum to 1 including cash.
+- Area 4: strategy/model contribution attribution using prior available snapshots and strictly chronological asset returns.
+- Area 5: in-memory POST /strategy/research-preview API and Persian RTL strategy panel.
+- Tests: tests/test_strategy_pipeline_batch20.py added. CI pending exact Batch 20 PR head.
 - Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live market data NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
 - Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
