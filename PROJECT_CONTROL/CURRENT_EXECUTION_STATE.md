@@ -415,3 +415,16 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - Tests: tests/test_stage08_dataset_acceptance_batch13.py added; CI pending.
 - Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Real sources NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
 - Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
+
+
+## Batch 14 — raw capture, staging, quarantine and replay
+
+- Branch: agent/coordinated-batch-14; cumulative base: agent/coordinated-batch-13.
+- Area 1: raw source envelope captures source ID, sanitized endpoint, timezone-aware fetch time, HTTP/content metadata, redacted request parameters, bounded response size, payload hash and envelope-integrity hash.
+- Area 2: explicit versioned field mapping stages source-native records into canonical instrument/time/OHLCV/unit/currency fields.
+- Area 3: invalid records are retained in quarantine with reason codes; missing units/currency/adjustment metadata remains unknown and produces warnings.
+- Area 4: deterministic offline replay verifies payload and envelope hashes; durable writes require an injected existing MarketDataContractService; per-record idempotent outcomes and partial batches are explicit.
+- Area 5: in-memory POST /data/stage-preview API and Persian RTL staging panel expose accepted/quarantined counts and reason codes.
+- Tests: tests/test_data_ingestion_pipeline_batch14.py added. CI pending exact Batch 14 PR head.
+- Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live provider requests NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
+- Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
