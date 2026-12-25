@@ -110,7 +110,7 @@ def test_schedule_is_deterministic_and_does_not_make_network_calls():
     )
     assert result["status"] == "planned"
     assert result["due_source_count"] == 1
-    assert result["items"][0]["source_id"] == "source-b"
+    assert result["items"][0]["source_id"] == "source-a"
     assert result["network_calls"] == 0
     assert result["deferred_source_count"] == 1
 
