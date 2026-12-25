@@ -71,6 +71,33 @@ def _redact_params(params):
     return safe
 
 
+def _capture_integrity_hash(envelope):
+    fields = {
+        key: envelope.get(key) for key in (
+            "schema_version", "source_id", "endpoint", "fetched_at",
+            "http_status", "content_type", "request_params",
+            "response_bytes", "max_response_bytes", "payload_hash",
+            "status", "issues",
+        )
+    }
+    return hashlib.sha256(_canonical(fields).encode("utf-8")).hexdigest()
+
+
+def _verify_capture_envelope(envelope):
+    if not isinstance(envelope, dict):
+        raise IngestionEnvelopeError("envelope must be a mapping")
+    canonical = _canonical(envelope.get("payload"))
+    payload_hash = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+    if payload_hash != envelope.get("payload_hash"):
+        raise IngestionEnvelopeError("captured payload hash mismatch")
+    expected = _capture_integrity_hash(envelope)
+    if expected != envelope.get("capture_hash"):
+        raise IngestionEnvelopeError("capture envelope integrity hash mismatch")
+    if envelope.get("status") != "captured":
+        raise IngestionEnvelopeError("only a successfully captured source envelope can be staged")
+    return True
+
+
 def capture_source_response(
     *, source_id, endpoint, fetched_at, payload, http_status=200,
     content_type="application/json", request_params=None,
@@ -99,7 +126,7 @@ def capture_source_response(
         issues.append("content_type_not_json")
     if size > max_response_bytes:
         issues.append("response_exceeds_size_limit")
-    return {
+    envelope = {
         "schema_version": "1.0",
         "source_id": source_id.strip(),
         "endpoint": _endpoint(endpoint),
@@ -114,6 +141,8 @@ def capture_source_response(
         "status": "captured" if not issues else "rejected",
         "issues": issues,
     }
+    envelope["capture_hash"] = _capture_integrity_hash(envelope)
+    return envelope
 
 
 def _get_path(value, path):
@@ -153,8 +182,7 @@ def _records_at_path(payload, record_path):
 
 def stage_source_capture(envelope, *, field_mapping, mapping_version, record_path=None):
     """Apply a caller-supplied field map; invalid rows are quarantined, never dropped."""
-    if not isinstance(envelope, dict) or envelope.get("status") != "captured":
-        raise IngestionEnvelopeError("only a successfully captured source envelope can be staged")
+    _verify_capture_envelope(envelope)
     if not isinstance(field_mapping, dict) or not field_mapping:
         raise IngestionEnvelopeError("explicit field_mapping is required")
     if not isinstance(mapping_version, str) or not mapping_version.strip():
@@ -253,12 +281,7 @@ def stage_source_capture(envelope, *, field_mapping, mapping_version, record_pat
 
 def replay_source_capture(envelope, *, field_mapping, mapping_version, record_path=None):
     """Verify raw payload hash before deterministic offline restaging."""
-    if not isinstance(envelope, dict):
-        raise IngestionEnvelopeError("envelope must be a mapping")
-    canonical = _canonical(envelope.get("payload"))
-    actual = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
-    if actual != envelope.get("payload_hash"):
-        raise IngestionEnvelopeError("captured payload hash mismatch")
+    _verify_capture_envelope(envelope)
     return stage_source_capture(
         envelope, field_mapping=field_mapping,
         mapping_version=mapping_version, record_path=record_path,
