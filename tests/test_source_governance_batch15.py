@@ -31,7 +31,7 @@ def fresh_observations():
         "status": "success",
         "latency_ms": 125,
         "fetched_at": "2026-12-25T10:00:00+00:00",
-        "observed_at": "2026-12-25T09:55:00+00:00",
+        "observed_at": "2026-12-25T10:00:00+00:00",
     }]
 
 
