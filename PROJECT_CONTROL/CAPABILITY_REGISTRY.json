@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "BEHZAD_AI",
   "updated_at_utc": "2026-12-25",
-  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_05",
+  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_06",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
     {
@@ -548,6 +548,96 @@
         "ci": "PENDING",
         "operational_database": "NOT_OPENED"
       }
+    },
+    {
+      "id": "BATCH06-FEATURE-SCREENING-CONTRACT",
+      "name": "Validate finite rectangular feature matrices and screening thresholds",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/ai_ecosystem/features/selection.py",
+        "tests/test_stage08_ml_contracts.py"
+      ],
+      "safety": {
+        "boolean_features_rejected": true,
+        "nonfinite_features_rejected": true,
+        "implicit_imputation": false
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "real_data": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH06-FEATURE-IMPORTANCE-CONTRACT",
+      "name": "Validate feature importance values, coefficient matrices and unique feature names",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/ai_ecosystem/features/selection.py",
+        "tests/test_stage08_ml_contracts.py"
+      ],
+      "safety": {
+        "boolean_coefficients_rejected": true,
+        "nonfinite_importance_rejected": true,
+        "feature_names_unique": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "model_fit": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH06-DATASET-FINGERPRINT",
+      "name": "Create deterministic SHA-256 dataset fingerprints from finite numeric matrices and JSON labels",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/ai_ecosystem/modeling.py",
+        "tests/test_stage08_ml_contracts.py"
+      ],
+      "safety": {
+        "nonfinite_values_rejected": true,
+        "unsupported_objects_not_stringified": true,
+        "feature_matrix_rectangular": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "operational_db": "NOT_OPENED"
+      }
+    },
+    {
+      "id": "BATCH06-MODEL-CARD-METADATA",
+      "name": "Validate model identity, task, feature names, parameters, environment and dataset hash",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/ai_ecosystem/modeling.py",
+        "tests/test_stage08_ml_contracts.py"
+      ],
+      "safety": {
+        "sha256_dataset_reference_required": true,
+        "unique_features_required": true,
+        "metadata_finite_json": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "model_registry_promotion": "NOT_AUTHORIZED"
+      }
+    },
+    {
+      "id": "BATCH06-REGIME-DIAGNOSTICS",
+      "name": "Validate rolling market-regime classifier windows and finite thresholds",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/ai_ecosystem/evaluation/regimes.py",
+        "tests/test_stage08_ml_contracts.py"
+      ],
+      "safety": {
+        "boolean_returns_rejected": true,
+        "nonfinite_thresholds_rejected": true,
+        "method": "transparent_rolling_rule"
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "forecast_claims": false
+      }
     }
   ],
   "global_gates": {
@@ -578,6 +668,7 @@
     "Batch 04 advances sentiment quality, industry metrics, event storage, report provenance and report scheduling in parallel.",
     "This registry is intentionally partial: it tracks implemented cross-layer batches 01–05 and does not replace or renumber the canonical 240-task master list.",
     "Batch 04 initial CI exposed nine regressions: one industry finite-check namespace error and timezone-incompatible Stage 09 fixtures. Fixes are included in the integrated batch 05 branch and await its full CI run.",
-    "Batch 05 adds finite regression metrics, distribution/mean drift, model health monitoring, microstructure numeric validation and UTC/read-only history integration."
+    "Batch 05 adds finite regression metrics, distribution/mean drift, model health monitoring, microstructure numeric validation and UTC/read-only history integration.",
+    "Batch 06 hardens feature screening, feature importance, dataset fingerprinting, model-card metadata, and transparent regime diagnostics; no training or live-source access is performed."
   ]
 }
