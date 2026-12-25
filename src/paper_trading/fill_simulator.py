@@ -33,6 +33,10 @@ def simulate_virtual_rebalance(
         raise ValueError("target_weights must include explicit CASH")
     if not isinstance(next_bar_prices, dict) or not next_bar_prices:
         raise ValueError("next_bar_prices must map every instrument to a price")
+    if not isinstance(signal_at, str) or not signal_at.strip():
+        raise ValueError("signal_at must be a timezone-aware ISO timestamp")
+    if not isinstance(execution_at, str) or not execution_at.strip():
+        raise ValueError("execution_at must be a timezone-aware ISO timestamp")
     signal_stamp = datetime.fromisoformat(signal_at.replace("Z", "+00:00"))
     stamp = datetime.fromisoformat(execution_at.replace("Z", "+00:00"))
     if signal_stamp.tzinfo is None or signal_stamp.utcoffset() is None:
