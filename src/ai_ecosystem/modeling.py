@@ -55,8 +55,35 @@ def fit_optional_estimator(estimator, X_train, y_train, X_test, *, task="regress
 
 
 def dataset_fingerprint(X, y):
-    """Hash a deterministic JSON representation; never stringify unsupported or non-finite values."""
-    payload = {"X": X, "y": y}
+    """Hash a deterministic JSON representation of a finite numeric feature matrix and labels."""
+    if isinstance(X, (str, bytes)):
+        raise ValueError("X must be a non-empty numeric matrix")
+    try:
+        rows = [list(row) for row in X]
+    except (TypeError, ValueError) as exc:
+        raise ValueError("X must be a non-empty numeric matrix") from exc
+    if not rows or not rows[0]:
+        raise ValueError("X must be a non-empty numeric matrix")
+    width = len(rows[0])
+    normalized_X = []
+    for row in rows:
+        if len(row) != width:
+            raise ValueError("X must be rectangular")
+        normalized_row = []
+        for value in row:
+            if isinstance(value, bool):
+                raise ValueError("X must not contain boolean features")
+            try:
+                number = float(value)
+            except (TypeError, ValueError, OverflowError) as exc:
+                raise ValueError("X must contain numeric features") from exc
+            if not math.isfinite(number):
+                raise ValueError("X must contain finite features")
+            normalized_row.append(number)
+        normalized_X.append(normalized_row)
+    if len(y) != len(normalized_X):
+        raise ValueError("X and y must have the same number of rows")
+    payload = {"X": normalized_X, "y": y}
     _validate_finite_json(payload)
     try:
         encoded = json.dumps(
@@ -73,6 +100,10 @@ def model_card(*, model_name, model_version, task, feature_names, parameters, da
     if any(not isinstance(value, str) or not value.strip()
            for value in (model_name, model_version, task, dataset_hash)):
         raise ValueError("model identity, task and dataset hash are required")
+    if len(dataset_hash.strip()) != 64 or any(
+        character not in "0123456789abcdefABCDEF" for character in dataset_hash.strip()
+    ):
+        raise ValueError("dataset_hash must be a SHA-256 hexadecimal digest")
     if task not in {"regression", "classification"}:
         raise ValueError("task must be regression or classification")
     if not isinstance(feature_names, (list, tuple)) or not feature_names:
