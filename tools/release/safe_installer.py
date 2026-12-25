@@ -10,7 +10,10 @@ from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
 
-from .package_builder import MANIFEST_NAME, is_allowed, verify_source_package
+try:
+    from .package_builder import MANIFEST_NAME, is_allowed, verify_source_package
+except ImportError:  # direct Termux script invocation
+    from package_builder import MANIFEST_NAME, is_allowed, verify_source_package
 
 
 MASTER_LIST = "PROJECT_CONTROL/MASTER_TASK_LIST.md"
