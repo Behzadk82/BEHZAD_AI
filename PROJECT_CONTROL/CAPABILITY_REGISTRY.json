@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "BEHZAD_AI",
   "updated_at_utc": "2026-12-25",
-  "scope": "PARTIAL_REGISTRY_STAGE_08_AND_CROSS_LAYER_BATCHES_01_02_03_04",
+  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_05",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
     {
@@ -374,7 +374,7 @@
     {
       "id": "BATCH04-SENTIMENT-QUALITY-TIMEZONE",
       "name": "Timezone-aware sentiment observation quality and read-only source coverage",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "FIXED_AWAITING_INTEGRATED_CI",
       "files": [
         "src/market_sentiment/quality.py",
         "tests/test_stage09_quality.py"
@@ -385,14 +385,14 @@
         "stale_window_bounded": true
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PENDING_INTEGRATED_RUN",
         "live_sources": "NOT_RUN"
       }
     },
     {
       "id": "BATCH04-INDUSTRY-NUMERIC-GUARDS",
       "name": "Reject boolean and non-finite industry analysis metrics",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "FIXED_AWAITING_INTEGRATED_CI",
       "files": [
         "src/market_intelligence/industry.py",
         "tests/test_stage11_industry.py"
@@ -402,14 +402,14 @@
         "nonfinite_inputs_rejected": true
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PENDING_INTEGRATED_RUN",
         "source_evidence": "AWAITING_SOURCE_REVIEW"
       }
     },
     {
       "id": "BATCH04-EVENT-TIMESTAMP-AND-READS",
       "name": "Normalize persisted event timestamps to UTC and make event history read-only",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "FIXED_AWAITING_INTEGRATED_CI",
       "files": [
         "src/market_intelligence/event_repository.py",
         "tests/test_stage12_event_driven.py"
@@ -420,14 +420,14 @@
         "history_read_only": true
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PENDING_INTEGRATED_RUN",
         "market_observation_link": "NOT_RUN"
       }
     },
     {
       "id": "BATCH04-REPORT-PROVENANCE-TIMEZONE",
       "name": "Require timezone-aware report source timestamps and structured provenance errors",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "FIXED_AWAITING_INTEGRATED_CI",
       "files": [
         "src/reporting/provenance.py",
         "tests/test_stage19_reporting.py"
@@ -438,14 +438,14 @@
         "canonical_hash_finite_json": true
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PENDING_INTEGRATED_RUN",
         "source_lineage_review": "PENDING"
       }
     },
     {
       "id": "BATCH04-REPORTING-SCHEDULE-GATEWAY",
       "name": "Read-only report version/schedule lookups and timezone-validated UTC scheduling",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "FIXED_AWAITING_INTEGRATED_CI",
       "files": [
         "src/reporting/repository.py",
         "tests/test_stage19_reporting.py"
@@ -456,8 +456,97 @@
         "schedule_execution_not_implied": true
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PENDING_INTEGRATED_RUN",
         "scheduler_runtime": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH05-AI-EVALUATION-METRICS",
+      "name": "Strict finite regression and classification metric contracts",
+      "status": "IMPLEMENTED_AWAITING_INTEGRATED_CI",
+      "files": [
+        "src/ai_ecosystem/evaluation/metrics.py",
+        "tests/test_stage08_unified.py"
+      ],
+      "safety": {
+        "boolean_inputs_rejected": true,
+        "nonfinite_inputs_rejected": true,
+        "zero_denominator_handled_explicitly": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "real_model_evaluation": "BLOCKED_UNTIL_SOURCE_AND_TARGET_ACCEPTANCE"
+      }
+    },
+    {
+      "id": "BATCH05-DRIFT-DIAGNOSTICS",
+      "name": "PSI and standardized mean-shift drift diagnostics with bounded thresholds",
+      "status": "IMPLEMENTED_AWAITING_INTEGRATED_CI",
+      "files": [
+        "src/ai_ecosystem/evaluation/drift.py",
+        "tests/test_stage08_unified.py"
+      ],
+      "safety": {
+        "finite_samples_required": true,
+        "thresholds_validated": true,
+        "synthetic_production_data": false
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "production_baseline": "NOT_CONFIGURED"
+      }
+    },
+    {
+      "id": "BATCH05-MODEL-HEALTH-MONITORING",
+      "name": "Distinguish healthy models from monitoring with missing evaluation metrics",
+      "status": "IMPLEMENTED_AWAITING_INTEGRATED_CI",
+      "files": [
+        "src/ai_ecosystem/evaluation/monitoring.py",
+        "tests/test_stage08_unified.py"
+      ],
+      "safety": {
+        "missing_metrics_reported_not_evaluated": true,
+        "alert_delivery": "NOT_CONFIGURED"
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "monitoring_runtime": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH05-MICROSTRUCTURE-NUMERIC-GUARDS",
+      "name": "Reject boolean and non-finite order book, trade and execution inputs",
+      "status": "IMPLEMENTED_AWAITING_INTEGRATED_CI",
+      "files": [
+        "src/market_intelligence/microstructure.py",
+        "tests/test_stage10_microstructure.py"
+      ],
+      "safety": {
+        "boolean_inputs_rejected": true,
+        "nonfinite_inputs_rejected": true,
+        "synthetic_order_book_data": false
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "live_order_book_source": "AWAITING_AUTHORIZED_FEED"
+      }
+    },
+    {
+      "id": "BATCH05-UTC-READONLY-MARKET-HISTORY",
+      "name": "Normalize market-intelligence timestamps to UTC and keep history queries read-only",
+      "status": "IMPLEMENTED_AWAITING_INTEGRATED_CI",
+      "files": [
+        "src/market_intelligence/service.py",
+        "tests/test_stage10_microstructure.py"
+      ],
+      "safety": {
+        "utc_normalization": true,
+        "history_read_only": true,
+        "limit_bounded": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "operational_database": "NOT_OPENED"
       }
     }
   ],
@@ -475,7 +564,6 @@
     "production_database_modified_by_this_update": false
   },
   "notes": [
-    "This registry is intentionally partial and covers Stage 08 only.",
     "No canonical 240-task number or title has been guessed.",
     "IN_PROGRESS is not equivalent to VERIFIED or COMPLETED.",
     "Batch 01 updates five connected implementation layers together; statuses remain pending until CI and device acceptance.",
@@ -487,6 +575,9 @@
     "Batch 03 improves financial period semantics, bounded statement extraction, peer-set comparability, risk controls and portfolio analytics in parallel.",
     "All Batch 03 statuses await CI; no live market data or operational database execution is claimed.",
     "Batch 02 CI PASS on 52d9d7e; Batch 03 CI PASS on 9734b2c. Device/Termux acceptance remains NOT_RUN.",
-    "Batch 04 advances sentiment quality, industry metrics, event storage, report provenance and report scheduling in parallel."
+    "Batch 04 advances sentiment quality, industry metrics, event storage, report provenance and report scheduling in parallel.",
+    "This registry is intentionally partial: it tracks implemented cross-layer batches 01–05 and does not replace or renumber the canonical 240-task master list.",
+    "Batch 04 initial CI exposed nine regressions: one industry finite-check namespace error and timezone-incompatible Stage 09 fixtures. Fixes are included in the integrated batch 05 branch and await its full CI run.",
+    "Batch 05 adds finite regression metrics, distribution/mean drift, model health monitoring, microstructure numeric validation and UTC/read-only history integration."
   ]
 }
