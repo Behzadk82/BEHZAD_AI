@@ -32,11 +32,17 @@ def evaluate_source_policy(
         urlsplit(url).hostname.lower() for url in source["base_urls"]
     }
     host = (parsed.hostname or "").lower()
-    if parsed.scheme != "https" or host not in allowed_hosts or parsed.username or parsed.password:
+    if (
+        parsed.scheme != "https" or host not in allowed_hosts
+        or parsed.username or parsed.password or parsed.query or parsed.fragment
+    ):
         reasons.append("endpoint_host_not_allowlisted")
+    hard_blocks = {
+        "requested_data_domain_not_supported", "source_policy_blocked",
+        "endpoint_host_not_allowlisted",
+    }
     status = "APPROVED" if not reasons else (
-        "BLOCKED" if "requested_data_domain_not_supported" in reasons or "source_policy_blocked" in reasons
-        else "AWAITING_REVIEW"
+        "BLOCKED" if hard_blocks.intersection(reasons) else "AWAITING_REVIEW"
     )
     return {
         "status": status,
