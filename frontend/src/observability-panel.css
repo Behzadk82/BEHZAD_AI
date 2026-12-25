@@ -1,0 +1,8 @@
+.observability-panel{direction:rtl;font:14px/1.7 system-ui,sans-serif;max-width:1100px;margin:24px auto;padding:20px;border:1px solid #d8dee8;border-radius:12px;color:#18212f}
+.observability-panel h2{font-size:1.25rem}.observability-panel h3{font-size:1.05rem}
+.observability-panel section{margin-top:20px;padding-top:12px;border-top:1px solid #d8dee8}
+.observability-panel form{display:grid;gap:10px}
+.observability-panel textarea{width:100%;min-height:110px;resize:vertical;font:12px/1.5 ui-monospace,monospace;padding:10px;border:1px solid #98a2b3;border-radius:8px;direction:ltr;text-align:left}
+.observability-panel button{justify-self:start;padding:9px 16px;border:0;border-radius:8px;background:#1f4b99;color:white}
+.observability-panel button:disabled{opacity:.5}
+.observability-panel pre{overflow:auto;max-height:360px;padding:12px;background:#f4f6f8;border-radius:8px;direction:ltr;text-align:left}
