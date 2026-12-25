@@ -8,7 +8,7 @@ from scripts.stage09_source_admin import main
 
 def test_positioning_coverage_must_be_probability_like_fraction():
     payload = {
-        'instrument_id': 'IR-01', 'observed_at': '2026-12-14',
+        'instrument_id': 'IR-01', 'observed_at': '2026-12-14T00:00:00+03:30',
         'positions': {'long': 10}, 'methodology': 'official weekly report',
         'participant_definition': 'reporting participants', 'coverage': 1.2,
     }
