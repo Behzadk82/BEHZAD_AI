@@ -35,7 +35,7 @@ def build_forward_return_dataset(bars, *, horizon=1, windows=(5, 20)):
         X.append(vector)
         y.append(target)
         feature_times.append(feature_time)
-        target_times.append(timestamps[target_index])
+        target_times.append(str(timestamps[target_index]))
         target_values.append({
             "source_row_index": source_index,
             "target_row_index": target_index,
@@ -49,7 +49,7 @@ def build_forward_return_dataset(bars, *, horizon=1, windows=(5, 20)):
         "y": y,
         "feature_names": engineered["feature_names"],
         "feature_times": feature_times,
-        "target_times": [value.isoformat() for value in target_times],
+        "target_times": target_times,
         "target_horizon_bars": horizon,
         "instrument_id": engineered["instrument_id"],
         "price_basis": engineered["price_basis"],
