@@ -79,9 +79,14 @@ def build_research_snapshot(
 
     evaluation = validate_optional_identity(model_evaluation, instrument_id=identity, field="model_evaluation")
     explainability = validate_optional_identity(model_explainability, instrument_id=identity, field="model_explainability")
+    fundamental_for_report = (
+        fundamental
+        if fundamental is not None and fundamental.get("feature_count", 0) > 0
+        else None
+    )
     assembled = build_integrated_research_report(
         instrument_id=identity, as_of=cutoff, title=title.strip(),
-        market_snapshot=market, fundamental_snapshot=fundamental,
+        market_snapshot=market, fundamental_snapshot=fundamental_for_report,
         model_evaluation=evaluation, event_study_snapshot=event_snapshot,
         model_explainability=explainability,
     )
@@ -123,7 +128,15 @@ def build_research_snapshot(
             "STRUCTURALLY_VALIDATED_SOURCE_AUTHORIZATION_UNVERIFIED"
             if required_available else "INCOMPLETE_REQUIRED_DATA"
         ),
-        "input_manifest": input_manifest, "report": assembled["report"],
+        "input_manifest": input_manifest,
+        "fundamental_quality": {
+            "source_status": (fundamental or {}).get("source_status", "not_supplied"),
+            "feature_count": (fundamental or {}).get("feature_count", 0),
+            "stale_feature_count": len((fundamental or {}).get("stale_features", [])),
+            "future_record_count": len((fundamental or {}).get("future_records_excluded", [])),
+            "conflict_count": len((fundamental or {}).get("conflicts", [])),
+        },
+        "report": assembled["report"],
         "coverage": assembled["coverage"],
         "verification_status": "NOT_INDEPENDENTLY_VERIFIED",
         "limitations": [
