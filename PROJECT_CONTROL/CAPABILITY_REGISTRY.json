@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "BEHZAD_AI",
   "updated_at_utc": "2026-12-25",
-  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_16",
+  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_17",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
     {
@@ -1587,6 +1587,97 @@
         "dashboard_deployment": "NOT_RUN",
         "termux": "NOT_RUN"
       }
+    },
+    {
+      "id": "BATCH17-MULTIDIMENSIONAL-DATA-QUALITY",
+      "name": "Completeness numeric timestamp lineage duplicate chronology and freshness profile",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "05",
+      "files": [
+        "src/data/quality_profile.py",
+        "tests/test_feature_data_quality_batch17.py"
+      ],
+      "safety": {
+        "invalid_rows_quarantined": true,
+        "records_dropped_silently": false,
+        "identity_stability_required": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH17-FINANCIAL-CANONICALIZATION",
+      "name": "Explicit currency unit scale period and point-in-time availability normalization without FX conversion",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "05",
+      "files": [
+        "src/data/canonicalization.py"
+      ],
+      "safety": {
+        "currency_conversion": "NOT_PERFORMED",
+        "availability_time_max_of_published_received_processed": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH17-VERSIONED-FEATURE-SCHEMAS",
+      "name": "Immutable feature schema hashes with additive-only compatibility",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "05",
+      "files": [
+        "src/data/feature_schema.py",
+        "src/data/feature_store.py"
+      ],
+      "safety": {
+        "feature_removal_rejected": true,
+        "type_or_unit_change_rejected": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH17-POINT-IN-TIME-FEATURE-SNAPSHOTS",
+      "name": "As-of feature selection excludes future records and blocks timestamp/conflict defects",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "05",
+      "files": [
+        "src/data/feature_snapshot.py",
+        "tests/test_feature_data_quality_batch17.py"
+      ],
+      "safety": {
+        "future_records_used": false,
+        "imputation": false,
+        "same_time_conflicts_blocked": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH17-INMEMORY-FEATURE-STORE-API",
+      "name": "Schema-gated process-local feature store and read-only quality/PIT APIs with Persian RTL panel",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "05",
+      "files": [
+        "src/data/feature_store.py",
+        "src/ai_ecosystem/serving/project_app.py",
+        "frontend/src/FeatureDataQualityPanel.tsx",
+        "frontend/src/feature-data-quality.css",
+        "frontend/src/main.tsx"
+      ],
+      "safety": {
+        "durability": "PROCESS_LOCAL_NOT_PERSISTED",
+        "database_writes": 0,
+        "real_order_execution": false
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD",
+        "dashboard_deployment": "NOT_RUN"
+      }
     }
   ],
   "global_gates": {
@@ -1638,6 +1729,7 @@
     "Batch 14 full CI PASS on ff7ffabbd151e955cdb855c706808230fdf2f4d3; run 51724877684. Batch 15 pending CI.",
     "Batch 15 source governance implementation completed in feature branch agent/coordinated-batch-15. CI pending. Default TSETMC and Codal source entries remain unofficial and awaiting review.",
     "Batch 15 full CI PASS on 5b62e95586589ff343c6530daa2aba421a43fe0c; run 51725550696. Batch 16 pending CI.",
-    "Batch 16 corrected CI PASS on 2e4d00a41eff9c1883955fc515b840c06a6e1eca; GitHub Actions run 51726273152. The previous PR #20 was closed as superseded by PR #21."
+    "Batch 16 corrected CI PASS on 2e4d00a41eff9c1883955fc515b840c06a6e1eca; GitHub Actions run 51726273152. The previous PR #20 was closed as superseded by PR #21.",
+    "Batch 16 corrected CI PASS on 2e4d00a41eff9c1883955fc515b840c06a6e1eca; documentation head 65437681eeb905b7f23c94a7faecd4a0bf2a4130 also passed full CI. Batch 17 pending CI."
   ]
 }
