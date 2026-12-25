@@ -326,3 +326,47 @@ def source_capture_preview(request: SourceCapturePreviewRequest):
         raise HTTPException(status_code=422, detail=str(exc))
     except Exception as exc:
         raise HTTPException(status_code=503, detail=f"source capture preview unavailable: {type(exc).__name__}")
+
+
+
+class SourceReadinessRequest(BaseModel):
+    definition: dict
+    requested_domain: str
+    endpoint: str
+    authorization_reference: str | None = None
+    terms_reviewed: bool = False
+    operator_approved: bool = False
+    unofficial_source_acknowledged: bool = False
+    observations: list[dict] = Field(default_factory=list)
+    now: str | None = None
+    budget: dict | None = None
+
+
+@app.get("/data/source-catalog")
+def source_catalog():
+    from src.data.source_catalog import default_source_catalog
+    catalog = default_source_catalog()
+    return {
+        "sources": [item.as_dict() for item in catalog.values()],
+        "default_policy": "awaiting_review",
+        "read_only": True,
+        "persistence": "disabled",
+    }
+
+
+@app.post("/data/source-readiness")
+def source_readiness(request: SourceReadinessRequest):
+    try:
+        from src.data.source_readiness import assess_source_readiness
+        return assess_source_readiness(
+            request.definition, request.requested_domain, request.endpoint,
+            authorization_reference=request.authorization_reference,
+            terms_reviewed=request.terms_reviewed,
+            operator_approved=request.operator_approved,
+            unofficial_source_acknowledged=request.unofficial_source_acknowledged,
+            observations=request.observations, now=request.now, budget=request.budget,
+        )
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"source readiness unavailable: {type(exc).__name__}")
