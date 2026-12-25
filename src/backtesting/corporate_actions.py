@@ -94,6 +94,7 @@ def apply_explicit_price_adjustments(
             "volume_adjustment": "not_performed",
             "adjustment_as_of": cutoff.isoformat(),
             "action_coverage_reference": action_coverage_reference,
+            "adjustment_source_reference": action_coverage_reference,
         })
         output.append(adjusted)
     return {
