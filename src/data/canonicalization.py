@@ -19,8 +19,8 @@ def normalize_financial_value(
     published_at=None, received_at=None, processed_at=None,
     source_id=None, source_document_id=None,
 ):
-    if isinstance(amount, bool):
-        raise ValueError("amount must be finite numeric")
+    if isinstance(amount, bool) or isinstance(scale, bool):
+        raise ValueError("amount and scale must be finite numeric")
     try:
         numeric = float(amount)
         multiplier = float(scale)
