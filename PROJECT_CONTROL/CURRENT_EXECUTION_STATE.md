@@ -464,6 +464,19 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - Area 3: immutable versioned feature schema hashes; additive feature changes allowed, feature removal/type/unit changes rejected.
 - Area 4: point-in-time feature snapshots use explicit availability times, exclude future records, quarantine naive timestamps and block same-time conflicting values; no imputation.
 - Area 5: process-local feature store with schema/snapshot hash checks and as-of query; read-only quality-profile and feature-snapshot APIs plus Persian RTL dashboard panel.
-- Tests: tests/test_feature_data_quality_batch17.py added. CI pending exact Batch 17 PR head.
+- Tests: tests/test_feature_data_quality_batch17.py added. CI PASS on corrected Batch 17 head f1d303b0f5e96b6784f3334e0850f2261361248d; GitHub Actions run 51727361831 passed all five jobs.
+- Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live data NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
+- Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
+
+
+## Batch 18 — research backtesting and explicit corporate-action handling
+
+- Branch: agent/coordinated-batch-18; cumulative base: agent/coordinated-batch-17-ci.
+- Area 1: synchronized long-only research backtest; signals at bar t execute at next bar open; signals without a complete next-bar return interval are rejected.
+- Area 2: explicit fee/slippage/impact bps and turnover-based transaction cost accounting.
+- Area 3: corporate-action adjustment requires action ID, factor, source reference, publication/receipt/processing availability, coverage confirmation and explicit factor convention; volume adjustment remains not performed.
+- Area 4: performance/risk report includes NAV, total/annualized return, volatility, max drawdown, costs, trade count, risk metrics and aligned benchmark comparison.
+- Area 5: in-memory POST /backtest/research-preview API and Persian RTL research backtest panel.
+- Tests: tests/test_research_backtesting_batch18.py added. CI pending exact Batch 18 PR head.
 - Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live data NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
 - Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
