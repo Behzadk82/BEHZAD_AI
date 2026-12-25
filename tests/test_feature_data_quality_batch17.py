@@ -206,3 +206,24 @@ def test_feature_store_rejects_snapshot_tampering_and_breaking_schema():
     )
     with pytest.raises(ValueError, match="breaking"):
         store.register_schema(breaking)
+
+
+
+def test_feature_store_rejects_tampered_schema_hash_and_missing_identity():
+    schema = build_feature_schema(
+        "market-features", "1.0",
+        [{"name": "revenue", "dtype": "float", "unit": "IRR"}],
+        availability_basis="max(published_at,received_at,processed_at)",
+    )
+    tampered_schema = {**schema, "features": [{"name": "revenue", "dtype": "float", "unit": "USD"}]}
+    store = InMemoryFeatureStore()
+    with pytest.raises(ValueError, match="schema hash"):
+        store.register_schema(tampered_schema)
+
+    missing_identity = pit_record(
+        100, "2026-12-25T08:00:00Z", "2026-12-25T08:05:00Z", "2026-12-25T08:10:00Z"
+    )
+    missing_identity["instrument_id"] = None
+    blocked = select_point_in_time_records([missing_identity], as_of="2026-12-25T11:00:00Z")
+    assert blocked["status"] == "BLOCKED"
+    assert blocked["quarantine"][0]["reason"] == "identity_fields_missing"
