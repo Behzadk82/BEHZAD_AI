@@ -5,6 +5,7 @@ import { ResearchSnapshotPanel } from "./ResearchSnapshotPanel";
 import { DatasetAcceptancePanel } from "./DatasetAcceptancePanel";
 import { SourceStagingPanel } from "./SourceStagingPanel";
 import { SourceReadinessPanel } from "./SourceReadinessPanel";
+import { AcquisitionControlPanel } from "./AcquisitionControlPanel";
 
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
@@ -13,6 +14,7 @@ createRoot(document.getElementById("root")!).render(
       <DatasetAcceptancePanel />
       <SourceStagingPanel />
       <SourceReadinessPanel />
+      <AcquisitionControlPanel />
       <ModelHealthDashboardContainer />
     </>
   </React.StrictMode>,
