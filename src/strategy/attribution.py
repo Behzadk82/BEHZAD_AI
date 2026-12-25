@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import math
-from datetime import datetime
+from datetime import datetime, timezone
 
 
 def attribute_strategy_returns(weight_snapshots, period_returns, *, lineage=None):
@@ -24,7 +24,7 @@ def attribute_strategy_returns(weight_snapshots, period_returns, *, lineage=None
             raise ValueError("snapshot weights must be finite and non-negative")
         if abs(sum(values) - 1.0) > 1e-8:
             raise ValueError("snapshot weights must sum to 1")
-        normalized_snapshots.append(({**item, "signal_at": stamp.astimezone().isoformat()}, stamp))
+        normalized_snapshots.append(({**item, "signal_at": stamp.astimezone(timezone.utc).isoformat()}, stamp))
     normalized_snapshots.sort(key=lambda pair: pair[1])
     snapshots = [item for item, _ in normalized_snapshots]
     if any(normalized_snapshots[i][1] == normalized_snapshots[i - 1][1] for i in range(1, len(normalized_snapshots))):
