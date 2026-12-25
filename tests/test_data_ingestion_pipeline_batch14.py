@@ -2,6 +2,7 @@ import copy
 
 import pytest
 
+from src.core.market_data_contracts import MarketDataContractService
 from src.data.ingestion_pipeline import (
     IngestionEnvelopeError,
     capture_source_response,
@@ -156,3 +157,51 @@ def test_persistence_requires_injected_existing_contract_gateway():
 
     with pytest.raises(TypeError):
         persist_staged_batch(staged, contract_service=object())
+
+
+
+def test_staging_metadata_and_quality_warnings_survive_canonical_validation():
+    row = valid_row()
+    row.pop("priceUnit")
+    row.pop("volumeUnit")
+    envelope = capture({"rows": [row]})
+    staged = stage_source_capture(
+        envelope, field_mapping=MAPPING, mapping_version="tsetmc-daily-v2",
+        record_path="rows",
+    )
+    item = staged["staged_records"][0]
+    assert item["quality_status"] == "warning"
+    assert "price_unit_unknown" in item["quality_issues"]
+
+    contract = object.__new__(MarketDataContractService)
+    validated = contract.validate_record(item)
+    assert validated["quality_status"] == "warning"
+    assert "price_unit_unknown" in validated["issues"]
+    assert validated["normalized"]["ingestion_metadata"] == {
+        "mapping_version": "tsetmc-daily-v2",
+        "capture_hash": envelope["payload_hash"],
+        "record_index": 0,
+    }
+    assert validated["raw_json"]
+
+
+def test_persistence_reports_partial_rows_without_claiming_atomic_batch():
+    envelope = capture({"rows": [valid_row(1), valid_row(2)]})
+    staged = stage_source_capture(
+        envelope, field_mapping=MAPPING, mapping_version="v1", record_path="rows"
+    )
+
+    class PartialGateway:
+        def __init__(self):
+            self.calls = 0
+        def ingest_record(self, record):
+            self.calls += 1
+            if self.calls == 2:
+                raise RuntimeError("fixture failure")
+            return {"status": "inserted"}
+
+    result = persist_staged_batch(staged, contract_service=PartialGateway())
+    assert result["status"] == "partial"
+    assert result["inserted"] == 1
+    assert result["failed"] == 1
+    assert result["transaction_scope"] == "per_record_idempotent_commits"
