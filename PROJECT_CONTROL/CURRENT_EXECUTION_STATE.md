@@ -438,6 +438,19 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - Area 3: source health from recorded observations only: success rate, p50 latency, last success and freshness.
 - Area 4: deterministic per-cycle/per-source request, retry, byte and record budgets.
 - Area 5: GET /data/source-catalog and POST /data/source-readiness APIs plus Persian RTL dashboard panel.
-- Tests: tests/test_source_governance_batch15.py added. CI pending exact Batch 15 PR head.
+- Tests: tests/test_source_governance_batch15.py added. CI PASS on exact Batch 15 head 5b62e95586589ff343c6530daa2aba421a43fe0c; GitHub Actions run 51725550696 passed all five jobs.
 - Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live source requests NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
+- Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
+
+
+## Batch 16 — acquisition control, checkpoints and reconciliation
+
+- Branch: agent/coordinated-batch-16; cumulative base: agent/coordinated-batch-15.
+- Area 1: versioned process-local checkpoints with compare-and-swap, monotonic sequence/time, payload hash and idempotent same-sequence behavior. Not durable.
+- Area 2: bounded retry decision logic for transient/permanent HTTP failures, attempt ceiling, exponential delay and capped Retry-After. No retries executed automatically.
+- Area 3: deterministic source schedule from timezone-aware last-attempt times and source minimum intervals; due-source cap and deferred list.
+- Area 4: reconciliation equations for capture/staging/quarantine and staged/persisted/duplicate/failed/not-attempted counts.
+- Area 5: read-only POST /data/acquisition-control-plan API and Persian RTL control panel.
+- Tests: tests/test_acquisition_control_batch16.py added. CI pending exact Batch 16 PR head.
+- Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live sources NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
 - Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
