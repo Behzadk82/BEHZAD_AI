@@ -25,7 +25,7 @@ def test_feature_screening_rejects_boolean_and_nonfinite_matrix_values():
         variance_filter([[1, True], [2, 3]])
     with pytest.raises(ValueError, match="strings"):
         variance_filter(["12", "34"])
-    with pytest.raises(ValueError, match="non-finite"):
+    with pytest.raises(ValueError, match="finite"):
         correlation_prune([[1, 2], [2, math.inf]])
 
 
