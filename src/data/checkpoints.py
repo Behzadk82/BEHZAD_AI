@@ -47,7 +47,7 @@ class CheckpointLedger:
         if isinstance(cursor, str) and not cursor.strip():
             raise CheckpointError("cursor string must not be empty")
         if isinstance(cursor, float) and not math.isfinite(cursor):
-            raise CheckpointError("cursor must be finite")
+            raise CheckpointError("cursor must be finite numeric scalar")
         if isinstance(sequence, bool) or not isinstance(sequence, int) or sequence < 0:
             raise CheckpointError("sequence must be a non-negative integer")
         if isinstance(expected_version, bool) or not isinstance(expected_version, int) or expected_version < 0:
