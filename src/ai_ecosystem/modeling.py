@@ -78,7 +78,7 @@ def dataset_fingerprint(X, y):
             except (TypeError, ValueError, OverflowError) as exc:
                 raise ValueError("X must contain numeric features") from exc
             if not math.isfinite(number):
-                raise ValueError("X must contain finite features")
+                raise ValueError("X must contain non-finite features")
             normalized_row.append(number)
         normalized_X.append(normalized_row)
     if isinstance(y, (str, bytes)):
