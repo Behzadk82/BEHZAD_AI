@@ -253,20 +253,41 @@ def replay_source_capture(envelope, *, field_mapping, mapping_version, record_pa
 
 
 def persist_staged_batch(staging_result, *, contract_service):
-    """Delegate durable writes to the existing central contract service."""
+    """Delegate idempotent row writes to the injected central contract gateway.
+
+    Each record is committed by the existing gateway independently. A later
+    failure is reported as partial; already-inserted rows are safe to replay
+    because the canonical service deduplicates by content hash.
+    """
     if not isinstance(staging_result, dict) or staging_result.get("status") not in {"staged", "partial"}:
         raise ValueError("staging result has no persistable records")
     if contract_service is None or not callable(getattr(contract_service, "ingest_record", None)):
         raise TypeError("an existing MarketDataContractService instance is required")
     results = []
     for item in staging_result.get("staged_records", []):
-        results.append(contract_service.ingest_record(item))
+        try:
+            results.append(contract_service.ingest_record(item))
+        except Exception as exc:
+            results.append({
+                "status": "error",
+                "error_type": type(exc).__name__,
+                "record_index": item.get("record_index"),
+            })
+    quarantined = int(staging_result.get("quarantined_count", 0))
+    successful = all(
+        item.get("status") in {"inserted", "duplicate"} for item in results
+    )
+    complete = successful and quarantined == 0
     return {
-        "status": "completed" if all(item.get("status") in {"inserted", "duplicate"} for item in results) else "partial",
+        "status": "completed" if complete else "partial",
         "attempted": len(results),
+        "inserted": sum(item.get("status") == "inserted" for item in results),
+        "duplicates": sum(item.get("status") == "duplicate" for item in results),
+        "failed": sum(item.get("status") == "error" for item in results),
         "results": results,
-        "quarantined_count": staging_result.get("quarantined_count", 0),
+        "quarantined_count": quarantined,
         "database_gateway": "injected_existing_market_data_contract_service",
+        "transaction_scope": "per_record_idempotent_commits",
     }
 
 
