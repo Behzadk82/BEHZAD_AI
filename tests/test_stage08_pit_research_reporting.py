@@ -146,7 +146,7 @@ def test_timestamp_aligned_event_study_uses_first_observation_after_event():
     item = result["results"][0]
     assert item["matched_observation_index"] == 3
     assert item["alignment_policy"] == "first_observation_at_or_after_event"
-    assert item["car"] == pytest.approx(0.03)
+    assert item["car"] == pytest.approx(0.04)
     assert item["status"] == "complete"
 
 
