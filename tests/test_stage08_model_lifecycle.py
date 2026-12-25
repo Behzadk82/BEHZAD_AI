@@ -169,3 +169,21 @@ def test_rollback_requires_approval_and_existing_previous_champion(tmp_path):
         lifecycle.rollback("demo-model")
     with pytest.raises(ModelLifecycleError, match="no valid previous"):
         lifecycle.rollback("demo-model", approved=True)
+
+
+
+def test_release_gate_supports_higher_is_better_and_identical_holdout_windows(tmp_path):
+    integration = FakeIntegration(tmp_path)
+    candidate = make_run(integration, "candidate", rmse=0.8)
+    baseline = make_run(integration, "baseline", rmse=1.0)
+    candidate["metrics"]["accuracy"] = 0.92
+    baseline["metrics"]["accuracy"] = 0.85
+    gate = evaluate_candidate_release(
+        candidate, baseline, source_authorized=True,
+        metric="accuracy", metric_direction="higher_is_better",
+    )
+    assert gate["promotion_allowed"] is True
+
+    baseline["split"]["test_indices"] = list(range(33, 63))
+    blocked = evaluate_candidate_release(candidate, baseline, source_authorized=True)
+    assert "candidate_and_baseline_test_window_mismatch" in blocked["reasons"]
