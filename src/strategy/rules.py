@@ -64,7 +64,10 @@ def build_strategy_weight_snapshots(
                 instrument in active and confidence < float(exit_threshold)
             ):
                 active.pop(instrument, None)
-            elif signal["side"] == "long" and confidence >= float(entry_threshold):
+            elif signal["side"] == "long" and (
+                confidence >= float(entry_threshold)
+                or (instrument in active and confidence >= float(exit_threshold))
+            ):
                 active[instrument] = {
                     "confidence": confidence,
                     "model_id": signal["model_id"],
