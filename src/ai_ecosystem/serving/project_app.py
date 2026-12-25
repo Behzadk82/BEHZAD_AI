@@ -259,3 +259,32 @@ def research_dataset_acceptance(request: DatasetAcceptanceRequest):
         raise HTTPException(status_code=422, detail=str(exc))
     except Exception as exc:
         raise HTTPException(status_code=503, detail=f"dataset acceptance unavailable: {type(exc).__name__}")
+
+
+
+class SourceStagingPreviewRequest(BaseModel):
+    envelope: dict
+    field_mapping: dict[str, str]
+    mapping_version: str
+    record_path: str | None = None
+
+
+@app.post("/data/stage-preview")
+def source_staging_preview(request: SourceStagingPreviewRequest):
+    """Run explicit source mapping and quarantine in memory; no persistence."""
+    try:
+        from src.data.ingestion_pipeline import stage_source_capture
+        result = stage_source_capture(
+            request.envelope, field_mapping=request.field_mapping,
+            mapping_version=request.mapping_version, record_path=request.record_path,
+        )
+        return {
+            "staging": result,
+            "read_only": True,
+            "persistence": "disabled",
+            "order_execution": False,
+        }
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"source staging preview unavailable: {type(exc).__name__}")
