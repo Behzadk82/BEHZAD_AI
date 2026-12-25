@@ -7,6 +7,7 @@ import pytest
 from src.ai_ecosystem.datasets import build_hybrid_market_fundamental_dataset
 from src.ai_ecosystem.research_pipeline import train_hybrid_market_fundamental_research
 from src.ai_ecosystem.explainability import summarize_feature_importance
+from src.reporting.research_bundle import build_integrated_research_report
 
 
 class MeanRegressor:
@@ -142,3 +143,23 @@ def test_global_feature_importance_is_normalized_and_non_causal():
 def test_feature_importance_rejects_invalid_top_n():
     with pytest.raises(ValueError, match="top_n"):
         summarize_feature_importance(ImportanceEstimator(), ["close", "volume"], top_n=True)
+
+
+def test_integrated_report_includes_non_causal_model_explainability():
+    explanation = summarize_feature_importance(
+        ImportanceEstimator(), ["close", "volume"]
+    )
+    result = build_integrated_research_report(
+        instrument_id="HYBRID-INS-1",
+        as_of="2026-03-01T00:00:00Z",
+        title="Hybrid research result",
+        model_evaluation={
+            "instrument_id": "HYBRID-INS-1",
+            "evaluation_scope": "out_of_sample_chronological_holdout",
+            "split": {"leakage_guard": True},
+        },
+        model_explainability=explanation,
+    )
+    assert result["report"]["sections"]["model_explainability"]["status"] == "available"
+    assert result["report"]["metadata"]["component_count"] == 5
+    assert "not causal" in result["report"]["sections"]["model_explainability"]["payload"]["interpretation"]
