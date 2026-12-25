@@ -231,3 +231,11 @@ Branch: main
 - `tests/test_stage08_ml_contracts.py`
 
 این بسته هیچ منبع داده واقعی یا پایگاه عملیاتی را فراخوانی نمی‌کند و مدل را train نمی‌کند. CI شاخه مستقل در انتظار اجراست؛ Termux/device `NOT_RUN`.
+
+
+### نتایج CI تکمیلی تا این commit
+
+- بسته ۴ پس از اصلاح namespace و timezone fixtures، در commit `4f381c46bafa63b84d4807dbf147185b1a910ffd` موفق شد: Python 3.11/3.12/3.13، ساخت داشبورد و ساخت تصویر API پایدار همگی PASS. Run: `51691468570`.
+- اجرای یکپارچه بسته ۵ در SHA اولیه `e9db3334d3ce882a3c03763e7bbd318aad5c4997` فقط به‌دلیل import سراسری pytest در تست اشتراکی Stage08 شکست خورد؛ آزمون‌ها کد runtime را در آن run خطادار گزارش نکردند. import در بسته ۶ اصلاح شد.
+- CI بسته ۶ برای SHA `258fba16addbda1801b1d044ec0c0d8702f8c56d` در حال اجرا بود؛ سپس اصلاح import با commit `c6a39ddafdee4974ff10e29e1e34eaf533e162d3` ثبت شد و باید روی آخرین SHA دوباره تأیید شود.
+- هیچ‌یک از این نتایج به معنی پذیرش داده واقعی، اجرای Termux یا تأیید migration نیست.
