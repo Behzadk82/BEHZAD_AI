@@ -31,6 +31,8 @@ def classify_regimes(returns, *, window=20, trend_threshold=0.0,
     if len(values) < window:
         raise ValueError("returns length must be >= window >= 2")
     trend = _finite(trend_threshold, "trend_threshold")
+    if trend < 0:
+        raise ValueError("trend_threshold must be non-negative")
     if volatility_threshold is not None:
         volatility = _finite(volatility_threshold, "volatility_threshold")
         if volatility < 0:
