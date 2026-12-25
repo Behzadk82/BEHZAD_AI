@@ -84,7 +84,8 @@ def validate_source_definition(definition):
         raise SourceCatalogError("min_interval_seconds must be non-negative")
     sla = values.get("freshness_sla_hours")
     if sla is not None and (
-        isinstance(sla, bool) or not isinstance(sla, (int, float)) or sla <= 0
+        isinstance(sla, bool) or not isinstance(sla, (int, float))
+        or not math.isfinite(float(sla)) or sla <= 0
     ):
         raise SourceCatalogError("freshness_sla_hours must be positive or null")
     return values
