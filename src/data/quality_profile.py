@@ -24,10 +24,20 @@ def assess_data_quality(
 ):
     if not isinstance(records, list):
         raise ValueError("records must be a list")
-    if not isinstance(required_fields, (list, tuple)) or not required_fields:
-        raise ValueError("required_fields must be a non-empty list")
-    if not isinstance(key_fields, (list, tuple)) or not key_fields:
-        raise ValueError("key_fields must be a non-empty list")
+    if not isinstance(required_fields, (list, tuple)) or not required_fields or any(
+        not isinstance(field, str) or not field.strip() for field in required_fields
+    ):
+        raise ValueError("required_fields must be a non-empty list of field names")
+    if not isinstance(key_fields, (list, tuple)) or not key_fields or any(
+        not isinstance(field, str) or not field.strip() for field in key_fields
+    ):
+        raise ValueError("key_fields must be a non-empty list of field names")
+    if not isinstance(numeric_fields, (list, tuple)) or any(
+        not isinstance(field, str) or not field.strip() for field in numeric_fields
+    ):
+        raise ValueError("numeric_fields must be a list of field names")
+    if len(records) > 100000:
+        raise ValueError("records exceeds the 100000-row quality profiling limit")
     if isinstance(minimum_completeness, bool) or not isinstance(minimum_completeness, (int, float)) or not 0 <= minimum_completeness <= 1:
         raise ValueError("minimum_completeness must be in [0, 1]")
     current = _timestamp(now, "now") if now is not None else datetime.now(timezone.utc)
@@ -60,11 +70,16 @@ def assess_data_quality(
         key = tuple(record.get(field) for field in key_fields)
         if any(value is None or value == "" for value in key):
             issues.append("identity_or_time_key_missing")
+        elif any(isinstance(value, (dict, list)) for value in key):
+            issues.append("identity_or_time_key_invalid_type")
         elif key in seen:
             issues.append("duplicate_record_key")
         else:
             seen.add(key)
         instrument = record.get("instrument_id")
+        if not isinstance(instrument, str) or not instrument.strip():
+            issues.append("stable_instrument_identity_missing")
+            instrument = None
         try:
             observed = _timestamp(record.get("observed_at"), "observed_at")
             timestamp_rows += 1
