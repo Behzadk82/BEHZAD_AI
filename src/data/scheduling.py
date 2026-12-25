@@ -21,11 +21,17 @@ def plan_source_schedule(definitions, *, last_attempts=None, now=None, max_due=2
     if isinstance(max_due, bool) or not isinstance(max_due, int) or max_due < 1:
         raise ValueError("max_due must be a positive integer")
     current = _aware(now, "now") if now is not None else datetime.now(timezone.utc)
+    if last_attempts is not None and not isinstance(last_attempts, dict):
+        raise ValueError("last_attempts must be a mapping")
     last_attempts = last_attempts or {}
     planned = []
+    seen_sources = set()
     for definition in definitions:
         source = validate_source_definition(definition)
         source_id = source["source_id"]
+        if source_id in seen_sources:
+            raise ValueError(f"duplicate source definition: {source_id}")
+        seen_sources.add(source_id)
         last = last_attempts.get(source_id)
         if last is None:
             due_at = current
@@ -45,10 +51,12 @@ def plan_source_schedule(definitions, *, last_attempts=None, now=None, max_due=2
             "network_call_performed": False,
         })
     planned.sort(key=lambda item: (not item["is_due"], item["due_at"], item["source_id"]))
-    due = [item for item in planned if item["is_due"]][:max_due]
+    all_due = [item for item in planned if item["is_due"]]
+    due = all_due[:max_due]
     return {
         "status": "planned",
         "planned_source_count": len(planned),
+        "eligible_due_source_count": len(all_due),
         "due_source_count": len(due),
         "deferred_source_count": len(planned) - len(due),
         "items": due,
