@@ -36,3 +36,49 @@ def walk_forward_evaluate(estimator_factory, X, y, *, task="regression", min_tra
         results.append({"fold":fold_no,"train_count":len(train),"test_count":len(test),"metrics":metrics})
     return {"method":"expanding_walk_forward","folds":results,"fold_count":len(results),
             "aggregation":"per_fold_only_no_implicit_average"}
+
+
+
+def aggregate_walk_forward_metrics(result, *, metrics=None):
+    """Aggregate already-computed folds while preserving fold dispersion."""
+    import math
+    if not isinstance(result, dict) or result.get("method") != "expanding_walk_forward":
+        raise ValueError("result must be an expanding_walk_forward evaluation")
+    folds = result.get("folds")
+    if not isinstance(folds, list) or not folds:
+        raise ValueError("walk-forward result must contain folds")
+    names = list(metrics or sorted(set.intersection(*[
+        set((fold.get("metrics") or {}).keys()) for fold in folds
+    ])))
+    if not names:
+        raise ValueError("no common metrics available across folds")
+    summary = {}
+    for name in names:
+        values = []
+        for fold in folds:
+            value = (fold.get("metrics") or {}).get(name)
+            if value is None:
+                continue
+            if isinstance(value, bool):
+                raise ValueError(f"metric {name} contains a boolean")
+            try:
+                number = float(value)
+            except (TypeError, ValueError, OverflowError) as exc:
+                raise ValueError(f"metric {name} must be numeric") from exc
+            if not math.isfinite(number):
+                raise ValueError(f"metric {name} must be finite")
+            values.append(number)
+        if len(values) != len(folds):
+            raise ValueError(f"metric {name} must be present in every fold")
+        mean = sum(values) / len(values)
+        variance = sum((value - mean) ** 2 for value in values) / len(values)
+        summary[name] = {
+            "mean": mean, "population_std": math.sqrt(variance),
+            "minimum": min(values), "maximum": max(values),
+            "fold_values": values,
+        }
+    return {
+        "method": result["method"], "fold_count": len(folds),
+        "metrics": summary, "aggregation": "descriptive_fold_mean_and_dispersion",
+        "promotion_decision": "not_decided_by_aggregate",
+    }
