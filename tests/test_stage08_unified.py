@@ -1,3 +1,4 @@
+import pytest
 from src.ai_ecosystem import all_components, categories, get_component, get_components_by_name, plan_profile, validate_inventory, roadmap_coverage
 from src.ai_ecosystem.modeling import fit_optional_estimator, dataset_fingerprint, model_card
 from src.ai_ecosystem.evaluation.splits import chronological_holdout, walk_forward_splits, purged_time_splits
