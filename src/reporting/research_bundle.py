@@ -24,6 +24,8 @@ def _component(name, payload, instrument_id):
     if not isinstance(payload, dict):
         return {"status": "invalid_payload", "payload": None, "issues": [f"{name}_must_be_object"]}
     found_id = payload.get("instrument_id")
+    if found_id is None and isinstance(payload.get("dataset"), dict):
+        found_id = payload["dataset"].get("instrument_id")
     if found_id is not None and found_id != instrument_id:
         return {
             "status": "identity_mismatch",
