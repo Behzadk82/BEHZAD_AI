@@ -542,7 +542,7 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - Area 3: safe response headers including nosniff, frame denial, no-referrer, permissions policy, no-store and HTTPS-only HSTS.
 - Area 4: explicit CORS origin allowlist; wildcard and credentialed cross-origin requests rejected; default same-origin only.
 - Area 5: GET /security/status policy endpoint; lifecycle promotion/rollback continues to require separate approval token.
-- Tests: tests/test_api_security_batch23.py added. CI pending exact Batch 23 PR head.
+- Tests: tests/test_api_security_batch23.py added. CI PASS on Batch 23 head 94794207c821ff256a9d95344220d18456c91329; GitHub Actions run 51731031411 passed all five jobs.
 - Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live data NOT_RUN. Termux/device NOT_RUN. External account access NOT_ACCESSED.
 - Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
 
