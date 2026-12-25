@@ -12,7 +12,9 @@ from src.ai_ecosystem.project_dashboard import dashboard_snapshot
 from src.ai_ecosystem.project_integration import Stage08ProjectIntegration
 
 try:
-    from fastapi import FastAPI, Header, HTTPException
+    from fastapi import FastAPI, Header, HTTPException, Request
+    from fastapi.responses import JSONResponse
+    from fastapi.middleware.cors import CORSMiddleware
     from pydantic import BaseModel, Field
 except ImportError as exc:  # explicit optional runtime boundary
     raise RuntimeError("FastAPI server profile is required for Stage 08 API serving") from exc
@@ -766,3 +768,71 @@ def observability_metrics():
         "persistence": "disabled",
         "durability": "process_local_not_persisted",
     }
+
+
+
+from src.security.api_security import (
+    InMemoryRateLimiter,
+    build_security_status,
+    parse_cors_origins,
+    request_content_length_gate,
+    security_headers,
+)
+
+_API_RATE_LIMITER = InMemoryRateLimiter(max_requests=120, window_seconds=60.0, max_clients=2048)
+_API_MAX_BODY_BYTES = 2_000_000
+_API_CORS_ORIGINS = parse_cors_origins(os.environ.get("BEHZAD_AI_CORS_ORIGINS"))
+if _API_CORS_ORIGINS:
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=_API_CORS_ORIGINS,
+        allow_credentials=False,
+        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_headers=["Content-Type", "X-Lifecycle-Approval-Token", "X-Request-ID"],
+        max_age=600,
+    )
+
+
+@app.middleware("http")
+async def api_security_middleware(request: Request, call_next):
+    try:
+        size_gate = request_content_length_gate(
+            request.headers.get("content-length"),
+            max_bytes=_API_MAX_BODY_BYTES,
+        )
+    except ValueError as exc:
+        return JSONResponse({"detail": str(exc)}, status_code=400)
+    if not size_gate["allowed"]:
+        return JSONResponse(
+            {"detail": "request body exceeds configured size limit"},
+            status_code=413,
+        )
+    identity = request.client.host if request.client else "unknown"
+    rate = _API_RATE_LIMITER.allow(identity)
+    if not rate["allowed"]:
+        return JSONResponse(
+            {"detail": "API rate limit exceeded"},
+            status_code=429,
+            headers={"Retry-After": str(max(1, int(rate["retry_after_seconds"] + 0.999)))},
+        )
+    request_id = secrets.token_hex(16)
+    request.state.request_id = request_id
+    response = await call_next(request)
+    for name, value in security_headers(
+        request_is_https=request.url.scheme == "https"
+    ).items():
+        response.headers[name] = value
+    response.headers["X-Request-ID"] = request_id
+    response.headers["X-RateLimit-Limit"] = str(_API_RATE_LIMITER.max_requests)
+    response.headers["X-RateLimit-Remaining"] = str(rate["remaining"])
+    return response
+
+
+@app.get("/security/status")
+def api_security_status():
+    return build_security_status(
+        max_requests=_API_RATE_LIMITER.max_requests,
+        window_seconds=_API_RATE_LIMITER.window_seconds,
+        max_body_bytes=_API_MAX_BODY_BYTES,
+        cors_origins=_API_CORS_ORIGINS,
+    )
