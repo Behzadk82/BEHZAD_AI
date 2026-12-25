@@ -545,3 +545,18 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - Tests: tests/test_api_security_batch23.py added. CI pending exact Batch 23 PR head.
 - Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live data NOT_RUN. Termux/device NOT_RUN. External account access NOT_ACCESSED.
 - Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
+
+
+## Batch 24 — source-only release and safe Termux installation preparation
+
+- Branch: agent/coordinated-batch-24; cumulative base: agent/coordinated-batch-23.
+- Area 1: read-only Termux preflight for Python, Android architecture, free disk, SQLite runtime availability and project directory structure.
+- Area 2: allowlisted source-only ZIP builder with SHA-256 manifest; excludes database, market data, logs, backups, node_modules, secrets and key stores.
+- Area 3: package verifier rejects path traversal, duplicate entries, forbidden runtime data and file hash mismatches.
+- Area 4: dry-run-first installer; preserves local differences; replacement requires exact relative-path allowlist and creates code backup; rollback only reverses unchanged installed files.
+- Area 5: JSON CLI reports with DB/master-list safety markers.
+- Tests: tests/test_safe_release_tools_batch24.py added. CI pending exact Batch 24 PR head.
+- Device/Termux execution: NOT_RUN. No package installed on device.
+- Operational SQLite: NOT_OPENED; NOT_MODIFIED; NOT_COPIED; NOT_MIGRATED.
+- Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be.
+- Main-branch correction disclosure: safe_installer.py was accidentally committed directly to main in commit 7eb76a8e58ce92ad57f33814a4cc6cd00bdf1379 because the branch argument was omitted. It was immediately deleted in revert commit 958e62efcb40305201ccaf68791c7ed85523f510. Verification confirms the file is absent from main and the canonical 240-task master-list blob SHA is unchanged. No Batch 24 implementation is merged to main.
