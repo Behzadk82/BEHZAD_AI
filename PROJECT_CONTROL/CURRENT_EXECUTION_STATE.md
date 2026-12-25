@@ -265,3 +265,26 @@ Branch: main
 پایگاه عملیاتی `NOT_OPENED`، migration `NOT_APPLIED`، داده خام `NOT_MOVED_OR_DELETED`، سفارش واقعی `NOT_SUPPORTED`، Termux/device `NOT_RUN`. فهرست مادر ۲۴۰ وظیفه تغییر نکرده است.
 
 شاخه: `agent/coordinated-batch-07`.
+
+
+## بسته ارتقای هماهنگ پنج‌بخشی شماره ۸ — 2026-12-25
+
+این بسته پنج لایه بنیادی و تکنیکال را به‌صورت عملیاتی در کد ارتقا می‌دهد:
+
+1. **محاسبات بنیادی:** رد ورودی boolean و غیرمتناهی، کنترل overflow نسبت‌ها و حفظ null در صورت نبود مخرج معتبر.
+2. **قابلیت مقایسه همتاها:** مقایسه ارز، دوره و تناوب گزارش؛ در صورت وجود، واحد، مقیاس و وضعیت تعدیل نیز کنترل می‌شوند.
+3. **پرووننس سنجه بنیادی:** اعتبارسنجی JSON متناهی، شناسه اسناد/ردیف‌ها، جلوگیری از شناسه تکراری و هش قطعی SHA-256.
+4. **موتور اندیکاتور:** کنترل boolean، دوره‌های نامعتبر، multiplier نامتناهی، حجم منفی و روابط نامعتبر OHLC.
+5. **اتصال داده کندلی به اندیکاتورها:** snapshot نقطه‌ای از SMA/EMA/RSI/MACD/ATR/Bollinger/OBV/ADL/Stochastic/ROC/Support-Resistance همراه با شناسه ابزار، منبع، timestamp، price basis و input hash؛ بدون سیگنال یا سفارش.
+
+فایل‌های اصلی:
+- `src/fundamentals/analysis.py`
+- `src/fundamentals/provenance.py`
+- `src/indicators/engine.py`
+- `src/indicators/market_data_adapter.py`
+- `tests/test_stage08_fundamental_indicator_integration.py`
+- `docs/CROSS_LAYER_BATCH_08.md`
+
+CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داده عملیاتی یا منبع بیرونی فراخوانی نشده است. پایگاه عملیاتی `NOT_OPENED`، migration `NOT_APPLIED`، Termux/device `NOT_RUN` و master list 240 وظیفه بدون تغییر است.
+
+شاخه: `agent/coordinated-batch-08`.
