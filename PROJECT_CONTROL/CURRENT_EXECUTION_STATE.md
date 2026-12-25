@@ -337,3 +337,27 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - GitHub Actions Run: `51693390459`
 
 این پذیرش مربوط به کد بسته هشتم در SHA مشخص‌شده است؛ اجرای Termux و پذیرش داده واقعی جداگانه باقی می‌ماند.
+
+
+## بسته ارتقای هماهنگ پنج‌بخشی شماره ۱۰ — 2026-12-25
+
+این بسته مسیر بنیادی و تکنیکال را مستقیماً به آموزش و توضیح‌پذیری مدل متصل می‌کند:
+
+1. **Dataset ترکیبی بازار/بنیادی:** featureهای OHLCV با داده بنیادی point-in-time در timestamp هر کندل ادغام می‌شوند؛ فقط ستون‌هایی نگه داشته می‌شوند که در همه نمونه‌ها موجودند؛ هیچ forward-fill/backfill/imputation انجام نمی‌شود.
+2. **آموزش ترکیبی:** آموزش مدل روی dataset ترکیبی با split زمانی و purge gap حداقل برابر horizon هدف؛ Model Card و OOS metrics و source document lineage حفظ می‌شوند.
+3. **توضیح‌پذیری مدل:** اهمیت کلی ویژگی یا قدر مطلق ضرایب نرمال می‌شود و شاخص تمرکز اهمیت گزارش می‌شود؛ خروجی صریحاً غیرعلّی معرفی می‌شود.
+4. **Inference توضیح‌پذیر:** خروجی سرویس مدل علاوه بر prediction، global feature importance را برمی‌گرداند؛ در صورت نبود قابلیت مدل، وضعیت unavailable ثبت می‌شود.
+5. **گزارش پژوهشی:** بخش model explainability به گزارش یکپارچه اضافه شده و تفسیر بدون محدودیت non-causal پذیرفته نمی‌شود.
+
+فایل‌های اصلی:
+- `src/ai_ecosystem/datasets.py`
+- `src/ai_ecosystem/research_pipeline.py`
+- `src/ai_ecosystem/explainability.py`
+- `src/ai_ecosystem/serving/prediction.py`
+- `src/reporting/research_bundle.py`
+- `tests/test_stage08_hybrid_research.py`
+- `docs/CROSS_LAYER_BATCH_10.md`
+
+CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داده واقعی یا پایگاه عملیاتی استفاده نشده است. Termux/device `NOT_RUN`، migration `NOT_APPLIED`، سفارش واقعی `NOT_SUPPORTED` و master list 240 وظیفه تغییر نکرده است.
+
+شاخه: `agent/coordinated-batch-10`.
