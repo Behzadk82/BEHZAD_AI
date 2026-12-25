@@ -37,6 +37,7 @@ def evaluate_candidate_release(
     metric: str = "rmse",
     minimum_test_samples: int = 20,
     maximum_relative_degradation: float = 0.0,
+    metric_direction: str = "lower_is_better",
 ) -> dict[str, Any]:
     """Evaluate a candidate against a same-dataset chronological baseline."""
     if not isinstance(candidate, dict) or not isinstance(baseline, dict):
@@ -53,6 +54,8 @@ def evaluate_candidate_release(
         raise ValueError("maximum_relative_degradation must be finite and non-negative") from exc
     if not math.isfinite(tolerance) or tolerance < 0:
         raise ValueError("maximum_relative_degradation must be finite and non-negative")
+    if metric_direction not in {"lower_is_better", "higher_is_better"}:
+        raise ValueError("metric_direction must be lower_is_better or higher_is_better")
 
     reasons: list[str] = []
     candidate_split = candidate.get("split") or {}
@@ -67,12 +70,17 @@ def evaluate_candidate_release(
         reasons.append("candidate_leakage_guard_not_passed")
     if baseline_split.get("leakage_guard") is not True:
         reasons.append("baseline_leakage_guard_not_passed")
-    gap = candidate_split.get("gap")
     horizon = candidate_data.get("target_horizon_bars", 0)
-    if isinstance(gap, bool) or not isinstance(gap, int) or gap < 0:
-        reasons.append("candidate_purge_gap_invalid")
-    elif isinstance(horizon, int) and not isinstance(horizon, bool) and horizon > gap:
-        reasons.append("candidate_purge_gap_below_target_horizon")
+    for label, split, data in (
+        ("candidate", candidate_split, candidate_data),
+        ("baseline", baseline_split, baseline_data),
+    ):
+        gap = split.get("gap")
+        target_horizon = data.get("target_horizon_bars", horizon)
+        if isinstance(gap, bool) or not isinstance(gap, int) or gap < 0:
+            reasons.append(f"{label}_purge_gap_invalid")
+        elif isinstance(target_horizon, int) and not isinstance(target_horizon, bool) and target_horizon > gap:
+            reasons.append(f"{label}_purge_gap_below_target_horizon")
 
     test_indices = candidate_split.get("test_indices")
     if not isinstance(test_indices, list) or len(test_indices) < minimum_test_samples:
@@ -81,9 +89,9 @@ def evaluate_candidate_release(
         reasons.append("candidate_and_baseline_dataset_hash_mismatch")
     baseline_test_indices = baseline_split.get("test_indices")
     if not isinstance(baseline_test_indices, list) or (
-        isinstance(test_indices, list) and len(baseline_test_indices) != len(test_indices)
+        isinstance(test_indices, list) and baseline_test_indices != test_indices
     ):
-        reasons.append("baseline_test_sample_count_mismatch")
+        reasons.append("candidate_and_baseline_test_window_mismatch")
     if baseline.get("status") != "chronological_holdout_evaluated":
         reasons.append("baseline_not_chronologically_evaluated")
     if candidate.get("task") != baseline.get("task"):
@@ -114,8 +122,19 @@ def evaluate_candidate_release(
             else None if baseline_value == 0
             else (candidate_value - baseline_value) / baseline_value
         )
-        if (baseline_value == 0 and candidate_value > 0) or (
-            relative_change is not None and relative_change > tolerance
+        degraded = (
+            candidate_value > baseline_value
+            if metric_direction == "lower_is_better"
+            else candidate_value < baseline_value
+        )
+        denominator_zero_degraded = (
+            metric_direction == "lower_is_better"
+            and baseline_value == 0 and candidate_value > 0
+        )
+        if denominator_zero_degraded or (
+            relative_change is not None
+            and ((relative_change > tolerance) if metric_direction == "lower_is_better"
+                 else (relative_change < -tolerance))
         ):
             reasons.append("candidate_does_not_meet_baseline_metric_tolerance")
 
@@ -130,6 +149,7 @@ def evaluate_candidate_release(
     return {
         "status": "PASS" if not reasons else "BLOCKED",
         "metric": metric,
+        "metric_direction": metric_direction,
         "candidate_metric": candidate_value,
         "baseline_metric": baseline_value,
         "relative_metric_change": relative_change,
@@ -198,6 +218,7 @@ class PersistentModelLifecycle:
         *, source_authorized: bool, metric: str = "rmse",
         minimum_test_samples: int = 20,
         maximum_relative_degradation: float = 0.0,
+        metric_direction: str = "lower_is_better",
     ) -> dict:
         candidate = self._run(model_name, candidate_run_id)
         baseline = self._run(model_name, baseline_run_id)
@@ -205,6 +226,7 @@ class PersistentModelLifecycle:
             candidate, baseline, source_authorized=source_authorized,
             metric=metric, minimum_test_samples=minimum_test_samples,
             maximum_relative_degradation=maximum_relative_degradation,
+            metric_direction=metric_direction,
         )
         if gate["promotion_allowed"]:
             try:
@@ -229,6 +251,7 @@ class PersistentModelLifecycle:
         *, source_authorized: bool, approved: bool = False,
         metric: str = "rmse", minimum_test_samples: int = 20,
         maximum_relative_degradation: float = 0.0,
+        metric_direction: str = "lower_is_better",
     ) -> dict:
         if approved is not True:
             raise PermissionError("explicit operator approval is required for research-model promotion")
@@ -237,6 +260,7 @@ class PersistentModelLifecycle:
             source_authorized=source_authorized, metric=metric,
             minimum_test_samples=minimum_test_samples,
             maximum_relative_degradation=maximum_relative_degradation,
+            metric_direction=metric_direction,
         )
         gate = assessment["release_gate"]
         if not gate["promotion_allowed"]:
