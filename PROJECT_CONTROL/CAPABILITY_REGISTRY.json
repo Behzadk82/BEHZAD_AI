@@ -823,7 +823,7 @@
     {
       "id": "BATCH09-FINANCIAL-VALUE-NORMALIZATION",
       "name": "Normalize financial values with explicit currency, unit, scale and publication/receipt availability",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
       "files": [
         "src/fundamentals/normalization.py",
         "tests/test_stage08_pit_research_reporting.py"
@@ -835,14 +835,14 @@
         "timezone_aware_availability": true
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS_ON_e34f0bb5",
         "real_statements": "NOT_ACCESSED"
       }
     },
     {
       "id": "BATCH09-POINT-IN-TIME-STATEMENT-SELECTION",
       "name": "Exclude future-unavailable statements and select latest restatements by concept and period",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
       "files": [
         "src/fundamentals/point_in_time.py",
         "tests/test_stage08_pit_research_reporting.py"
@@ -853,14 +853,14 @@
         "conflicting_versions_reported": true
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS_ON_e34f0bb5",
         "real_codal_feed": "NOT_ACCESSED"
       }
     },
     {
       "id": "BATCH09-POINT-IN-TIME-FUNDAMENTAL-FEATURES",
       "name": "Build as-of fundamental features with source lineage and stale-data controls",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
       "files": [
         "src/fundamentals/point_in_time.py",
         "tests/test_stage08_pit_research_reporting.py"
@@ -871,14 +871,14 @@
         "missing_values_fabricated": false
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS_ON_e34f0bb5",
         "real_fundamental_dataset": "NOT_RUN"
       }
     },
     {
       "id": "BATCH09-TIMESTAMP-ALIGNED-EVENT-STUDY",
       "name": "Align events to first market observation at or after timezone-aware event timestamps",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
       "files": [
         "src/market_intelligence/event_study.py",
         "tests/test_stage08_pit_research_reporting.py"
@@ -889,14 +889,14 @@
         "causal_attribution_claimed": false
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS_ON_e34f0bb5",
         "authorized_event_feed": "NOT_ACCESSED"
       }
     },
     {
       "id": "BATCH09-INTEGRATED-RESEARCH-REPORT",
       "name": "Assemble source-aware per-instrument reports from market, fundamental, model and event outputs",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
       "files": [
         "src/reporting/research_bundle.py",
         "tests/test_stage08_pit_research_reporting.py"
@@ -908,7 +908,7 @@
         "order_execution": false
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS_ON_e34f0bb5",
         "production_report_runtime": "NOT_RUN"
       }
     },
@@ -1044,6 +1044,7 @@
     "Batch 07 full CI PASS on 2d5b55f301280aad7987b8eceab10a267a9e1491: Python 3.11/3.12/3.13, persistent API image, and dashboard build. Termux and real-source acceptance remain NOT_RUN.",
     "Batch 09 adds explicit-scale financial normalization with publication/receipt availability, point-in-time statement/restatement selection, as-of fundamental feature snapshots, timestamp-aligned event studies, and integrated per-instrument research report assembly. No real data or operational DB is used.",
     "Batch 08 full CI PASS on 8c4abd6c56bf54896ff5f0e45828b44dfd92c8cc: Python 3.11/3.12/3.13, persistent API image, and dashboard build. Termux and real-source acceptance remain NOT_RUN.",
-    "Batch 10 joins point-in-time fundamental values to market feature datasets without forward fill/backfill/imputation, adds horizon-purged hybrid research training, global feature-importance summaries, inference-time explainability, and optional report explainability sections."
+    "Batch 10 joins point-in-time fundamental values to market feature datasets without forward fill/backfill/imputation, adds horizon-purged hybrid research training, global feature-importance summaries, inference-time explainability, and optional report explainability sections.",
+    "Batch 09 full CI PASS on e34f0bb599fd45b5ba4591d7b77fec49761ff009: Python 3.11/3.12/3.13, persistent API image, and dashboard build. Termux and real-source acceptance remain NOT_RUN."
   ]
 }
