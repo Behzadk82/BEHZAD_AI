@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import math
+import hashlib
+import json
 from datetime import datetime, timezone
 
 from .execution_model import estimate_research_cost
@@ -155,6 +157,27 @@ def run_research_backtest(
         if not math.isfinite(nav) or nav <= 0:
             raise ValueError("simulated NAV became invalid")
 
+    try:
+        manifest = {
+            "bars": bars,
+            "signals": signals,
+            "parameters": {
+                "initial_nav": nav0, "fee_bps": fee_bps,
+                "slippage_bps": slippage_bps, "impact_bps": impact_bps,
+                "price_basis": price_basis,
+                "adjustment_method": adjustment_method,
+                "adjustment_source_reference": adjustment_source_reference,
+                "periods_per_year": periods,
+            },
+        }
+        manifest_json = json.dumps(
+            manifest, ensure_ascii=False, sort_keys=True,
+            separators=(",", ":"), allow_nan=False,
+        )
+    except (TypeError, ValueError) as exc:
+        raise ValueError("backtest inputs must be finite JSON data") from exc
+    input_manifest_hash = hashlib.sha256(manifest_json.encode("utf-8")).hexdigest()
+    source_ids = sorted({bar["source_id"] for bar in bars})
     total_return = nav / nav0 - 1.0
     peak = nav0
     max_drawdown = 0.0
@@ -169,6 +192,8 @@ def run_research_backtest(
     return {
         "status": "COMPLETED_RESEARCH_SIMULATION",
         "instrument_universe": universe,
+        "source_ids": source_ids,
+        "input_manifest_hash": input_manifest_hash,
         "bar_count_per_instrument": len(times),
         "period_count": len(returns),
         "initial_nav": nav0,
