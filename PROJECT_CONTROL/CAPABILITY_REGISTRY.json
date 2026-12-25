@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "BEHZAD_AI",
   "updated_at_utc": "2026-12-25",
-  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_08",
+  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_09",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
     {
@@ -819,6 +819,98 @@
         "ci": "PENDING",
         "real_market_feed": "AWAITING_AUTHORIZED_SOURCE"
       }
+    },
+    {
+      "id": "BATCH09-FINANCIAL-VALUE-NORMALIZATION",
+      "name": "Normalize financial values with explicit currency, unit, scale and publication/receipt availability",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/fundamentals/normalization.py",
+        "tests/test_stage08_pit_research_reporting.py"
+      ],
+      "safety": {
+        "scale_explicit": true,
+        "currency_conversion": false,
+        "stable_source_lineage_required": true,
+        "timezone_aware_availability": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "real_statements": "NOT_ACCESSED"
+      }
+    },
+    {
+      "id": "BATCH09-POINT-IN-TIME-STATEMENT-SELECTION",
+      "name": "Exclude future-unavailable statements and select latest restatements by concept and period",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/fundamentals/point_in_time.py",
+        "tests/test_stage08_pit_research_reporting.py"
+      ],
+      "safety": {
+        "future_records_excluded": true,
+        "restatement_versions_preserved": true,
+        "conflicting_versions_reported": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "real_codal_feed": "NOT_ACCESSED"
+      }
+    },
+    {
+      "id": "BATCH09-POINT-IN-TIME-FUNDAMENTAL-FEATURES",
+      "name": "Build as-of fundamental features with source lineage and stale-data controls",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/fundamentals/point_in_time.py",
+        "tests/test_stage08_pit_research_reporting.py"
+      ],
+      "safety": {
+        "publication_receipt_metadata": true,
+        "stale_values_classified": true,
+        "missing_values_fabricated": false
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "real_fundamental_dataset": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH09-TIMESTAMP-ALIGNED-EVENT-STUDY",
+      "name": "Align events to first market observation at or after timezone-aware event timestamps",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/market_intelligence/event_study.py",
+        "tests/test_stage08_pit_research_reporting.py"
+      ],
+      "safety": {
+        "timestamp_alignment_explicit": true,
+        "partial_windows_marked": true,
+        "causal_attribution_claimed": false
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "authorized_event_feed": "NOT_ACCESSED"
+      }
+    },
+    {
+      "id": "BATCH09-INTEGRATED-RESEARCH-REPORT",
+      "name": "Assemble source-aware per-instrument reports from market, fundamental, model and event outputs",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/reporting/research_bundle.py",
+        "tests/test_stage08_pit_research_reporting.py"
+      ],
+      "safety": {
+        "identity_mismatch_visible": true,
+        "missing_sections_visible": true,
+        "verification_status_unverified": true,
+        "order_execution": false
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "production_report_runtime": "NOT_RUN"
+      }
     }
   ],
   "global_gates": {
@@ -857,6 +949,7 @@
     "Batch 07 repairs Batch 06 CI test failures by rejecting string rows before list conversion and aligning the dataset fingerprint non-finite error contract.",
     "Batch 07 adds a functional causal OHLCV feature builder, forward-return supervised dataset builder, horizon-purged research training pipeline, candidate/approval model registry, and schema-validated research inference. No real market data or order execution is used.",
     "Batch 08 hardens fundamental numeric ratios, peer unit/scale/adjustment comparability, deterministic metric lineage, indicator input contracts, and a canonical OHLCV indicator snapshot adapter. No external market data or production DB was accessed.",
-    "Batch 07 full CI PASS on 2d5b55f301280aad7987b8eceab10a267a9e1491: Python 3.11/3.12/3.13, persistent API image, and dashboard build. Termux and real-source acceptance remain NOT_RUN."
+    "Batch 07 full CI PASS on 2d5b55f301280aad7987b8eceab10a267a9e1491: Python 3.11/3.12/3.13, persistent API image, and dashboard build. Termux and real-source acceptance remain NOT_RUN.",
+    "Batch 09 adds explicit-scale financial normalization with publication/receipt availability, point-in-time statement/restatement selection, as-of fundamental feature snapshots, timestamp-aligned event studies, and integrated per-instrument research report assembly. No real data or operational DB is used."
   ]
 }
