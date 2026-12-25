@@ -42,8 +42,12 @@ def compare_feature_schemas(previous, candidate):
         raise ValueError("both schemas must be mappings")
     if previous.get("schema_id") != candidate.get("schema_id"):
         return {"compatible": False, "change_type": "different_schema_identity", "reasons": ["schema_id_changed"]}
-    old = {item["name"]: (item["dtype"], item["unit"]) for item in previous.get("features", [])}
-    new = {item["name"]: (item["dtype"], item["unit"]) for item in candidate.get("features", [])}
+    old_features = previous.get("features", [])
+    new_features = candidate.get("features", [])
+    if not isinstance(old_features, list) or not isinstance(new_features, list):
+        raise ValueError("schema features must be lists")
+    old = {item["name"]: (item["dtype"], item["unit"]) for item in old_features}
+    new = {item["name"]: (item["dtype"], item["unit"]) for item in new_features}
     reasons = []
     for name, spec in old.items():
         if name not in new:
