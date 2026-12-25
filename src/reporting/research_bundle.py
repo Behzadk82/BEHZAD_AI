@@ -58,11 +58,15 @@ def build_integrated_research_report(
     model_section = _component("model_evaluation", model_evaluation, instrument_id)
     if model_section["status"] == "available":
         evaluation = model_section["payload"]
+        split = evaluation.get("split")
+        leakage_ok = (
+            split.get("leakage_guard") is True
+            if isinstance(split, dict)
+            else evaluation.get("leakage_guard") is True
+        )
         if (
             evaluation.get("evaluation_scope") != "out_of_sample_chronological_holdout"
-            or evaluation.get("split", {}).get("leakage_guard") is not True
-            if isinstance(evaluation.get("split"), dict)
-            else evaluation.get("leakage_guard") is not True
+            or not leakage_ok
         ):
             model_section["status"] = "not_oos_accepted"
             model_section["issues"].append("model_evaluation_requires_chronological_oos_and_leakage_guard")
