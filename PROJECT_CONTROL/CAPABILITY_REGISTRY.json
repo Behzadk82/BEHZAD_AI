@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "BEHZAD_AI",
   "updated_at_utc": "2026-12-25",
-  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_13",
+  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_14",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
     {
@@ -1105,7 +1105,7 @@
     {
       "id": "BATCH12-RESEARCH-MODEL-LIFECYCLE",
       "name": "Candidate assessment, approval-gated research promotion and rollback",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "08",
       "files": [
         "src/ai_ecosystem/model_lifecycle.py",
@@ -1121,7 +1121,7 @@
         "real_order_execution": false
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD",
+        "ci": "PASS_ON_00e3e06cab07af687f72503a02d5d04bc50ae974",
         "operational_database": "NOT_OPENED",
         "termux": "NOT_RUN"
       }
@@ -1129,7 +1129,7 @@
     {
       "id": "BATCH12-WALK-FORWARD-AGGREGATION",
       "name": "Per-fold metric aggregation with dispersion and no automatic promotion decision",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "08",
       "files": [
         "src/ai_ecosystem/workflows.py"
@@ -1139,13 +1139,14 @@
         "automatic_promotion_decision": false
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD"
+        "ci": "PASS_ON_00e3e06cab07af687f72503a02d5d04bc50ae974",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH12-PROBABILITY-CALIBRATION",
       "name": "Brier score, reliability bins, expected calibration error and explicit threshold diagnostics",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "08",
       "files": [
         "src/ai_ecosystem/calibration.py",
@@ -1156,14 +1157,15 @@
         "probability_range_validated": true
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD",
-        "real_model_calibration": "NOT_RUN"
+        "ci": "PASS_ON_00e3e06cab07af687f72503a02d5d04bc50ae974",
+        "real_model_calibration": "NOT_RUN",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH12-FEATURE-DRIFT-MONITORING",
       "name": "Per-feature PSI and standardized mean-shift monitoring persisted through the central artifact service",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "08",
       "files": [
         "src/ai_ecosystem/model_monitoring.py",
@@ -1176,14 +1178,15 @@
         "central_database_gateway_only": true
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD",
-        "production_baseline": "NOT_CONFIGURED"
+        "ci": "PASS_ON_00e3e06cab07af687f72503a02d5d04bc50ae974",
+        "production_baseline": "NOT_CONFIGURED",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH12-API-DASHBOARD-LIFECYCLE",
       "name": "Read-only lifecycle visibility and approval-token-gated research model lifecycle API",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "08",
       "files": [
         "src/ai_ecosystem/project_dashboard.py",
@@ -1196,14 +1199,15 @@
         "real_order_execution": false
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD",
-        "dashboard_deployment": "NOT_RUN"
+        "ci": "PASS_ON_00e3e06cab07af687f72503a02d5d04bc50ae974",
+        "dashboard_deployment": "NOT_RUN",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH13-DATASET-ACCEPTANCE",
       "name": "Fail-closed research dataset identity, schema, numeric and temporal acceptance gate",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "08",
       "files": [
         "src/ai_ecosystem/data_acceptance.py",
@@ -1216,14 +1220,15 @@
         "hash_verified": true
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD",
-        "real_source": "NOT_RUN"
+        "ci": "PASS_ON_cebb1292f8e589c06a0d89f0b4566130f7a4a0fb",
+        "real_source": "NOT_RUN",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH13-SOURCE-SEMANTICS-EVIDENCE",
       "name": "Separate operator evidence flags for source authorization, market calendar and price basis",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "08",
       "files": [
         "src/ai_ecosystem/data_acceptance.py",
@@ -1234,13 +1239,14 @@
         "operator_flags_are_not_independent_proof": true
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD"
+        "ci": "PASS_ON_cebb1292f8e589c06a0d89f0b4566130f7a4a0fb",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH13-DATASET-MANIFEST",
       "name": "Deterministic SHA-256 research dataset manifest with source and target lineage",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "08",
       "files": [
         "src/ai_ecosystem/data_acceptance.py"
@@ -1250,13 +1256,14 @@
         "nonfinite_json_rejected": true
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD"
+        "ci": "PASS_ON_cebb1292f8e589c06a0d89f0b4566130f7a4a0fb",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH13-HORIZON-PURGED-TEMPORAL-EVALUATION",
       "name": "Holdout and expanding walk-forward split wrappers with target-horizon purge",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "08",
       "files": [
         "src/ai_ecosystem/temporal_validation.py",
@@ -1268,13 +1275,14 @@
         "shuffle": false
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD"
+        "ci": "PASS_ON_cebb1292f8e589c06a0d89f0b4566130f7a4a0fb",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH13-DATASET-ACCEPTANCE-API-DASHBOARD",
       "name": "In-memory dataset acceptance API and Persian RTL evidence panel",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "08",
       "files": [
         "src/ai_ecosystem/serving/project_app.py",
@@ -1284,6 +1292,101 @@
       ],
       "safety": {
         "database_persistence": "DISABLED",
+        "real_order_execution": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_cebb1292f8e589c06a0d89f0b4566130f7a4a0fb",
+        "dashboard_deployment": "NOT_RUN",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH14-RAW-SOURCE-CAPTURE",
+      "name": "Bounded raw response envelope with source metadata redaction and integrity hashes",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "04",
+      "files": [
+        "src/data/ingestion_pipeline.py",
+        "tests/test_data_ingestion_pipeline_batch14.py"
+      ],
+      "safety": {
+        "endpoint_query_secrets_removed": true,
+        "nested_request_secrets_redacted": true,
+        "response_size_bounded": true,
+        "payload_and_envelope_hashes": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD",
+        "live_provider": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH14-EXPLICIT-STAGING-MAPPER",
+      "name": "Versioned explicit source-to-canonical mapping with identity and timestamp validation",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "04",
+      "files": [
+        "src/data/ingestion_pipeline.py"
+      ],
+      "safety": {
+        "instrument_identity_inferred": false,
+        "timezone_inferred": false,
+        "unsupported_mapping_targets_rejected": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH14-QUARANTINE-QUALITY",
+      "name": "Retain invalid source rows with reason codes and preserve unknown unit/currency/adjustment metadata",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "04",
+      "files": [
+        "src/data/ingestion_pipeline.py",
+        "src/core/market_data_contracts.py"
+      ],
+      "safety": {
+        "invalid_rows_dropped": false,
+        "unknown_metadata_fabricated": false,
+        "staging_quality_persisted": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH14-DETERMINISTIC-REPLAY",
+      "name": "Offline capture replay with payload/envelope verification and injected central contract gateway",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "04",
+      "files": [
+        "src/data/ingestion_pipeline.py",
+        "tests/test_data_ingestion_pipeline_batch14.py"
+      ],
+      "safety": {
+        "new_database_created": false,
+        "migration_created": false,
+        "per_record_idempotent_commits": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD",
+        "operational_database": "NOT_OPENED"
+      }
+    },
+    {
+      "id": "BATCH14-STAGING-API-DASHBOARD",
+      "name": "In-memory source staging preview API and Persian RTL quarantine panel",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "04",
+      "files": [
+        "src/ai_ecosystem/serving/project_app.py",
+        "frontend/src/SourceStagingPanel.tsx",
+        "frontend/src/source-staging.css",
+        "frontend/src/main.tsx"
+      ],
+      "safety": {
+        "preview_persistence": "DISABLED",
         "real_order_execution": false
       },
       "acceptance": {
@@ -1335,6 +1438,8 @@
     "Batch 09 full CI PASS on e34f0bb599fd45b5ba4591d7b77fec49761ff009: Python 3.11/3.12/3.13, persistent API image, and dashboard build. Termux and real-source acceptance remain NOT_RUN.",
     "Batch 11 implements the unified research orchestration, strict input acceptance, source lineage manifest and read-only API response contract. Dashboard UI wiring and API route wiring remain explicitly pending; no operational database or real source was accessed.",
     "Batch 12 implements research-model release gates, fold aggregation, probability calibration, per-feature drift monitoring, and lifecycle API/dashboard integration. CI pending on exact branch head; operational DB and real sources not accessed.",
-    "Batch 13 adds strict dataset acceptance, evidence gates, deterministic manifests, target-horizon purged temporal evaluation and a Persian RTL dashboard panel. CI pending on exact PR head."
+    "Batch 13 adds strict dataset acceptance, evidence gates, deterministic manifests, target-horizon purged temporal evaluation and a Persian RTL dashboard panel. CI pending on exact PR head.",
+    "Batch 12 full CI PASS on 00e3e06cab07af687f72503a02d5d04bc50ae974; Batch 13 full CI PASS on cebb1292f8e589c06a0d89f0b4566130f7a4a0fb. Both remain awaiting Termux/device acceptance.",
+    "Batch 14 adds raw response envelopes, versioned staging, quarantine, offline replay and injected central-gateway persistence. CI pending."
   ]
 }
