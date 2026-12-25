@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import math
 
+from ..explainability import summarize_feature_importance
+
 
 class ModelPredictionService:
     def __init__(self, registry):
@@ -57,6 +59,9 @@ class ModelPredictionService:
             "prediction": prediction,
             "feature_names": list(names),
             "model_status": record["status"],
+            "global_feature_importance": summarize_feature_importance(
+                record["model"], names
+            ),
             "execution_scope": "research_only",
             "order_submission": False,
         }
