@@ -49,6 +49,44 @@ class Stage08DashboardTests(unittest.TestCase):
         self.assertEqual(payload["integrity"], "NOT_CHECKED_READ_ONLY_PROFILE")
         self.assertFalse(payload["integrity_check_performed"])
 
+    def test_dashboard_exposes_feature_drift_and_research_lifecycle(self):
+        self.integration.service.save("ai", "model-beta", "ml_model_run", {
+            "model_name": "model-beta",
+            "model_version": "2.0.0",
+            "status": "chronological_holdout_evaluated",
+            "metrics": {"rmse": 1.2},
+            "dataset": {"dataset_hash": "b" * 64},
+            "run_id": "run-beta",
+        })
+        self.integration.service.save("ai", "model-beta", "ml_feature_monitoring", {
+            "model_name": "model-beta",
+            "observed_at": "2026-12-25T10:00:00+00:00",
+            "assessment": {
+                "status": "warning",
+                "feature_count": 1,
+                "checks": {"close_return": {"level": "warning", "psi": 0.12}},
+            },
+        })
+        self.integration.service.save("ai", "model-beta", "ml_model_lifecycle", {
+            "event_type": "promoted",
+            "active_run_id": "run-beta",
+            "status": "champion_for_research_serving",
+            "event_at": "2026-12-25T10:01:00+00:00",
+        })
+        self.integration.service.save("ai", "model-beta", "ml_model_lifecycle", {
+            "event_type": "candidate_assessed",
+            "candidate_run_id": "run-next",
+            "release_gate": {"status": "BLOCKED", "reasons": ["source_not_authorized"]},
+            "event_at": "2026-12-25T10:02:00+00:00",
+        })
+        model = dashboard_snapshot(self.integration)["models"][0]
+        self.assertEqual(model["lifecycleStatus"], "champion_for_research_serving")
+        self.assertTrue(model["isActiveResearchChampion"])
+        self.assertEqual(model["releaseGate"]["status"], "BLOCKED")
+        self.assertEqual(model["featureDrift"]["status"], "warning")
+        self.assertEqual(model["alerts"][0]["feature"], "close_return")
+        self.assertEqual(model["lastMonitoredAt"], "2026-12-25T10:00:00+00:00")
+
     def test_dashboard_uses_latest_persisted_monitoring_alerts(self):
         self.integration.service.save("ai", "model-alpha", "ml_model_run", {
             "model_name": "model-alpha",
