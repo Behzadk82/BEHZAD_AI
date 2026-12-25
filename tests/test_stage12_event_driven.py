@@ -1,5 +1,6 @@
 from pathlib import Path
 import pytest
+from unittest.mock import patch
 from src.core.database import Database
 from src.market_intelligence.event_repository import EventRepository
 from src.market_intelligence.events import event_study,expectation_surprise
@@ -18,3 +19,25 @@ def test_surprise_and_study():
 def test_requires_source(tmp_path):
  root=Path(__file__).resolve().parents[1]; db=Database(tmp_path/'db.sqlite3'); db.initialize(root/'database/schema')
  with pytest.raises(ValueError): EventRepository(db).save_event({'event_id':'x','timestamp':'2026-01-01','title':'x'})
+
+
+def test_event_repository_normalizes_timestamps_and_reads_read_only(tmp_path):
+ root=Path(__file__).resolve().parents[1]
+ db=Database(tmp_path/'readonly-events.sqlite3'); db.initialize(root/'database/schema')
+ repo=EventRepository(db)
+ repo.save_event({'event_id':'utc-event','timestamp':'2026-01-01T10:00:00+03:30',
+                  'title':'test event','source':'CODAL'})
+ with patch.object(Database, 'execute', side_effect=AssertionError('write-capable read path used')):
+  event=repo.get_event('utc-event')
+  calendar=repo.calendar()
+ assert event is not None
+ assert event['event_timestamp'].endswith('+00:00')
+ assert len(calendar)==1
+
+
+def test_event_repository_rejects_timezone_naive_timestamps(tmp_path):
+ root=Path(__file__).resolve().parents[1]
+ db=Database(tmp_path/'naive-events.sqlite3'); db.initialize(root/'database/schema')
+ repo=EventRepository(db)
+ with pytest.raises(ValueError, match='timezone'):
+  repo.save_event({'event_id':'naive','timestamp':'2026-01-01','title':'bad','source':'CODAL'})
