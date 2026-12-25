@@ -733,7 +733,7 @@
     {
       "id": "BATCH08-FUNDAMENTAL-RATIO-GUARDS",
       "name": "Reject boolean/non-finite fundamental inputs and prevent non-finite ratio outputs",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
       "files": [
         "src/fundamentals/analysis.py",
         "tests/test_stage08_fundamental_indicator_integration.py"
@@ -744,14 +744,14 @@
         "missing_values_fabricated": false
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS_ON_8c4abd6c",
         "real_statements": "NOT_ACCESSED"
       }
     },
     {
       "id": "BATCH08-PEER-COMPARABILITY",
       "name": "Compare financial peers on currency, period, frequency, unit, scale and adjustment status",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
       "files": [
         "src/fundamentals/analysis.py",
         "tests/test_stage08_fundamental_indicator_integration.py"
@@ -761,14 +761,14 @@
         "mismatch_reasons_preserved": true
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS_ON_8c4abd6c",
         "real_peer_universe": "NOT_CONFIGURED"
       }
     },
     {
       "id": "BATCH08-FUNDAMENTAL-LINEAGE",
       "name": "Validate finite deterministic source document and row lineage for fundamental metrics",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
       "files": [
         "src/fundamentals/provenance.py",
         "tests/test_stage08_fundamental_indicator_integration.py"
@@ -779,14 +779,14 @@
         "sha256_lineage": true
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS_ON_8c4abd6c",
         "source_documents": "NOT_ACCESSED"
       }
     },
     {
       "id": "BATCH08-INDICATOR-ENGINE-GUARDS",
       "name": "Validate indicator numeric inputs, periods, OHLC relationships and volume semantics",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
       "files": [
         "src/indicators/engine.py",
         "tests/test_stage08_fundamental_indicator_integration.py"
@@ -797,14 +797,14 @@
         "invalid_ohlc_rejected": true
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS_ON_8c4abd6c",
         "device_runtime": "NOT_RUN"
       }
     },
     {
       "id": "BATCH08-CANONICAL-INDICATOR-ADAPTER",
       "name": "Produce source-aware point-in-time indicator snapshots from canonical OHLCV bars",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
       "files": [
         "src/indicators/market_data_adapter.py",
         "tests/test_stage08_fundamental_indicator_integration.py"
@@ -816,7 +816,7 @@
         "order_execution": false
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS_ON_8c4abd6c",
         "real_market_feed": "AWAITING_AUTHORIZED_SOURCE"
       }
     },
@@ -950,6 +950,7 @@
     "Batch 07 adds a functional causal OHLCV feature builder, forward-return supervised dataset builder, horizon-purged research training pipeline, candidate/approval model registry, and schema-validated research inference. No real market data or order execution is used.",
     "Batch 08 hardens fundamental numeric ratios, peer unit/scale/adjustment comparability, deterministic metric lineage, indicator input contracts, and a canonical OHLCV indicator snapshot adapter. No external market data or production DB was accessed.",
     "Batch 07 full CI PASS on 2d5b55f301280aad7987b8eceab10a267a9e1491: Python 3.11/3.12/3.13, persistent API image, and dashboard build. Termux and real-source acceptance remain NOT_RUN.",
-    "Batch 09 adds explicit-scale financial normalization with publication/receipt availability, point-in-time statement/restatement selection, as-of fundamental feature snapshots, timestamp-aligned event studies, and integrated per-instrument research report assembly. No real data or operational DB is used."
+    "Batch 09 adds explicit-scale financial normalization with publication/receipt availability, point-in-time statement/restatement selection, as-of fundamental feature snapshots, timestamp-aligned event studies, and integrated per-instrument research report assembly. No real data or operational DB is used.",
+    "Batch 08 full CI PASS on 8c4abd6c56bf54896ff5f0e45828b44dfd92c8cc: Python 3.11/3.12/3.13, persistent API image, and dashboard build. Termux and real-source acceptance remain NOT_RUN."
   ]
 }
