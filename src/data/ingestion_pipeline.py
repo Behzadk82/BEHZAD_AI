@@ -113,6 +113,9 @@ def _verify_capture_envelope(envelope):
         or size < canonical_size or size > maximum
     ):
         raise IngestionEnvelopeError("captured response size metadata is invalid")
+    params = envelope.get("request_params", {})
+    if not isinstance(params, dict) or _redact_params(params) != params:
+        raise IngestionEnvelopeError("capture request parameters contain unredacted secrets")
     expected = _capture_integrity_hash(envelope)
     if expected != envelope.get("capture_hash"):
         raise IngestionEnvelopeError("capture envelope integrity hash mismatch")
