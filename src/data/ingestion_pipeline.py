@@ -91,6 +91,8 @@ def _verify_capture_envelope(envelope):
     payload_hash = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
     if payload_hash != envelope.get("payload_hash"):
         raise IngestionEnvelopeError("captured payload hash mismatch")
+    if envelope.get("status") != "captured" or envelope.get("issues") != []:
+        raise IngestionEnvelopeError("only a successfully captured source envelope can be staged")
     source_id = envelope.get("source_id")
     if not isinstance(source_id, str) or not source_id.strip():
         raise IngestionEnvelopeError("captured source_id is invalid")
@@ -119,8 +121,6 @@ def _verify_capture_envelope(envelope):
     expected = _capture_integrity_hash(envelope)
     if expected != envelope.get("capture_hash"):
         raise IngestionEnvelopeError("capture envelope integrity hash mismatch")
-    if envelope.get("status") != "captured" or envelope.get("issues") != []:
-        raise IngestionEnvelopeError("only a successfully captured source envelope can be staged")
     return True
 
 
