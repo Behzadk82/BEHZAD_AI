@@ -554,7 +554,7 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - Area 2: allowlisted source-only ZIP builder with SHA-256 manifest; excludes database, market data, logs, backups, node_modules, secrets and key stores.
 - Area 3: package verifier rejects path traversal, duplicate entries, forbidden runtime data and file hash mismatches.
 - Area 4: dry-run-first installer; preserves local differences; replacement requires exact relative-path allowlist and creates code backup; rollback only reverses unchanged installed files.
-- Area 5: JSON CLI reports with DB/master-list safety markers.
+- Area 5: JSON CLI reports with DB/master-list safety markers and GitHub Actions source-only ZIP artifact workflow.
 - Tests: tests/test_safe_release_tools_batch24.py added. CI pending exact Batch 24 PR head.
 - Device/Termux execution: NOT_RUN. No package installed on device.
 - Operational SQLite: NOT_OPENED; NOT_MODIFIED; NOT_COPIED; NOT_MIGRATED.
