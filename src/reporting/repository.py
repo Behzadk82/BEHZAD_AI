@@ -28,7 +28,7 @@ class ReportingRepository:
   if not isinstance(timezone_name, str) or not timezone_name.strip(): raise ValueError('timezone_name is required')
   try: ZoneInfo(timezone_name)
   except ZoneInfoNotFoundError as exc: raise ValueError('unknown timezone_name') from exc
-  if next_run_at is not None: _require_aware_timestamp(next_run_at, 'next_run_at')
+  if next_run_at is not None: next_run_at = _require_aware_timestamp(next_run_at, 'next_run_at')
   with closing(self.db.connect()) as c:
    c.execute('INSERT INTO report_schedules VALUES(?,?,?,?,?,?,?,?)',(str(uuid.uuid4()),reference_id,cadence,1,timezone_name,next_run_at,None,datetime.now(timezone.utc).isoformat())); c.commit()
   return {'scheduled':True,'cadence':cadence,'note':'A scheduler/worker must call due schedules; this record alone does not execute reports.'}
