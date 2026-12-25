@@ -132,6 +132,28 @@ def simulate_virtual_rebalance(
             "portfolio_after": snapshot,
             "real_order_submission": False,
         }
+    projected_nav = cash + sum(quantity * prices[asset] for asset, quantity in simulated_positions.items())
+    if not math.isfinite(projected_nav) or projected_nav <= 0:
+        raise ValueError("projected virtual NAV must remain positive")
+    projected_weights = {"CASH": cash / projected_nav}
+    for asset in prices:
+        projected_weights[asset] = simulated_positions.get(asset, 0.0) * prices[asset] / projected_nav
+    projected_violations = []
+    if projected_weights["CASH"] + 1e-10 < min_cash_weight:
+        projected_violations.append("post_cost_minimum_cash_weight_not_met")
+    for asset, weight in projected_weights.items():
+        if asset != "CASH" and weight > max_position_weight + 1e-10:
+            projected_violations.append(f"post_cost_max_position_weight_exceeded:{asset}")
+    if projected_violations:
+        return {
+            "status": "BLOCKED_POST_COST_RISK_LIMITS",
+            "risk_gate": {**gate, "status": "BLOCKED", "violations": projected_violations},
+            "portfolio_before": snapshot,
+            "fills": [],
+            "portfolio_after": snapshot,
+            "projected_weights": projected_weights,
+            "real_order_submission": False,
+        }
     canonical = json.dumps(
         {"ledger_id": snapshot["ledger_id"], "timestamp": stamp, "target_weights": target},
         sort_keys=True, separators=(",", ":"), allow_nan=False,
@@ -160,6 +182,7 @@ def simulate_virtual_rebalance(
         "fills": fills,
         "portfolio_before": snapshot,
         "portfolio_after": after,
+        "projected_weights": projected_weights,
         "reconciliation": reconciliation,
         "real_order_submission": False,
         "brokerage_connection": False,
