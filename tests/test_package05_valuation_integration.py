@@ -36,6 +36,26 @@ class TestPackage05(unittest.TestCase):
         x=select_peer_set(target,peers,metric="multiple")
         self.assertEqual(x["status"],"ready"); self.assertEqual(x["peer_count"],2)
         self.assertEqual(x["benchmark_median"],6); self.assertEqual(x["excluded_count"],3)
+    def test_invalid_peer_metric_is_excluded_with_reason(self):
+        target = {"company_id": "T", "industry_code": "A1", "currency": "IRR",
+                  "period_end": "2026-09-30", "frequency": "annual",
+                  "valuation_basis": "EV/EBITDA"}
+        base = {"industry_code": "A1", "currency": "IRR", "period_end": "2026-09-30",
+                "frequency": "annual", "valuation_basis": "EV/EBITDA",
+                "source_document_id": "D", "source_row_id": "R", "source_uri": "x"}
+        peers = [dict(base, company_id="P1", multiple="not-numeric"),
+                 dict(base, company_id="P2", multiple=6)]
+        result = select_peer_set(target, peers, metric="multiple", min_peers=1)
+        self.assertEqual(result["peer_count"], 1)
+        self.assertEqual(result["excluded"][0]["reason"], "invalid_metric")
+
+    def test_peer_set_rejects_invalid_selection_limits(self):
+        target = {"industry_code": "A1", "currency": "IRR", "period_end": "2026-09-30",
+                  "frequency": "annual", "valuation_basis": "P/E"}
+        for kwargs in ({"min_peers": 0}, {"max_period_days": -1}):
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValuationIntegrationError):
+                select_peer_set(target, [], metric="pe", **kwargs)
+
     def test_peer_set_insufficient_never_fabricates(self):
         target={"company_id":"T","industry_code":"A1","currency":"IRR","period_end":"2026-09-30","frequency":"annual","valuation_basis":"P/E"}
         x=select_peer_set(target,[],metric="pe")
