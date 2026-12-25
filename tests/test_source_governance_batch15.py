@@ -152,3 +152,47 @@ def test_source_readiness_requires_policy_health_and_budget():
     )
     assert no_budget["status"] == "BLOCKED"
     assert "acquisition_budget_unavailable" in no_budget["reasons"]
+
+
+
+def test_unofficial_source_requires_explicit_acknowledgement():
+    definition = SourceDefinition(
+        source_id="unofficial-demo", display_name="Unofficial Demo",
+        official_status="unofficial", policy_status="approved",
+        supported_domains=("daily_history",),
+        base_urls=("https://data.example.test",),
+        declared_timezone=None, freshness_sla_hours=24.0,
+        max_requests_per_cycle=5, min_interval_seconds=1.0,
+        max_response_bytes=1024, max_records_per_cycle=100,
+    )
+    without_ack = evaluate_source_policy(
+        definition, "daily_history", "https://data.example.test/history",
+        authorization_reference="license-1", terms_reviewed=True,
+        operator_approved=True,
+    )
+    assert without_ack["status"] == "AWAITING_REVIEW"
+    assert "unofficial_source_acknowledgement_missing" in without_ack["reasons"]
+    with_ack = evaluate_source_policy(
+        definition, "daily_history", "https://data.example.test/history",
+        authorization_reference="license-1", terms_reviewed=True,
+        operator_approved=True, unofficial_source_acknowledged=True,
+    )
+    assert with_ack["status"] == "APPROVED"
+
+
+def test_readiness_blocks_degraded_source_even_with_policy_and_budget():
+    definition = approved_definition()
+    observations = [
+        *fresh_observations(),
+        {"status": "failed", "fetched_at": "2026-12-25T10:30:00+00:00"},
+    ]
+    result = assess_source_readiness(
+        definition, "daily_history", "https://data.example.test/history",
+        authorization_reference="license-record-001",
+        terms_reviewed=True, operator_approved=True,
+        observations=observations,
+        now="2026-12-25T11:00:00+00:00", budget=budget_snapshot(),
+    )
+    assert result["health"]["status"] == "degraded"
+    assert result["status"] == "BLOCKED"
+    assert result["acquisition_allowed"] is False
