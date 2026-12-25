@@ -5,11 +5,14 @@ created; all reads/writes use Stage08ProjectIntegration and the central store.
 """
 from __future__ import annotations
 
+import os
+import secrets
+
 from src.ai_ecosystem.project_dashboard import dashboard_snapshot
 from src.ai_ecosystem.project_integration import Stage08ProjectIntegration
 
 try:
-    from fastapi import FastAPI, HTTPException
+    from fastapi import FastAPI, Header, HTTPException
     from pydantic import BaseModel, Field
 except ImportError as exc:  # explicit optional runtime boundary
     raise RuntimeError("FastAPI server profile is required for Stage 08 API serving") from exc
@@ -140,8 +143,23 @@ def assess_model_candidate(model_name: str, request: LifecycleAssessmentRequest)
         raise HTTPException(status_code=503, detail=f"candidate assessment unavailable: {type(exc).__name__}")
 
 
+def _require_lifecycle_approval(token: str | None) -> None:
+    configured = os.environ.get("BEHZAD_AI_LIFECYCLE_ADMIN_TOKEN")
+    if not configured:
+        raise HTTPException(
+            status_code=503,
+            detail="research lifecycle promotion is disabled until BEHZAD_AI_LIFECYCLE_ADMIN_TOKEN is configured",
+        )
+    if not token or not secrets.compare_digest(token, configured):
+        raise HTTPException(status_code=403, detail="valid lifecycle approval token is required")
+
+
 @app.post("/models/{model_name}/promote")
-def promote_research_model(model_name: str, request: LifecyclePromotionRequest):
+def promote_research_model(
+    model_name: str, request: LifecyclePromotionRequest,
+    x_lifecycle_approval_token: str | None = Header(default=None),
+):
+    _require_lifecycle_approval(x_lifecycle_approval_token)
     try:
         from src.ai_ecosystem.model_lifecycle import PersistentModelLifecycle
         return PersistentModelLifecycle(Stage08ProjectIntegration()).promote(
@@ -161,7 +179,11 @@ def promote_research_model(model_name: str, request: LifecyclePromotionRequest):
 
 
 @app.post("/models/{model_name}/rollback")
-def rollback_research_model(model_name: str, request: LifecycleRollbackRequest):
+def rollback_research_model(
+    model_name: str, request: LifecycleRollbackRequest,
+    x_lifecycle_approval_token: str | None = Header(default=None),
+):
+    _require_lifecycle_approval(x_lifecycle_approval_token)
     try:
         from src.ai_ecosystem.model_lifecycle import PersistentModelLifecycle
         return PersistentModelLifecycle(Stage08ProjectIntegration()).rollback(
