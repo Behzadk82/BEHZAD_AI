@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "BEHZAD_AI",
   "updated_at_utc": "2026-12-25",
-  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_09",
+  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_10",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
     {
@@ -911,6 +911,98 @@
         "ci": "PENDING",
         "production_report_runtime": "NOT_RUN"
       }
+    },
+    {
+      "id": "BATCH10-HYBRID-MARKET-FUNDAMENTAL-DATASET",
+      "name": "Join causal market features with point-in-time fundamentals at each market observation time",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/ai_ecosystem/datasets.py",
+        "tests/test_stage08_hybrid_research.py"
+      ],
+      "safety": {
+        "point_in_time_guard": true,
+        "no_forward_fill": true,
+        "no_backfill": true,
+        "no_imputation": true,
+        "future_values_target_only": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "real_data": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH10-HYBRID-RESEARCH-TRAINING",
+      "name": "Train chronological market/fundamental models with target-horizon purge and source manifest",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/ai_ecosystem/research_pipeline.py",
+        "tests/test_stage08_hybrid_research.py"
+      ],
+      "safety": {
+        "purge_gap_at_least_horizon": true,
+        "oos_evaluation": true,
+        "order_execution": false
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "real_model_training": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH10-GLOBAL-FEATURE-EXPLAINABILITY",
+      "name": "Normalize global estimator feature importance and report concentration with non-causal disclaimer",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/ai_ecosystem/explainability.py",
+        "tests/test_stage08_hybrid_research.py"
+      ],
+      "safety": {
+        "causal_claims": false,
+        "importance_normalized": true,
+        "unsupported_estimators_report_unavailable": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "shap_local_explanations": "NOT_IMPLEMENTED"
+      }
+    },
+    {
+      "id": "BATCH10-INFERENCE-EXPLAINABILITY",
+      "name": "Attach global feature importance metadata to approved research inference responses",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/ai_ecosystem/serving/prediction.py",
+        "tests/test_stage08_hybrid_research.py"
+      ],
+      "safety": {
+        "exact_feature_schema": true,
+        "model_approval_required": true,
+        "order_submission": false
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "device_runtime": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH10-REPORT-EXPLAINABILITY",
+      "name": "Include explicitly non-causal model feature importance in integrated research reports",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/reporting/research_bundle.py",
+        "tests/test_stage08_hybrid_research.py"
+      ],
+      "safety": {
+        "non_causal_label_required": true,
+        "missing_components_visible": true,
+        "verification_status_unverified": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "production_report_runtime": "NOT_RUN"
+      }
     }
   ],
   "global_gates": {
@@ -951,6 +1043,7 @@
     "Batch 08 hardens fundamental numeric ratios, peer unit/scale/adjustment comparability, deterministic metric lineage, indicator input contracts, and a canonical OHLCV indicator snapshot adapter. No external market data or production DB was accessed.",
     "Batch 07 full CI PASS on 2d5b55f301280aad7987b8eceab10a267a9e1491: Python 3.11/3.12/3.13, persistent API image, and dashboard build. Termux and real-source acceptance remain NOT_RUN.",
     "Batch 09 adds explicit-scale financial normalization with publication/receipt availability, point-in-time statement/restatement selection, as-of fundamental feature snapshots, timestamp-aligned event studies, and integrated per-instrument research report assembly. No real data or operational DB is used.",
-    "Batch 08 full CI PASS on 8c4abd6c56bf54896ff5f0e45828b44dfd92c8cc: Python 3.11/3.12/3.13, persistent API image, and dashboard build. Termux and real-source acceptance remain NOT_RUN."
+    "Batch 08 full CI PASS on 8c4abd6c56bf54896ff5f0e45828b44dfd92c8cc: Python 3.11/3.12/3.13, persistent API image, and dashboard build. Termux and real-source acceptance remain NOT_RUN.",
+    "Batch 10 joins point-in-time fundamental values to market feature datasets without forward fill/backfill/imputation, adds horizon-purged hybrid research training, global feature-importance summaries, inference-time explainability, and optional report explainability sections."
   ]
 }
