@@ -5,6 +5,9 @@ import math
 import re
 from threading import RLock
 
+_EMAIL = re.compile(r"[^\s@]+@[^\s@]+\.[^\s@]+")
+_IPV4 = re.compile(r"^(?:\d{1,3}\.){3}\d{1,3}$")
+
 
 _NAME = re.compile(r"^[a-zA-Z_:][a-zA-Z0-9_:]{0,127}$")
 
@@ -27,7 +30,10 @@ def _labels(labels):
         if not isinstance(value, (str, int, bool)):
             raise ValueError("metric label values must be short scalar values")
         text = str(value)
-        if len(text) > 64 or any(term in key.lower() for term in ("token", "secret", "password", "user", "email", "ip")):
+        if (
+            len(text) > 64 or _EMAIL.search(text) or _IPV4.match(text)
+            or any(term in key.lower() for term in ("token", "secret", "password", "user", "email", "ip"))
+        ):
             raise ValueError("sensitive or high-cardinality metric labels are not allowed")
         normalized.append((key, text))
     return tuple(normalized)
@@ -57,8 +63,11 @@ class InMemoryMetricsRegistry:
         with self._lock:
             if key not in self._counters and self._series_count() >= self.max_series:
                 raise ValueError("metric series limit reached")
-            self._counters[key] = self._counters.get(key, 0.0) + value
-            return self._counters[key]
+            updated = self._counters.get(key, 0.0) + value
+            if not math.isfinite(updated):
+                raise ValueError("counter total overflowed")
+            self._counters[key] = updated
+            return updated
 
     def set_gauge(self, name, value, *, labels=None):
         number = _number(value, "gauge value")
@@ -79,7 +88,10 @@ class InMemoryMetricsRegistry:
                 raise ValueError("metric series limit reached")
             state = self._histograms.setdefault(key, {"count": 0, "sum": 0.0, "min": None, "max": None})
             state["count"] += 1
-            state["sum"] += number
+            updated_sum = state["sum"] + number
+            if not math.isfinite(updated_sum):
+                raise ValueError("histogram sum overflowed")
+            state["sum"] = updated_sum
             state["min"] = number if state["min"] is None else min(state["min"], number)
             state["max"] = number if state["max"] is None else max(state["max"], number)
             return dict(state)
