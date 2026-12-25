@@ -47,9 +47,12 @@ def normalize_financial_value(
     if not availability:
         raise ValueError("at least one availability timestamp is required")
     available_at = max(item[1] for item in availability)
+    normalized_amount = numeric * multiplier
+    if not math.isfinite(normalized_amount):
+        raise ValueError("normalized amount overflowed finite numeric range")
     return {
         "original_amount": numeric,
-        "normalized_amount": numeric * multiplier,
+        "normalized_amount": normalized_amount,
         "currency": currency.strip(),
         "unit": unit.strip(),
         "scale": multiplier,
