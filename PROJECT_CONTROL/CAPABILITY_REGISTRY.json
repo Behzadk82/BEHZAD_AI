@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "BEHZAD_AI",
   "updated_at_utc": "2026-12-25",
-  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_22",
+  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_23",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
     {
@@ -2063,7 +2063,7 @@
     {
       "id": "BATCH22-STRUCTURED-REDACTED-EVENTS",
       "name": "Structured event envelope with recursive secret redaction trace ID and content hash",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "PYTHON_CI_PASS_API_DASHBOARD_PENDING",
       "stage": "14",
       "files": [
         "src/observability/events.py",
@@ -2074,13 +2074,16 @@
         "persistence": "PROCESS_LOCAL_NOT_PERSISTED"
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD"
+        "ci": "PENDING_LATEST_HEAD",
+        "python_ci": "PASS_ON_dee77544a577527060628ce0db66fe11102ddbd1",
+        "api_image": "IN_PROGRESS",
+        "dashboard": "IN_PROGRESS"
       }
     },
     {
       "id": "BATCH22-INMEMORY-METRICS",
       "name": "Thread-safe counters gauges histograms with finite/cardinality/sensitive-label controls",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "PYTHON_CI_PASS_API_DASHBOARD_PENDING",
       "stage": "14",
       "files": [
         "src/observability/metrics.py"
@@ -2090,13 +2093,16 @@
         "pii_labels_rejected": true
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD"
+        "ci": "PENDING_LATEST_HEAD",
+        "python_ci": "PASS_ON_dee77544a577527060628ce0db66fe11102ddbd1",
+        "api_image": "IN_PROGRESS",
+        "dashboard": "IN_PROGRESS"
       }
     },
     {
       "id": "BATCH22-COMPONENT-READINESS",
       "name": "Required component readiness aggregation with degraded and unavailable states",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "PYTHON_CI_PASS_API_DASHBOARD_PENDING",
       "stage": "14",
       "files": [
         "src/observability/health.py"
@@ -2106,13 +2112,16 @@
         "detail_redaction": true
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD"
+        "ci": "PENDING_LATEST_HEAD",
+        "python_ci": "PASS_ON_dee77544a577527060628ce0db66fe11102ddbd1",
+        "api_image": "IN_PROGRESS",
+        "dashboard": "IN_PROGRESS"
       }
     },
     {
       "id": "BATCH22-THRESHOLD-ALERTS",
       "name": "Declarative metric threshold evaluation with no notification delivery",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "PYTHON_CI_PASS_API_DASHBOARD_PENDING",
       "stage": "14",
       "files": [
         "src/observability/alerts.py"
@@ -2122,13 +2131,16 @@
         "missing_metrics_reported": true
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD"
+        "ci": "PENDING_LATEST_HEAD",
+        "python_ci": "PASS_ON_dee77544a577527060628ce0db66fe11102ddbd1",
+        "api_image": "IN_PROGRESS",
+        "dashboard": "IN_PROGRESS"
       }
     },
     {
       "id": "BATCH22-OBSERVABILITY-API-DASHBOARD",
       "name": "In-memory observability readiness metrics alert APIs and Persian RTL panel",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "PYTHON_CI_PASS_API_DASHBOARD_PENDING",
       "stage": "14",
       "files": [
         "src/ai_ecosystem/serving/project_app.py",
@@ -2142,7 +2154,95 @@
       },
       "acceptance": {
         "ci": "PENDING_LATEST_HEAD",
-        "dashboard_deployment": "NOT_RUN"
+        "dashboard_deployment": "NOT_RUN",
+        "python_ci": "PASS_ON_dee77544a577527060628ce0db66fe11102ddbd1",
+        "api_image": "IN_PROGRESS",
+        "dashboard": "IN_PROGRESS"
+      }
+    },
+    {
+      "id": "BATCH23-SLIDING-WINDOW-RATE-LIMIT",
+      "name": "Bounded process-local sliding-window API rate limiter with hashed caller identity",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "15",
+      "files": [
+        "src/security/api_security.py"
+      ],
+      "safety": {
+        "raw_caller_identity_stored": false,
+        "tracked_clients_bounded": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH23-REQUEST-BODY-LIMIT",
+      "name": "Request Content-Length validation and bounded body size",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "15",
+      "files": [
+        "src/security/api_security.py",
+        "src/ai_ecosystem/serving/project_app.py"
+      ],
+      "safety": {
+        "max_body_bytes": 2000000,
+        "oversized_requests_rejected": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH23-SECURITY-HEADERS",
+      "name": "API security headers with HTTPS-only HSTS",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "15",
+      "files": [
+        "src/security/api_security.py",
+        "src/ai_ecosystem/serving/project_app.py"
+      ],
+      "safety": {
+        "frame_denied": true,
+        "content_type_nosniff": true,
+        "no_store": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH23-CORS-ALLOWLIST",
+      "name": "Explicit CORS origin allowlist with wildcard and credentialed CORS disabled",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "15",
+      "files": [
+        "src/security/api_security.py",
+        "src/ai_ecosystem/serving/project_app.py"
+      ],
+      "safety": {
+        "wildcard_origins": false,
+        "credentials": false,
+        "default_same_origin": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH23-SECURITY-STATUS",
+      "name": "Read-only API security policy status endpoint",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "15",
+      "files": [
+        "src/ai_ecosystem/serving/project_app.py"
+      ],
+      "safety": {
+        "secrets_exposed": false,
+        "caller_identity_exposed": false
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
       }
     }
   ],
@@ -2201,6 +2301,7 @@
     "Batch 18 corrected full CI PASS on 9b2f57dfa8a59f6d3e4040a95fefbbde09dafcbc; run 51728170520. Batch 19 pending CI.",
     "Batch 19 corrected full CI PASS on 350b8b0e2ad1484b36a46d987d6e9e2b28388695; run 51728763033. Batch 20 pending CI.",
     "Batch 20 full CI PASS on b7ebb1cb63944cb19fe52e48b4c410ad24273d2c; run 51729272165. Batch 21 pending CI.",
-    "Batch 21 full CI PASS on b23da144a508d75cca89e1b133f0d242d1bbdcb4; run 51730287687. Batch 22 pending CI."
+    "Batch 21 full CI PASS on b23da144a508d75cca89e1b133f0d242d1bbdcb4; run 51730287687. Batch 22 pending CI.",
+    "Batch 22 Python 3.11/3.12/3.13 PASS on dee77544a577527060628ce0db66fe11102ddbd1; API image and dashboard build still running. Batch 23 pending CI."
   ]
 }
