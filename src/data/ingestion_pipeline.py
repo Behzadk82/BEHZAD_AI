@@ -160,12 +160,20 @@ def stage_source_capture(envelope, *, field_mapping, mapping_version, record_pat
     if not isinstance(mapping_version, str) or not mapping_version.strip():
         raise IngestionEnvelopeError("mapping_version is required")
     required = {"instrument_id", "observed_at"}
-    if not required.issubset(field_mapping) or any(
-        not isinstance(value, str) or not value.strip()
-        for value in field_mapping.values()
+    allowed_targets = {
+        "instrument_id", "observed_at", "interval_code", "open", "high",
+        "low", "close", "volume", "value", "price_unit", "volume_unit",
+        "adjustment_status", "currency",
+    }
+    if (
+        not required.issubset(field_mapping)
+        or any(target not in allowed_targets for target in field_mapping)
+        or any(not isinstance(value, str) or not value.strip() for value in field_mapping.values())
     ):
-        raise IngestionEnvelopeError("field_mapping must explicitly map instrument_id and observed_at")
+        raise IngestionEnvelopeError("field_mapping must explicitly map instrument_id/observed_at using supported canonical fields")
     raw_records = _records_at_path(envelope["payload"], record_path)
+    if not raw_records:
+        raise IngestionEnvelopeError("source response contains no records")
     staged, quarantined = [], []
     for index, raw in enumerate(raw_records):
         issues = []
