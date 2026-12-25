@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from datetime import date, datetime, timezone
+import re
 
 
 class PeriodValidationError(ValueError):
@@ -19,8 +20,13 @@ _ALLOWED_ADJUSTMENTS = {"reported", "restated", "adjusted", "unknown"}
 def _iso_date(value, field):
     if isinstance(value, datetime):
         raise PeriodValidationError(f"{field} must be a date, not a datetime")
+    if isinstance(value, date):
+        return value
+    text = str(value)
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        raise PeriodValidationError(f"{field} must use exact ISO YYYY-MM-DD format")
     try:
-        parsed = value if isinstance(value, date) else date.fromisoformat(str(value))
+        parsed = date.fromisoformat(text)
     except (TypeError, ValueError) as exc:
         raise PeriodValidationError(f"{field} must use exact ISO YYYY-MM-DD format") from exc
     return parsed
