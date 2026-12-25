@@ -91,7 +91,7 @@ def test_backtest_adjusted_prices_require_declared_method_and_source():
         for bar in bars
     ]
     with pytest.raises(ValueError, match="adjusted prices require"):
-        run_research_backtest(adjusted, [])
+        run_research_backtest(adjusted, [], price_basis="adjusted")
     result = run_research_backtest(
         adjusted, [], price_basis="adjusted",
         adjustment_method="multiply_pre_effective_prices",
