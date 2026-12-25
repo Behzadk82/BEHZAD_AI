@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from urllib.parse import urlsplit
+import math
 
 
 class SourceCatalogError(ValueError):
@@ -73,10 +74,13 @@ def validate_source_definition(definition):
         ("max_records_per_cycle", 1),
     ):
         value = values.get(key)
-        if isinstance(value, bool) or not isinstance(value, int) or value < minimum:
-            raise SourceCatalogError(f"{key} must be a positive integer")
+        if (
+            isinstance(value, bool) or not isinstance(value, int) or value < minimum
+            or (key == "max_response_bytes" and value > 64 * 1024 * 1024)
+        ):
+            raise SourceCatalogError(f"{key} must be a positive integer within the supported safety limit")
     interval = values.get("min_interval_seconds")
-    if isinstance(interval, bool) or not isinstance(interval, (int, float)) or interval < 0:
+    if isinstance(interval, bool) or not isinstance(interval, (int, float)) or not math.isfinite(float(interval)) or interval < 0:
         raise SourceCatalogError("min_interval_seconds must be non-negative")
     sla = values.get("freshness_sla_hours")
     if sla is not None and (
