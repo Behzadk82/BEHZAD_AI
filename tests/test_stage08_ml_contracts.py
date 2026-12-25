@@ -43,6 +43,9 @@ def test_feature_importance_validates_values_and_feature_identity():
     bad = type("Bad", (), {"feature_importances_": [True]})()
     with pytest.raises(ValueError, match="boolean"):
         model_feature_importance(bad)
+    bad_coefficients = type("BadCoefficients", (), {"coef_": [True, 1.0]})()
+    with pytest.raises(ValueError, match="boolean"):
+        model_feature_importance(bad_coefficients)
     with pytest.raises(ValueError, match="unique"):
         model_feature_importance(ImportanceEstimator(), ["close", "close"])
 
