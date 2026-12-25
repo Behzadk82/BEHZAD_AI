@@ -11,7 +11,7 @@ def _finite_number(value, name="value"):
         number = float(value)
     except (TypeError, ValueError, OverflowError) as exc:
         raise ValueError(f"{name} must be numeric") from exc
-    if not math.isfinite(number):
+    if not isfinite(number):
         raise ValueError(f"{name} must be finite")
     return number
 
