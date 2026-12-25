@@ -2343,6 +2343,24 @@
       "acceptance": {
         "ci": "PENDING_LATEST_HEAD"
       }
+    },
+    {
+      "id": "BATCH24-CI-SOURCE-ARTIFACT",
+      "name": "GitHub Actions build and upload of verified source-only release ZIP",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "16",
+      "files": [
+        ".github/workflows/source-package.yml",
+        "tools/release/package_builder.py"
+      ],
+      "safety": {
+        "artifact_excludes_database": true,
+        "artifact_excludes_market_data": true,
+        "retention_days": 14
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
     }
   ],
   "global_gates": {
