@@ -9,7 +9,26 @@ def attribute_strategy_returns(weight_snapshots, period_returns, *, lineage=None
     if not isinstance(weight_snapshots, list) or not isinstance(period_returns, list):
         raise ValueError("weight_snapshots and period_returns must be lists")
     lineage = lineage or {}
-    snapshots = sorted(weight_snapshots, key=lambda item: item["signal_at"])
+    normalized_snapshots = []
+    for item in weight_snapshots:
+        if not isinstance(item, dict) or not isinstance(item.get("signal_at"), str):
+            raise ValueError("each weight snapshot requires a signal_at timestamp")
+        stamp = datetime.fromisoformat(item["signal_at"].replace("Z", "+00:00"))
+        if stamp.tzinfo is None or stamp.utcoffset() is None:
+            raise ValueError("weight snapshot signal_at timezone is required")
+        weights = item.get("weights")
+        if not isinstance(weights, dict) or not weights:
+            raise ValueError("weight snapshot weights are required")
+        values = list(weights.values())
+        if any(isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)) or value < 0 for value in values):
+            raise ValueError("snapshot weights must be finite and non-negative")
+        if abs(sum(values) - 1.0) > 1e-8:
+            raise ValueError("snapshot weights must sum to 1")
+        normalized_snapshots.append(({**item, "signal_at": stamp.astimezone().isoformat()}, stamp))
+    normalized_snapshots.sort(key=lambda pair: pair[1])
+    snapshots = [item for item, _ in normalized_snapshots]
+    if any(normalized_snapshots[i][1] == normalized_snapshots[i - 1][1] for i in range(1, len(normalized_snapshots))):
+        raise ValueError("duplicate strategy snapshot timestamps")
     total_by_strategy, total_by_model, periods = {}, {}, []
     for period in period_returns:
         if not isinstance(period, dict):
@@ -21,8 +40,7 @@ def attribute_strategy_returns(weight_snapshots, period_returns, *, lineage=None
         if when.tzinfo is None or when.utcoffset() is None:
             raise ValueError("period timestamp timezone is required")
         eligible = [
-            item for item in snapshots
-            if datetime.fromisoformat(item["signal_at"].replace("Z", "+00:00")) < when
+            item for item, stamp in normalized_snapshots if stamp < when
         ]
         if not eligible:
             periods.append({"timestamp": stamp, "status": "NO_PRIOR_SIGNAL", "contribution": 0.0})
@@ -40,7 +58,7 @@ def attribute_strategy_returns(weight_snapshots, period_returns, *, lineage=None
             contributions[asset] = float(weight) * float(value)
         period_total = sum(contributions.values())
         for asset, contribution in contributions.items():
-            meta = selected.get("strategy_lineage", {}).get(asset, {})
+            meta = selected.get("strategy_lineage", {}).get(asset) or lineage.get(asset, {})
             strategy_id = meta.get("strategy_id", "unattributed")
             model_id = meta.get("model_id", "unattributed")
             total_by_strategy[strategy_id] = total_by_strategy.get(strategy_id, 0.0) + contribution
