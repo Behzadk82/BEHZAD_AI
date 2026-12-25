@@ -73,6 +73,23 @@ class InMemoryFeatureStore:
             char not in "0123456789abcdefABCDEF" for char in digest
         ):
             raise ValueError("snapshot_hash must be a SHA-256 digest")
+        hash_body = {
+            "as_of": snapshot.get("as_of"),
+            "identity_fields": snapshot.get("identity_fields"),
+            "records": records,
+            "excluded_count": snapshot.get("excluded_count"),
+            "quarantined_count": snapshot.get("quarantined_count"),
+            "conflict_count": snapshot.get("conflict_count"),
+        }
+        import hashlib, json
+        calculated = hashlib.sha256(json.dumps(
+            hash_body, ensure_ascii=False, sort_keys=True,
+            separators=(",", ":"), allow_nan=False,
+        ).encode("utf-8")).hexdigest()
+        if calculated != digest:
+            raise ValueError("snapshot hash does not match snapshot content")
+        if snapshot.get("quarantined_count") or snapshot.get("conflict_count"):
+            raise ValueError("snapshot contains quarantined or conflicting records")
         key = (digest, schema_id, version)
         if key in self._snapshots:
             return {"status": "duplicate", "snapshot_hash": snapshot["snapshot_hash"]}
