@@ -25,6 +25,13 @@ def train_forward_return_research(
     environment=None,
     limitations=None,
 ):
+    if isinstance(gap, bool) or not isinstance(gap, int) or gap < 0:
+        raise ValueError("gap must be a non-negative integer")
+    if limitations is not None and (
+        not isinstance(limitations, (list, tuple))
+        or any(not isinstance(item, str) or not item.strip() for item in limitations)
+    ):
+        raise ValueError("limitations must be a sequence of non-empty strings")
     dataset = build_forward_return_dataset(bars, horizon=horizon, windows=windows)
     effective_gap = max(gap, horizon)
     result = train_chronological(
