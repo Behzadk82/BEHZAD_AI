@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import math
+import hashlib
+import json
 from datetime import datetime
 from .feature_schema import compare_feature_schemas
 
@@ -14,6 +16,20 @@ class InMemoryFeatureStore:
     def register_schema(self, schema):
         if not isinstance(schema, dict) or not schema.get("schema_hash"):
             raise ValueError("a hashed feature schema is required")
+        body = {
+            "schema_id": schema.get("schema_id"),
+            "version": schema.get("version"),
+            "availability_basis": schema.get("availability_basis"),
+            "features": schema.get("features"),
+        }
+        try:
+            calculated_schema_hash = hashlib.sha256(json.dumps(
+                body, sort_keys=True, separators=(",", ":"), allow_nan=False,
+            ).encode("utf-8")).hexdigest()
+        except (TypeError, ValueError) as exc:
+            raise ValueError("feature schema is not finite canonical JSON") from exc
+        if calculated_schema_hash != schema["schema_hash"]:
+            raise ValueError("feature schema hash does not match schema content")
         key = (schema["schema_id"], schema["version"])
         if key in self._schemas:
             if self._schemas[key]["schema_hash"] != schema["schema_hash"]:
@@ -51,7 +67,7 @@ class InMemoryFeatureStore:
         for record in records:
             if not isinstance(record, dict) or record.get("feature_name") not in features:
                 raise ValueError("snapshot contains a feature outside the registered schema")
-            if not record.get("instrument_id"):
+            if not isinstance(record.get("instrument_id"), str) or not record["instrument_id"].strip():
                 raise ValueError("snapshot instrument identity is required")
             available_at = record.get("available_at")
             if not isinstance(available_at, str):
@@ -81,7 +97,6 @@ class InMemoryFeatureStore:
             "quarantined_count": snapshot.get("quarantined_count"),
             "conflict_count": snapshot.get("conflict_count"),
         }
-        import hashlib, json
         calculated = hashlib.sha256(json.dumps(
             hash_body, ensure_ascii=False, sort_keys=True,
             separators=(",", ":"), allow_nan=False,
@@ -120,7 +135,13 @@ class InMemoryFeatureStore:
                     candidates.append((stamp, item))
         if not candidates:
             return None
-        return max(candidates, key=lambda pair: pair[0])[1]
+        return {
+            "snapshot": dict(max(candidates, key=lambda pair: pair[0])[1]["snapshot"]),
+            "schema_hash": max(candidates, key=lambda pair: pair[0])[1]["schema_hash"],
+            "schema_id": schema_id,
+            "schema_version": version,
+            "durability": "process_local_not_persisted",
+        }
 
 
 __all__ = ["InMemoryFeatureStore"]
