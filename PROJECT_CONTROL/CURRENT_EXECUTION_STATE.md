@@ -374,3 +374,16 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - GitHub Actions Run: `51693789061`
 
 این نتیجه مربوط به بسته نهم و SHA مشخص‌شده است؛ اجرای Termux و پذیرش داده واقعی جداگانه باقی می‌ماند.
+
+
+## Batch 11 — unified cross-layer research orchestration (2026-12-25)
+
+- Branch: agent/coordinated-batch-11; base: Batch 10 head b0cd845ea78af50eba42b13fe2abc589a2ae14b0.
+- Implemented: strict stable-identity/time/as-of input gate; unified market-indicator and point-in-time fundamental orchestration; optional event-study and OOS model/explainability sections; SHA-256 input lineage manifest; versioned read-only JSON response contract.
+- Central integration: existing src/core/orchestrator.py delegates to src/core/research_orchestration.py; no second orchestrator was created.
+- Tests added: tests/test_stage08_unified_research_orchestration.py. CI result: PENDING at commit preparation.
+- Dashboard: a read-only consumer contract is documented in docs/CROSS_LAYER_BATCH_11.md; UI route/component wiring is NOT_IMPLEMENTED in this batch because the dashboard source path is not present in the inspected branch.
+- API route wiring: NOT_IMPLEMENTED; stable response serializer is implemented.
+- Operational SQLite: NOT_OPENED=YES? NO — no operational database was opened, created, migrated or modified. Migration files unchanged.
+- Real sources/model training: NOT_RUN. Termux/device: NOT_RUN. Order execution: NOT_SUPPORTED.
+- Canonical PROJECT_CONTROL/MASTER_TASK_LIST.md: NOT_MODIFIED.
