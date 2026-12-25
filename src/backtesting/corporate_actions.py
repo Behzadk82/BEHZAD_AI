@@ -16,9 +16,14 @@ def _aware(value, name):
 
 def apply_explicit_price_adjustments(
     records, actions, *, as_of, factor_convention,
+    coverage_confirmed=False, action_coverage_reference=None,
 ):
-    if not isinstance(records, list) or not isinstance(actions, list):
-        raise ValueError("records and actions must be lists")
+    if not isinstance(records, list) or not records or not isinstance(actions, list):
+        raise ValueError("non-empty records and an action list are required")
+    if coverage_confirmed is not True:
+        raise ValueError("complete corporate-action coverage must be explicitly confirmed")
+    if not isinstance(action_coverage_reference, str) or not action_coverage_reference.strip():
+        raise ValueError("corporate-action coverage reference is required")
     if factor_convention not in {"multiply_pre_effective_prices", "divide_pre_effective_prices"}:
         raise ValueError("factor_convention must be explicitly declared")
     cutoff = _aware(as_of, "as_of")
@@ -60,6 +65,8 @@ def apply_explicit_price_adjustments(
         if record.get("price_basis") != "raw":
             raise ValueError("only raw price records can be adjusted")
         instrument = record.get("instrument_id")
+        if not isinstance(instrument, str) or not instrument.strip():
+            raise ValueError("record instrument_id is required")
         observed = _aware(record.get("timestamp"), "record.timestamp")
         adjusted = dict(record)
         applied = []
@@ -86,6 +93,7 @@ def apply_explicit_price_adjustments(
             "adjustment_source_references": sorted({item["source_reference"] for item in applied}),
             "volume_adjustment": "not_performed",
             "adjustment_as_of": cutoff.isoformat(),
+            "action_coverage_reference": action_coverage_reference,
         })
         output.append(adjusted)
     return {
@@ -96,6 +104,8 @@ def apply_explicit_price_adjustments(
         "price_basis": "adjusted",
         "volume_adjustment": "not_performed",
         "missing_action_data_inferred": False,
+        "coverage_confirmed": True,
+        "action_coverage_reference": action_coverage_reference,
     }
 
 
