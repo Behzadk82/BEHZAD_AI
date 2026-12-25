@@ -87,6 +87,22 @@ class VirtualPortfolioLedger:
             raise ValueError("fill notional overflowed")
         if fee_amount > notional + 1e-8:
             raise ValueError("simulated fee must not exceed fill notional")
+        request_body = {
+            "instrument_id": instrument_id,
+            "side": side,
+            "quantity": qty,
+            "price": execution_price,
+            "fee": fee_amount,
+            "timestamp": stamp,
+            "source_reference": source_reference,
+        }
+        request_hash = hashlib.sha256(json.dumps(
+            request_body, sort_keys=True, separators=(",", ":"), allow_nan=False,
+        ).encode("utf-8")).hexdigest()
+        if idempotency_key in self._idempotency:
+            if self._idempotency[idempotency_key] != request_hash:
+                raise ValueError("idempotency key reused with a different fill payload")
+            return {"status": "duplicate", "ledger_hash": self._last_hash}
         if side == "buy":
             total = notional + fee_amount
             if total > self.cash + 1e-8:
