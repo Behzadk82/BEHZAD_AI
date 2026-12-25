@@ -63,3 +63,33 @@ def monitor(model_name: str, request: MonitoringRequest):
         raise HTTPException(status_code=422, detail=str(exc))
     except Exception as exc:
         raise HTTPException(status_code=503, detail=f"monitoring unavailable: {type(exc).__name__}")
+
+
+class ResearchSnapshotRequest(BaseModel):
+    instrument_id: str
+    as_of: str
+    title: str = "Integrated research snapshot"
+    bars: list[dict]
+    financial_records: list[dict] = Field(default_factory=list)
+    event_observations: list[dict] | None = None
+    events: list[dict] | None = None
+    model_evaluation: dict | None = None
+    model_explainability: dict | None = None
+    timeframe: str = "1d"
+    max_fundamental_age_days: int | None = None
+    event_before: int = 5
+    event_after: int = 5
+
+
+@app.post("/research/snapshot")
+def research_snapshot(request: ResearchSnapshotRequest):
+    """Compute an in-memory research snapshot; never persists inputs or submits orders."""
+    try:
+        from src.core.research_orchestration import build_research_snapshot
+        from src.reporting.api_contract import research_snapshot_response
+        snapshot = build_research_snapshot(**request.dict())
+        return research_snapshot_response(snapshot)
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"research snapshot unavailable: {type(exc).__name__}")
