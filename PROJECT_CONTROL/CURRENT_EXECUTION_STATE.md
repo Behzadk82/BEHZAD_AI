@@ -301,3 +301,26 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - GitHub Actions Run: `51693032896`
 
 این نتیجه پذیرش کد و آزمون‌های CI است؛ به‌تنهایی پذیرش داده واقعی یا اجرای Termux را ثابت نمی‌کند.
+
+
+## بسته ارتقای هماهنگ پنج‌بخشی شماره ۹ — 2026-12-25
+
+این بسته پنج قابلیت داده‌محور را به پروژه اضافه می‌کند:
+
+1. **نرمال‌سازی مالی:** تبدیل scale با حفظ currency/unit و دریافت زمان انتشار و دریافت؛ تبدیل ارز انجام نمی‌شود.
+2. **انتخاب Point-in-Time:** حذف رکوردهایی که در زمان as-of هنوز در دسترس نبوده‌اند؛ انتخاب آخرین نسخه/اصلاحیه و گزارش تعارض نسخه‌های هم‌زمان.
+3. **ویژگی بنیادی Point-in-Time:** ساخت featureهای بنیادی بر اساس آخرین دوره قابل دسترس، همراه با source/document/row lineage و کنترل تازگی.
+4. **مطالعه رویداد زمان‌محور:** اتصال event به اولین مشاهده بازار در یا پس از زمان رویداد، محاسبه abnormal return و CAR، و اعلام پنجره ناقص یا رویداد بدون مشاهده بعدی.
+5. **گزارش پژوهشی یکپارچه:** تجمیع snapshot تکنیکال، ویژگی بنیادی، ارزیابی OOS و event study برای یک instrument و زمان مشخص؛ داده ناقص یا هویت ناسازگار حذف پنهانی نمی‌شود.
+
+فایل‌های اصلی:
+- `src/fundamentals/normalization.py`
+- `src/fundamentals/point_in_time.py`
+- `src/market_intelligence/event_study.py`
+- `src/reporting/research_bundle.py`
+- `tests/test_stage08_pit_research_reporting.py`
+- `docs/CROSS_LAYER_BATCH_09.md`
+
+CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داده واقعی یا پایگاه عملیاتی استفاده نشده است. Termux/device `NOT_RUN`، migration `NOT_APPLIED`، سفارش واقعی `NOT_SUPPORTED` و master list 240 وظیفه تغییر نکرده است.
+
+شاخه: `agent/coordinated-batch-09`.
