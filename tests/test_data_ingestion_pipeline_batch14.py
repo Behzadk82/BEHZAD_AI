@@ -232,3 +232,14 @@ def test_request_secret_redaction_is_recursive():
     )
     assert envelope["request_params"]["headers"]["Authorization"] == "[REDACTED]"
     assert envelope["request_params"]["filters"]["period"] == "1d"
+
+
+
+def test_capture_integrity_hash_detects_source_metadata_tampering():
+    envelope = capture({"rows": [valid_row()]})
+    tampered = copy.deepcopy(envelope)
+    tampered["source_id"] = "other-provider"
+    with pytest.raises(IngestionEnvelopeError, match="envelope integrity hash"):
+        stage_source_capture(
+            tampered, field_mapping=MAPPING, mapping_version="v1", record_path="rows"
+        )
