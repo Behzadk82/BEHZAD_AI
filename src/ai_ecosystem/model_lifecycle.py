@@ -101,15 +101,20 @@ def evaluate_candidate_release(
     if candidate_value is not None and baseline_value is not None:
         relative_change = (
             0.0 if baseline_value == 0 and candidate_value == 0
-            else math.inf if baseline_value == 0
+            else None if baseline_value == 0
             else (candidate_value - baseline_value) / baseline_value
         )
-        if relative_change > tolerance:
+        if (baseline_value == 0 and candidate_value > 0) or (
+            relative_change is not None and relative_change > tolerance
+        ):
             reasons.append("candidate_does_not_meet_baseline_metric_tolerance")
 
     if not source_authorized:
         reasons.append("source_authorization_and_semantics_not_accepted")
-    if not isinstance(artifact, dict) or not isinstance(artifact.get("sha256"), str) or len(artifact.get("sha256", "")) != 64:
+    checksum = artifact.get("sha256") if isinstance(artifact, dict) else None
+    if not isinstance(checksum, str) or len(checksum) != 64 or any(
+        char not in "0123456789abcdefABCDEF" for char in checksum
+    ):
         reasons.append("candidate_artifact_checksum_missing")
 
     return {
@@ -157,7 +162,11 @@ class PersistentModelLifecycle:
 
     def _active_event(self, model_name: str) -> dict | None:
         events = self._events(model_name)
-        return events[-1] if events else None
+        active_events = [
+            event for event in events
+            if event.get("event_type") in {"promoted", "rolled_back"}
+        ]
+        return active_events[-1] if active_events else None
 
     def _verify_artifact(self, run: dict) -> dict:
         artifact = run.get("artifact") or {}
@@ -270,7 +279,7 @@ class PersistentModelLifecycle:
 
     def status(self, model_name: str) -> dict:
         events = self._events(model_name)
-        active = events[-1] if events else None
+        active = self._active_event(model_name)
         runs = [
             item.get("payload", {})
             for item in self._history(model_name)
