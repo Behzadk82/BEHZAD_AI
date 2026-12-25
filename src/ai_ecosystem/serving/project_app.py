@@ -513,3 +513,69 @@ def research_backtest_preview(request: ResearchBacktestPreviewRequest):
         raise HTTPException(status_code=422, detail=str(exc))
     except Exception as exc:
         raise HTTPException(status_code=503, detail=f"research backtest unavailable: {type(exc).__name__}")
+
+
+
+class PortfolioResearchRiskRequest(BaseModel):
+    returns: dict[str, list[float]]
+    weights: dict[str, float] | None = None
+    risk_budgets: dict[str, float] | None = None
+    shrinkage: float = 0.1
+    min_weight: float = 0.0
+    max_weight: float = 1.0
+    max_iterations: int = 10000
+    tolerance: float = 0.000001
+    step: float = 0.05
+    groups: dict[str, str] | None = None
+    group_caps: dict[str, float] | None = None
+    max_asset_weight: float = 1.0
+    scenarios: dict[str, dict[str, float]] | None = None
+    portfolio_value: float = 1000000.0
+
+
+@app.post("/portfolio/research-risk-preview")
+def portfolio_research_risk_preview(request: PortfolioResearchRiskRequest):
+    """Estimate covariance, risk budgets and deterministic stresses in memory."""
+    try:
+        from src.portfolio.research_risk import (
+            estimate_covariance, portfolio_risk_contributions,
+            run_portfolio_stress_scenarios, solve_risk_budget_weights,
+            validate_portfolio_constraints,
+        )
+        covariance = estimate_covariance(request.returns, shrinkage=request.shrinkage)
+        allocation = None
+        contributions = None
+        constraints = None
+        stress = None
+        if request.risk_budgets is not None:
+            allocation = solve_risk_budget_weights(
+                covariance, request.risk_budgets,
+                min_weight=request.min_weight, max_weight=request.max_weight,
+                max_iterations=request.max_iterations,
+                tolerance=request.tolerance, step=request.step,
+            )
+        selected_weights = request.weights or (allocation["weights"] if allocation else None)
+        if selected_weights is not None:
+            contributions = portfolio_risk_contributions(selected_weights, covariance)
+            constraints = validate_portfolio_constraints(
+                selected_weights, groups=request.groups,
+                group_caps=request.group_caps, max_weight=request.max_asset_weight,
+            )
+            if request.scenarios is not None:
+                stress = run_portfolio_stress_scenarios(
+                    selected_weights, request.scenarios, request.portfolio_value
+                )
+        return {
+            "covariance": covariance,
+            "risk_budget_allocation": allocation,
+            "risk_contributions": contributions,
+            "constraint_validation": constraints,
+            "stress_scenarios": stress,
+            "read_only": True,
+            "persistence": "disabled",
+            "order_submission": False,
+        }
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"portfolio risk preview unavailable: {type(exc).__name__}")
