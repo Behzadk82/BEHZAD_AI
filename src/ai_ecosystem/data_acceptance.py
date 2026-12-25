@@ -151,6 +151,7 @@ def assess_research_dataset(
             if (
                 isinstance(source_index, bool) or not isinstance(source_index, int)
                 or isinstance(target_index, bool) or not isinstance(target_index, int)
+                or source_index < 0 or target_index <= source_index
                 or target_index - source_index != horizon
             ):
                 reasons.append(f"target_alignment_row_{index}_horizon_mismatch")
