@@ -24,6 +24,12 @@ def test_virtual_ledger_hash_chain_idempotency_and_reconciliation():
     )
     assert duplicate["status"] == "duplicate"
     assert ledger.snapshot()["positions"]["A"] == 10
+    with pytest.raises(ValueError, match="different fill payload"):
+        ledger.record_fill(
+            idempotency_key="buy-1", instrument_id="A", side="buy",
+            quantity=9, price=100, fee=10,
+            timestamp="2026-12-25T10:00:00Z",
+        )
 
     ledger.record_fill(
         idempotency_key="sell-1", instrument_id="A", side="sell",
