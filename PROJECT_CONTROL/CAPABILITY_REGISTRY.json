@@ -1537,6 +1537,7 @@
     "Batch 13 adds strict dataset acceptance, evidence gates, deterministic manifests, target-horizon purged temporal evaluation and a Persian RTL dashboard panel. CI pending on exact PR head.",
     "Batch 12 full CI PASS on 00e3e06cab07af687f72503a02d5d04bc50ae974; Batch 13 full CI PASS on cebb1292f8e589c06a0d89f0b4566130f7a4a0fb. Both remain awaiting Termux/device acceptance.",
     "Batch 14 adds raw response envelopes, versioned staging, quarantine, offline replay and injected central-gateway persistence. CI pending.",
-    "Batch 14 full CI PASS on ff7ffabbd151e955cdb855c706808230fdf2f4d3; run 51724877684. Batch 15 pending CI."
+    "Batch 14 full CI PASS on ff7ffabbd151e955cdb855c706808230fdf2f4d3; run 51724877684. Batch 15 pending CI.",
+    "Batch 15 source governance implementation completed in feature branch agent/coordinated-batch-15. CI pending. Default TSETMC and Codal source entries remain unofficial and awaiting review."
   ]
 }
