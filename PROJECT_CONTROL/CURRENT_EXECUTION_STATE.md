@@ -516,6 +516,19 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - Area 3: long-only risk gates for maximum position weight, minimum cash reserve, turnover and post-cost portfolio weights.
 - Area 4: independent ledger replay, cash/position reconciliation and tamper detection.
 - Area 5: ephemeral POST /paper-trading/virtual-simulation API and Persian RTL panel.
-- Tests: tests/test_virtual_paper_trading_batch21.py added. CI pending exact Batch 21 PR head.
+- Tests: tests/test_virtual_paper_trading_batch21.py added. CI PASS on corrected Batch 21 head b23da144a508d75cca89e1b133f0d242d1bbdcb4; GitHub Actions run 51730287687 passed all five jobs.
 - Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. External accounts NOT_ACCESSED. Live data NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
+- Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
+
+
+## Batch 22 — observability, readiness and alert evaluation
+
+- Branch: agent/coordinated-batch-22; cumulative base: agent/coordinated-batch-21-ci.
+- Area 1: structured operational event envelope with recursive secret redaction, trace ID, timestamp, severity and content hash.
+- Area 2: thread-safe process-local counters, gauges and histograms with finite-value, label-sensitivity and cardinality guards.
+- Area 3: readiness aggregation for required components, with missing/unavailable/degraded status and redacted details.
+- Area 4: declarative threshold alert evaluation with NO_DATA/FIRING/OK states; notification delivery disabled.
+- Area 5: in-memory observability preview/metric APIs and Persian RTL panel.
+- Tests: tests/test_observability_batch22.py added. CI pending exact Batch 22 PR head.
+- Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live data NOT_RUN. Termux/device NOT_RUN. External notifications NOT_SENT.
 - Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
