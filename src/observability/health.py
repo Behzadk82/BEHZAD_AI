@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+from .events import redact_sensitive
 
 
 _ALLOWED = {"HEALTHY", "DEGRADED", "UNAVAILABLE", "UNKNOWN"}
@@ -10,7 +11,7 @@ _ALLOWED = {"HEALTHY", "DEGRADED", "UNAVAILABLE", "UNKNOWN"}
 def evaluate_component_readiness(components, *, required_components, observed_at=None):
     if not isinstance(components, dict):
         raise ValueError("components must be a mapping")
-    if not isinstance(required_components, (list, tuple)) or any(
+    if not isinstance(required_components, (list, tuple)) or not required_components or any(
         not isinstance(item, str) or not item.strip() for item in required_components
     ):
         raise ValueError("required_components must be a list of component names")
@@ -31,10 +32,13 @@ def evaluate_component_readiness(components, *, required_components, observed_at
         status = item.get("status") if isinstance(item, dict) else item
         if status not in _ALLOWED:
             raise ValueError(f"component status for {name} is invalid")
+        critical = item.get("critical", name in required_components) if isinstance(item, dict) else name in required_components
+        if not isinstance(critical, bool):
+            raise ValueError(f"component critical flag for {name} must be boolean")
         normalized[name] = {
             "status": status,
-            "critical": bool(item.get("critical", name in required_components)) if isinstance(item, dict) else name in required_components,
-            "detail": item.get("detail") if isinstance(item, dict) else None,
+            "critical": critical,
+            "detail": redact_sensitive(item.get("detail")) if isinstance(item, dict) else None,
         }
     missing = [name for name in required_components if name not in normalized]
     unavailable = [
