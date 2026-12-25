@@ -14,24 +14,24 @@ def service(tmp_path):
 def test_typed_survey_requires_methodology_and_persists_assessment(tmp_path):
     svc=service(tmp_path)
     sid=svc.register_source(name='survey',source_type='survey')
-    bad=svc.save_survey(source_id=sid,survey_name='pulse',observed_at='2026-12-01',sample_size=20,population='retail',results={'bullish':.5})
+    bad=svc.save_survey(source_id=sid,survey_name='pulse',observed_at='2026-12-01T00:00:00+03:30',sample_size=20,population='retail',results={'bullish':.5})
     assert bad['persisted'] is False
     assert bad['assessment']['status']=='AWAITING_METHODOLOGY'
-    good=svc.save_survey(source_id=sid,survey_name='pulse',observed_at='2026-12-01',sample_size=20,population='retail',results={'bullish':.5},questionnaire='Q1',field_start='2026-11-25',field_end='2026-12-01',methodology='stratified random',weighting='age and portfolio size')
+    good=svc.save_survey(source_id=sid,survey_name='pulse',observed_at='2026-12-01T00:00:00+03:30',sample_size=20,population='retail',results={'bullish':.5},questionnaire='Q1',field_start='2026-11-25',field_end='2026-12-01',methodology='stratified random',weighting='age and portfolio size')
     assert good['persisted'] is True
 
 
 def test_fund_flow_preserves_basis_and_rejects_negative(tmp_path):
     svc=service(tmp_path); sid=svc.register_source(name='funds',source_type='fund_flow')
-    bad=svc.save_fund_flow(source_id=sid,fund_id='F1',observed_at='2026-12-01',inflow=-1,outflow=2,currency='IRR',unit='million',data_basis='reported_cash_flow')
+    bad=svc.save_fund_flow(source_id=sid,fund_id='F1',observed_at='2026-12-01T00:00:00+03:30',inflow=-1,outflow=2,currency='IRR',unit='million',data_basis='reported_cash_flow')
     assert not bad['persisted']
-    good=svc.save_fund_flow(source_id=sid,fund_id='F1',observed_at='2026-12-01',inflow=10,outflow=2,currency='IRR',unit='million',data_basis='reported_cash_flow')
+    good=svc.save_fund_flow(source_id=sid,fund_id='F1',observed_at='2026-12-01T00:00:00+03:30',inflow=10,outflow=2,currency='IRR',unit='million',data_basis='reported_cash_flow')
     assert good['persisted']
 
 
 def test_positioning_requires_participant_definition_and_coverage(tmp_path):
     svc=service(tmp_path); sid=svc.register_source(name='positioning',source_type='positioning')
-    result=svc.save_positioning(source_id=sid,instrument_id='IR123',observed_at='2026-12-01',positions={'long':10},methodology='exchange report')
+    result=svc.save_positioning(source_id=sid,instrument_id='IR123',observed_at='2026-12-01T00:00:00+03:30',positions={'long':10},methodology='exchange report')
     assert not result['persisted']
     assert 'participant_definition' in result['assessment']['missing_fields']
 
