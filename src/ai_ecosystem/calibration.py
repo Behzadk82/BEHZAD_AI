@@ -114,4 +114,51 @@ def threshold_diagnostics(y_true, probabilities, *, positive_label=1, thresholds
     }
 
 
-__all__ = ["probability_calibration", "threshold_diagnostics"]
+def evaluate_estimator_probabilities(
+    estimator, X, y_true, *, positive_label=1, bins=10, thresholds=None
+):
+    """Evaluate an already-fitted classifier using its explicit predict_proba output."""
+    if not hasattr(estimator, "predict_proba"):
+        raise ValueError("estimator must expose predict_proba; decision scores are not probabilities")
+    classes = getattr(estimator, "classes_", None)
+    if classes is None:
+        raise ValueError("estimator classes_ is required to identify the positive class")
+    class_values = list(classes)
+    if positive_label not in class_values:
+        raise ValueError("positive_label is absent from estimator classes_")
+    try:
+        matrix = estimator.predict_proba(X)
+    except Exception as exc:
+        raise ValueError(f"predict_proba failed: {type(exc).__name__}") from exc
+    rows = list(matrix)
+    if not rows:
+        raise ValueError("predict_proba returned no rows")
+    column = class_values.index(positive_label)
+    probabilities = []
+    for row in rows:
+        values = _finite(row, "predict_proba row")
+        if len(values) != len(class_values):
+            raise ValueError("predict_proba output width does not match estimator classes_")
+        if any(value < 0 or value > 1 for value in values):
+            raise ValueError("predict_proba values must be in [0, 1]")
+        if abs(sum(values) - 1.0) > 1e-6:
+            raise ValueError("predict_proba rows must sum to 1")
+        probabilities.append(values[column])
+    calibration = probability_calibration(
+        y_true, probabilities, positive_label=positive_label, bins=bins
+    )
+    thresholds_result = threshold_diagnostics(
+        y_true, probabilities, positive_label=positive_label, thresholds=thresholds
+    )
+    return {
+        "calibration": calibration,
+        "threshold_diagnostics": thresholds_result,
+        "probability_source": "estimator.predict_proba",
+        "automatic_threshold_selection": False,
+    }
+
+
+__all__ = [
+    "probability_calibration", "threshold_diagnostics",
+    "evaluate_estimator_probabilities",
+]
