@@ -183,6 +183,7 @@ def run_research_backtest(
         "period_returns": returns,
         "trades": trades,
         "price_basis": price_basis,
+        "periods_per_year": periods,
         "adjustment_method": adjustment_method if price_basis == "adjusted" else None,
         "execution_timing": "signal_on_bar_t_execute_at_next_bar_open",
         "lookahead_guard": True,
