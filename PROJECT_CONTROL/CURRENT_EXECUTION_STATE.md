@@ -215,3 +215,19 @@ Branch: main
 - `tests/test_stage10_microstructure.py`
 
 این شاخه از سرشاخه اصلاح‌شده بسته چهارم ساخته شده تا تغییرات پنج‌گانه به‌صورت تجمعی CI شوند. خطای قبلی بسته چهارم نیز در همین شاخه اصلاح شده است: import تابع finite در تحلیل صنعت و fixtureهای آزمون برای observed_at با timezone صریح. CI یکپارچه این شاخه در انتظار اجرا/نتیجه است. Termux/device `NOT_RUN`، پایگاه عملیاتی `NOT_OPENED` و migration `0034` همچنان `NOT_APPLIED` است.
+
+
+## بسته ارتقای هماهنگ پنج‌بخشی شماره ۶ — 2026-12-25
+
+این بسته پنج قرارداد AI/ML را به‌صورت هماهنگ سخت‌گیرانه‌تر می‌کند:
+
+1. **Feature Screening:** ماتریس ویژگی باید مستطیلی، عددی و finite باشد؛ مقدار boolean، NaN و infinity رد می‌شوند؛ thresholdها نیز اعتبارسنجی می‌شوند.
+2. **Feature Importance:** اهمیت ویژگی و ضرایب مدل از نظر نوع، finite بودن، عدم منفی بودن importance، تعداد و یکتایی نام ویژگی‌ها کنترل می‌شوند.
+3. **Dataset Fingerprint:** fingerprint فقط از ماتریس عددی معتبر و labelهای JSON-serializable ساخته می‌شود؛ تبدیل ضمنی object به رشته و hash کردن NaN/Infinity حذف شده است؛ ترتیب کلیدهای object در hash پایدار است.
+4. **Model Card:** نوع task، نام/نسخه مدل، SHA-256 dataset، نام‌های یکتا و غیرخالی feature، پارامترها، محیط، محدودیت‌ها و random_seed اعتبارسنجی می‌شوند.
+5. **Market Regime Diagnostics:** returns، window، حد trend و حد volatility از نظر عددی، finite بودن و قیود دامنه بررسی می‌شوند؛ تشخیص regime همچنان قاعده‌محور و توضیح‌پذیر است، نه پیش‌بینی قطعی.
+
+آزمون جدید:
+- `tests/test_stage08_ml_contracts.py`
+
+این بسته هیچ منبع داده واقعی یا پایگاه عملیاتی را فراخوانی نمی‌کند و مدل را train نمی‌کند. CI شاخه مستقل در انتظار اجراست؛ Termux/device `NOT_RUN`.
