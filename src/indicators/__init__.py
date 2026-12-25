@@ -13,3 +13,5 @@ class IndicatorEngine:
         return getattr(engine, aliases.get(key,key.lower()))(**kwargs)
 
 __all__ = ["IndicatorEngine", "IndicatorInputError"]
+
+from .market_data_adapter import calculate_market_indicator_snapshot
