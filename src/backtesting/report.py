@@ -24,12 +24,22 @@ def build_backtest_report(result, *, benchmark_returns=None):
         [float(returns[index]) - benchmark[index] for index in range(len(returns))]
         if benchmark is not None else None
     )
+    try:
+        from src.risk.engine import risk_report
+        risk_metrics = risk_report(
+            returns,
+            equity=[item["nav"] for item in result.get("equity_curve", [])],
+            periods_per_year=result.get("periods_per_year", 252),
+        )
+    except ValueError:
+        risk_metrics = {"status": "INSUFFICIENT_OR_INVALID_RISK_SAMPLE"}
     return {
+        "risk_metrics": risk_metrics,
         "summary": {
             key: result.get(key) for key in (
                 "initial_nav", "final_nav", "total_return", "annualized_return",
                 "annualized_volatility", "maximum_drawdown", "total_transaction_costs",
-                "trade_count", "period_count", "price_basis", "execution_timing",
+                "trade_count", "period_count", "price_basis", "periods_per_year", "execution_timing",
             )
         },
         "period_mean_return": mean_return,
