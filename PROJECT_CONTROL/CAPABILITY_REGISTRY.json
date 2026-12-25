@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "BEHZAD_AI",
   "updated_at_utc": "2026-12-25",
-  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_11",
+  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_12",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
     {
@@ -1101,6 +1101,104 @@
         "order_execution": false,
         "caller_supplied_data_only": true
       }
+    },
+    {
+      "id": "BATCH12-RESEARCH-MODEL-LIFECYCLE",
+      "name": "Candidate assessment, approval-gated research promotion and rollback",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "08",
+      "files": [
+        "src/ai_ecosystem/model_lifecycle.py",
+        "src/ai_ecosystem/serving/project_app.py",
+        "tests/test_stage08_model_lifecycle.py"
+      ],
+      "safety": {
+        "same_dataset_baseline_required": true,
+        "chronological_oos_required": true,
+        "leakage_guard_required": true,
+        "artifact_sha256_verified": true,
+        "explicit_approval_required": true,
+        "real_order_execution": false
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD",
+        "operational_database": "NOT_OPENED",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH12-WALK-FORWARD-AGGREGATION",
+      "name": "Per-fold metric aggregation with dispersion and no automatic promotion decision",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "08",
+      "files": [
+        "src/ai_ecosystem/workflows.py"
+      ],
+      "safety": {
+        "per_fold_values_preserved": true,
+        "automatic_promotion_decision": false
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH12-PROBABILITY-CALIBRATION",
+      "name": "Brier score, reliability bins, expected calibration error and explicit threshold diagnostics",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "08",
+      "files": [
+        "src/ai_ecosystem/calibration.py",
+        "tests/test_stage08_calibration_monitoring_batch12.py"
+      ],
+      "safety": {
+        "threshold_optimization_automatic": false,
+        "probability_range_validated": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD",
+        "real_model_calibration": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH12-FEATURE-DRIFT-MONITORING",
+      "name": "Per-feature PSI and standardized mean-shift monitoring persisted through the central artifact service",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "08",
+      "files": [
+        "src/ai_ecosystem/model_monitoring.py",
+        "src/ai_ecosystem/serving/project_app.py",
+        "tests/test_stage08_calibration_monitoring_batch12.py"
+      ],
+      "safety": {
+        "feature_names_must_match": true,
+        "timezone_required": true,
+        "central_database_gateway_only": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD",
+        "production_baseline": "NOT_CONFIGURED"
+      }
+    },
+    {
+      "id": "BATCH12-API-DASHBOARD-LIFECYCLE",
+      "name": "Read-only lifecycle visibility and approval-token-gated research model lifecycle API",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "08",
+      "files": [
+        "src/ai_ecosystem/project_dashboard.py",
+        "src/ai_ecosystem/serving/project_app.py",
+        "docs/CROSS_LAYER_BATCH_12.md"
+      ],
+      "safety": {
+        "promotion_requires_configured_secret": true,
+        "rollback_requires_configured_secret": true,
+        "real_order_execution": false
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD",
+        "dashboard_deployment": "NOT_RUN"
+      }
     }
   ],
   "global_gates": {
@@ -1144,6 +1242,7 @@
     "Batch 08 full CI PASS on 8c4abd6c56bf54896ff5f0e45828b44dfd92c8cc: Python 3.11/3.12/3.13, persistent API image, and dashboard build. Termux and real-source acceptance remain NOT_RUN.",
     "Batch 10 joins point-in-time fundamental values to market feature datasets without forward fill/backfill/imputation, adds horizon-purged hybrid research training, global feature-importance summaries, inference-time explainability, and optional report explainability sections.",
     "Batch 09 full CI PASS on e34f0bb599fd45b5ba4591d7b77fec49761ff009: Python 3.11/3.12/3.13, persistent API image, and dashboard build. Termux and real-source acceptance remain NOT_RUN.",
-    "Batch 11 implements the unified research orchestration, strict input acceptance, source lineage manifest and read-only API response contract. Dashboard UI wiring and API route wiring remain explicitly pending; no operational database or real source was accessed."
+    "Batch 11 implements the unified research orchestration, strict input acceptance, source lineage manifest and read-only API response contract. Dashboard UI wiring and API route wiring remain explicitly pending; no operational database or real source was accessed.",
+    "Batch 12 implements research-model release gates, fold aggregation, probability calibration, per-feature drift monitoring, and lifecycle API/dashboard integration. CI pending on exact branch head; operational DB and real sources not accessed."
   ]
 }
