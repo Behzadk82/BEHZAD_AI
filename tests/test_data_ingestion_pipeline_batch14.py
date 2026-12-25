@@ -243,3 +243,17 @@ def test_capture_integrity_hash_detects_source_metadata_tampering():
         stage_source_capture(
             tampered, field_mapping=MAPPING, mapping_version="v1", record_path="rows"
         )
+
+
+
+def test_invalid_adjustment_and_unit_types_are_quarantined():
+    row = valid_row()
+    row["adjustment"] = "guess-adjusted"
+    row["priceUnit"] = {"unit": "IRR"}
+    envelope = capture({"rows": [row]})
+    staged = stage_source_capture(
+        envelope, field_mapping=MAPPING, mapping_version="v1", record_path="rows"
+    )
+    assert staged["staged_count"] == 0
+    assert staged["quarantined_count"] == 1
+    assert "price_unit_invalid_type" in staged["quarantine"][0]["reason_codes"]
