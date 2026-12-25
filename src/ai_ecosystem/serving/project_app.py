@@ -629,3 +629,56 @@ def strategy_research_preview(request: StrategyResearchPreviewRequest):
         raise HTTPException(status_code=422, detail=str(exc))
     except Exception as exc:
         raise HTTPException(status_code=503, detail=f"strategy research preview unavailable: {type(exc).__name__}")
+
+
+
+class VirtualPaperSimulationRequest(BaseModel):
+    starting_cash: float
+    currency: str
+    ledger_id: str | None = None
+    target_weights: dict[str, float]
+    next_bar_prices: dict[str, float]
+    signal_at: str
+    execution_at: str
+    fee_bps: float = 0.0
+    slippage_bps: float = 0.0
+    max_position_weight: float = 1.0
+    min_cash_weight: float = 0.0
+    max_turnover: float = 2.0
+
+
+@app.post("/paper-trading/virtual-simulation")
+def virtual_paper_simulation(request: VirtualPaperSimulationRequest):
+    """Run one ephemeral virtual rebalance; no persistence or external order interface."""
+    try:
+        from src.paper_trading.ledger import VirtualPortfolioLedger
+        from src.paper_trading.fill_simulator import simulate_virtual_rebalance
+        from src.paper_trading.reconciliation import reconcile_virtual_ledger
+        ledger = VirtualPortfolioLedger(
+            starting_cash=request.starting_cash,
+            currency=request.currency,
+            ledger_id=request.ledger_id,
+        )
+        result = simulate_virtual_rebalance(
+            ledger,
+            target_weights=request.target_weights,
+            next_bar_prices=request.next_bar_prices,
+            signal_at=request.signal_at,
+            execution_at=request.execution_at,
+            fee_bps=request.fee_bps,
+            slippage_bps=request.slippage_bps,
+            max_position_weight=request.max_position_weight,
+            min_cash_weight=request.min_cash_weight,
+            max_turnover=request.max_turnover,
+        )
+        return {
+            "simulation": result,
+            "reconciliation": reconcile_virtual_ledger(ledger),
+            "persistence": "disabled",
+            "external_account_access": False,
+            "real_order_submission": False,
+        }
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"virtual paper simulation unavailable: {type(exc).__name__}")
