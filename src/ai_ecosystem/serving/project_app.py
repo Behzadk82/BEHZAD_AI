@@ -467,3 +467,49 @@ def feature_snapshot_preview(request: FeatureSnapshotPreviewRequest):
         raise HTTPException(status_code=422, detail=str(exc))
     except Exception as exc:
         raise HTTPException(status_code=503, detail=f"feature snapshot preview unavailable: {type(exc).__name__}")
+
+
+
+class ResearchBacktestPreviewRequest(BaseModel):
+    bars: list[dict]
+    signals: list[dict]
+    initial_nav: float = 1000000.0
+    fee_bps: float = 0.0
+    slippage_bps: float = 0.0
+    impact_bps: float = 0.0
+    price_basis: str = "raw"
+    adjustment_method: str | None = None
+    adjustment_source_reference: str | None = None
+    periods_per_year: float = 252.0
+    benchmark_returns: list[float] | None = None
+
+
+@app.post("/backtest/research-preview")
+def research_backtest_preview(request: ResearchBacktestPreviewRequest):
+    """Run an in-memory next-bar research simulation; never submits orders."""
+    try:
+        from src.backtesting.engine import run_research_backtest
+        from src.backtesting.report import build_backtest_report
+        result = run_research_backtest(
+            request.bars, request.signals,
+            initial_nav=request.initial_nav,
+            fee_bps=request.fee_bps,
+            slippage_bps=request.slippage_bps,
+            impact_bps=request.impact_bps,
+            price_basis=request.price_basis,
+            adjustment_method=request.adjustment_method,
+            adjustment_source_reference=request.adjustment_source_reference,
+            periods_per_year=request.periods_per_year,
+        )
+        report = build_backtest_report(result, benchmark_returns=request.benchmark_returns)
+        return {
+            "backtest": result,
+            "report": report,
+            "persistence": "disabled",
+            "order_submission": False,
+            "brokerage_connection": False,
+        }
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"research backtest unavailable: {type(exc).__name__}")
