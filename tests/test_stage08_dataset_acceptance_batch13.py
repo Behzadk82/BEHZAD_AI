@@ -21,6 +21,8 @@ def valid_dataset():
     return {
         "instrument_id": "INSTRUMENT-001",
         "source_ids": ["provider-verified"],
+        "source_authorization_reference": "provider-license-record-2026-01",
+        "source_calendar": "verified-exchange-calendar-v1",
         "feature_names": ["close_return", "volume_change"],
         "target_definition": "close[t+2]/close[t]-1",
         "target_horizon_bars": 2,
