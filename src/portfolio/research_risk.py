@@ -34,11 +34,11 @@ def _returns(returns):
 
 
 def _validate_covariance(assets, matrix, *, tolerance=1e-10):
-    n = len(assets)
     if not isinstance(assets, list) or len(assets) < 2 or any(
         not isinstance(asset, str) or not asset.strip() for asset in assets
     ) or len(set(assets)) != len(assets):
         raise ValueError("covariance asset identifiers must be unique non-empty strings")
+    n = len(assets)
     if not isinstance(matrix, list) or len(matrix) != n or any(
         not isinstance(row, (list, tuple)) or len(row) != n for row in matrix
     ):
@@ -231,6 +231,8 @@ def validate_portfolio_constraints(
     if not isinstance(weights, dict) or not weights:
         raise ValueError("weights are required")
     assets = list(weights)
+    if any(not isinstance(asset, str) or not asset.strip() for asset in assets):
+        raise ValueError("portfolio asset identifiers must be non-empty strings")
     normalized = _weights(weights, assets)
     cap = _finite(max_weight, "max_weight")
     if not 0 < cap <= 1:
@@ -267,6 +269,8 @@ def run_portfolio_stress_scenarios(weights, scenarios, portfolio_value):
     if not isinstance(weights, dict) or not weights:
         raise ValueError("weights are required")
     assets = list(weights)
+    if any(not isinstance(asset, str) or not asset.strip() for asset in assets):
+        raise ValueError("portfolio asset identifiers must be non-empty strings")
     normalized = _weights(weights, assets)
     value = _finite(portfolio_value, "portfolio_value")
     if value < 0:
