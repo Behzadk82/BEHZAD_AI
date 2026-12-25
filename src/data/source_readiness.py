@@ -45,9 +45,12 @@ def assess_source_readiness(
         reasons.append(f"source_health_{health['status']}")
     if not budget_available:
         reasons.append("acquisition_budget_unavailable")
-    status = "READY" if not reasons else (
-        "BLOCKED" if policy["status"] == "BLOCKED" else "AWAITING_REVIEW"
-    )
+    if not reasons:
+        status = "READY"
+    elif policy["status"] == "BLOCKED" or health["status"] in {"failed", "stale"} or not budget_available:
+        status = "BLOCKED"
+    else:
+        status = "AWAITING_REVIEW"
     return {
         "status": status,
         "source_id": source["source_id"],
