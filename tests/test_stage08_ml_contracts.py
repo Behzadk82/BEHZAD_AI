@@ -23,6 +23,8 @@ class CoefficientEstimator:
 def test_feature_screening_rejects_boolean_and_nonfinite_matrix_values():
     with pytest.raises(ValueError, match="boolean"):
         variance_filter([[1, True], [2, 3]])
+    with pytest.raises(ValueError, match="strings"):
+        variance_filter(["12", "34"])
     with pytest.raises(ValueError, match="non-finite"):
         correlation_prune([[1, 2], [2, math.inf]])
 
@@ -48,6 +50,8 @@ def test_feature_importance_validates_values_and_feature_identity():
         model_feature_importance(bad_coefficients)
     with pytest.raises(ValueError, match="unique"):
         model_feature_importance(ImportanceEstimator(), ["close", "close"])
+    with pytest.raises(ValueError, match="list or tuple"):
+        model_feature_importance(ImportanceEstimator(), "close volume")
 
 
 def test_dataset_fingerprint_is_deterministic_and_rejects_nonfinite_values():
@@ -61,6 +65,8 @@ def test_dataset_fingerprint_is_deterministic_and_rejects_nonfinite_values():
         dataset_fingerprint([[True]], [1])
     with pytest.raises(ValueError, match="same number"):
         dataset_fingerprint([[1.0], [2.0]], [1])
+    with pytest.raises(ValueError, match="label sequence"):
+        dataset_fingerprint([[1.0]], "label")
 
 
 def test_model_card_requires_explicit_valid_metadata():
