@@ -44,6 +44,8 @@ class CheckpointLedger:
             raise CheckpointError("stream_id is required")
         if not isinstance(cursor, (str, int, float)) or isinstance(cursor, bool):
             raise CheckpointError("cursor must be a string or finite numeric scalar")
+        if isinstance(cursor, str) and not cursor.strip():
+            raise CheckpointError("cursor string must not be empty")
         if isinstance(cursor, float) and not math.isfinite(cursor):
             raise CheckpointError("cursor must be finite")
         if isinstance(sequence, bool) or not isinstance(sequence, int) or sequence < 0:
@@ -57,6 +59,7 @@ class CheckpointLedger:
         if not isinstance(reason, str) or not reason.strip():
             raise CheckpointError("checkpoint reason is required")
         normalized_time = self._time(cursor_time)
+        normalized_payload_hash = payload_hash.lower()
         key = (source_id, stream_id)
         current = self._items.get(key)
         current_version = current["version"] if current else 0
@@ -66,7 +69,7 @@ class CheckpointLedger:
             if sequence < current["sequence"]:
                 raise CheckpointError("checkpoint_rewind_rejected")
             if sequence == current["sequence"]:
-                if cursor == current["cursor"] and normalized_time == current["cursor_time"] and payload_hash == current["payload_hash"]:
+                if cursor == current["cursor"] and normalized_time == current["cursor_time"] and normalized_payload_hash == current["payload_hash"]:
                     return {**current, "status": "unchanged"}
                 raise CheckpointError("same_sequence_checkpoint_conflict")
             if datetime.fromisoformat(normalized_time) < datetime.fromisoformat(current["cursor_time"]):
@@ -78,7 +81,7 @@ class CheckpointLedger:
             "cursor": cursor,
             "sequence": sequence,
             "cursor_time": normalized_time,
-            "payload_hash": payload_hash.lower(),
+            "payload_hash": normalized_payload_hash,
             "version": current_version + 1,
             "updated_at": now,
             "reason": reason,
