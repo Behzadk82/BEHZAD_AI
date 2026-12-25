@@ -2168,7 +2168,7 @@
     {
       "id": "BATCH23-SLIDING-WINDOW-RATE-LIMIT",
       "name": "Bounded process-local sliding-window API rate limiter with hashed caller identity",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "15",
       "files": [
         "src/security/api_security.py"
@@ -2178,13 +2178,14 @@
         "tracked_clients_bounded": true
       },
       "acceptance": {
-        "ci": "PENDING_RUN_51731031411"
+        "ci": "PASS_ON_94794207c821ff256a9d95344220d18456c91329",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH23-REQUEST-BODY-LIMIT",
       "name": "Request Content-Length validation and bounded body size",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "15",
       "files": [
         "src/security/api_security.py",
@@ -2195,13 +2196,14 @@
         "oversized_requests_rejected": true
       },
       "acceptance": {
-        "ci": "PENDING_RUN_51731031411"
+        "ci": "PASS_ON_94794207c821ff256a9d95344220d18456c91329",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH23-SECURITY-HEADERS",
       "name": "API security headers with HTTPS-only HSTS",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "15",
       "files": [
         "src/security/api_security.py",
@@ -2213,13 +2215,14 @@
         "no_store": true
       },
       "acceptance": {
-        "ci": "PENDING_RUN_51731031411"
+        "ci": "PASS_ON_94794207c821ff256a9d95344220d18456c91329",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH23-CORS-ALLOWLIST",
       "name": "Explicit CORS origin allowlist with wildcard and credentialed CORS disabled",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "15",
       "files": [
         "src/security/api_security.py",
@@ -2231,13 +2234,14 @@
         "default_same_origin": true
       },
       "acceptance": {
-        "ci": "PENDING_RUN_51731031411"
+        "ci": "PASS_ON_94794207c821ff256a9d95344220d18456c91329",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH23-SECURITY-STATUS",
       "name": "Read-only API security policy status endpoint",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "15",
       "files": [
         "src/ai_ecosystem/serving/project_app.py"
@@ -2247,7 +2251,8 @@
         "caller_identity_exposed": false
       },
       "acceptance": {
-        "ci": "PENDING_RUN_51731031411"
+        "ci": "PASS_ON_94794207c821ff256a9d95344220d18456c91329",
+        "termux": "NOT_RUN"
       }
     },
     {
@@ -2398,6 +2403,7 @@
     "Batch 21 full CI PASS on b23da144a508d75cca89e1b133f0d242d1bbdcb4; run 51730287687. Batch 22 pending CI.",
     "Batch 22 Python 3.11/3.12/3.13 PASS on dee77544a577527060628ce0db66fe11102ddbd1; API image and dashboard build still running. Batch 23 pending CI.",
     "Batch 22 full CI PASS on dee77544a577527060628ce0db66fe11102ddbd1; run 51730752880. Batch 23 run 51731031411 pending. Batch 24 pending.",
-    "An accidental direct-to-main creation of tools/release/safe_installer.py (commit 7eb76a8e58ce92ad57f33814a4cc6cd00bdf1379) was immediately reverted by deleting the file (commit 958e62efcb40305201ccaf68791c7ed85523f510); verified absent from main. Canonical 240-task file SHA remains unchanged."
+    "An accidental direct-to-main creation of tools/release/safe_installer.py (commit 7eb76a8e58ce92ad57f33814a4cc6cd00bdf1379) was immediately reverted by deleting the file (commit 958e62efcb40305201ccaf68791c7ed85523f510); verified absent from main. Canonical 240-task file SHA remains unchanged.",
+    "Batch 23 full CI PASS on 94794207c821ff256a9d95344220d18456c91329; run 51731031411. Batch 24 pending."
   ]
 }
