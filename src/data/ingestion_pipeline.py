@@ -107,8 +107,11 @@ def capture_source_response(
         raise IngestionEnvelopeError("source_id is required")
     if isinstance(http_status, bool) or not isinstance(http_status, int) or not 100 <= http_status <= 599:
         raise IngestionEnvelopeError("http_status must be an integer in 100..599")
-    if isinstance(max_response_bytes, bool) or not isinstance(max_response_bytes, int) or max_response_bytes < 1:
-        raise IngestionEnvelopeError("max_response_bytes must be a positive integer")
+    if (
+        isinstance(max_response_bytes, bool) or not isinstance(max_response_bytes, int)
+        or max_response_bytes < 1 or max_response_bytes > 64 * 1024 * 1024
+    ):
+        raise IngestionEnvelopeError("max_response_bytes must be an integer in 1..67108864")
     canonical = _canonical(payload)
     canonical_size = len(canonical.encode("utf-8"))
     if response_bytes is None:
@@ -202,6 +205,8 @@ def stage_source_capture(envelope, *, field_mapping, mapping_version, record_pat
     raw_records = _records_at_path(envelope["payload"], record_path)
     if not raw_records:
         raise IngestionEnvelopeError("source response contains no records")
+    if len(raw_records) > 100000:
+        raise IngestionEnvelopeError("source response exceeds the 100000-record staging limit")
     staged, quarantined = [], []
     for index, raw in enumerate(raw_records):
         issues = []
