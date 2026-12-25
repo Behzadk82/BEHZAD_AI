@@ -225,3 +225,37 @@ def monitor_model_features(model_name: str, request: FeatureMonitoringRequest):
         raise HTTPException(status_code=422, detail=str(exc))
     except Exception as exc:
         raise HTTPException(status_code=503, detail=f"feature monitoring unavailable: {type(exc).__name__}")
+
+
+
+class DatasetAcceptanceRequest(BaseModel):
+    dataset: dict
+    source_authorized: bool = False
+    calendar_verified: bool = False
+    price_basis_verified: bool = False
+
+
+@app.post("/research/dataset-acceptance")
+def research_dataset_acceptance(request: DatasetAcceptanceRequest):
+    """Validate caller-supplied dataset metadata in memory; no DB writes."""
+    try:
+        from src.ai_ecosystem.data_acceptance import (
+            assess_research_dataset, build_dataset_manifest,
+        )
+        result = assess_research_dataset(
+            request.dataset,
+            source_authorized=request.source_authorized,
+            calendar_verified=request.calendar_verified,
+            price_basis_verified=request.price_basis_verified,
+        )
+        return {
+            "acceptance": result,
+            "manifest": build_dataset_manifest(request.dataset, result),
+            "read_only": True,
+            "persistence": "disabled",
+            "order_execution": False,
+        }
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"dataset acceptance unavailable: {type(exc).__name__}")
