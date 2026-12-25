@@ -10,9 +10,10 @@ class EventRepository:
   event_time = datetime.fromisoformat(e['timestamp'].replace('Z', '+00:00'))
   if event_time.tzinfo is None or event_time.utcoffset() is None:
    raise ValueError('event timestamp must include a timezone')
+  e['timestamp'] = event_time.astimezone(timezone.utc).isoformat()
   payload={**e,'classification':classify_event(e['title']),'surprise':expectation_surprise(e.get('expected_value'),e.get('actual_value')),'source_reliability':source_reliability(e)}
   raw=json.dumps(payload,ensure_ascii=False,sort_keys=True,default=str,allow_nan=False); digest=hashlib.sha256(raw.encode()).hexdigest()
-  with self.db.connect() as c:
+  with closing(self.db.connect()) as c, c:
    c.execute('INSERT INTO market_events VALUES(?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(event_id) DO UPDATE SET payload_json=excluded.payload_json,payload_hash=excluded.payload_hash',(e['event_id'],e['subject_key'],e['event_type'],e['timestamp'],e['title'],e['source'],e['source_quality'],e.get('expected_value'),e.get('actual_value'),raw,digest,datetime.now(timezone.utc).isoformat()))
   return {'event_id':e['event_id'],'payload_hash':digest,'classification':payload['classification']}
  def get_event(self,event_id):
@@ -25,5 +26,7 @@ class EventRepository:
   if measured.tzinfo is None or measured.utcoffset() is None:
    raise ValueError('measured_at must include a timezone')
   r=event_reaction(event_price,prior_price)
-  with self.db.connect() as c: c.execute('INSERT INTO event_reactions VALUES(?,?,?,?,?,?,?,?,?,?)',(str(uuid.uuid4()),event_id,instrument_id,observation_ref,measured_at,float(prior_price),float(event_price),r['absolute_change'],r['return'],datetime.now(timezone.utc).isoformat()))
+  measured_at = measured.astimezone(timezone.utc).isoformat()
+  with closing(self.db.connect()) as c, c:
+   c.execute('INSERT INTO event_reactions VALUES(?,?,?,?,?,?,?,?,?,?)',(str(uuid.uuid4()),event_id,instrument_id,observation_ref,measured_at,float(prior_price),float(event_price),r['absolute_change'],r['return'],datetime.now(timezone.utc).isoformat()))
   return r
