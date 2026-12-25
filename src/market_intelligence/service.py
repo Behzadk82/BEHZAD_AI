@@ -80,10 +80,10 @@ class MarketIntelligenceService:
         if domain not in {"microstructure", "industry", "event"}:
             raise ValueError("invalid domain")
 
-        if not 1 <= int(limit) <= 500:
-            raise ValueError("limit must be 1..500")
+        if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= 500:
+            raise ValueError("limit must be an integer from 1..500")
 
-        rows = self.db.execute(
+        rows = self.db.execute_readonly(
             """SELECT artifact_id,domain,subject_key,artifact_type,
             data_hash,payload_json,created_at
             FROM market_intelligence_artifacts
@@ -120,7 +120,7 @@ class MarketIntelligenceService:
             raise ValueError(f"invalid {field}") from exc
         if parsed.tzinfo is None or parsed.utcoffset() is None:
             raise ValueError(f"{field} must include a timezone")
-        return parsed.isoformat()
+        return parsed.astimezone(timezone.utc).isoformat()
 
     def save_order_book_snapshot(self, instrument_id, source_id, observed_at,
                                  bids, asks, provenance):
@@ -174,6 +174,8 @@ class MarketIntelligenceService:
         for item in trades:
             if not isinstance(item, dict):
                 raise ValueError("each trade must be an object")
+            if isinstance(item.get("price"), bool) or isinstance(item.get("quantity"), bool):
+                raise ValueError("boolean trade price or quantity is not allowed")
             price, quantity = float(item["price"]), float(item["quantity"])
             if not isfinite(price) or price <= 0 or not isfinite(quantity) or quantity < 0:
                 raise ValueError("invalid trade price or quantity")
@@ -300,9 +302,9 @@ class MarketIntelligenceService:
 
     def industry_observation_history(self, entity_id, limit=100):
         entity_id = self._required_text(entity_id, "entity_id")
-        if not 1 <= int(limit) <= 1000:
-            raise ValueError("limit must be 1..1000")
-        rows = self.db.execute("""SELECT * FROM industry_company_observations
+        if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= 1000:
+            raise ValueError("limit must be an integer from 1..1000")
+        rows = self.db.execute_readonly("""SELECT * FROM industry_company_observations
             WHERE entity_id=? ORDER BY period DESC,created_at DESC LIMIT ?""",
             (entity_id, int(limit)))
         for row in rows:
