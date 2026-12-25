@@ -18,6 +18,10 @@ class ReportingRepository:
   with closing(self.db.connect()) as c:
    c.execute('INSERT INTO analytical_reports VALUES(?,?,?,?,?,?,?,?)',(str(uuid.uuid4()),reference_id,title,version,payload,prov,'PROVENANCE_VALIDATED',datetime.now(timezone.utc).isoformat())); c.commit()
   return {'version':version,'content_hash':canonical_hash(report),'status':'PROVENANCE_VALIDATED'}
+ def due_schedules(self, now_iso):
+  return due_schedules(self, now_iso)
+ def mark_schedule_run(self, schedule_id, run_at, next_run_at):
+  return mark_schedule_run(self, schedule_id, run_at, next_run_at)
  def add_schedule(self,reference_id,cadence,timezone_name='Asia/Tehran',next_run_at=None):
   if reference_id not in REPORT_TYPES: raise ValueError('unknown report reference')
   if cadence not in ('DAILY','WEEKLY','MONTHLY','QUARTERLY','YEARLY'): raise ValueError('invalid cadence')
