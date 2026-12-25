@@ -141,7 +141,17 @@ def model_feature_importance(estimator, feature_names=None):
             values = [sum(abs(row[index]) for row in matrix) / len(matrix)
                       for index in range(width)]
         else:
-            values = [abs(value) for value in coefficients]
+            values = []
+            for value in coefficients:
+                if isinstance(value, bool):
+                    raise ValueError("boolean coefficients are not valid")
+                try:
+                    number = float(value)
+                except (TypeError, ValueError, OverflowError) as exc:
+                    raise ValueError("coefficients must be numeric") from exc
+                if not math.isfinite(number):
+                    raise ValueError("coefficients must be finite")
+                values.append(abs(number))
     if hasattr(values, "tolist"):
         values = values.tolist()
     if not isinstance(values, (list, tuple)) or not values:
