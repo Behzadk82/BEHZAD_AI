@@ -119,3 +119,22 @@ def test_virtual_rebalance_blocks_risk_breach_and_invalid_execution_order():
             signal_at="2026-12-25T11:00:00Z",
             execution_at="2026-12-25T10:00:00Z",
         )
+
+
+
+def test_virtual_rebalance_blocks_post_cost_cash_reserve_breach_before_writes():
+    ledger = VirtualPortfolioLedger(starting_cash=10000, currency="IRR")
+    result = simulate_virtual_rebalance(
+        ledger,
+        target_weights={"A": 0.99, "CASH": 0.01},
+        next_bar_prices={"A": 100},
+        signal_at="2026-12-25T10:00:00Z",
+        execution_at="2026-12-25T11:00:00Z",
+        fee_bps=10, slippage_bps=5,
+        max_position_weight=1.0,
+        min_cash_weight=0.01,
+    )
+    assert result["status"] == "BLOCKED_POST_COST_RISK_LIMITS"
+    assert result["fills"] == []
+    assert "post_cost_minimum_cash_weight_not_met" in result["risk_gate"]["violations"]
+    assert ledger.snapshot()["cash"] == 10000
