@@ -20,6 +20,8 @@ def _returns(returns):
     if not isinstance(returns, dict) or len(returns) < 2:
         raise ValueError("at least two asset return series are required")
     names = list(returns)
+    if any(not isinstance(name, str) or not name.strip() for name in names):
+        raise ValueError("asset identifiers must be non-empty strings")
     rows = []
     for name in names:
         values = returns[name]
@@ -33,6 +35,10 @@ def _returns(returns):
 
 def _validate_covariance(assets, matrix, *, tolerance=1e-10):
     n = len(assets)
+    if not isinstance(assets, list) or len(assets) < 2 or any(
+        not isinstance(asset, str) or not asset.strip() for asset in assets
+    ) or len(set(assets)) != len(assets):
+        raise ValueError("covariance asset identifiers must be unique non-empty strings")
     if not isinstance(matrix, list) or len(matrix) != n or any(
         not isinstance(row, (list, tuple)) or len(row) != n for row in matrix
     ):
@@ -237,6 +243,8 @@ def validate_portfolio_constraints(
         if not isinstance(group_caps, dict):
             raise ValueError("group_caps must be a mapping")
         for asset, group in groups.items():
+            if not isinstance(group, str) or not group.strip():
+                raise ValueError("group identifiers must be non-empty strings")
             group_exposure[group] = group_exposure.get(group, 0.0) + normalized[asset]
         for group, exposure in group_exposure.items():
             if group in group_caps:
@@ -271,12 +279,15 @@ def run_portfolio_stress_scenarios(weights, scenarios, portfolio_value):
             raise ValueError("scenario names must be non-empty strings")
         if not isinstance(shocks, dict) or set(shocks) != set(assets):
             raise ValueError(f"scenario {scenario_name} must contain every asset shock")
+        normalized_shocks = {
+            asset: _finite(shocks[asset], f"shock.{asset}") for asset in assets
+        }
+        if any(shock < -1 for shock in normalized_shocks.values()):
+            raise ValueError("asset shocks must not be below -100%")
         contributions = {
-            asset: normalized[asset] * _finite(shocks[asset], f"shock.{asset}")
+            asset: normalized[asset] * normalized_shocks[asset]
             for asset in assets
         }
-        if any(shock < -1 for shock in shocks.values()):
-            raise ValueError("asset shocks must not be below -100%")
         portfolio_shock = sum(contributions.values())
         if portfolio_shock < -1:
             raise ValueError("portfolio shock must not be below -100%")
