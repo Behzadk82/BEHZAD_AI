@@ -22,7 +22,7 @@ EXCLUDED_PARTS = {
     ".git", ".venv", "venv", "node_modules", "__pycache__", "database",
     "data", "logs", "backups", ".update_backups", ".pytest_cache",
 }
-EXCLUDED_SUFFIXES = {".db", ".sqlite", ".sqlite3", ".wal", ".shm", ".pem", ".key", ".p12", ".pfx"}
+EXCLUDED_SUFFIXES = {".db", ".sqlite", ".sqlite3", ".wal", ".shm", ".pem", ".key", ".p12", ".pfx", ".zip", ".pyc"}
 EXCLUDED_NAMES = {".env", ".env.local", ".env.production", "id_rsa", "id_ed25519"}
 
 
@@ -80,6 +80,12 @@ def collect_files(project_root):
 def build_source_package(project_root, output_path, *, package_version="0.1.0"):
     root = Path(project_root).resolve()
     output = Path(output_path).expanduser().resolve()
+    if output.suffix.lower() != ".zip" or output.is_symlink():
+        raise ValueError("output must be a non-symlink .zip path")
+    if root == output or root in output.parents and any(
+        part in EXCLUDED_PARTS for part in output.relative_to(root).parts
+    ):
+        raise ValueError("package output cannot be written into a protected project data path")
     files = collect_files(root)
     if not files:
         raise ValueError("no allowed source files were found")
