@@ -110,7 +110,9 @@ def assess_data_quality(
                     issues.append(f"{name}_below_low")
         except (TypeError, ValueError, OverflowError):
             pass
-        if record.get("source_id") and record.get("raw_hash"):
+        if record.get("source_id") and (
+            record.get("raw_hash") or record.get("capture_hash") or record.get("payload_hash")
+        ):
             lineage_rows += 1
         else:
             issues.append("source_lineage_incomplete")
