@@ -269,7 +269,7 @@ def _finite_nonnegative(value, field):
         number = float(value)
     except (TypeError, ValueError, OverflowError) as exc:
         raise ValueError(f"{field} must be numeric") from exc
-    if not isfinite(number) or number < 0:
+    if not math.isfinite(number) or number < 0:
         raise ValueError(f"{field} must be finite and non-negative")
     return number
 
