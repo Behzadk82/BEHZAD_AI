@@ -44,6 +44,7 @@ def build_integrated_research_report(
     fundamental_snapshot=None,
     model_evaluation=None,
     event_study_snapshot=None,
+    model_explainability=None,
 ):
     if not isinstance(instrument_id, str) or not instrument_id.strip():
         raise ValueError("instrument_id must be a stable non-empty identity")
@@ -73,6 +74,16 @@ def build_integrated_research_report(
             model_section["issues"].append("model_evaluation_requires_chronological_oos_and_leakage_guard")
     sections["model_evaluation"] = model_section
     sections["event_study"] = _component("event_study", event_study_snapshot, instrument_id)
+    if model_explainability is not None:
+        sections["model_explainability"] = _component(
+            "model_explainability", model_explainability, instrument_id
+        )
+        explanation = sections["model_explainability"]
+        if explanation["status"] == "available":
+            interpretation = explanation["payload"].get("interpretation", "")
+            if "not causal" not in str(interpretation).lower():
+                explanation["status"] = "limited_interpretation"
+                explanation["issues"].append("feature_importance_must_be_labeled_non_causal")
 
     issues = [
         issue
