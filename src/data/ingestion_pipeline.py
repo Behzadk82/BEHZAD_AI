@@ -55,14 +55,18 @@ def _redact_params(params):
         return {}
     if not isinstance(params, dict):
         raise IngestionEnvelopeError("request_params must be a mapping")
-    safe = {}
     sensitive = ("token", "secret", "password", "authorization", "api_key", "apikey", "credential")
-    for key, value in params.items():
-        name = str(key)
-        if any(term in name.casefold() for term in sensitive):
-            safe[name] = "[REDACTED]"
-        else:
-            safe[name] = value
+
+    def redact(value, key=""):
+        if any(term in key.casefold() for term in sensitive):
+            return "[REDACTED]"
+        if isinstance(value, dict):
+            return {str(child_key): redact(child, str(child_key)) for child_key, child in value.items()}
+        if isinstance(value, list):
+            return [redact(child) for child in value]
+        return value
+
+    safe = redact(params)
     _canonical(safe)
     return safe
 
@@ -78,13 +82,14 @@ def capture_source_response(
         raise IngestionEnvelopeError("http_status must be an integer in 100..599")
     if isinstance(max_response_bytes, bool) or not isinstance(max_response_bytes, int) or max_response_bytes < 1:
         raise IngestionEnvelopeError("max_response_bytes must be a positive integer")
+    canonical = _canonical(payload)
+    canonical_size = len(canonical.encode("utf-8"))
     if response_bytes is None:
-        size = len(_canonical(payload).encode("utf-8"))
+        size = canonical_size
     else:
         if isinstance(response_bytes, bool) or not isinstance(response_bytes, int) or response_bytes < 0:
             raise IngestionEnvelopeError("response_bytes must be a non-negative integer")
-        size = response_bytes
-    canonical = _canonical(payload)
+        size = max(response_bytes, canonical_size)
     digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
     issues = []
     if not 200 <= http_status < 300:
