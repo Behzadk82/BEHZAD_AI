@@ -70,13 +70,17 @@ def evaluate_candidate_release(
         reasons.append("candidate_leakage_guard_not_passed")
     if baseline_split.get("leakage_guard") is not True:
         reasons.append("baseline_leakage_guard_not_passed")
-    horizon = candidate_data.get("target_horizon_bars", 0)
-    for label, split, data in (
-        ("candidate", candidate_split, candidate_data),
-        ("baseline", baseline_split, baseline_data),
+    horizon = candidate_data.get("target_horizon_bars")
+    baseline_horizon = baseline_data.get("target_horizon_bars")
+    if isinstance(horizon, bool) or not isinstance(horizon, int) or horizon < 1:
+        reasons.append("candidate_target_horizon_missing_or_invalid")
+    if baseline_horizon != horizon:
+        reasons.append("candidate_and_baseline_target_horizon_mismatch")
+    for label, split, target_horizon in (
+        ("candidate", candidate_split, horizon),
+        ("baseline", baseline_split, baseline_horizon),
     ):
         gap = split.get("gap")
-        target_horizon = data.get("target_horizon_bars", horizon)
         if isinstance(gap, bool) or not isinstance(gap, int) or gap < 0:
             reasons.append(f"{label}_purge_gap_invalid")
         elif isinstance(target_horizon, int) and not isinstance(target_horizon, bool) and target_horizon > gap:
