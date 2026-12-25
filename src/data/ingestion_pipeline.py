@@ -247,14 +247,17 @@ def stage_source_capture(envelope, *, field_mapping, mapping_version, record_pat
                     raise ValueError(f"{name}_above_high")
                 if value is not None and low is not None and value < low:
                     raise ValueError(f"{name}_below_low")
-            if not record.get("price_unit"):
-                issues.append("price_unit_unknown")
-            if not record.get("volume_unit"):
-                issues.append("volume_unit_unknown")
-            if not record.get("currency"):
-                issues.append("currency_unknown")
-            if record.get("adjustment_status") not in {"raw", "adjusted", "partially_adjusted", "unknown"}:
+            for name in ("price_unit", "volume_unit", "currency"):
+                value = record.get(name)
+                if value is None or value == "":
+                    issues.append(f"{name}_unknown")
+                elif not isinstance(value, str):
+                    raise ValueError(f"{name}_invalid_type")
+            adjustment = record.get("adjustment_status")
+            if adjustment is None or adjustment == "":
                 issues.append("adjustment_status_unknown")
+            elif adjustment not in {"raw", "adjusted", "partially_adjusted", "unknown"}:
+                raise ValueError("adjustment_status_invalid")
             record["quality_status"] = "warning" if issues else "valid"
             record["quality_issues"] = sorted(set(issues))
             staged.append(record)
