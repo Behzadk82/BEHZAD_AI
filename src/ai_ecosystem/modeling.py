@@ -81,9 +81,15 @@ def dataset_fingerprint(X, y):
                 raise ValueError("X must contain finite features")
             normalized_row.append(number)
         normalized_X.append(normalized_row)
-    if len(y) != len(normalized_X):
+    if isinstance(y, (str, bytes)):
+        raise ValueError("y must be a label sequence, not a string")
+    try:
+        labels = list(y)
+    except TypeError as exc:
+        raise ValueError("y must be a label sequence") from exc
+    if len(labels) != len(normalized_X):
         raise ValueError("X and y must have the same number of rows")
-    payload = {"X": normalized_X, "y": y}
+    payload = {"X": normalized_X, "y": labels}
     _validate_finite_json(payload)
     try:
         encoded = json.dumps(
@@ -142,7 +148,7 @@ def model_card(*, model_name, model_version, task, feature_names, parameters, da
         "task": task,
         "feature_names": names,
         **metadata,
-        "dataset_hash": dataset_hash.strip(),
+        "dataset_hash": dataset_hash.strip().lower(),
         "code_version": code_version,
         "random_seed": random_seed,
         "preprocessing_policy": "fit transformations on training partition only; no implicit imputation",
