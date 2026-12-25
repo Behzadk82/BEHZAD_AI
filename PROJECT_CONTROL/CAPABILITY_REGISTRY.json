@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "BEHZAD_AI",
   "updated_at_utc": "2026-12-25",
-  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_12",
+  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_13",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
     {
@@ -1199,6 +1199,97 @@
         "ci": "PENDING_LATEST_HEAD",
         "dashboard_deployment": "NOT_RUN"
       }
+    },
+    {
+      "id": "BATCH13-DATASET-ACCEPTANCE",
+      "name": "Fail-closed research dataset identity, schema, numeric and temporal acceptance gate",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "08",
+      "files": [
+        "src/ai_ecosystem/data_acceptance.py",
+        "tests/test_stage08_dataset_acceptance_batch13.py"
+      ],
+      "safety": {
+        "source_authorization_required": true,
+        "calendar_verification_required": true,
+        "price_basis_verification_required": true,
+        "hash_verified": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD",
+        "real_source": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH13-SOURCE-SEMANTICS-EVIDENCE",
+      "name": "Separate operator evidence flags for source authorization, market calendar and price basis",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "08",
+      "files": [
+        "src/ai_ecosystem/data_acceptance.py",
+        "frontend/src/DatasetAcceptancePanel.tsx"
+      ],
+      "safety": {
+        "missing_evidence_blocks_acceptance": true,
+        "operator_flags_are_not_independent_proof": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH13-DATASET-MANIFEST",
+      "name": "Deterministic SHA-256 research dataset manifest with source and target lineage",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "08",
+      "files": [
+        "src/ai_ecosystem/data_acceptance.py"
+      ],
+      "safety": {
+        "manifest_canonical_json": true,
+        "nonfinite_json_rejected": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH13-HORIZON-PURGED-TEMPORAL-EVALUATION",
+      "name": "Holdout and expanding walk-forward split wrappers with target-horizon purge",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "08",
+      "files": [
+        "src/ai_ecosystem/temporal_validation.py",
+        "tests/test_stage08_dataset_acceptance_batch13.py"
+      ],
+      "safety": {
+        "chronological_order": true,
+        "purge_gap_at_least_target_horizon": true,
+        "shuffle": false
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH13-DATASET-ACCEPTANCE-API-DASHBOARD",
+      "name": "In-memory dataset acceptance API and Persian RTL evidence panel",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "08",
+      "files": [
+        "src/ai_ecosystem/serving/project_app.py",
+        "frontend/src/DatasetAcceptancePanel.tsx",
+        "frontend/src/dataset-acceptance.css",
+        "frontend/src/main.tsx"
+      ],
+      "safety": {
+        "database_persistence": "DISABLED",
+        "real_order_execution": false
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD",
+        "dashboard_deployment": "NOT_RUN"
+      }
     }
   ],
   "global_gates": {
@@ -1243,6 +1334,7 @@
     "Batch 10 joins point-in-time fundamental values to market feature datasets without forward fill/backfill/imputation, adds horizon-purged hybrid research training, global feature-importance summaries, inference-time explainability, and optional report explainability sections.",
     "Batch 09 full CI PASS on e34f0bb599fd45b5ba4591d7b77fec49761ff009: Python 3.11/3.12/3.13, persistent API image, and dashboard build. Termux and real-source acceptance remain NOT_RUN.",
     "Batch 11 implements the unified research orchestration, strict input acceptance, source lineage manifest and read-only API response contract. Dashboard UI wiring and API route wiring remain explicitly pending; no operational database or real source was accessed.",
-    "Batch 12 implements research-model release gates, fold aggregation, probability calibration, per-feature drift monitoring, and lifecycle API/dashboard integration. CI pending on exact branch head; operational DB and real sources not accessed."
+    "Batch 12 implements research-model release gates, fold aggregation, probability calibration, per-feature drift monitoring, and lifecycle API/dashboard integration. CI pending on exact branch head; operational DB and real sources not accessed.",
+    "Batch 13 adds strict dataset acceptance, evidence gates, deterministic manifests, target-horizon purged temporal evaluation and a Persian RTL dashboard panel. CI pending on exact PR head."
   ]
 }
