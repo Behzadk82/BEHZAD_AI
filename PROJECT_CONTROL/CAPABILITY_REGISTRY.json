@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "BEHZAD_AI",
   "updated_at_utc": "2026-12-25",
-  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_20",
+  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_21",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
     {
@@ -1874,7 +1874,7 @@
     {
       "id": "BATCH20-STRATEGY-SIGNAL-CONTRACT",
       "name": "Versioned research strategy signal contract with model/data lineage and availability times",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "12",
       "files": [
         "src/strategy/contracts.py",
@@ -1886,13 +1886,14 @@
         "order_submission": false
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD"
+        "ci": "PASS_ON_b7ebb1cb63944cb19fe52e48b4c410ad24273d2c",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH20-HYSTERESIS-WEIGHT-RULES",
       "name": "Long-only entry/exit hysteresis strategy with max positions caps and explicit cash",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "12",
       "files": [
         "src/strategy/rules.py"
@@ -1903,13 +1904,14 @@
         "cash_residual_explicit": true
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD"
+        "ci": "PASS_ON_b7ebb1cb63944cb19fe52e48b4c410ad24273d2c",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH20-STRATEGY-BACKTEST-ADAPTER",
       "name": "Chronological strategy weights adapter to next-bar backtest contract",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "12",
       "files": [
         "src/strategy/adapter.py"
@@ -1920,13 +1922,14 @@
         "order_submission": false
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD"
+        "ci": "PASS_ON_b7ebb1cb63944cb19fe52e48b4c410ad24273d2c",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH20-STRATEGY-MODEL-ATTRIBUTION",
       "name": "Next-bar held-weight strategy and model contribution attribution",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "12",
       "files": [
         "src/strategy/attribution.py"
@@ -1936,13 +1939,14 @@
         "chronology_required": true
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD"
+        "ci": "PASS_ON_b7ebb1cb63944cb19fe52e48b4c410ad24273d2c",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH20-STRATEGY-API-DASHBOARD",
       "name": "In-memory strategy preview and attribution API with Persian RTL panel",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "12",
       "files": [
         "src/ai_ecosystem/serving/project_app.py",
@@ -1954,6 +1958,97 @@
         "persistence": "DISABLED",
         "brokerage_connection": false,
         "real_order_execution": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_b7ebb1cb63944cb19fe52e48b4c410ad24273d2c",
+        "dashboard_deployment": "NOT_RUN",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH21-VIRTUAL-PORTFOLIO-LEDGER",
+      "name": "Process-local virtual portfolio cash/positions with hash chain and payload-aware idempotency",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "13",
+      "files": [
+        "src/paper_trading/ledger.py",
+        "tests/test_virtual_paper_trading_batch21.py"
+      ],
+      "safety": {
+        "durability": "PROCESS_LOCAL_NOT_PERSISTED",
+        "real_order_submission": false,
+        "hash_chain": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH21-NEXT-BAR-FILL-SIMULATOR",
+      "name": "Next-bar virtual fill simulation with preflight and explicit costs",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "13",
+      "files": [
+        "src/paper_trading/fill_simulator.py"
+      ],
+      "safety": {
+        "external_orders": false,
+        "external_accounts": false,
+        "atomic_risk_block": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH21-VIRTUAL-RISK-LIMITS",
+      "name": "Maximum position cash reserve turnover and post-cost risk controls",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "13",
+      "files": [
+        "src/paper_trading/risk_limits.py",
+        "src/paper_trading/fill_simulator.py"
+      ],
+      "safety": {
+        "long_only": true,
+        "post_cost_cash_gate": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH21-LEDGER-RECONCILIATION",
+      "name": "Event replay cash/position reconciliation and tamper-evident hash-chain validation",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "13",
+      "files": [
+        "src/paper_trading/reconciliation.py",
+        "src/paper_trading/ledger.py"
+      ],
+      "safety": {
+        "independent_replay": true,
+        "hash_chain_verification": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH21-VIRTUAL-PAPER-API-DASHBOARD",
+      "name": "Ephemeral virtual paper simulation API and Persian RTL panel",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "13",
+      "files": [
+        "src/ai_ecosystem/serving/project_app.py",
+        "frontend/src/VirtualPaperTradingPanel.tsx",
+        "frontend/src/virtual-paper-trading.css",
+        "frontend/src/main.tsx"
+      ],
+      "safety": {
+        "persistence": "DISABLED",
+        "external_account_access": false,
+        "real_order_submission": false
       },
       "acceptance": {
         "ci": "PENDING_LATEST_HEAD",
@@ -2014,6 +2109,7 @@
     "Batch 16 corrected CI PASS on 2e4d00a41eff9c1883955fc515b840c06a6e1eca; documentation head 65437681eeb905b7f23c94a7faecd4a0bf2a4130 also passed full CI. Batch 17 pending CI.",
     "Batch 17 corrected full CI PASS on f1d303b0f5e96b6784f3334e0850f2261361248d; run 51727361831. Batch 18 pending CI.",
     "Batch 18 corrected full CI PASS on 9b2f57dfa8a59f6d3e4040a95fefbbde09dafcbc; run 51728170520. Batch 19 pending CI.",
-    "Batch 19 corrected full CI PASS on 350b8b0e2ad1484b36a46d987d6e9e2b28388695; run 51728763033. Batch 20 pending CI."
+    "Batch 19 corrected full CI PASS on 350b8b0e2ad1484b36a46d987d6e9e2b28388695; run 51728763033. Batch 20 pending CI.",
+    "Batch 20 full CI PASS on b7ebb1cb63944cb19fe52e48b4c410ad24273d2c; run 51729272165. Batch 21 pending CI."
   ]
 }
