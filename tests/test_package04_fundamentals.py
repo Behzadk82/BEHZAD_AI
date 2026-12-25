@@ -47,6 +47,41 @@ class TestPackage04(unittest.TestCase):
             "frequency":"quarterly","adjustment_status":"reported"})
         self.assertEqual(x["context_status"],"validated")
         with self.assertRaises(PeriodValidationError): validate_statement_context({"period_start":"2026-04-01"})
+    def test_publication_and_receipt_times_compare_as_utc_instants(self):
+        context = {
+            "period_start": "2026-01-01", "period_end": "2026-03-31",
+            "reporting_date": "2026-04-20", "unit": "million",
+            "currency": "IRR", "frequency": "quarterly",
+            "adjustment_status": "reported",
+            "published_at": "2026-04-20T10:00:00+03:00",
+            "received_at": "2026-04-20T08:30:00+00:00",
+        }
+        result = validate_statement_context(context)
+        self.assertEqual(result["publication_time_status"], "validated")
+
+    def test_naive_or_malformed_publication_timestamp_is_rejected(self):
+        context = {
+            "period_start": "2026-01-01", "period_end": "2026-03-31",
+            "reporting_date": "2026-04-20", "unit": "million",
+            "currency": "IRR", "frequency": "quarterly",
+            "adjustment_status": "reported",
+            "published_at": "2026-04-20T10:00:00",
+        }
+        with self.assertRaises(PeriodValidationError):
+            validate_statement_context(context)
+        context["published_at"] = "2026-04-20junk"
+        with self.assertRaises(PeriodValidationError):
+            validate_statement_context(context)
+
+    def test_statement_extraction_enforces_file_and_row_limits(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "rows.csv"
+            path.write_text("label,value\nA,1\nB,2\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                extract_statement_file(path, document_id="D-LIMIT", max_rows=1)
+            with self.assertRaises(ValueError):
+                extract_statement_file(path, document_id="D-SIZE", max_file_bytes=1)
+
     def test_lineage_requires_and_hashes_source_rows(self):
         x=metric_provenance(metric_id="P04-RATIO-001",value=.2,formula="net_income/revenue",
             inputs={"net_income":20,"revenue":100},source_document_ids=["doc1"],source_row_ids=["row1"])
