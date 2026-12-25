@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "BEHZAD_AI",
   "updated_at_utc": "2026-12-25",
-  "scope": "PARTIAL_REGISTRY_STAGE_08_AND_CROSS_LAYER_BATCHES_01_02",
+  "scope": "PARTIAL_REGISTRY_STAGE_08_AND_CROSS_LAYER_BATCHES_01_02_03",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
     {
@@ -277,6 +277,99 @@
         "ci": "PENDING",
         "container_smoke": "PENDING"
       }
+    },
+    {
+      "id": "BATCH03-FINANCIAL-TIME-SEMANTICS",
+      "name": "Strict ISO financial periods and timezone-aware publication/receipt chronology",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/fundamentals/periods.py",
+        "tests/test_package04_fundamentals.py"
+      ],
+      "safety": {
+        "exact_iso_dates": true,
+        "timezone_required_for_timestamps": true,
+        "utc_instant_comparison": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "source_calendar_mapping": "AWAITING_SOURCE_REVIEW"
+      }
+    },
+    {
+      "id": "BATCH03-BOUNDED-STATEMENT-EXTRACTION",
+      "name": "Bound statement file size, XLSX expansion, rows and PDF pages",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/fundamentals/statement_pipeline.py",
+        "tests/test_package04_fundamentals.py"
+      ],
+      "safety": {
+        "max_file_bytes_configurable": true,
+        "max_xlsx_uncompressed_bytes_configurable": true,
+        "row_limit_configurable": true,
+        "pdf_page_limit_configurable": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "ocr_and_layout_review": "AWAITING_DEPENDENCY_OR_REVIEW"
+      }
+    },
+    {
+      "id": "BATCH03-VALUATION-PEER-GUARDS",
+      "name": "Validate peer-set selection limits and quarantine invalid multiples",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/valuation/integration.py",
+        "tests/test_package05_valuation_integration.py"
+      ],
+      "safety": {
+        "invalid_peers_excluded_with_reason": true,
+        "source_lineage_required": true,
+        "synthetic_peers": false
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "real_peer_data": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH03-RISK-INPUT-AND-REPOSITORY-GUARDS",
+      "name": "Strict risk numeric validation and read-only assessment history",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/risk/operational.py",
+        "tests/test_stage13_risk_operational.py"
+      ],
+      "safety": {
+        "boolean_inputs_rejected": true,
+        "nonfinite_json_rejected": true,
+        "history_read_only": true,
+        "evidence_references_required": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "operational_db": "NOT_OPENED"
+      }
+    },
+    {
+      "id": "BATCH03-PORTFOLIO-ANALYTICS-GUARDS",
+      "name": "Finite aligned return series, long-only simplex weights and factor exposure validation",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/portfolio/analytics.py",
+        "tests/test_stage14_portfolio.py"
+      ],
+      "safety": {
+        "finite_series_required": true,
+        "weights_nonnegative": true,
+        "weights_sum_to_one": true,
+        "real_order_submission": false
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "market_data_acceptance": "AWAITING_SOURCE_VALIDATION"
+      }
     }
   ],
   "global_gates": {
@@ -301,6 +394,8 @@
     "Batch 02 adds five coordinated product-layer changes: bounded data acquisition, Codal gateway, indicator contracts, purged AI workflow and API/dashboard contract.",
     "All new statuses are awaiting CI; no live source, Termux, or operational database execution is claimed.",
     "The actual Docker API entrypoint is serving.project_app; its health and dashboard read paths now use read-only Database methods. The optional in-memory serving.app remains a separate inference surface.",
-    "The purge gap is now propagated through Stage08ProjectIntegration.train_from_market_observations as well as the in-memory workflow."
+    "The purge gap is now propagated through Stage08ProjectIntegration.train_from_market_observations as well as the in-memory workflow.",
+    "Batch 03 improves financial period semantics, bounded statement extraction, peer-set comparability, risk controls and portfolio analytics in parallel.",
+    "All Batch 03 statuses await CI; no live market data or operational database execution is claimed."
   ]
 }
