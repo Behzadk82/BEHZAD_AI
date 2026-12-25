@@ -1,6 +1,8 @@
 """Process-local versioned feature store; persistence deliberately disabled."""
 from __future__ import annotations
 
+import math
+from datetime import datetime
 from .feature_schema import compare_feature_schemas
 
 
@@ -18,9 +20,8 @@ class InMemoryFeatureStore:
                 raise ValueError("immutable feature schema version conflict")
             return {"status": "unchanged", "schema_hash": schema["schema_hash"]}
         versions = [item for item in self._schemas.values() if item["schema_id"] == schema["schema_id"]]
-        if versions:
-            latest = sorted(versions, key=lambda item: item["version"])[-1]
-            compatibility = compare_feature_schemas(latest, schema)
+        for previous in versions:
+            compatibility = compare_feature_schemas(previous, schema)
             if not compatibility["compatible"]:
                 raise ValueError("breaking feature schema change: " + ", ".join(compatibility["reasons"]))
         self._schemas[key] = dict(schema)
@@ -34,7 +35,45 @@ class InMemoryFeatureStore:
             raise ValueError("only READY point-in-time snapshots can be stored")
         if snapshot.get("future_records_used") is not False:
             raise ValueError("future records are not allowed")
-        key = (snapshot["snapshot_hash"], schema_id, version)
+        as_of = snapshot.get("as_of")
+        if not isinstance(as_of, str):
+            raise ValueError("snapshot as_of timestamp is required")
+        try:
+            cutoff = datetime.fromisoformat(as_of.replace("Z", "+00:00"))
+        except ValueError as exc:
+            raise ValueError("snapshot as_of timestamp is invalid") from exc
+        if cutoff.tzinfo is None or cutoff.utcoffset() is None:
+            raise ValueError("snapshot as_of timezone is required")
+        features = {item["name"]: item for item in schema["features"]}
+        records = snapshot.get("records")
+        if not isinstance(records, list) or not records:
+            raise ValueError("snapshot records must be a non-empty list")
+        for record in records:
+            if not isinstance(record, dict) or record.get("feature_name") not in features:
+                raise ValueError("snapshot contains a feature outside the registered schema")
+            if not record.get("instrument_id"):
+                raise ValueError("snapshot instrument identity is required")
+            available_at = record.get("available_at")
+            if not isinstance(available_at, str):
+                raise ValueError("snapshot record availability time is required")
+            available = datetime.fromisoformat(available_at.replace("Z", "+00:00"))
+            if available.tzinfo is None or available.utcoffset() is None or available > cutoff:
+                raise ValueError("snapshot contains a record unavailable as of the cutoff")
+            feature = features[record["feature_name"]]
+            if record.get("unit") != feature["unit"]:
+                raise ValueError("snapshot feature unit does not match registered schema")
+            value = record.get("value")
+            if feature["dtype"] in {"float", "integer"}:
+                if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+                    raise ValueError("snapshot numeric feature value is invalid")
+                if feature["dtype"] == "integer" and int(value) != value:
+                    raise ValueError("snapshot integer feature value is not integral")
+        digest = snapshot.get("snapshot_hash")
+        if not isinstance(digest, str) or len(digest) != 64 or any(
+            char not in "0123456789abcdefABCDEF" for char in digest
+        ):
+            raise ValueError("snapshot_hash must be a SHA-256 digest")
+        key = (digest, schema_id, version)
         if key in self._snapshots:
             return {"status": "duplicate", "snapshot_hash": snapshot["snapshot_hash"]}
         item = {
@@ -48,8 +87,11 @@ class InMemoryFeatureStore:
         return {"status": "stored_in_memory", "snapshot_hash": snapshot["snapshot_hash"]}
 
     def latest_as_of(self, *, instrument_id, as_of, schema_id, version):
-        from datetime import datetime
+        if not isinstance(as_of, str):
+            raise ValueError("as_of must be a timezone-aware ISO timestamp")
         cutoff = datetime.fromisoformat(as_of.replace("Z", "+00:00"))
+        if cutoff.tzinfo is None or cutoff.utcoffset() is None:
+            raise ValueError("as_of timezone is required")
         candidates = []
         for item in self._snapshots.values():
             snapshot = item["snapshot"]
