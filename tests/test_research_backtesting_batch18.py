@@ -63,6 +63,8 @@ def test_backtest_executes_signals_on_next_bar_and_accounts_for_costs():
     assert result["final_nav"] > result["initial_nav"]
     assert result["lookahead_guard"] is True
     assert result["brokerage_connection"] is False
+    assert len(result["input_manifest_hash"]) == 64
+    assert result["source_ids"] == ["fixture-source"]
 
 
 def test_backtest_rejects_last_two_signals_future_execution_and_invalid_weights():
