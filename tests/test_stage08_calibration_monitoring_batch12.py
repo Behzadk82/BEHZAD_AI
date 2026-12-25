@@ -12,7 +12,7 @@ def test_probability_calibration_reports_brier_and_reliability():
         [0, 1, 1, 0], [0.1, 0.8, 0.6, 0.4], bins=4
     )
     assert result["sample_count"] == 4
-    assert result["brier_score"] == pytest.approx(0.075)
+    assert result["brier_score"] == pytest.approx(0.0925)
     assert 0 <= result["expected_calibration_error"] <= 1
     assert sum(item["count"] for item in result["reliability_bins"]) == 4
 
