@@ -739,3 +739,40 @@ def observability_metrics():
         "note": "fresh process-local empty registry; runtime instrumentation is not connected",
         "persistence": "disabled",
     }
+
+
+
+from src.observability.metrics import InMemoryMetricsRegistry as _InMemoryMetricsRegistry
+_OBSERVABILITY_METRICS = _InMemoryMetricsRegistry(max_series=5000)
+
+
+class MetricRecordRequest(BaseModel):
+    metric_type: str
+    name: str
+    value: float
+    labels: dict[str, str] = Field(default_factory=dict)
+
+
+@app.post("/observability/metrics/record")
+def record_observability_metric(request: MetricRecordRequest):
+    try:
+        if request.metric_type == "counter":
+            value = _OBSERVABILITY_METRICS.increment(request.name, request.value, labels=request.labels)
+        elif request.metric_type == "gauge":
+            value = _OBSERVABILITY_METRICS.set_gauge(request.name, request.value, labels=request.labels)
+        elif request.metric_type == "histogram":
+            value = _OBSERVABILITY_METRICS.observe(request.name, request.value, labels=request.labels)
+        else:
+            raise ValueError("metric_type must be counter, gauge or histogram")
+        return {"status": "recorded_in_memory", "value": value, "persistence": "disabled"}
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+
+
+@app.get("/observability/metrics")
+def observability_metrics():
+    return {
+        "metrics": _OBSERVABILITY_METRICS.snapshot(),
+        "persistence": "disabled",
+        "durability": "process_local_not_persisted",
+    }
