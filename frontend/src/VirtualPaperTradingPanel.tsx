@@ -35,7 +35,7 @@ export function VirtualPaperTradingPanel() {
       });
       const body = await response.json();
       if (!response.ok) throw new Error(body.detail ?? `خطای API: ${response.status}`);
-      setResult(body.simulation as VirtualSimulation);
+      setResult({ ...(body.simulation as VirtualSimulation), reconciliation: body.reconciliation });
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "خطای ارتباط با API.");
     } finally { setLoading(false); }
