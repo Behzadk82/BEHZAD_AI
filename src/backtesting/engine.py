@@ -106,8 +106,8 @@ def run_research_backtest(
         signal_at = _aware(signal.get("signal_at"), f"signals[{index}].signal_at")
         if signal_at not in times:
             raise ValueError("signal_at must match an available market bar timestamp")
-        if signal_at == times[-1]:
-            raise ValueError("last-bar signals have no next-bar execution point")
+        if signal_at in times[-2:]:
+            raise ValueError("signal has no complete next-bar return interval")
         if signal_at in signal_map:
             raise ValueError("duplicate signal timestamp")
         signal_map[signal_at] = _weights(signal.get("weights"), universe)
