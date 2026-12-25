@@ -451,6 +451,6 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - Area 3: deterministic source schedule from timezone-aware last-attempt times and source minimum intervals; due-source cap and deferred list.
 - Area 4: reconciliation equations for capture/staging/quarantine and staged/persisted/duplicate/failed/not-attempted counts.
 - Area 5: read-only POST /data/acquisition-control-plan API and Persian RTL control panel.
-- Tests: tests/test_acquisition_control_batch16.py added. CI pending exact Batch 16 PR head.
+- Tests: tests/test_acquisition_control_batch16.py added. CI PASS on corrected Batch 16 head 2e4d00a41eff9c1883955fc515b840c06a6e1eca; GitHub Actions run 51726273152 passed all five jobs.
 - Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live sources NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
 - Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
