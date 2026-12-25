@@ -9,6 +9,8 @@ from pathlib import Path
 
 
 def run_preflight(project_root, *, minimum_python=(3, 11), required_free_bytes=250_000_000):
+    if isinstance(required_free_bytes, bool) or not isinstance(required_free_bytes, int) or required_free_bytes < 0:
+        raise ValueError("required_free_bytes must be a non-negative integer")
     root = Path(project_root).expanduser().resolve()
     checks = []
     def add(name, ok, detail):
