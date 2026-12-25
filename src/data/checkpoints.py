@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from datetime import datetime, timezone
 
 
@@ -41,9 +42,9 @@ class CheckpointLedger:
             raise CheckpointError("source_id is required")
         if not isinstance(stream_id, str) or not stream_id.strip():
             raise CheckpointError("stream_id is required")
-        if cursor is None or isinstance(cursor, (dict, list, bool)):
-            raise CheckpointError("cursor must be a non-boolean scalar value")
-        if isinstance(cursor, float) and not __import__("math").isfinite(cursor):
+        if not isinstance(cursor, (str, int, float)) or isinstance(cursor, bool):
+            raise CheckpointError("cursor must be a string or finite numeric scalar")
+        if isinstance(cursor, float) and not math.isfinite(cursor):
             raise CheckpointError("cursor must be finite")
         if isinstance(sequence, bool) or not isinstance(sequence, int) or sequence < 0:
             raise CheckpointError("sequence must be a non-negative integer")
