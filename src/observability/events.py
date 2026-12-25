@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 import uuid
 from datetime import datetime, timezone
@@ -51,12 +52,14 @@ def build_operational_event(
     if duration_ms is not None:
         if isinstance(duration_ms, bool) or not isinstance(duration_ms, (int, float)) or duration_ms < 0:
             raise ValueError("duration_ms must be non-negative numeric")
-        if not __import__("math").isfinite(float(duration_ms)):
+        if not math.isfinite(float(duration_ms)):
             raise ValueError("duration_ms must be finite")
     if details is not None and not isinstance(details, dict):
         raise ValueError("details must be a mapping")
     if tags is not None and not isinstance(tags, dict):
         raise ValueError("tags must be a mapping")
+    if trace_id is not None and (not isinstance(trace_id, str) or not trace_id.strip()):
+        raise ValueError("trace_id must be a non-empty string when supplied")
     body = {
         "event_id": str(uuid.uuid4()),
         "event_name": event_name,
