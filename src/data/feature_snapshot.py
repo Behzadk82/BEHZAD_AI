@@ -61,7 +61,7 @@ def select_point_in_time_records(records, *, as_of, identity_fields=("instrument
         latest_time = max(item[0] for item in items)
         latest = [item for item in items if item[0] == latest_time]
         hashes = {
-            item[2].get("payload_hash") or hashlib.sha256(json.dumps(
+            hashlib.sha256(json.dumps(
                 item[2], sort_keys=True, separators=(",", ":"), ensure_ascii=False,
                 allow_nan=False
             ).encode("utf-8")).hexdigest()
