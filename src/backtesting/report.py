@@ -39,7 +39,8 @@ def build_backtest_report(result, *, benchmark_returns=None):
             key: result.get(key) for key in (
                 "initial_nav", "final_nav", "total_return", "annualized_return",
                 "annualized_volatility", "maximum_drawdown", "total_transaction_costs",
-                "trade_count", "period_count", "price_basis", "periods_per_year", "execution_timing",
+                "trade_count", "period_count", "price_basis", "periods_per_year",
+                "input_manifest_hash", "source_ids", "execution_timing",
             )
         },
         "period_mean_return": mean_return,
