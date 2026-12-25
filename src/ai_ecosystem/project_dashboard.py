@@ -52,6 +52,41 @@ def dashboard_snapshot(integration: Stage08ProjectIntegration | None = None, lim
             'observed_at': monitoring_payload.get('observed_at') or item['created_at'],
         }
 
+    feature_monitoring_rows = integration.db.execute_readonly("""
+        SELECT current_record.subject_key, current_record.payload_json, current_record.created_at
+        FROM quant_ai_sentiment_artifacts AS current_record
+        WHERE current_record.domain='ai' AND current_record.artifact_type='ml_feature_monitoring'
+          AND NOT EXISTS (
+              SELECT 1 FROM quant_ai_sentiment_artifacts AS newer_record
+              WHERE newer_record.domain=current_record.domain
+                AND newer_record.artifact_type=current_record.artifact_type
+                AND newer_record.subject_key=current_record.subject_key
+                AND (
+                    newer_record.created_at > current_record.created_at
+                    OR (newer_record.created_at = current_record.created_at
+                        AND newer_record.artifact_id > current_record.artifact_id)
+                )
+          )
+        ORDER BY current_record.created_at DESC, current_record.artifact_id DESC
+        LIMIT ?
+    """, (int(limit),))
+    latest_feature_monitoring = {}
+    for item in feature_monitoring_rows:
+        key = str(item['subject_key'])
+        payload = json.loads(item['payload_json'])
+        assessment = payload.get('assessment', {})
+        checks = assessment.get('checks', {})
+        alerts = [
+            {'type': 'feature_drift', 'severity': check.get('level', 'normal'), 'feature': name}
+            for name, check in checks.items()
+            if isinstance(check, dict) and check.get('level') in {'warning', 'critical'}
+        ]
+        latest_feature_monitoring[key] = {
+            'alerts': alerts,
+            'assessment': assessment,
+            'observed_at': payload.get('observed_at') or item['created_at'],
+        }
+
     lifecycle_rows = integration.db.execute_readonly("""
         SELECT subject_key, payload_json, created_at, artifact_id
         FROM quant_ai_sentiment_artifacts
@@ -78,6 +113,7 @@ def dashboard_snapshot(integration: Stage08ProjectIntegration | None = None, lim
         metrics = payload.get('metrics', {})
         model_name = str(payload.get('model_name', row['subject_key']))
         monitoring = latest_monitoring.get(model_name, {})
+        feature_monitoring = latest_feature_monitoring.get(model_name, {})
         lifecycle = lifecycle_by_model.get(model_name, {})
         active_event = lifecycle.get("active_event") or {}
         latest_assessment = lifecycle.get("latest_assessment") or {}
@@ -86,9 +122,10 @@ def dashboard_snapshot(integration: Stage08ProjectIntegration | None = None, lim
             'version': payload.get('model_version', 'unknown'),
             'status': payload.get('status', 'recorded'),
             'metrics': metrics,
-            'alerts': monitoring.get('alerts', []),
+            'alerts': monitoring.get('alerts', []) + feature_monitoring.get('alerts', []),
             'lastEvaluatedAt': row['created_at'],
-            'lastMonitoredAt': monitoring.get('observed_at'),
+            'lastMonitoredAt': feature_monitoring.get('observed_at') or monitoring.get('observed_at'),
+            'featureDrift': feature_monitoring.get('assessment'),
             'runId': payload.get('run_id'),
             'datasetHash': payload.get('dataset', {}).get('dataset_hash'),
             'lifecycleStatus': active_event.get('status', 'no_research_champion'),
