@@ -105,6 +105,7 @@ class LifecycleAssessmentRequest(BaseModel):
     metric: str = "rmse"
     minimum_test_samples: int = 20
     maximum_relative_degradation: float = 0.0
+    metric_direction: str = "lower_is_better"
 
 
 class LifecyclePromotionRequest(LifecycleAssessmentRequest):
@@ -134,6 +135,7 @@ def assess_model_candidate(model_name: str, request: LifecycleAssessmentRequest)
             source_authorized=request.source_authorized, metric=request.metric,
             minimum_test_samples=request.minimum_test_samples,
             maximum_relative_degradation=request.maximum_relative_degradation,
+            metric_direction=request.metric_direction,
         )
     except (ValueError, TypeError) as exc:
         raise HTTPException(status_code=422, detail=str(exc))
@@ -167,6 +169,7 @@ def promote_research_model(
             source_authorized=request.source_authorized, approved=request.approved,
             metric=request.metric, minimum_test_samples=request.minimum_test_samples,
             maximum_relative_degradation=request.maximum_relative_degradation,
+            metric_direction=request.metric_direction,
         )
     except PermissionError as exc:
         raise HTTPException(status_code=403, detail=str(exc))
