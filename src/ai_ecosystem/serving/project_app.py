@@ -197,3 +197,28 @@ def rollback_research_model(
         raise HTTPException(status_code=404, detail=str(exc))
     except Exception as exc:
         raise HTTPException(status_code=409, detail=f"model rollback blocked: {type(exc).__name__}")
+
+
+
+class FeatureMonitoringRequest(BaseModel):
+    reference_features: dict[str, list[float]]
+    current_features: dict[str, list[float]]
+    observed_at: str | None = None
+    source_ids: list[str] = Field(default_factory=list)
+    run_id: str | None = None
+    thresholds: dict[str, float] = Field(default_factory=dict)
+
+
+@app.post("/models/{model_name}/feature-monitor")
+def monitor_model_features(model_name: str, request: FeatureMonitoringRequest):
+    try:
+        from src.ai_ecosystem.model_monitoring import PersistentModelMonitoring
+        return PersistentModelMonitoring(Stage08ProjectIntegration()).assess_and_record(
+            model_name, request.reference_features, request.current_features,
+            observed_at=request.observed_at, thresholds=request.thresholds,
+            source_ids=request.source_ids, run_id=request.run_id,
+        )
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"feature monitoring unavailable: {type(exc).__name__}")
