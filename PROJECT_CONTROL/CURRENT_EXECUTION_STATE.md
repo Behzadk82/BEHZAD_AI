@@ -425,6 +425,19 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - Area 3: invalid records are retained in quarantine with reason codes; missing units/currency/adjustment metadata remains unknown and produces warnings.
 - Area 4: deterministic offline replay verifies payload and envelope hashes; durable writes require an injected existing MarketDataContractService; per-record idempotent outcomes and partial batches are explicit.
 - Area 5: in-memory POST /data/stage-preview API and Persian RTL staging panel expose accepted/quarantined counts and reason codes.
-- Tests: tests/test_data_ingestion_pipeline_batch14.py added. CI pending exact Batch 14 PR head.
+- Tests: tests/test_data_ingestion_pipeline_batch14.py added. CI PASS on exact Batch 14 head ff7ffabbd151e955cdb855c706808230fdf2f4d3; GitHub Actions run 51724877684 passed all five jobs.
 - Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live provider requests NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
+- Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
+
+
+## Batch 15 — source governance and acquisition readiness
+
+- Branch: agent/coordinated-batch-15; cumulative base: agent/coordinated-batch-14.
+- Area 1: conservative source catalog with official/unofficial state, supported domains, allowlisted HTTPS hosts, freshness SLA and bounded budgets. TSETMC/Codal default to unofficial and awaiting review.
+- Area 2: fail-closed permission policy requires authorization reference, reviewed terms, explicit operator approval, domain support and acknowledgement for unofficial sources.
+- Area 3: source health from recorded observations only: success rate, p50 latency, last success and freshness.
+- Area 4: deterministic per-cycle/per-source request, retry, byte and record budgets.
+- Area 5: GET /data/source-catalog and POST /data/source-readiness APIs plus Persian RTL dashboard panel.
+- Tests: tests/test_source_governance_batch15.py added. CI pending exact Batch 15 PR head.
+- Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live source requests NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
 - Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
