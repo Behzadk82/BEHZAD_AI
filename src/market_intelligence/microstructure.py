@@ -4,19 +4,30 @@ from collections import defaultdict
 from math import isfinite
 
 
+def _finite_number(value, name="value"):
+    if isinstance(value, bool):
+        raise ValueError(f"{name} must be numeric, not boolean")
+    try:
+        number = float(value)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(f"{name} must be numeric") from exc
+    if not isfinite(number):
+        raise ValueError(f"{name} must be finite")
+    return number
+
+
 def _positive(x, name="value"):
-    x = float(x)
-    if not isfinite(x) or x <= 0:
+    number = _finite_number(x, name)
+    if number <= 0:
         raise ValueError(f"{name} must be positive and finite")
-    return x
+    return number
 
 
 def _book_side(levels):
     result = []
     for level in levels:
-        price, size = float(level[0]), float(level[1])
-        if not isfinite(price) or not isfinite(size):
-            raise ValueError("non-finite order book value")
+        price = _finite_number(level[0], "book price")
+        size = _finite_number(level[1], "book size")
         if price <= 0 or size < 0:
             raise ValueError("invalid order book level")
         result.append((price, size))
@@ -77,8 +88,8 @@ def depth_by_side(levels, levels_count=None):
     side = _book_side(levels)
 
     if levels_count is not None:
-        if levels_count < 1:
-            raise ValueError("levels_count must be positive")
+        if isinstance(levels_count, bool) or not isinstance(levels_count, int) or levels_count < 1:
+            raise ValueError("levels_count must be a positive integer")
         side = side[:levels_count]
 
     return sum(size for _, size in side)
@@ -111,9 +122,8 @@ def trade_imbalance(trades):
     buy = sell = unknown = 0.0
 
     for trade in trades:
-        qty = float(trade["quantity"])
-
-        if not isfinite(qty) or qty < 0:
+        qty = _finite_number(trade["quantity"], "trade quantity")
+        if qty < 0:
             raise ValueError("invalid trade quantity")
 
         side = str(trade.get("side", "unknown")).lower()
@@ -136,9 +146,9 @@ def trade_imbalance(trades):
 
 
 def volume_imbalance(buy_volume, sell_volume):
-    b, s = float(buy_volume), float(sell_volume)
+    b, s = _finite_number(buy_volume, "buy_volume"), _finite_number(sell_volume, "sell_volume")
 
-    if not isfinite(b) or not isfinite(s) or min(b, s) < 0:
+    if min(b, s) < 0:
         raise ValueError("invalid volumes")
 
     total = b + s
@@ -150,9 +160,8 @@ def vwap(trades):
 
     for trade in trades:
         p = _positive(trade["price"], "price")
-        q = float(trade["quantity"])
-
-        if not isfinite(q) or q < 0:
+        q = _finite_number(trade["quantity"], "trade quantity")
+        if q < 0:
             raise ValueError("invalid quantity")
 
         numerator += p*q
@@ -184,9 +193,9 @@ def execution_shortfall(
     if side not in ("buy", "sell"):
         raise ValueError("side must be buy or sell")
 
-    qs = [float(q) for q in quantities]
+    qs = [_finite_number(q, "execution quantity") for q in quantities]
 
-    if any(not isfinite(q) or q < 0 for q in qs):
+    if any(q < 0 for q in qs):
         raise ValueError("invalid quantities")
 
     total = sum(qs)
@@ -224,9 +233,9 @@ def slippage(reference_price, execution_price, side="buy"):
 
 
 def participation_rate(order_quantity, market_volume):
-    q, v = float(order_quantity), float(market_volume)
+    q, v = _finite_number(order_quantity, "order_quantity"), _finite_number(market_volume, "market_volume")
 
-    if not isfinite(q) or not isfinite(v) or q < 0 or v <= 0:
+    if q < 0 or v <= 0:
         raise ValueError("invalid quantity or market volume")
 
     return q/v
@@ -242,9 +251,8 @@ def volume_profile(trades, bin_size):
 
     for trade in trades:
         price = _positive(trade["price"])
-        qty = float(trade["quantity"])
-
-        if not isfinite(qty) or qty < 0:
+        qty = _finite_number(trade["quantity"], "trade quantity")
+        if qty < 0:
             raise ValueError("invalid quantity")
 
         bucket = int(price/size)
@@ -307,9 +315,9 @@ def order_flow_summary(trades):
     buy = sell = unknown = 0.0
     count = 0
     for trade in trades:
-        quantity = float(trade["quantity"])
+        quantity = _finite_number(trade["quantity"], "trade quantity")
         price = _positive(trade["price"], "trade price")
-        if not isfinite(quantity) or quantity < 0:
+        if quantity < 0:
             raise ValueError("invalid trade quantity")
         side = str(trade.get("side", "unknown")).lower()
         if side in ("buy", "b", "buyer_initiated"):
@@ -339,7 +347,7 @@ def book_pressure_by_level(bids, asks, level_groups=(1, 3, 5, 10)):
     book = validate_order_book(bids, asks)
     result = {}
     for count in level_groups:
-        if not isinstance(count, int) or count < 1:
+        if isinstance(count, bool) or not isinstance(count, int) or count < 1:
             raise ValueError("level groups must be positive integers")
         bid_depth = depth_by_side(book["bids"], count)
         ask_depth = depth_by_side(book["asks"], count)
@@ -414,7 +422,7 @@ def execution_quality_report(
     result = execution_shortfall(
         reference_price, execution_prices, quantities, side
     )
-    total_quantity = sum(float(q) for q in quantities)
+    total_quantity = sum(_finite_number(q, "execution quantity") for q in quantities)
     result["executed_quantity"] = total_quantity
     result["participation_rate"] = (
         participation_rate(total_quantity, market_volume)
