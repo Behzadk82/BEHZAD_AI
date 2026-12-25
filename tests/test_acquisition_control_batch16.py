@@ -32,7 +32,7 @@ def test_checkpoint_advance_is_monotonic_versioned_and_idempotent():
     unchanged = ledger.advance(
         "source-a", "daily_history", cursor="cursor-10", sequence=10,
         cursor_time="2026-12-25T10:00:00Z",
-        expected_version=1, payload_hash="a" * 64,
+        expected_version=1, payload_hash="A" * 64,
     )
     assert unchanged["status"] == "unchanged"
     assert len(ledger.history("source-a", "daily_history")) == 1
@@ -146,3 +146,12 @@ def test_acquisition_control_plan_combines_schedule_retry_and_reconciliation():
     assert result["reconciliation"]["status"] == "RECONCILED"
     assert result["network_calls"] == 0
     assert result["database_writes"] == 0
+
+
+
+def test_schedule_rejects_duplicate_source_definitions():
+    with pytest.raises(ValueError, match="duplicate source"):
+        plan_source_schedule(
+            [definition("source-a"), definition("source-a")],
+            now="2026-12-25T10:00:00Z",
+        )
