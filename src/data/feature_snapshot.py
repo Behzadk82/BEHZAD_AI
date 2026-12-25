@@ -22,6 +22,10 @@ def select_point_in_time_records(records, *, as_of, identity_fields=("instrument
     if not isinstance(records, list):
         raise ValueError("records must be a list")
     cutoff = _aware(as_of, "as_of")
+    if not isinstance(identity_fields, (list, tuple)) or not identity_fields or any(
+        not isinstance(field, str) or not field.strip() for field in identity_fields
+    ):
+        raise ValueError("identity_fields must be a non-empty list of field names")
     grouped, excluded, quarantine = {}, [], []
     for index, record in enumerate(records):
         if not isinstance(record, dict):
@@ -41,8 +45,13 @@ def select_point_in_time_records(records, *, as_of, identity_fields=("instrument
         if available_at > cutoff:
             excluded.append({"record_index": index, "reason": "not_available_as_of"})
             continue
+        try:
+            json.dumps(record, ensure_ascii=False, sort_keys=True, allow_nan=False)
+        except (TypeError, ValueError):
+            quarantine.append({"record_index": index, "reason": "record_not_finite_json"})
+            continue
         key = tuple(record.get(field) for field in identity_fields)
-        if any(value is None or value == "" for value in key):
+        if any(value is None or value == "" or isinstance(value, (dict, list)) for value in key):
             quarantine.append({"record_index": index, "reason": "identity_fields_missing"})
             continue
         item = {**record, "available_at": available_at.isoformat()}
@@ -53,7 +62,8 @@ def select_point_in_time_records(records, *, as_of, identity_fields=("instrument
         latest = [item for item in items if item[0] == latest_time]
         hashes = {
             item[2].get("payload_hash") or hashlib.sha256(json.dumps(
-                item[2], sort_keys=True, separators=(",", ":"), default=str
+                item[2], sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+                allow_nan=False
             ).encode("utf-8")).hexdigest()
             for item in latest
         }
@@ -70,7 +80,7 @@ def select_point_in_time_records(records, *, as_of, identity_fields=("instrument
         "quarantined_count": len(quarantine),
         "conflict_count": len(conflicts),
     }
-    canonical = json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":"), default=str, allow_nan=False)
+    canonical = json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
     return {
         **body,
         "snapshot_hash": hashlib.sha256(canonical.encode("utf-8")).hexdigest(),
