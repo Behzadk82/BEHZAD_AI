@@ -87,6 +87,8 @@ class VirtualPortfolioLedger:
         notional = qty * execution_price
         if not math.isfinite(notional):
             raise ValueError("fill notional overflowed")
+        if fee_amount > notional + 1e-8:
+            raise ValueError("simulated fee must not exceed fill notional")
         if side == "buy":
             total = notional + fee_amount
             if total > self.cash + 1e-8:
