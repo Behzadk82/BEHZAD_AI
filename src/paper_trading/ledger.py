@@ -41,7 +41,7 @@ class VirtualPortfolioLedger:
         self.cash = cash
         self.positions = {}
         self.events = []
-        self._idempotency = set()
+        self._idempotency = {}
         self._last_hash = "0" * 64
         self._append({
             "event_type": "opening_balance",
@@ -70,8 +70,6 @@ class VirtualPortfolioLedger:
     ):
         if not isinstance(idempotency_key, str) or not idempotency_key.strip():
             raise ValueError("idempotency_key is required")
-        if idempotency_key in self._idempotency:
-            return {"status": "duplicate", "ledger_hash": self._last_hash}
         if not isinstance(instrument_id, str) or not instrument_id.strip():
             raise ValueError("instrument_id is required")
         if side not in {"buy", "sell"}:
@@ -105,7 +103,7 @@ class VirtualPortfolioLedger:
                 self.positions.pop(instrument_id, None)
             else:
                 self.positions[instrument_id] = remaining
-        self._idempotency.add(idempotency_key)
+        self._idempotency[idempotency_key] = request_hash
         event = self._append({
             "event_type": "simulated_fill",
             "idempotency_key": idempotency_key,
