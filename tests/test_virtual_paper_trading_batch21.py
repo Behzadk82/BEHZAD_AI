@@ -50,7 +50,7 @@ def test_virtual_ledger_rejects_insufficient_cash_oversell_and_excess_fee():
             quantity=20, price=100, fee=0,
             timestamp="2026-12-25T10:00:00Z",
         )
-    with pytest.raises(ValueError, match="exceed virtual position"):
+    with pytest.raises(ValueError, match="exceeds virtual position"):
         ledger.record_fill(
             idempotency_key="sell", instrument_id="A", side="sell",
             quantity=1, price=100, fee=0,
