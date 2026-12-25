@@ -1,39 +1,40 @@
-# Cross-layer implementation batch 12 — model lifecycle and release governance
+# Coordinated Batch 12 — research model lifecycle and monitoring
 
-## Five coordinated work areas
+## Five implementation areas
 
-1. **Comparable out-of-sample release gate** — `src/ai_ecosystem/model_lifecycle.py` validates chronological holdout status, leakage guards, purge gap, minimum test observations, same dataset fingerprint and task, finite metric comparison against a baseline, explicit source-authorization assertion and candidate artifact SHA-256.
-2. **Append-only lifecycle state** — `PersistentModelLifecycle` stores assessment, promotion and rollback events through the existing `QuantAISentimentService` artifact store. No new database or schema migration is introduced.
-3. **Integrity-checked artifact promotion** — the candidate artifact must be inside `models/stage08`, exist locally and match its SHA-256 before promotion. Artifacts are not deserialized by the lifecycle gate.
-4. **Controlled promotion and rollback API** — `GET /models/{model_name}/lifecycle`, `POST /models/{model_name}/assess`, `POST /models/{model_name}/promote`, and `POST /models/{model_name}/rollback` are added to the existing persistent project API.
-5. **Dashboard lifecycle visibility and regression tests** — the read-only dashboard adapter exposes champion status and the latest release gate. Tests use temporary fixture artifacts and an in-memory service stub; no operational database is used.
+1. **Research model lifecycle and release gates** — compare candidate and baseline runs on the same dataset hash/task; require chronological holdout, leakage guard, purge gap at least the declared target horizon, minimum OOS sample count, finite metric, source authorization and verified artifact SHA-256. Promotion/rollback require explicit approval. Rollback resolves the latest champion even when later assessment events exist.
+2. **Walk-forward fold aggregation** — summarize each metric using mean, population dispersion, minimum, maximum and per-fold values. Aggregation never makes a promotion decision.
+3. **Probability calibration and threshold diagnostics** — Brier score, equal-width reliability bins, expected calibration error, and operator-supplied classification thresholds. No automatic threshold optimization.
+4. **Feature drift monitoring** — per-feature PSI and standardized mean shift, identical feature-set validation, timezone-aware observation times, and persistence through the existing central artifact service.
+5. **API/dashboard integration** — lifecycle status, candidate assessment, approval-token-gated promotion/rollback, feature monitoring, and lifecycle/release-gate fields in the existing dashboard adapter.
 
-## Release policy
+## Main files
 
-- Candidate and baseline must be evaluated on the same dataset hash and task.
-- Both runs must carry chronological holdout leakage guards.
-- Candidate test sample count must meet the configured minimum (default 20).
-- Candidate purge gap must be valid and at least the declared target horizon when that metadata exists.
-- Default comparison metric is RMSE; candidate degradation must not exceed the configured tolerance (default 0%).
-- Source authorization/semantics must be explicitly asserted. This is an operator assertion, not an automated legal or data-quality determination.
-- Candidate artifact path must remain under `models/stage08` and SHA-256 must match.
-- Promotion and rollback require both the explicit approval field and a configured `BEHZAD_AI_LIFECYCLE_ADMIN_TOKEN` sent in `X-Lifecycle-Approval-Token`. If the environment secret is absent, these operations remain disabled.
-- This is research-model selection only. It never authorizes or submits real orders.
+- src/ai_ecosystem/model_lifecycle.py
+- src/ai_ecosystem/workflows.py
+- src/ai_ecosystem/calibration.py
+- src/ai_ecosystem/model_monitoring.py
+- src/ai_ecosystem/project_dashboard.py
+- src/ai_ecosystem/serving/project_app.py
+- tests/test_stage08_model_lifecycle.py
+- tests/test_stage08_calibration_monitoring_batch12.py
 
-## Files
+## API
 
-- `src/ai_ecosystem/model_lifecycle.py`
-- `src/ai_ecosystem/serving/project_app.py`
-- `src/ai_ecosystem/project_dashboard.py`
-- `tests/test_stage08_model_lifecycle.py`
+- GET /models/{model_name}/lifecycle
+- POST /models/{model_name}/assess
+- POST /models/{model_name}/promote
+- POST /models/{model_name}/rollback
+- POST /models/{model_name}/feature-monitor
+
+Promotion and rollback require both explicit approval and configured BEHZAD_AI_LIFECYCLE_ADMIN_TOKEN, sent in X-Lifecycle-Approval-Token. If the environment secret is absent, these operations remain disabled.
 
 ## Acceptance and safety
 
-- CI is triggered by the branch commits; final result must be checked against the latest branch SHA.
-- Tests use temporary artifacts and fake in-memory service data.
-- Operational SQLite: NOT_OPENED and NOT_MODIFIED by this implementation.
-- No migration created or applied.
-- No real market data, external source, model training, or artifact promotion was performed.
-- Termux/device acceptance: NOT_RUN.
-- Canonical 240-task master list: NOT_MODIFIED.
-- No real order execution or brokerage/exchange integration.
+- Tests added; final CI must be checked against the exact branch head.
+- Operational SQLite: NOT_OPENED and NOT_MODIFIED in this implementation session.
+- Migration: NOT_APPLIED.
+- Real market data, real source authorization, and production model evaluation: NOT_RUN.
+- Termux/device and dashboard deployment: NOT_RUN.
+- Real order execution: NOT_SUPPORTED.
+- Canonical PROJECT_CONTROL/MASTER_TASK_LIST.md: unchanged; no canonical task number has been assigned or changed.
