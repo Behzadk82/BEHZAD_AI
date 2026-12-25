@@ -454,3 +454,16 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - Tests: tests/test_acquisition_control_batch16.py added. CI PASS on corrected Batch 16 head 2e4d00a41eff9c1883955fc515b840c06a6e1eca; GitHub Actions run 51726273152 passed all five jobs.
 - Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live sources NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
 - Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
+
+
+## Batch 17 — data quality, financial canonicalization and point-in-time features
+
+- Branch: agent/coordinated-batch-17; cumulative base: agent/coordinated-batch-16-ci.
+- Area 1: multi-dimensional quality profile for completeness, numeric validity, timestamps, lineage, duplicate identity/time keys, chronology and freshness; invalid rows remain quarantined.
+- Area 2: explicit financial value normalization for currency/unit/scale/period and published/received/processed times; no FX conversion; availability is latest relevant timestamp.
+- Area 3: immutable versioned feature schema hashes; additive feature changes allowed, feature removal/type/unit changes rejected.
+- Area 4: point-in-time feature snapshots use explicit availability times, exclude future records, quarantine naive timestamps and block same-time conflicting values; no imputation.
+- Area 5: process-local feature store with schema/snapshot hash checks and as-of query; read-only quality-profile and feature-snapshot APIs plus Persian RTL dashboard panel.
+- Tests: tests/test_feature_data_quality_batch17.py added. CI pending exact Batch 17 PR head.
+- Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live data NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
+- Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
