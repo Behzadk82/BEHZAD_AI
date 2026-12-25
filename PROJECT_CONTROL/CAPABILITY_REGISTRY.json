@@ -642,7 +642,7 @@
     {
       "id": "BATCH07-CAUSAL-MARKET-FEATURES",
       "name": "Causal OHLCV feature engineering with source, identity, time and price-basis validation",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
       "files": [
         "src/ai_ecosystem/features/engineering.py",
         "tests/test_stage08_research_pipeline.py"
@@ -654,14 +654,14 @@
         "price_basis_consistent": true
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS_ON_2d5b55f3",
         "real_market_source": "NOT_ACCESSED"
       }
     },
     {
       "id": "BATCH07-HORIZON-SUPERVISED-DATASET",
       "name": "Build forward-return labels with future values isolated to target and preserved timestamps",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
       "files": [
         "src/ai_ecosystem/datasets.py",
         "tests/test_stage08_research_pipeline.py"
@@ -672,14 +672,14 @@
         "dataset_sha256": true
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS_ON_2d5b55f3",
         "real_data": "NOT_RUN"
       }
     },
     {
       "id": "BATCH07-PURGED-RESEARCH-PIPELINE",
       "name": "Train chronological research models with purge gap at least target horizon and OOS provenance",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
       "files": [
         "src/ai_ecosystem/research_pipeline.py",
         "tests/test_stage08_research_pipeline.py"
@@ -690,14 +690,14 @@
         "automatic_promotion": false
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS_ON_2d5b55f3",
         "real_model_training": "NOT_RUN"
       }
     },
     {
       "id": "BATCH07-MODEL-LIFECYCLE",
       "name": "Register model candidates and require explicit approval for research-serving promotion",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
       "files": [
         "src/ai_ecosystem/serving/registry.py",
         "tests/test_stage08_research_pipeline.py"
@@ -708,14 +708,14 @@
         "process_local_only": true
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS_ON_2d5b55f3",
         "persistent_registry": "NOT_IMPLEMENTED"
       }
     },
     {
       "id": "BATCH07-RESEARCH-INFERENCE",
       "name": "Serve approved research models with exact feature schema and finite numeric validation",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
       "files": [
         "src/ai_ecosystem/serving/prediction.py",
         "tests/test_stage08_research_pipeline.py"
@@ -726,7 +726,7 @@
         "order_submission": false
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS_ON_2d5b55f3",
         "device_runtime": "NOT_RUN"
       }
     },
@@ -856,6 +856,7 @@
     "Batch 07 adds a functional causal OHLCV feature builder, forward-return supervised dataset builder, horizon-purged research training pipeline, candidate/approval model registry, and schema-validated research inference. No real market data or order execution is used.",
     "Batch 07 repairs Batch 06 CI test failures by rejecting string rows before list conversion and aligning the dataset fingerprint non-finite error contract.",
     "Batch 07 adds a functional causal OHLCV feature builder, forward-return supervised dataset builder, horizon-purged research training pipeline, candidate/approval model registry, and schema-validated research inference. No real market data or order execution is used.",
-    "Batch 08 hardens fundamental numeric ratios, peer unit/scale/adjustment comparability, deterministic metric lineage, indicator input contracts, and a canonical OHLCV indicator snapshot adapter. No external market data or production DB was accessed."
+    "Batch 08 hardens fundamental numeric ratios, peer unit/scale/adjustment comparability, deterministic metric lineage, indicator input contracts, and a canonical OHLCV indicator snapshot adapter. No external market data or production DB was accessed.",
+    "Batch 07 full CI PASS on 2d5b55f301280aad7987b8eceab10a267a9e1491: Python 3.11/3.12/3.13, persistent API image, and dashboard build. Termux and real-source acceptance remain NOT_RUN."
   ]
 }
