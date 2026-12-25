@@ -382,8 +382,8 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - Implemented: strict stable-identity/time/as-of input gate; unified market-indicator and point-in-time fundamental orchestration; optional event-study and OOS model/explainability sections; SHA-256 input lineage manifest; versioned read-only JSON response contract.
 - Central integration: existing src/core/orchestrator.py delegates to src/core/research_orchestration.py; no second orchestrator was created.
 - Tests added: tests/test_stage08_unified_research_orchestration.py. CI result: PENDING at commit preparation.
-- Dashboard: a read-only consumer contract is documented in docs/CROSS_LAYER_BATCH_11.md; UI route/component wiring is NOT_IMPLEMENTED in this batch because the dashboard source path is not present in the inspected branch.
-- API route wiring: NOT_IMPLEMENTED; stable response serializer is implemented.
+- API: POST /research/snapshot is implemented in src/ai_ecosystem/serving/project_app.py; it computes in memory and returns the versioned read-only response envelope.
+- Dashboard: frontend/src/ResearchSnapshotPanel.tsx is mounted from frontend/src/main.tsx; it is Persian RTL, accepts caller-supplied JSON and renders report coverage, sections, limitations and execution-safety metadata.
 - Operational SQLite: NOT_OPENED=YES? NO — no operational database was opened, created, migrated or modified. Migration files unchanged.
 - Real sources/model training: NOT_RUN. Termux/device: NOT_RUN. Order execution: NOT_SUPPORTED.
 - Canonical PROJECT_CONTROL/MASTER_TASK_LIST.md: NOT_MODIFIED.
