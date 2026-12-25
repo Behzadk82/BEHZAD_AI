@@ -402,3 +402,16 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - Termux/device and dashboard deployment: NOT_RUN. Real order submission: NOT_SUPPORTED.
 - Canonical PROJECT_CONTROL/MASTER_TASK_LIST.md: NOT_MODIFIED; its exact blob SHA is checked separately against the base branch.
 - Docs: docs/CROSS_LAYER_BATCH_12.md.
+
+
+## Batch 13 — dataset acceptance, manifest and temporal integrity
+
+- Branch: agent/coordinated-batch-13; cumulative base: agent/coordinated-batch-12.
+- Area 1: strict research dataset acceptance for stable instrument identity, source IDs, unique feature schema, finite X/y, aware feature/target timestamps, chronological target alignment and dataset fingerprint.
+- Area 2: source authorization, source-calendar verification and price-basis verification are independent required evidence flags; missing evidence blocks training/promotion.
+- Area 3: deterministic SHA-256 dataset manifest records schema, source lineage, target definition/horizon, price basis, time coverage and acceptance evidence.
+- Area 4: horizon-purged holdout and expanding walk-forward wrappers require purge gap >= target horizon.
+- Area 5: in-memory POST /research/dataset-acceptance API and Persian RTL dashboard panel display acceptance status, blockers and manifest.
+- Tests: tests/test_stage08_dataset_acceptance_batch13.py added; CI pending.
+- Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Real sources NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
+- Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
