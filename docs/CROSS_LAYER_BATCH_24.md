@@ -13,6 +13,7 @@
 - tools/release/termux_preflight.py
 - tools/release/package_builder.py
 - tools/release/safe_installer.py
+- .github/workflows/source-package.yml
 - tests/test_safe_release_tools_batch24.py
 
 ## Installation policy
@@ -26,6 +27,7 @@
 
 ## Acceptance
 
+- GitHub Actions workflow builds and uploads a verified source-only ZIP artifact on the Batch 24 branch or manual dispatch.
 - CI pending exact Batch 24 PR head.
 - Termux/device execution: NOT_RUN.
 - No package installed on the user's device.
