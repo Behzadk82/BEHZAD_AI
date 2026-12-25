@@ -1,6 +1,8 @@
 import pytest
 
-from src.ai_ecosystem.calibration import probability_calibration, threshold_diagnostics
+from src.ai_ecosystem.calibration import (
+    evaluate_estimator_probabilities, probability_calibration, threshold_diagnostics,
+)
 from src.ai_ecosystem.model_monitoring import (
     PersistentModelMonitoring, assess_feature_drift,
 )
@@ -87,3 +89,25 @@ def test_feature_drift_rejects_mismatched_names_and_naive_time():
         PersistentModelMonitoring(Integration()).assess_and_record(
             "demo", {"a": [1, 2]}, {"a": [1, 2]}, observed_at="2026-12-25T10:00:00"
         )
+
+
+
+def test_estimator_calibration_requires_real_predict_proba_contract():
+    class Classifier:
+        classes_ = [0, 1]
+        def predict_proba(self, rows):
+            return [[0.8, 0.2], [0.1, 0.9], [0.3, 0.7], [0.6, 0.4]]
+
+    result = evaluate_estimator_probabilities(
+        Classifier(), [[1], [2], [3], [4]], [0, 1, 1, 0],
+        thresholds=[0.5],
+    )
+    assert result["probability_source"] == "estimator.predict_proba"
+    assert result["calibration"]["sample_count"] == 4
+    assert result["automatic_threshold_selection"] is False
+
+    class ScoreOnly:
+        def decision_function(self, rows):
+            return [0.1, 0.9]
+    with pytest.raises(ValueError, match="predict_proba"):
+        evaluate_estimator_probabilities(ScoreOnly(), [[1], [2]], [0, 1])
