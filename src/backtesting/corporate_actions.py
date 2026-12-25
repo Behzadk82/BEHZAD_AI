@@ -45,6 +45,8 @@ def apply_explicit_price_adjustments(
             raise ValueError("price_factor must be finite and positive") from exc
         if not math.isfinite(factor) or factor <= 0:
             raise ValueError("price_factor must be finite and positive")
+        if not isinstance(action.get("action_id"), str) or not action["action_id"].strip():
+            raise ValueError("corporate action action_id is required")
         if not isinstance(action.get("source_reference"), str) or not action["source_reference"].strip():
             raise ValueError("corporate action source_reference is required")
         effective = _aware(action.get("effective_at"), "effective_at")
@@ -84,7 +86,10 @@ def apply_explicit_price_adjustments(
                 number = float(value)
                 if not math.isfinite(number) or number <= 0:
                     raise ValueError(f"{field} must be finite and positive")
-                adjusted[field] = number * multiplier
+                adjusted_value = number * multiplier
+                if not math.isfinite(adjusted_value) or adjusted_value <= 0:
+                    raise ValueError(f"{field} adjustment overflowed")
+                adjusted[field] = adjusted_value
         adjusted.update({
             "price_basis": "adjusted",
             "adjustment_method": factor_convention,
