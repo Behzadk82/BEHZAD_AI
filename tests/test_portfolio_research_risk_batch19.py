@@ -23,7 +23,7 @@ def test_covariance_shrinkage_is_symmetric_and_positive_semidefinite():
     assert matrix[0][0] >= 0
     assert matrix[1][1] >= 0
     with pytest.raises(ValueError, match="aligned"):
-        estimate_covariance({"A": [0.1, 0.2], "B": [0.1]})
+        estimate_covariance({"A": [0.1, 0.2], "B": [0.1, 0.2, 0.3]})
     with pytest.raises(ValueError, match="positive semidefinite"):
         portfolio_risk_contributions(
             {"A": 0.5, "B": 0.5},
