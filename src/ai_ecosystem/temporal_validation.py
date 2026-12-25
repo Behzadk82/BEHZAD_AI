@@ -18,8 +18,18 @@ def horizon_purged_holdout(X, y, *, target_horizon_bars, test_fraction=0.2):
 def horizon_purged_walk_forward(
     n_samples, *, min_train_size, test_size, target_horizon_bars, step=None
 ):
-    if isinstance(target_horizon_bars, bool) or not isinstance(target_horizon_bars, int) or target_horizon_bars < 1:
-        raise ValueError("target_horizon_bars must be a positive integer")
+    for name, value, minimum in (
+        ("n_samples", n_samples, 1),
+        ("min_train_size", min_train_size, 2),
+        ("test_size", test_size, 1),
+        ("target_horizon_bars", target_horizon_bars, 1),
+    ):
+        if isinstance(value, bool) or not isinstance(value, int) or value < minimum:
+            raise ValueError(f"{name} must be an integer >= {minimum}")
+    if step is not None and (
+        isinstance(step, bool) or not isinstance(step, int) or step < 1
+    ):
+        raise ValueError("step must be a positive integer")
     folds = walk_forward_splits(
         n_samples, min_train_size=min_train_size, test_size=test_size,
         step=step, gap=target_horizon_bars,
