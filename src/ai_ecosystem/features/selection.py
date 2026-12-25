@@ -16,6 +16,8 @@ def _numeric_matrix(X):
     width = len(rows[0])
     normalized = []
     for row in rows:
+        if isinstance(row, (str, bytes)):
+            raise ValueError("X rows must be numeric sequences, not strings")
         if len(row) != width:
             raise ValueError("X must be rectangular")
         values = []
