@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "BEHZAD_AI",
   "updated_at_utc": "2026-12-25",
-  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_06",
+  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_07",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
     {
@@ -552,7 +552,7 @@
     {
       "id": "BATCH06-FEATURE-SCREENING-CONTRACT",
       "name": "Validate finite rectangular feature matrices and screening thresholds",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "FIXED_AWAITING_BATCH07_CI",
       "files": [
         "src/ai_ecosystem/features/selection.py",
         "tests/test_stage08_ml_contracts.py"
@@ -563,14 +563,14 @@
         "implicit_imputation": false
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD",
+        "ci": "PENDING_BATCH07_HEAD",
         "real_data": "NOT_RUN"
       }
     },
     {
       "id": "BATCH06-FEATURE-IMPORTANCE-CONTRACT",
       "name": "Validate feature importance values, coefficient matrices and unique feature names",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "FIXED_AWAITING_BATCH07_CI",
       "files": [
         "src/ai_ecosystem/features/selection.py",
         "tests/test_stage08_ml_contracts.py"
@@ -581,14 +581,14 @@
         "feature_names_unique": true
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD",
+        "ci": "PENDING_BATCH07_HEAD",
         "model_fit": "NOT_RUN"
       }
     },
     {
       "id": "BATCH06-DATASET-FINGERPRINT",
       "name": "Create deterministic SHA-256 dataset fingerprints from finite numeric matrices and JSON labels",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "FIXED_AWAITING_BATCH07_CI",
       "files": [
         "src/ai_ecosystem/modeling.py",
         "tests/test_stage08_ml_contracts.py"
@@ -599,14 +599,14 @@
         "feature_matrix_rectangular": true
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD",
+        "ci": "PENDING_BATCH07_HEAD",
         "operational_db": "NOT_OPENED"
       }
     },
     {
       "id": "BATCH06-MODEL-CARD-METADATA",
       "name": "Validate model identity, task, feature names, parameters, environment and dataset hash",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "FIXED_AWAITING_BATCH07_CI",
       "files": [
         "src/ai_ecosystem/modeling.py",
         "tests/test_stage08_ml_contracts.py"
@@ -617,14 +617,14 @@
         "metadata_finite_json": true
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD",
+        "ci": "PENDING_BATCH07_HEAD",
         "model_registry_promotion": "NOT_AUTHORIZED"
       }
     },
     {
       "id": "BATCH06-REGIME-DIAGNOSTICS",
       "name": "Validate rolling market-regime classifier windows and finite thresholds",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "FIXED_AWAITING_BATCH07_CI",
       "files": [
         "src/ai_ecosystem/evaluation/regimes.py",
         "tests/test_stage08_ml_contracts.py"
@@ -635,8 +635,99 @@
         "method": "transparent_rolling_rule"
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD",
+        "ci": "PENDING_BATCH07_HEAD",
         "forecast_claims": false
+      }
+    },
+    {
+      "id": "BATCH07-CAUSAL-MARKET-FEATURES",
+      "name": "Causal OHLCV feature engineering with source, identity, time and price-basis validation",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/ai_ecosystem/features/engineering.py",
+        "tests/test_stage08_research_pipeline.py"
+      ],
+      "safety": {
+        "features_use_current_and_past_only": true,
+        "stable_instrument_required": true,
+        "source_provenance_required": true,
+        "price_basis_consistent": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "real_market_source": "NOT_ACCESSED"
+      }
+    },
+    {
+      "id": "BATCH07-HORIZON-SUPERVISED-DATASET",
+      "name": "Build forward-return labels with future values isolated to target and preserved timestamps",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/ai_ecosystem/datasets.py",
+        "tests/test_stage08_research_pipeline.py"
+      ],
+      "safety": {
+        "future_data_in_features": false,
+        "target_horizon_explicit": true,
+        "dataset_sha256": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "real_data": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH07-PURGED-RESEARCH-PIPELINE",
+      "name": "Train chronological research models with purge gap at least target horizon and OOS provenance",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/ai_ecosystem/research_pipeline.py",
+        "tests/test_stage08_research_pipeline.py"
+      ],
+      "safety": {
+        "purge_gap_at_least_horizon": true,
+        "order_execution": false,
+        "automatic_promotion": false
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "real_model_training": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH07-MODEL-LIFECYCLE",
+      "name": "Register model candidates and require explicit approval for research-serving promotion",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/ai_ecosystem/serving/registry.py",
+        "tests/test_stage08_research_pipeline.py"
+      ],
+      "safety": {
+        "oos_evaluation_required": true,
+        "explicit_approval_required": true,
+        "process_local_only": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "persistent_registry": "NOT_IMPLEMENTED"
+      }
+    },
+    {
+      "id": "BATCH07-RESEARCH-INFERENCE",
+      "name": "Serve approved research models with exact feature schema and finite numeric validation",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/ai_ecosystem/serving/prediction.py",
+        "tests/test_stage08_research_pipeline.py"
+      ],
+      "safety": {
+        "exact_feature_schema": true,
+        "nonfinite_inputs_rejected": true,
+        "order_submission": false
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "device_runtime": "NOT_RUN"
       }
     }
   ],
@@ -671,6 +762,8 @@
     "Batch 05 adds finite regression metrics, distribution/mean drift, model health monitoring, microstructure numeric validation and UTC/read-only history integration.",
     "Batch 06 hardens feature screening, feature importance, dataset fingerprinting, model-card metadata, and transparent regime diagnostics; no training or live-source access is performed.",
     "Batch 04 full CI PASS on 4f381c46: Python 3.11/3.12/3.13, dashboard build, and persistent API image.",
-    "Batch 05 integrated CI at e9db333 failed only because pytest was not imported at module scope in the shared Stage08 test module; Batch 06 branch adds the missing import. Latest Batch 06 head must complete CI before its status changes."
+    "Batch 05 integrated CI at e9db333 failed only because pytest was not imported at module scope in the shared Stage08 test module; Batch 06 branch adds the missing import. Latest Batch 06 head must complete CI before its status changes.",
+    "Batch 07 adds a functional causal OHLCV feature builder, forward-return supervised dataset builder, horizon-purged research training pipeline, candidate/approval model registry, and schema-validated research inference. No real market data or order execution is used.",
+    "Batch 07 repairs Batch 06 CI test failures by rejecting string rows before list conversion and aligning the dataset fingerprint non-finite error contract."
   ]
 }
