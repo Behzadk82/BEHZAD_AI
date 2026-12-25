@@ -1013,7 +1013,7 @@
         "tests/test_stage08_unified_research_orchestration.py"
       ],
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PENDING_LATEST_HEAD",
         "termux": "NOT_RUN",
         "real_source": "NOT_RUN"
       },
@@ -1032,7 +1032,7 @@
         "tests/test_stage08_unified_research_orchestration.py"
       ],
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PENDING_LATEST_HEAD",
         "termux": "NOT_RUN",
         "real_source": "NOT_RUN"
       },
@@ -1051,7 +1051,7 @@
         "tests/test_stage08_unified_research_orchestration.py"
       ],
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PENDING_LATEST_HEAD",
         "termux": "NOT_RUN",
         "real_source": "NOT_RUN"
       },
@@ -1067,10 +1067,11 @@
       "status": "IMPLEMENTED_AWAITING_CI",
       "files": [
         "src/reporting/api_contract.py",
+        "src/ai_ecosystem/serving/project_app.py",
         "tests/test_stage08_unified_research_orchestration.py"
       ],
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PENDING_LATEST_HEAD",
         "termux": "NOT_RUN",
         "real_source": "NOT_RUN"
       },
@@ -1082,21 +1083,23 @@
     },
     {
       "id": "BATCH11-DASHBOARD-CONSUMER-CONTRACT",
-      "name": "Documented read-only dashboard consumption contract and regression coverage",
+      "name": "Persian RTL dashboard panel connected to the read-only research snapshot API",
       "status": "IMPLEMENTED_AWAITING_CI",
       "files": [
-        "docs/CROSS_LAYER_BATCH_11.md",
-        "tests/test_stage08_unified_research_orchestration.py"
+        "frontend/src/ResearchSnapshotPanel.tsx",
+        "frontend/src/research-snapshot.css",
+        "frontend/src/main.tsx",
+        "docs/CROSS_LAYER_BATCH_11.md"
       ],
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PENDING_LATEST_HEAD",
         "termux": "NOT_RUN",
         "real_source": "NOT_RUN"
       },
       "safety": {
-        "operational_database_opened": false,
-        "operational_database_modified": false,
-        "order_execution": false
+        "database_write": false,
+        "order_execution": false,
+        "caller_supplied_data_only": true
       }
     }
   ],
