@@ -1,6 +1,9 @@
 """Convert validated strategy weight snapshots to next-bar backtest signals."""
 from __future__ import annotations
 
+import math
+from datetime import datetime, timezone
+
 
 def to_backtest_signals(snapshots):
     if not isinstance(snapshots, list):
@@ -14,16 +17,24 @@ def to_backtest_signals(snapshots):
         weights = snapshot.get("weights")
         if not isinstance(signal_at, str) or not signal_at.strip():
             raise ValueError("snapshot signal_at is required")
+        stamp = datetime.fromisoformat(signal_at.replace("Z", "+00:00"))
+        if stamp.tzinfo is None or stamp.utcoffset() is None:
+            raise ValueError("snapshot signal_at timezone is required")
+        stamp = stamp.astimezone(timezone.utc)
         if not isinstance(weights, dict) or not weights:
             raise ValueError("snapshot weights are required")
-        if previous_time is not None and signal_at <= previous_time:
+        if previous_time is not None and stamp <= previous_time:
             raise ValueError("strategy snapshots must be strictly chronological")
-        if any(isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0 for value in weights.values()):
-            raise ValueError("backtest target weights must be non-negative numeric")
+        if any(
+            isinstance(value, bool) or not isinstance(value, (int, float))
+            or not math.isfinite(float(value)) or value < 0
+            for value in weights.values()
+        ):
+            raise ValueError("backtest target weights must be finite non-negative numeric")
         if abs(sum(weights.values()) - 1.0) > 1e-8:
             raise ValueError("backtest target weights must sum to 1 including cash")
-        output.append({"signal_at": signal_at, "weights": dict(weights)})
-        previous_time = signal_at
+        output.append({"signal_at": stamp.isoformat(), "weights": dict(weights)})
+        previous_time = stamp
     return {
         "signals": output,
         "execution_timing": "next_bar_open",
