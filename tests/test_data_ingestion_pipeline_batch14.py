@@ -257,3 +257,13 @@ def test_invalid_adjustment_and_unit_types_are_quarantined():
     assert staged["staged_count"] == 0
     assert staged["quarantined_count"] == 1
     assert "price_unit_invalid_type" in staged["quarantine"][0]["reason_codes"]
+
+
+
+def test_capture_and_staging_enforce_hard_upper_limits():
+    with pytest.raises(IngestionEnvelopeError, match="1..67108864"):
+        capture_source_response(
+            source_id="s", endpoint="https://example.test/data",
+            fetched_at="2026-01-02T10:00:00Z", payload={"a": 1},
+            max_response_bytes=64 * 1024 * 1024 + 1,
+        )
