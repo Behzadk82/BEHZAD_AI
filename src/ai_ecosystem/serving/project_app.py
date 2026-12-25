@@ -579,3 +579,53 @@ def portfolio_research_risk_preview(request: PortfolioResearchRiskRequest):
         raise HTTPException(status_code=422, detail=str(exc))
     except Exception as exc:
         raise HTTPException(status_code=503, detail=f"portfolio risk preview unavailable: {type(exc).__name__}")
+
+
+
+class StrategyResearchPreviewRequest(BaseModel):
+    signals: list[dict]
+    universe: list[str]
+    cash_instrument_id: str = "CASH"
+    entry_threshold: float = 0.65
+    exit_threshold: float = 0.45
+    max_positions: int = 10
+    max_weight: float = 1.0
+    as_of: str | None = None
+    period_returns: list[dict] | None = None
+
+
+@app.post("/strategy/research-preview")
+def strategy_research_preview(request: StrategyResearchPreviewRequest):
+    """Build long-only strategy weights and optional attribution in memory."""
+    try:
+        from src.strategy.rules import build_strategy_weight_snapshots
+        from src.strategy.adapter import to_backtest_signals
+        from src.strategy.attribution import attribute_strategy_returns
+        strategy = build_strategy_weight_snapshots(
+            request.signals,
+            universe=request.universe,
+            cash_instrument_id=request.cash_instrument_id,
+            entry_threshold=request.entry_threshold,
+            exit_threshold=request.exit_threshold,
+            max_positions=request.max_positions,
+            max_weight=request.max_weight,
+            as_of=request.as_of,
+        )
+        adapter = to_backtest_signals(strategy["snapshots"])
+        attribution = None
+        if request.period_returns is not None:
+            attribution = attribute_strategy_returns(
+                strategy["snapshots"], request.period_returns,
+            )
+        return {
+            "strategy": strategy,
+            "backtest_adapter": adapter,
+            "attribution": attribution,
+            "persistence": "disabled",
+            "order_submission": False,
+            "brokerage_connection": False,
+        }
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"strategy research preview unavailable: {type(exc).__name__}")
