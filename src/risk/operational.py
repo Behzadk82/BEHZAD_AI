@@ -4,7 +4,8 @@ from __future__ import annotations
 import json
 import math
 import uuid
-from collections.abc import Mapping, Sequence
+from collections.abc import Mapping
+from contextlib import closing
 from datetime import datetime, timezone
 
 from .engine import risk_report, concentration
@@ -47,8 +48,8 @@ def liquidity_risk(position_value, average_daily_value):
 
 
 def operational_risk(loss_events):
-    if not isinstance(loss_events, Sequence) or isinstance(loss_events, (str, bytes)):
-        raise ValueError("loss_events must be a sequence")
+    if isinstance(loss_events, (str, bytes)) or not hasattr(loss_events, "__iter__"):
+        raise ValueError("loss_events must be a numeric iterable")
     values = [_number(value, "loss_event", nonnegative=True) for value in loss_events]
     return {
         "event_count": len(values),
@@ -140,7 +141,7 @@ class RiskRepository:
 
         assessment_id = str(uuid.uuid4())
         created_at = datetime.now(timezone.utc).isoformat()
-        with self.db.connect() as connection:
+        with closing(self.db.connect()) as connection, connection:
             connection.execute(
                 "INSERT INTO risk_assessments VALUES(?,?,?,?,?,?,?,?)",
                 (
