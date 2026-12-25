@@ -205,3 +205,30 @@ def test_persistence_reports_partial_rows_without_claiming_atomic_batch():
     assert result["inserted"] == 1
     assert result["failed"] == 1
     assert result["transaction_scope"] == "per_record_idempotent_commits"
+
+
+
+def test_staging_rejects_reserved_mapping_targets_and_empty_collections():
+    envelope = capture({"rows": [valid_row()]})
+    with pytest.raises(IngestionEnvelopeError, match="supported canonical fields"):
+        stage_source_capture(
+            envelope,
+            field_mapping={**MAPPING, "source_id": "sourceOverride"},
+            mapping_version="v1",
+            record_path="rows",
+        )
+    empty = capture({"rows": []})
+    with pytest.raises(IngestionEnvelopeError, match="no records"):
+        stage_source_capture(
+            empty, field_mapping=MAPPING, mapping_version="v1", record_path="rows"
+        )
+
+
+def test_request_secret_redaction_is_recursive():
+    envelope = capture_source_response(
+        source_id="s", endpoint="https://example.test/data",
+        fetched_at="2026-01-02T10:00:00Z", payload={"a": 1},
+        request_params={"headers": {"Authorization": "Bearer abc"}, "filters": {"period": "1d"}},
+    )
+    assert envelope["request_params"]["headers"]["Authorization"] == "[REDACTED]"
+    assert envelope["request_params"]["filters"]["period"] == "1d"
