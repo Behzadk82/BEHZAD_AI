@@ -72,6 +72,14 @@ def train_forward_return_research(
             "source_ids": dataset["source_ids"],
             "feature_names": dataset["feature_names"],
             "target_horizon_bars": horizon,
+            "feature_time_range": {
+                "first": dataset["feature_times"][0],
+                "last": dataset["feature_times"][-1],
+            },
+            "target_time_range": {
+                "first": dataset["target_times"][0],
+                "last": dataset["target_times"][-1],
+            },
             "target_definition": dataset["target_definition"],
             "causal_features": dataset["causal_features"],
             "future_data_in_features": dataset["future_data_in_features"],
