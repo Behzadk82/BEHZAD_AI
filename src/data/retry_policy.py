@@ -15,8 +15,10 @@ def retry_decision(
     for name, value, minimum in (
         ("attempt", attempt, 1), ("max_attempts", max_attempts, 1),
     ):
-        if isinstance(value, bool) or not isinstance(value, int) or value < minimum:
-            raise ValueError(f"{name} must be a positive integer")
+        if isinstance(value, bool) or not isinstance(value, int) or value < minimum or value > 100:
+            raise ValueError(f"{name} must be an integer in 1..100")
+    if not isinstance(network_error, bool):
+        raise ValueError("network_error must be a boolean")
     for name, value in (
         ("base_delay_seconds", base_delay_seconds),
         ("max_delay_seconds", max_delay_seconds),
@@ -42,7 +44,9 @@ def retry_decision(
         delay = min(float(retry_after_seconds), float(max_delay_seconds))
         source = "retry_after_capped"
     else:
-        delay = min(float(base_delay_seconds) * (2 ** (attempt - 1)), float(max_delay_seconds))
+        delay = float(base_delay_seconds)
+        for _ in range(min(attempt - 1, 100)):
+            delay = min(delay * 2, float(max_delay_seconds))
         source = "bounded_exponential_backoff"
     return {
         "retry": True,
