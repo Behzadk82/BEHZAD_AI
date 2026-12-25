@@ -682,3 +682,60 @@ def virtual_paper_simulation(request: VirtualPaperSimulationRequest):
         raise HTTPException(status_code=422, detail=str(exc))
     except Exception as exc:
         raise HTTPException(status_code=503, detail=f"virtual paper simulation unavailable: {type(exc).__name__}")
+
+
+
+class ObservabilityPreviewRequest(BaseModel):
+    components: dict
+    required_components: list[str]
+    metric_values: dict[str, float] = Field(default_factory=dict)
+    alert_rules: list[dict] = Field(default_factory=list)
+    event_name: str = "observability.preview"
+    component: str = "observability"
+    severity: str = "INFO"
+    event_status: str = "evaluated"
+    details: dict = Field(default_factory=dict)
+    tags: dict = Field(default_factory=dict)
+
+
+@app.post("/observability/preview")
+def observability_preview(request: ObservabilityPreviewRequest):
+    try:
+        from src.observability.events import build_operational_event
+        from src.observability.health import evaluate_component_readiness
+        from src.observability.alerts import evaluate_alert_rules
+        readiness = evaluate_component_readiness(
+            request.components,
+            required_components=request.required_components,
+        )
+        alerts = evaluate_alert_rules(request.metric_values, request.alert_rules)
+        event = build_operational_event(
+            event_name=request.event_name,
+            component=request.component,
+            severity=request.severity,
+            status=request.event_status,
+            details=request.details,
+            tags=request.tags,
+        )
+        return {
+            "readiness": readiness,
+            "alerts": alerts,
+            "event": event,
+            "persistence": "disabled",
+            "notification_delivery": "disabled",
+            "live_probe_performed": False,
+        }
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"observability preview unavailable: {type(exc).__name__}")
+
+
+@app.get("/observability/metrics")
+def observability_metrics():
+    from src.observability.metrics import InMemoryMetricsRegistry
+    return {
+        "metrics": InMemoryMetricsRegistry().snapshot(),
+        "note": "fresh process-local empty registry; runtime instrumentation is not connected",
+        "persistence": "disabled",
+    }
