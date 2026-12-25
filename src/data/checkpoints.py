@@ -41,8 +41,10 @@ class CheckpointLedger:
             raise CheckpointError("source_id is required")
         if not isinstance(stream_id, str) or not stream_id.strip():
             raise CheckpointError("stream_id is required")
-        if cursor is None or isinstance(cursor, (dict, list)):
-            raise CheckpointError("cursor must be a scalar value")
+        if cursor is None or isinstance(cursor, (dict, list, bool)):
+            raise CheckpointError("cursor must be a non-boolean scalar value")
+        if isinstance(cursor, float) and not __import__("math").isfinite(cursor):
+            raise CheckpointError("cursor must be finite")
         if isinstance(sequence, bool) or not isinstance(sequence, int) or sequence < 0:
             raise CheckpointError("sequence must be a non-negative integer")
         if isinstance(expected_version, bool) or not isinstance(expected_version, int) or expected_version < 0:
@@ -66,7 +68,7 @@ class CheckpointLedger:
                 if cursor == current["cursor"] and normalized_time == current["cursor_time"] and payload_hash == current["payload_hash"]:
                     return {**current, "status": "unchanged"}
                 raise CheckpointError("same_sequence_checkpoint_conflict")
-            if normalized_time < current["cursor_time"]:
+            if datetime.fromisoformat(normalized_time) < datetime.fromisoformat(current["cursor_time"]):
                 raise CheckpointError("checkpoint_time_regression_rejected")
         now = datetime.now(timezone.utc).isoformat()
         record = {
