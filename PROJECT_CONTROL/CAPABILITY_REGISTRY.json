@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "BEHZAD_AI",
   "updated_at_utc": "2026-12-25",
-  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_23",
+  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_24",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
     {
@@ -2063,7 +2063,7 @@
     {
       "id": "BATCH22-STRUCTURED-REDACTED-EVENTS",
       "name": "Structured event envelope with recursive secret redaction trace ID and content hash",
-      "status": "PYTHON_CI_PASS_API_DASHBOARD_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "14",
       "files": [
         "src/observability/events.py",
@@ -2074,16 +2074,17 @@
         "persistence": "PROCESS_LOCAL_NOT_PERSISTED"
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD",
+        "ci": "PASS_ON_dee77544a577527060628ce0db66fe11102ddbd1",
         "python_ci": "PASS_ON_dee77544a577527060628ce0db66fe11102ddbd1",
         "api_image": "IN_PROGRESS",
-        "dashboard": "IN_PROGRESS"
+        "dashboard": "IN_PROGRESS",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH22-INMEMORY-METRICS",
       "name": "Thread-safe counters gauges histograms with finite/cardinality/sensitive-label controls",
-      "status": "PYTHON_CI_PASS_API_DASHBOARD_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "14",
       "files": [
         "src/observability/metrics.py"
@@ -2093,16 +2094,17 @@
         "pii_labels_rejected": true
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD",
+        "ci": "PASS_ON_dee77544a577527060628ce0db66fe11102ddbd1",
         "python_ci": "PASS_ON_dee77544a577527060628ce0db66fe11102ddbd1",
         "api_image": "IN_PROGRESS",
-        "dashboard": "IN_PROGRESS"
+        "dashboard": "IN_PROGRESS",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH22-COMPONENT-READINESS",
       "name": "Required component readiness aggregation with degraded and unavailable states",
-      "status": "PYTHON_CI_PASS_API_DASHBOARD_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "14",
       "files": [
         "src/observability/health.py"
@@ -2112,16 +2114,17 @@
         "detail_redaction": true
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD",
+        "ci": "PASS_ON_dee77544a577527060628ce0db66fe11102ddbd1",
         "python_ci": "PASS_ON_dee77544a577527060628ce0db66fe11102ddbd1",
         "api_image": "IN_PROGRESS",
-        "dashboard": "IN_PROGRESS"
+        "dashboard": "IN_PROGRESS",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH22-THRESHOLD-ALERTS",
       "name": "Declarative metric threshold evaluation with no notification delivery",
-      "status": "PYTHON_CI_PASS_API_DASHBOARD_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "14",
       "files": [
         "src/observability/alerts.py"
@@ -2131,16 +2134,17 @@
         "missing_metrics_reported": true
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD",
+        "ci": "PASS_ON_dee77544a577527060628ce0db66fe11102ddbd1",
         "python_ci": "PASS_ON_dee77544a577527060628ce0db66fe11102ddbd1",
         "api_image": "IN_PROGRESS",
-        "dashboard": "IN_PROGRESS"
+        "dashboard": "IN_PROGRESS",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH22-OBSERVABILITY-API-DASHBOARD",
       "name": "In-memory observability readiness metrics alert APIs and Persian RTL panel",
-      "status": "PYTHON_CI_PASS_API_DASHBOARD_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "14",
       "files": [
         "src/ai_ecosystem/serving/project_app.py",
@@ -2153,11 +2157,12 @@
         "external_notifications": false
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD",
+        "ci": "PASS_ON_dee77544a577527060628ce0db66fe11102ddbd1",
         "dashboard_deployment": "NOT_RUN",
         "python_ci": "PASS_ON_dee77544a577527060628ce0db66fe11102ddbd1",
         "api_image": "IN_PROGRESS",
-        "dashboard": "IN_PROGRESS"
+        "dashboard": "IN_PROGRESS",
+        "termux": "NOT_RUN"
       }
     },
     {
@@ -2173,7 +2178,7 @@
         "tracked_clients_bounded": true
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD"
+        "ci": "PENDING_RUN_51731031411"
       }
     },
     {
@@ -2190,7 +2195,7 @@
         "oversized_requests_rejected": true
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD"
+        "ci": "PENDING_RUN_51731031411"
       }
     },
     {
@@ -2208,7 +2213,7 @@
         "no_store": true
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD"
+        "ci": "PENDING_RUN_51731031411"
       }
     },
     {
@@ -2226,7 +2231,7 @@
         "default_same_origin": true
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD"
+        "ci": "PENDING_RUN_51731031411"
       }
     },
     {
@@ -2240,6 +2245,95 @@
       "safety": {
         "secrets_exposed": false,
         "caller_identity_exposed": false
+      },
+      "acceptance": {
+        "ci": "PENDING_RUN_51731031411"
+      }
+    },
+    {
+      "id": "BATCH24-TERMUX-READONLY-PREFLIGHT",
+      "name": "Read-only Android/Termux Python architecture disk and SQLite runtime preflight",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "16",
+      "files": [
+        "tools/release/termux_preflight.py"
+      ],
+      "safety": {
+        "database_opened": false,
+        "database_modified": false,
+        "packages_installed": false,
+        "device_deployed": false
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH24-SOURCE-ONLY-PACKAGE-BUILDER",
+      "name": "Allowlisted source-only ZIP package with SHA-256 manifest and runtime data exclusions",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "16",
+      "files": [
+        "tools/release/package_builder.py"
+      ],
+      "safety": {
+        "operational_database_included": false,
+        "market_data_included": false,
+        "secrets_included": false
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH24-PACKAGE-INTEGRITY-VERIFIER",
+      "name": "Release package path traversal duplicate entry and SHA-256 integrity verification",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "16",
+      "files": [
+        "tools/release/package_builder.py",
+        "tools/release/safe_installer.py"
+      ],
+      "safety": {
+        "forbidden_paths_rejected": true,
+        "hashes_verified": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH24-DRYRUN-INSTALL-ROLLBACK",
+      "name": "Dry-run-first installer with local difference preservation explicit replacement backups and hash-guarded rollback",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "16",
+      "files": [
+        "tools/release/safe_installer.py"
+      ],
+      "safety": {
+        "master_task_list_replace": false,
+        "database_touch": false,
+        "local_differences_preserved": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH24-TERMUX-RELEASE-CLI",
+      "name": "JSON preflight package plan apply and rollback CLI with safety markers",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "16",
+      "files": [
+        "tools/release/termux_preflight.py",
+        "tools/release/package_builder.py",
+        "tools/release/safe_installer.py",
+        "tests/test_safe_release_tools_batch24.py"
+      ],
+      "safety": {
+        "device_installation": "NOT_RUN",
+        "database_modified": false
       },
       "acceptance": {
         "ci": "PENDING_LATEST_HEAD"
@@ -2302,6 +2396,8 @@
     "Batch 19 corrected full CI PASS on 350b8b0e2ad1484b36a46d987d6e9e2b28388695; run 51728763033. Batch 20 pending CI.",
     "Batch 20 full CI PASS on b7ebb1cb63944cb19fe52e48b4c410ad24273d2c; run 51729272165. Batch 21 pending CI.",
     "Batch 21 full CI PASS on b23da144a508d75cca89e1b133f0d242d1bbdcb4; run 51730287687. Batch 22 pending CI.",
-    "Batch 22 Python 3.11/3.12/3.13 PASS on dee77544a577527060628ce0db66fe11102ddbd1; API image and dashboard build still running. Batch 23 pending CI."
+    "Batch 22 Python 3.11/3.12/3.13 PASS on dee77544a577527060628ce0db66fe11102ddbd1; API image and dashboard build still running. Batch 23 pending CI.",
+    "Batch 22 full CI PASS on dee77544a577527060628ce0db66fe11102ddbd1; run 51730752880. Batch 23 run 51731031411 pending. Batch 24 pending.",
+    "An accidental direct-to-main creation of tools/release/safe_installer.py (commit 7eb76a8e58ce92ad57f33814a4cc6cd00bdf1379) was immediately reverted by deleting the file (commit 958e62efcb40305201ccaf68791c7ed85523f510); verified absent from main. Canonical 240-task file SHA remains unchanged."
   ]
 }
