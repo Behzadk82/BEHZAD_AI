@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "BEHZAD_AI",
   "updated_at_utc": "2026-12-25",
-  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_15",
+  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_16",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
     {
@@ -1402,7 +1402,7 @@
     {
       "id": "BATCH15-CONSERVATIVE-SOURCE-CATALOG",
       "name": "Declarative source catalog with official status, domains, hosts and bounded policies",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "04",
       "files": [
         "src/data/source_catalog.py"
@@ -1413,13 +1413,14 @@
         "auto_approval": false
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD"
+        "ci": "PASS_ON_5b62e95586589ff343c6530daa2aba421a43fe0c",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH15-SOURCE-PERMISSION-POLICY",
       "name": "Fail-closed source permission and semantic approval gate",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "04",
       "files": [
         "src/data/source_policy.py"
@@ -1431,13 +1432,14 @@
         "unofficial_acknowledgement_required": true
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD"
+        "ci": "PASS_ON_5b62e95586589ff343c6530daa2aba421a43fe0c",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH15-SOURCE-HEALTH-FRESHNESS",
       "name": "Source success rate latency freshness and last-success diagnostics from recorded observations",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "04",
       "files": [
         "src/data/source_health.py"
@@ -1447,14 +1449,15 @@
         "timezone_required": true
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD",
-        "live_source": "NOT_RUN"
+        "ci": "PASS_ON_5b62e95586589ff343c6530daa2aba421a43fe0c",
+        "live_source": "NOT_RUN",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH15-ACQUISITION-BUDGET",
       "name": "Per-cycle and per-source request retry byte and record budgets",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "04",
       "files": [
         "src/data/acquisition_budget.py"
@@ -1466,13 +1469,14 @@
         "retries_bounded": true
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD"
+        "ci": "PASS_ON_5b62e95586589ff343c6530daa2aba421a43fe0c",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH15-SOURCE-READINESS-API-DASHBOARD",
       "name": "Combined source policy health and budget readiness API and Persian RTL panel",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "04",
       "files": [
         "src/data/source_readiness.py",
@@ -1483,6 +1487,95 @@
       ],
       "safety": {
         "acquisition_ready_requires_all_gates": true,
+        "real_order_execution": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_5b62e95586589ff343c6530daa2aba421a43fe0c",
+        "dashboard_deployment": "NOT_RUN",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH16-VERSIONED-CHECKPOINTS",
+      "name": "Process-local compare-and-swap checkpoints with monotonic cursor and hash validation",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "04",
+      "files": [
+        "src/data/checkpoints.py",
+        "tests/test_acquisition_control_batch16.py"
+      ],
+      "safety": {
+        "cursor_rewind_rejected": true,
+        "version_conflicts_rejected": true,
+        "durability": "PROCESS_LOCAL_NOT_PERSISTED"
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH16-BOUNDED-RETRY-POLICY",
+      "name": "Transient/permanent error classification with capped deterministic retry decisions",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "04",
+      "files": [
+        "src/data/retry_policy.py"
+      ],
+      "safety": {
+        "retry_attempts_bounded": true,
+        "automatic_retries": false
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH16-DETERMINISTIC-SCHEDULING",
+      "name": "Timezone-aware due-source planning with minimum intervals and due-source caps",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "04",
+      "files": [
+        "src/data/scheduling.py"
+      ],
+      "safety": {
+        "network_calls": false,
+        "timers": false
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH16-INGESTION-RECONCILIATION",
+      "name": "Count-balance reconciliation across capture staging quarantine and persistence",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "04",
+      "files": [
+        "src/data/reconciliation.py"
+      ],
+      "safety": {
+        "silent_record_drops": false,
+        "discrepancies_explicit": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH16-ACQUISITION-CONTROL-API",
+      "name": "Read-only acquisition schedule retry and reconciliation API with Persian RTL panel",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "04",
+      "files": [
+        "src/data/acquisition_control.py",
+        "src/ai_ecosystem/serving/project_app.py",
+        "frontend/src/AcquisitionControlPanel.tsx",
+        "frontend/src/acquisition-control.css",
+        "frontend/src/main.tsx"
+      ],
+      "safety": {
+        "network_calls": 0,
+        "database_writes": 0,
         "real_order_execution": false
       },
       "acceptance": {
@@ -1538,6 +1631,7 @@
     "Batch 12 full CI PASS on 00e3e06cab07af687f72503a02d5d04bc50ae974; Batch 13 full CI PASS on cebb1292f8e589c06a0d89f0b4566130f7a4a0fb. Both remain awaiting Termux/device acceptance.",
     "Batch 14 adds raw response envelopes, versioned staging, quarantine, offline replay and injected central-gateway persistence. CI pending.",
     "Batch 14 full CI PASS on ff7ffabbd151e955cdb855c706808230fdf2f4d3; run 51724877684. Batch 15 pending CI.",
-    "Batch 15 source governance implementation completed in feature branch agent/coordinated-batch-15. CI pending. Default TSETMC and Codal source entries remain unofficial and awaiting review."
+    "Batch 15 source governance implementation completed in feature branch agent/coordinated-batch-15. CI pending. Default TSETMC and Codal source entries remain unofficial and awaiting review.",
+    "Batch 15 full CI PASS on 5b62e95586589ff343c6530daa2aba421a43fe0c; run 51725550696. Batch 16 pending CI."
   ]
 }
