@@ -79,10 +79,20 @@ def evaluate_candidate_release(
         reasons.append("candidate_test_sample_count_below_minimum")
     if candidate_data.get("dataset_hash") != baseline_data.get("dataset_hash"):
         reasons.append("candidate_and_baseline_dataset_hash_mismatch")
+    baseline_test_indices = baseline_split.get("test_indices")
+    if not isinstance(baseline_test_indices, list) or (
+        isinstance(test_indices, list) and len(baseline_test_indices) != len(test_indices)
+    ):
+        reasons.append("baseline_test_sample_count_mismatch")
+    if baseline.get("status") != "chronological_holdout_evaluated":
+        reasons.append("baseline_not_chronologically_evaluated")
     if candidate.get("task") != baseline.get("task"):
         reasons.append("candidate_and_baseline_task_mismatch")
-    if not candidate_data.get("dataset_hash"):
-        reasons.append("candidate_dataset_hash_missing")
+    digest = candidate_data.get("dataset_hash")
+    if not isinstance(digest, str) or len(digest) != 64 or any(
+        char not in "0123456789abcdefABCDEF" for char in digest
+    ):
+        reasons.append("candidate_dataset_hash_missing_or_invalid")
 
     candidate_metrics = candidate.get("metrics")
     baseline_metrics = baseline.get("metrics")
