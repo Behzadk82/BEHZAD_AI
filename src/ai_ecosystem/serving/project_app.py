@@ -731,16 +731,6 @@ def observability_preview(request: ObservabilityPreviewRequest):
         raise HTTPException(status_code=503, detail=f"observability preview unavailable: {type(exc).__name__}")
 
 
-@app.get("/observability/metrics")
-def observability_metrics():
-    from src.observability.metrics import InMemoryMetricsRegistry
-    return {
-        "metrics": InMemoryMetricsRegistry().snapshot(),
-        "note": "fresh process-local empty registry; runtime instrumentation is not connected",
-        "persistence": "disabled",
-    }
-
-
 
 from src.observability.metrics import InMemoryMetricsRegistry as _InMemoryMetricsRegistry
 _OBSERVABILITY_METRICS = _InMemoryMetricsRegistry(max_series=5000)
