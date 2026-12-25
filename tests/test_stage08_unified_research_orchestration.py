@@ -87,3 +87,14 @@ def test_api_response_rejects_execution_capability():
     }
     with pytest.raises(ResearchResponseContractError, match="disable order execution"):
         research_snapshot_response(invalid)
+
+def test_empty_or_stale_fundamental_features_do_not_pass_required_data_gate():
+    snapshot = build_research_snapshot(
+        instrument_id="INS-UNIFIED-1", as_of="2026-01-09T12:00:00Z",
+        title="Stale fundamental fixture", bars=market_bars(),
+        financial_records=financial_records(), max_fundamental_age_days=0,
+    )
+    assert snapshot["status"] == "partial_data"
+    assert snapshot["fundamental_quality"]["feature_count"] == 0
+    assert snapshot["fundamental_quality"]["stale_feature_count"] > 0
+    assert "fundamental_features" in snapshot["coverage"]["missing_or_rejected_components"]
