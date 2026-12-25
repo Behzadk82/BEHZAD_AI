@@ -374,7 +374,7 @@
     {
       "id": "BATCH04-SENTIMENT-QUALITY-TIMEZONE",
       "name": "Timezone-aware sentiment observation quality and read-only source coverage",
-      "status": "FIXED_AWAITING_INTEGRATED_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "files": [
         "src/market_sentiment/quality.py",
         "tests/test_stage09_quality.py"
@@ -385,14 +385,14 @@
         "stale_window_bounded": true
       },
       "acceptance": {
-        "ci": "PENDING_INTEGRATED_RUN",
+        "ci": "PASS_ON_4f381c46",
         "live_sources": "NOT_RUN"
       }
     },
     {
       "id": "BATCH04-INDUSTRY-NUMERIC-GUARDS",
       "name": "Reject boolean and non-finite industry analysis metrics",
-      "status": "FIXED_AWAITING_INTEGRATED_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "files": [
         "src/market_intelligence/industry.py",
         "tests/test_stage11_industry.py"
@@ -402,14 +402,14 @@
         "nonfinite_inputs_rejected": true
       },
       "acceptance": {
-        "ci": "PENDING_INTEGRATED_RUN",
+        "ci": "PASS_ON_4f381c46",
         "source_evidence": "AWAITING_SOURCE_REVIEW"
       }
     },
     {
       "id": "BATCH04-EVENT-TIMESTAMP-AND-READS",
       "name": "Normalize persisted event timestamps to UTC and make event history read-only",
-      "status": "FIXED_AWAITING_INTEGRATED_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "files": [
         "src/market_intelligence/event_repository.py",
         "tests/test_stage12_event_driven.py"
@@ -420,14 +420,14 @@
         "history_read_only": true
       },
       "acceptance": {
-        "ci": "PENDING_INTEGRATED_RUN",
+        "ci": "PASS_ON_4f381c46",
         "market_observation_link": "NOT_RUN"
       }
     },
     {
       "id": "BATCH04-REPORT-PROVENANCE-TIMEZONE",
       "name": "Require timezone-aware report source timestamps and structured provenance errors",
-      "status": "FIXED_AWAITING_INTEGRATED_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "files": [
         "src/reporting/provenance.py",
         "tests/test_stage19_reporting.py"
@@ -438,14 +438,14 @@
         "canonical_hash_finite_json": true
       },
       "acceptance": {
-        "ci": "PENDING_INTEGRATED_RUN",
+        "ci": "PASS_ON_4f381c46",
         "source_lineage_review": "PENDING"
       }
     },
     {
       "id": "BATCH04-REPORTING-SCHEDULE-GATEWAY",
       "name": "Read-only report version/schedule lookups and timezone-validated UTC scheduling",
-      "status": "FIXED_AWAITING_INTEGRATED_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "files": [
         "src/reporting/repository.py",
         "tests/test_stage19_reporting.py"
@@ -456,14 +456,14 @@
         "schedule_execution_not_implied": true
       },
       "acceptance": {
-        "ci": "PENDING_INTEGRATED_RUN",
+        "ci": "PASS_ON_4f381c46",
         "scheduler_runtime": "NOT_RUN"
       }
     },
     {
       "id": "BATCH05-AI-EVALUATION-METRICS",
       "name": "Strict finite regression and classification metric contracts",
-      "status": "IMPLEMENTED_AWAITING_INTEGRATED_CI",
+      "status": "FIXED_AWAITING_BATCH06_CI",
       "files": [
         "src/ai_ecosystem/evaluation/metrics.py",
         "tests/test_stage08_unified.py"
@@ -474,14 +474,14 @@
         "zero_denominator_handled_explicitly": true
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PENDING_LATEST_HEAD",
         "real_model_evaluation": "BLOCKED_UNTIL_SOURCE_AND_TARGET_ACCEPTANCE"
       }
     },
     {
       "id": "BATCH05-DRIFT-DIAGNOSTICS",
       "name": "PSI and standardized mean-shift drift diagnostics with bounded thresholds",
-      "status": "IMPLEMENTED_AWAITING_INTEGRATED_CI",
+      "status": "FIXED_AWAITING_BATCH06_CI",
       "files": [
         "src/ai_ecosystem/evaluation/drift.py",
         "tests/test_stage08_unified.py"
@@ -492,14 +492,14 @@
         "synthetic_production_data": false
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PENDING_LATEST_HEAD",
         "production_baseline": "NOT_CONFIGURED"
       }
     },
     {
       "id": "BATCH05-MODEL-HEALTH-MONITORING",
       "name": "Distinguish healthy models from monitoring with missing evaluation metrics",
-      "status": "IMPLEMENTED_AWAITING_INTEGRATED_CI",
+      "status": "FIXED_AWAITING_BATCH06_CI",
       "files": [
         "src/ai_ecosystem/evaluation/monitoring.py",
         "tests/test_stage08_unified.py"
@@ -509,14 +509,14 @@
         "alert_delivery": "NOT_CONFIGURED"
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PENDING_LATEST_HEAD",
         "monitoring_runtime": "NOT_RUN"
       }
     },
     {
       "id": "BATCH05-MICROSTRUCTURE-NUMERIC-GUARDS",
       "name": "Reject boolean and non-finite order book, trade and execution inputs",
-      "status": "IMPLEMENTED_AWAITING_INTEGRATED_CI",
+      "status": "FIXED_AWAITING_BATCH06_CI",
       "files": [
         "src/market_intelligence/microstructure.py",
         "tests/test_stage10_microstructure.py"
@@ -527,14 +527,14 @@
         "synthetic_order_book_data": false
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PENDING_LATEST_HEAD",
         "live_order_book_source": "AWAITING_AUTHORIZED_FEED"
       }
     },
     {
       "id": "BATCH05-UTC-READONLY-MARKET-HISTORY",
       "name": "Normalize market-intelligence timestamps to UTC and keep history queries read-only",
-      "status": "IMPLEMENTED_AWAITING_INTEGRATED_CI",
+      "status": "FIXED_AWAITING_BATCH06_CI",
       "files": [
         "src/market_intelligence/service.py",
         "tests/test_stage10_microstructure.py"
@@ -545,7 +545,7 @@
         "limit_bounded": true
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PENDING_LATEST_HEAD",
         "operational_database": "NOT_OPENED"
       }
     },
@@ -563,7 +563,7 @@
         "implicit_imputation": false
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PENDING_LATEST_HEAD",
         "real_data": "NOT_RUN"
       }
     },
@@ -581,7 +581,7 @@
         "feature_names_unique": true
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PENDING_LATEST_HEAD",
         "model_fit": "NOT_RUN"
       }
     },
@@ -599,7 +599,7 @@
         "feature_matrix_rectangular": true
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PENDING_LATEST_HEAD",
         "operational_db": "NOT_OPENED"
       }
     },
@@ -617,7 +617,7 @@
         "metadata_finite_json": true
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PENDING_LATEST_HEAD",
         "model_registry_promotion": "NOT_AUTHORIZED"
       }
     },
@@ -635,7 +635,7 @@
         "method": "transparent_rolling_rule"
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PENDING_LATEST_HEAD",
         "forecast_claims": false
       }
     }
@@ -669,6 +669,8 @@
     "This registry is intentionally partial: it tracks implemented cross-layer batches 01–05 and does not replace or renumber the canonical 240-task master list.",
     "Batch 04 initial CI exposed nine regressions: one industry finite-check namespace error and timezone-incompatible Stage 09 fixtures. Fixes are included in the integrated batch 05 branch and await its full CI run.",
     "Batch 05 adds finite regression metrics, distribution/mean drift, model health monitoring, microstructure numeric validation and UTC/read-only history integration.",
-    "Batch 06 hardens feature screening, feature importance, dataset fingerprinting, model-card metadata, and transparent regime diagnostics; no training or live-source access is performed."
+    "Batch 06 hardens feature screening, feature importance, dataset fingerprinting, model-card metadata, and transparent regime diagnostics; no training or live-source access is performed.",
+    "Batch 04 full CI PASS on 4f381c46: Python 3.11/3.12/3.13, dashboard build, and persistent API image.",
+    "Batch 05 integrated CI at e9db333 failed only because pytest was not imported at module scope in the shared Stage08 test module; Batch 06 branch adds the missing import. Latest Batch 06 head must complete CI before its status changes."
   ]
 }
