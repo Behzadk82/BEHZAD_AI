@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "BEHZAD_AI",
   "updated_at_utc": "2026-12-25",
-  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_07",
+  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_08",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
     {
@@ -729,6 +729,96 @@
         "ci": "PENDING",
         "device_runtime": "NOT_RUN"
       }
+    },
+    {
+      "id": "BATCH08-FUNDAMENTAL-RATIO-GUARDS",
+      "name": "Reject boolean/non-finite fundamental inputs and prevent non-finite ratio outputs",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/fundamentals/analysis.py",
+        "tests/test_stage08_fundamental_indicator_integration.py"
+      ],
+      "safety": {
+        "boolean_inputs_rejected": true,
+        "nonfinite_inputs_rejected": true,
+        "missing_values_fabricated": false
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "real_statements": "NOT_ACCESSED"
+      }
+    },
+    {
+      "id": "BATCH08-PEER-COMPARABILITY",
+      "name": "Compare financial peers on currency, period, frequency, unit, scale and adjustment status",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/fundamentals/analysis.py",
+        "tests/test_stage08_fundamental_indicator_integration.py"
+      ],
+      "safety": {
+        "incomparable_peers_excluded": true,
+        "mismatch_reasons_preserved": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "real_peer_universe": "NOT_CONFIGURED"
+      }
+    },
+    {
+      "id": "BATCH08-FUNDAMENTAL-LINEAGE",
+      "name": "Validate finite deterministic source document and row lineage for fundamental metrics",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/fundamentals/provenance.py",
+        "tests/test_stage08_fundamental_indicator_integration.py"
+      ],
+      "safety": {
+        "duplicate_source_ids_rejected": true,
+        "nonfinite_payloads_rejected": true,
+        "sha256_lineage": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "source_documents": "NOT_ACCESSED"
+      }
+    },
+    {
+      "id": "BATCH08-INDICATOR-ENGINE-GUARDS",
+      "name": "Validate indicator numeric inputs, periods, OHLC relationships and volume semantics",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/indicators/engine.py",
+        "tests/test_stage08_fundamental_indicator_integration.py"
+      ],
+      "safety": {
+        "boolean_numeric_inputs_rejected": true,
+        "negative_volume_rejected": true,
+        "invalid_ohlc_rejected": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "device_runtime": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH08-CANONICAL-INDICATOR-ADAPTER",
+      "name": "Produce source-aware point-in-time indicator snapshots from canonical OHLCV bars",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/indicators/market_data_adapter.py",
+        "tests/test_stage08_fundamental_indicator_integration.py"
+      ],
+      "safety": {
+        "stable_identity_and_source_required": true,
+        "input_hash": true,
+        "trading_signal_generated": false,
+        "order_execution": false
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "real_market_feed": "AWAITING_AUTHORIZED_SOURCE"
+      }
     }
   ],
   "global_gates": {
@@ -764,6 +854,8 @@
     "Batch 04 full CI PASS on 4f381c46: Python 3.11/3.12/3.13, dashboard build, and persistent API image.",
     "Batch 05 integrated CI at e9db333 failed only because pytest was not imported at module scope in the shared Stage08 test module; Batch 06 branch adds the missing import. Latest Batch 06 head must complete CI before its status changes.",
     "Batch 07 adds a functional causal OHLCV feature builder, forward-return supervised dataset builder, horizon-purged research training pipeline, candidate/approval model registry, and schema-validated research inference. No real market data or order execution is used.",
-    "Batch 07 repairs Batch 06 CI test failures by rejecting string rows before list conversion and aligning the dataset fingerprint non-finite error contract."
+    "Batch 07 repairs Batch 06 CI test failures by rejecting string rows before list conversion and aligning the dataset fingerprint non-finite error contract.",
+    "Batch 07 adds a functional causal OHLCV feature builder, forward-return supervised dataset builder, horizon-purged research training pipeline, candidate/approval model registry, and schema-validated research inference. No real market data or order execution is used.",
+    "Batch 08 hardens fundamental numeric ratios, peer unit/scale/adjustment comparability, deterministic metric lineage, indicator input contracts, and a canonical OHLCV indicator snapshot adapter. No external market data or production DB was accessed."
   ]
 }
