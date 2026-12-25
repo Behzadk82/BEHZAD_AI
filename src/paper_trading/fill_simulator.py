@@ -22,7 +22,7 @@ def _finite(value, name, *, positive=False):
 
 
 def simulate_virtual_rebalance(
-    ledger, *, target_weights, next_bar_prices, execution_at,
+    ledger, *, target_weights, next_bar_prices, signal_at, execution_at,
     fee_bps=0.0, slippage_bps=0.0,
     max_position_weight=1.0, min_cash_weight=0.0,
     max_turnover=2.0, source_reference="next_bar_open_simulation",
@@ -33,14 +33,22 @@ def simulate_virtual_rebalance(
         raise ValueError("target_weights must include explicit CASH")
     if not isinstance(next_bar_prices, dict) or not next_bar_prices:
         raise ValueError("next_bar_prices must map every instrument to a price")
+    signal_stamp = datetime.fromisoformat(signal_at.replace("Z", "+00:00"))
     stamp = datetime.fromisoformat(execution_at.replace("Z", "+00:00"))
+    if signal_stamp.tzinfo is None or signal_stamp.utcoffset() is None:
+        raise ValueError("signal_at timezone is required")
     if stamp.tzinfo is None or stamp.utcoffset() is None:
         raise ValueError("execution_at timezone is required")
-    stamp = stamp.astimezone(timezone.utc).isoformat()
+    signal_stamp = signal_stamp.astimezone(timezone.utc)
+    stamp = stamp.astimezone(timezone.utc)
+    if stamp <= signal_stamp:
+        raise ValueError("virtual fills must execute after the signal timestamp")
+    stamp = stamp.isoformat()
+    signal_stamp = signal_stamp.isoformat()
     fee = _finite(fee_bps, "fee_bps")
     slippage = _finite(slippage_bps, "slippage_bps")
-    if fee < 0 or slippage < 0 or slippage >= 10000:
-        raise ValueError("fee_bps must be non-negative and slippage_bps in [0,10000)")
+    if fee < 0 or fee >= 10000 or slippage < 0 or slippage >= 10000:
+        raise ValueError("fee_bps and slippage_bps must be in [0,10000)")
     prices = {asset: _finite(price, f"price.{asset}", positive=True) for asset, price in next_bar_prices.items()}
     if set(target_weights) - {"CASH"} != set(prices):
         raise ValueError("target weights and next-bar price universe must match exactly")
@@ -111,7 +119,7 @@ def simulate_virtual_rebalance(
             })
             cash -= notional + fee_amount
             simulated_positions[asset] = simulated_positions.get(asset, 0.0) + quantity
-    if cash < -1e-7:
+    if cash < -1e-8:
         return {
             "status": "BLOCKED_INSUFFICIENT_VIRTUAL_CASH",
             "risk_gate": gate,
@@ -141,6 +149,9 @@ def simulate_virtual_rebalance(
         "status": "SIMULATED" if reconciliation["status"] == "RECONCILED" else "RECONCILIATION_REQUIRED",
         "risk_gate": gate,
         "turnover": turnover,
+        "signal_at": signal_stamp,
+        "execution_at": stamp,
+        "execution_timing": "next_bar_open_simulation",
         "batch_hash": batch_hash,
         "fills": fills,
         "portfolio_before": snapshot,
