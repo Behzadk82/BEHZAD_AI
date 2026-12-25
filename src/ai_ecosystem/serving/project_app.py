@@ -93,3 +93,85 @@ def research_snapshot(request: ResearchSnapshotRequest):
         raise HTTPException(status_code=422, detail=str(exc))
     except Exception as exc:
         raise HTTPException(status_code=503, detail=f"research snapshot unavailable: {type(exc).__name__}")
+
+
+class LifecycleAssessmentRequest(BaseModel):
+    candidate_run_id: str
+    baseline_run_id: str
+    source_authorized: bool
+    metric: str = "rmse"
+    minimum_test_samples: int = 20
+    maximum_relative_degradation: float = 0.0
+
+
+class LifecyclePromotionRequest(LifecycleAssessmentRequest):
+    approved: bool = False
+
+
+class LifecycleRollbackRequest(BaseModel):
+    target_run_id: str | None = None
+    approved: bool = False
+
+
+@app.get("/models/{model_name}/lifecycle")
+def model_lifecycle_status(model_name: str):
+    try:
+        from src.ai_ecosystem.model_lifecycle import PersistentModelLifecycle
+        return PersistentModelLifecycle(Stage08ProjectIntegration()).status(model_name)
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"model lifecycle unavailable: {type(exc).__name__}")
+
+
+@app.post("/models/{model_name}/assess")
+def assess_model_candidate(model_name: str, request: LifecycleAssessmentRequest):
+    try:
+        from src.ai_ecosystem.model_lifecycle import PersistentModelLifecycle
+        return PersistentModelLifecycle(Stage08ProjectIntegration()).assess(
+            model_name, request.candidate_run_id, request.baseline_run_id,
+            source_authorized=request.source_authorized, metric=request.metric,
+            minimum_test_samples=request.minimum_test_samples,
+            maximum_relative_degradation=request.maximum_relative_degradation,
+        )
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"candidate assessment unavailable: {type(exc).__name__}")
+
+
+@app.post("/models/{model_name}/promote")
+def promote_research_model(model_name: str, request: LifecyclePromotionRequest):
+    try:
+        from src.ai_ecosystem.model_lifecycle import PersistentModelLifecycle
+        return PersistentModelLifecycle(Stage08ProjectIntegration()).promote(
+            model_name, request.candidate_run_id, request.baseline_run_id,
+            source_authorized=request.source_authorized, approved=request.approved,
+            metric=request.metric, minimum_test_samples=request.minimum_test_samples,
+            maximum_relative_degradation=request.maximum_relative_degradation,
+        )
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc))
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=409, detail=f"model promotion blocked: {type(exc).__name__}")
+
+
+@app.post("/models/{model_name}/rollback")
+def rollback_research_model(model_name: str, request: LifecycleRollbackRequest):
+    try:
+        from src.ai_ecosystem.model_lifecycle import PersistentModelLifecycle
+        return PersistentModelLifecycle(Stage08ProjectIntegration()).rollback(
+            model_name, target_run_id=request.target_run_id, approved=request.approved,
+        )
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc))
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=409, detail=f"model rollback blocked: {type(exc).__name__}")
