@@ -198,12 +198,26 @@ def build_dataset_manifest(dataset: dict[str, Any], acceptance: dict[str, Any]) 
         raise DatasetAcceptanceError("dataset and acceptance must be mappings")
     feature_times = dataset.get("feature_times") or []
     target_times = dataset.get("target_times") or []
+    raw_source_ids = dataset.get("source_ids") or []
+    safe_source_ids = (
+        sorted(raw_source_ids)
+        if isinstance(raw_source_ids, list) and all(isinstance(item, str) for item in raw_source_ids)
+        else []
+    )
+    try:
+        alignment_json = json.dumps(
+            dataset.get("target_alignment") or [], sort_keys=True,
+            separators=(",", ":"), allow_nan=False
+        )
+        alignment_hash = hashlib.sha256(alignment_json.encode("utf-8")).hexdigest()
+    except (TypeError, ValueError):
+        alignment_hash = None
     manifest = {
         "schema_version": "1.0",
         "dataset_hash": acceptance.get("dataset_hash"),
         "acceptance_status": acceptance.get("status"),
         "instrument_id": dataset.get("instrument_id"),
-        "source_ids": sorted(dataset.get("source_ids") or []),
+        "source_ids": safe_source_ids,
         "source_authorization_reference": dataset.get("source_authorization_reference"),
         "source_calendar": dataset.get("source_calendar"),
         "feature_names": dataset.get("feature_names"),
@@ -214,10 +228,7 @@ def build_dataset_manifest(dataset: dict[str, Any], acceptance: dict[str, Any]) 
         "feature_time_end": feature_times[-1] if feature_times else None,
         "target_time_start": target_times[0] if target_times else None,
         "target_time_end": target_times[-1] if target_times else None,
-        "target_alignment_sha256": hashlib.sha256(json.dumps(
-            dataset.get("target_alignment") or [], sort_keys=True,
-            separators=(",", ":"), allow_nan=False
-        ).encode("utf-8")).hexdigest(),
+        "target_alignment_sha256": alignment_hash,
         "sample_count": acceptance.get("sample_count"),
         "evidence": acceptance.get("evidence"),
         "rejection_reasons": acceptance.get("reasons"),
