@@ -239,3 +239,29 @@ Branch: main
 - اجرای یکپارچه بسته ۵ در SHA اولیه `e9db3334d3ce882a3c03763e7bbd318aad5c4997` فقط به‌دلیل import سراسری pytest در تست اشتراکی Stage08 شکست خورد؛ آزمون‌ها کد runtime را در آن run خطادار گزارش نکردند. import در بسته ۶ اصلاح شد.
 - CI بسته ۶ برای SHA `258fba16addbda1801b1d044ec0c0d8702f8c56d` در حال اجرا بود؛ سپس اصلاح import با commit `c6a39ddafdee4974ff10e29e1e34eaf533e162d3` ثبت شد و باید روی آخرین SHA دوباره تأیید شود.
 - هیچ‌یک از این نتایج به معنی پذیرش داده واقعی، اجرای Termux یا تأیید migration نیست.
+
+
+## بسته ارتقای هماهنگ پنج‌بخشی شماره ۷ — 2026-12-25
+
+این بسته یک مسیر اجرایی AI/ML پژوهشی را از داده کندلی استاندارد تا inference کنترل‌شده اضافه می‌کند:
+
+1. **مهندسی ویژگی بازار:** محاسبه causal بازده، فاصله از میانگین متحرک، نوسان تحقق‌یافته، z-score حجم، دامنه کندل و موقعیت قیمت بسته‌شدن؛ فقط داده‌های همان زمان و گذشته استفاده می‌شوند.
+2. **ساخت Dataset نظارت‌شده:** ساخت برچسب بازده آینده با افق قابل تنظیم؛ قیمت آینده فقط در target مصرف می‌شود و هرگز وارد feature نمی‌شود؛ timestamp، منبع، شناسه ابزار و مبنای تعدیل حفظ می‌شوند.
+3. **خط لوله آموزش پژوهشی:** اتصال ساخت dataset به آموزش زمانی موجود؛ purge gap خودکار حداقل برابر horizon است؛ مدل با معیارهای OOS و Model Card ثبت نتیجه می‌کند.
+4. **چرخه عمر مدل:** ثبت candidate فقط با Model Card و ارزیابی خارج از نمونه معتبر؛ ارتقا به research serving فقط با تأیید صریح اپراتور.
+5. **سرویس inference:** کنترل تطابق دقیق نام/ترتیب ویژگی‌ها، رد boolean/NaN/Infinity و سرویس‌دهی فقط به مدل تأییدشده برای کاربرد پژوهشی.
+
+فایل‌های اصلی:
+- `src/ai_ecosystem/features/engineering.py`
+- `src/ai_ecosystem/datasets.py`
+- `src/ai_ecosystem/research_pipeline.py`
+- `src/ai_ecosystem/serving/registry.py`
+- `src/ai_ecosystem/serving/prediction.py`
+- `tests/test_stage08_research_pipeline.py`
+- `docs/CROSS_LAYER_BATCH_07.md`
+
+در همین بسته دو نقص CI قبلی بسته ششم در کد واقعی اصلاح شد: تبدیل ناخواسته رشته به ردیف کاراکتری در Feature Screening/Fingerprint و ناسازگاری متن خطای مقدار غیرمتناهی. CI سرشاخه بسته هفتم هنوز باید نتیجه دهد. هیچ داده واقعی به مدل داده نشده است؛ تست‌ها فقط از fixture مصنوعی استفاده می‌کنند.
+  
+پایگاه عملیاتی `NOT_OPENED`، migration `NOT_APPLIED`، داده خام `NOT_MOVED_OR_DELETED`، سفارش واقعی `NOT_SUPPORTED`، Termux/device `NOT_RUN`. فهرست مادر ۲۴۰ وظیفه تغییر نکرده است.
+
+شاخه: `agent/coordinated-batch-07`.
