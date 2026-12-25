@@ -408,3 +408,62 @@ def acquisition_control_plan(request: AcquisitionControlPlanRequest):
         raise HTTPException(status_code=422, detail=str(exc))
     except Exception as exc:
         raise HTTPException(status_code=503, detail=f"acquisition control plan unavailable: {type(exc).__name__}")
+
+
+
+class DataQualityProfileRequest(BaseModel):
+    records: list[dict]
+    required_fields: list[str]
+    key_fields: list[str] = Field(default_factory=lambda: ["instrument_id", "observed_at"])
+    numeric_fields: list[str] = Field(default_factory=lambda: ["open", "high", "low", "close", "volume"])
+    now: str | None = None
+    freshness_sla_hours: float | None = None
+    minimum_completeness: float = 0.98
+
+
+@app.post("/data/quality-profile")
+def data_quality_profile(request: DataQualityProfileRequest):
+    try:
+        from src.data.quality_profile import assess_data_quality
+        return {
+            "profile": assess_data_quality(
+                request.records, required_fields=request.required_fields,
+                key_fields=request.key_fields, numeric_fields=request.numeric_fields,
+                now=request.now, freshness_sla_hours=request.freshness_sla_hours,
+                minimum_completeness=request.minimum_completeness,
+            ),
+            "read_only": True,
+            "persistence": "disabled",
+            "records_dropped_silently": False,
+        }
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"data quality profile unavailable: {type(exc).__name__}")
+
+
+class FeatureSnapshotPreviewRequest(BaseModel):
+    records: list[dict]
+    as_of: str
+    identity_fields: list[str] = Field(default_factory=lambda: ["instrument_id", "feature_name"])
+
+
+@app.post("/data/feature-snapshot/preview")
+def feature_snapshot_preview(request: FeatureSnapshotPreviewRequest):
+    try:
+        from src.data.feature_snapshot import select_point_in_time_records
+        snapshot = select_point_in_time_records(
+            request.records, as_of=request.as_of,
+            identity_fields=request.identity_fields,
+        )
+        return {
+            "snapshot": snapshot,
+            "read_only": True,
+            "persistence": "disabled",
+            "future_records_used": False,
+            "imputation_performed": False,
+        }
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"feature snapshot preview unavailable: {type(exc).__name__}")
