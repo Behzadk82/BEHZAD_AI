@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "BEHZAD_AI",
   "updated_at_utc": "2026-12-25",
-  "scope": "PARTIAL_REGISTRY_STAGE_08_AND_CROSS_LAYER_BATCHES_01_02_03",
+  "scope": "PARTIAL_REGISTRY_STAGE_08_AND_CROSS_LAYER_BATCHES_01_02_03_04",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
     {
@@ -88,7 +88,7 @@
     {
       "id": "BATCH01-CENTRAL-DATABASE-CONTRACT-GATEWAY",
       "name": "Central gateway for market-data contract storage",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "files": [
         "src/core/market_data_contracts.py",
         "src/core/database.py",
@@ -102,7 +102,7 @@
         "production_migration_applied": false
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS",
         "termux": "NOT_RUN",
         "production_database": "UNCHANGED"
       }
@@ -110,7 +110,7 @@
     {
       "id": "BATCH01-STABLE-INSTRUMENT-IDENTITY",
       "name": "Resolve market-data instrument references through stable identity registry first",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "files": [
         "src/core/market_data_contracts.py",
         "database/schema/0033_instrument_identity_registry.sql",
@@ -121,7 +121,7 @@
         "legacy_table_fallback": true
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS",
         "termux": "NOT_RUN",
         "real_source_semantics": "AWAITING_REVIEW"
       }
@@ -129,7 +129,7 @@
     {
       "id": "BATCH01-MARKET-DATA-CONTRACT-SCHEMA",
       "name": "Migration-owned source registry, canonical contract records and audit log",
-      "status": "IMPLEMENTED_NOT_APPLIED",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "files": [
         "database/schema/0034_market_data_contract_registry.sql",
         "src/core/market_data_contracts.py",
@@ -144,7 +144,7 @@
     {
       "id": "BATCH01-MARKET-DATA-INGESTION-BOUNDARY",
       "name": "Centralized market-data contract persistence boundary",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "files": [
         "src/core/market_data_contracts.py",
         "src/core/market_data_service.py",
@@ -157,14 +157,14 @@
         "missing_metadata_inferred": false
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS",
         "device_db": "NOT_RUN"
       }
     },
     {
       "id": "BATCH01-TEMPORAL-ML-EVALUATION",
       "name": "Chronological holdout with explicit purged gap",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "files": [
         "src/ai_ecosystem/evaluation/splits.py",
         "tests/test_temporal_splits.py"
@@ -175,14 +175,14 @@
         "automatic_target_selection": false
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS",
         "out_of_sample_validation": "NOT_RUN"
       }
     },
     {
       "id": "BATCH02-BOUNDED-DATA-INGESTION",
       "name": "Bound JSON provider response sizes",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "files": [
         "src/data/http.py",
         "tests/test_data_http.py"
@@ -193,14 +193,14 @@
         "actual_body_bounded": true
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS",
         "live_provider": "NOT_RUN"
       }
     },
     {
       "id": "BATCH02-CODAL-CENTRAL-GATEWAY",
       "name": "Codal financial concept mapping through central database gateway",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "files": [
         "src/core/codal_concepts.py",
         "tests/test_stage01_codal_concept_mapping.py"
@@ -212,14 +212,14 @@
         "verified_mapping_required": true
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS",
         "operational_database": "NOT_OPENED"
       }
     },
     {
       "id": "BATCH02-INDICATOR-NUMERIC-CONTRACT",
       "name": "Strict indicator input and numeric output validation",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "files": [
         "src/indicators/advanced_service.py",
         "tests/test_indicators.py"
@@ -230,14 +230,14 @@
         "missing_values_preserved": true
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS",
         "indicator_catalog_regression": "PENDING"
       }
     },
     {
       "id": "BATCH02-AI-PURGED-WORKFLOW",
       "name": "Expose purged gap through chronological AI training workflow",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "files": [
         "src/ai_ecosystem/workflows.py",
         "src/ai_ecosystem/evaluation/splits.py",
@@ -251,14 +251,14 @@
         "automatic_target_selection": false
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS",
         "out_of_sample_real_data": "NOT_RUN"
       }
     },
     {
       "id": "BATCH02-API-DASHBOARD-CONTRACT",
       "name": "Align in-memory model API with dashboard response and validate prediction payloads",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "files": [
         "src/ai_ecosystem/serving/app.py",
         "src/ai_ecosystem/serving/project_app.py",
@@ -274,14 +274,14 @@
         "prediction_input_shape_validated": true
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS",
         "container_smoke": "PENDING"
       }
     },
     {
       "id": "BATCH03-FINANCIAL-TIME-SEMANTICS",
       "name": "Strict ISO financial periods and timezone-aware publication/receipt chronology",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "files": [
         "src/fundamentals/periods.py",
         "tests/test_package04_fundamentals.py"
@@ -292,14 +292,14 @@
         "utc_instant_comparison": true
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS",
         "source_calendar_mapping": "AWAITING_SOURCE_REVIEW"
       }
     },
     {
       "id": "BATCH03-BOUNDED-STATEMENT-EXTRACTION",
       "name": "Bound statement file size, XLSX expansion, rows and PDF pages",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "files": [
         "src/fundamentals/statement_pipeline.py",
         "tests/test_package04_fundamentals.py"
@@ -311,14 +311,14 @@
         "pdf_page_limit_configurable": true
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS",
         "ocr_and_layout_review": "AWAITING_DEPENDENCY_OR_REVIEW"
       }
     },
     {
       "id": "BATCH03-VALUATION-PEER-GUARDS",
       "name": "Validate peer-set selection limits and quarantine invalid multiples",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "files": [
         "src/valuation/integration.py",
         "tests/test_package05_valuation_integration.py"
@@ -329,14 +329,14 @@
         "synthetic_peers": false
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS",
         "real_peer_data": "NOT_RUN"
       }
     },
     {
       "id": "BATCH03-RISK-INPUT-AND-REPOSITORY-GUARDS",
       "name": "Strict risk numeric validation and read-only assessment history",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "files": [
         "src/risk/operational.py",
         "tests/test_stage13_risk_operational.py"
@@ -348,14 +348,14 @@
         "evidence_references_required": true
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS",
         "operational_db": "NOT_OPENED"
       }
     },
     {
       "id": "BATCH03-PORTFOLIO-ANALYTICS-GUARDS",
       "name": "Finite aligned return series, long-only simplex weights and factor exposure validation",
-      "status": "IMPLEMENTED_AWAITING_CI",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "files": [
         "src/portfolio/analytics.py",
         "tests/test_stage14_portfolio.py"
@@ -367,8 +367,97 @@
         "real_order_submission": false
       },
       "acceptance": {
-        "ci": "PENDING",
+        "ci": "PASS",
         "market_data_acceptance": "AWAITING_SOURCE_VALIDATION"
+      }
+    },
+    {
+      "id": "BATCH04-SENTIMENT-QUALITY-TIMEZONE",
+      "name": "Timezone-aware sentiment observation quality and read-only source coverage",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/market_sentiment/quality.py",
+        "tests/test_stage09_quality.py"
+      ],
+      "safety": {
+        "observed_at_timezone_required": true,
+        "coverage_query_read_only": true,
+        "stale_window_bounded": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "live_sources": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH04-INDUSTRY-NUMERIC-GUARDS",
+      "name": "Reject boolean and non-finite industry analysis metrics",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/market_intelligence/industry.py",
+        "tests/test_stage11_industry.py"
+      ],
+      "safety": {
+        "boolean_numeric_inputs_rejected": true,
+        "nonfinite_inputs_rejected": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "source_evidence": "AWAITING_SOURCE_REVIEW"
+      }
+    },
+    {
+      "id": "BATCH04-EVENT-TIMESTAMP-AND-READS",
+      "name": "Normalize persisted event timestamps to UTC and make event history read-only",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/market_intelligence/event_repository.py",
+        "tests/test_stage12_event_driven.py"
+      ],
+      "safety": {
+        "timezone_required": true,
+        "stored_timestamp_utc": true,
+        "history_read_only": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "market_observation_link": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH04-REPORT-PROVENANCE-TIMEZONE",
+      "name": "Require timezone-aware report source timestamps and structured provenance errors",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/reporting/provenance.py",
+        "tests/test_stage19_reporting.py"
+      ],
+      "safety": {
+        "source_timestamp_timezone_required": true,
+        "invalid_records_reported": true,
+        "canonical_hash_finite_json": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "source_lineage_review": "PENDING"
+      }
+    },
+    {
+      "id": "BATCH04-REPORTING-SCHEDULE-GATEWAY",
+      "name": "Read-only report version/schedule lookups and timezone-validated UTC scheduling",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/reporting/repository.py",
+        "tests/test_stage19_reporting.py"
+      ],
+      "safety": {
+        "version_lookup_read_only": true,
+        "due_schedule_lookup_read_only": true,
+        "schedule_execution_not_implied": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "scheduler_runtime": "NOT_RUN"
       }
     }
   ],
@@ -396,6 +485,8 @@
     "The actual Docker API entrypoint is serving.project_app; its health and dashboard read paths now use read-only Database methods. The optional in-memory serving.app remains a separate inference surface.",
     "The purge gap is now propagated through Stage08ProjectIntegration.train_from_market_observations as well as the in-memory workflow.",
     "Batch 03 improves financial period semantics, bounded statement extraction, peer-set comparability, risk controls and portfolio analytics in parallel.",
-    "All Batch 03 statuses await CI; no live market data or operational database execution is claimed."
+    "All Batch 03 statuses await CI; no live market data or operational database execution is claimed.",
+    "Batch 02 CI PASS on 52d9d7e; Batch 03 CI PASS on 9734b2c. Device/Termux acceptance remains NOT_RUN.",
+    "Batch 04 advances sentiment quality, industry metrics, event storage, report provenance and report scheduling in parallel."
   ]
 }
