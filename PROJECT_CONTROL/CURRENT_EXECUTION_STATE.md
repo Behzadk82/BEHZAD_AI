@@ -503,6 +503,19 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - Area 3: chronological strategy-weight to next-bar backtest adapter; weights must sum to 1 including cash.
 - Area 4: strategy/model contribution attribution using prior available snapshots and strictly chronological asset returns.
 - Area 5: in-memory POST /strategy/research-preview API and Persian RTL strategy panel.
-- Tests: tests/test_strategy_pipeline_batch20.py added. CI pending exact Batch 20 PR head.
+- Tests: tests/test_strategy_pipeline_batch20.py added. CI PASS on Batch 20 head b7ebb1cb63944cb19fe52e48b4c410ad24273d2c; GitHub Actions run 51729272165 passed all five jobs.
 - Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live market data NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
+- Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
+
+
+## Batch 21 — virtual paper portfolio and simulated fills
+
+- Branch: agent/coordinated-batch-21; cumulative base: agent/coordinated-batch-20.
+- Area 1: process-local virtual cash/position ledger with append-only SHA-256 chain, payload-aware idempotency and replay.
+- Area 2: next-bar virtual fill simulation with explicit signal/execution timestamps, caller-supplied prices, fee/slippage, sell-first/buy-second preflight and atomic block before writes.
+- Area 3: long-only risk gates for maximum position weight, minimum cash reserve, turnover and post-cost portfolio weights.
+- Area 4: independent ledger replay, cash/position reconciliation and tamper detection.
+- Area 5: ephemeral POST /paper-trading/virtual-simulation API and Persian RTL panel.
+- Tests: tests/test_virtual_paper_trading_batch21.py added. CI pending exact Batch 21 PR head.
+- Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. External accounts NOT_ACCESSED. Live data NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
 - Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
