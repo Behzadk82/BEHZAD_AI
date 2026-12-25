@@ -84,9 +84,21 @@ def pestel(
     }
 
 
+def _finite_number(value, field):
+    if isinstance(value, bool):
+        raise ValueError(f"{field} must be numeric, not boolean")
+    try:
+        number = float(value)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(f"{field} must be numeric") from exc
+    if not math.isfinite(number):
+        raise ValueError(f"{field} must be finite")
+    return number
+
+
 def market_share(company_sales, total_market_sales):
-    total = float(total_market_sales)
-    sales = float(company_sales)
+    total = _finite_number(total_market_sales, "total_market_sales")
+    sales = _finite_number(company_sales, "company_sales")
 
     if not isfinite_number(total) or not isfinite_number(sales):
         raise ValueError("invalid sales")
@@ -98,16 +110,15 @@ def market_share(company_sales, total_market_sales):
 
 
 def isfinite_number(value):
-    if isinstance(value, bool):
-        return False
     try:
-        return math.isfinite(float(value))
-    except (TypeError, ValueError, OverflowError):
+        _finite_number(value, "value")
+        return True
+    except ValueError:
         return False
 
 
 def pricing_power(price_change, volume_change):
-    p, v = float(price_change), float(volume_change)
+    p, v = _finite_number(price_change, "price_change"), _finite_number(volume_change, "volume_change")
 
     if not isfinite_number(p) or not isfinite_number(v):
         raise ValueError("invalid changes")
@@ -122,8 +133,8 @@ def pricing_power(price_change, volume_change):
 
 
 def capacity_utilization(actual_output, practical_capacity):
-    cap = float(practical_capacity)
-    out = float(actual_output)
+    cap = _finite_number(practical_capacity, "practical_capacity")
+    out = _finite_number(actual_output, "actual_output")
 
     if not isfinite_number(cap) or not isfinite_number(out):
         raise ValueError("invalid output or capacity")
@@ -135,8 +146,8 @@ def capacity_utilization(actual_output, practical_capacity):
 
 
 def export_share(export_sales, total_sales):
-    total = float(total_sales)
-    export = float(export_sales)
+    total = _finite_number(total_sales, "total_sales")
+    export = _finite_number(export_sales, "export_sales")
 
     if not isfinite_number(total) or not isfinite_number(export):
         raise ValueError("invalid sales")
@@ -148,8 +159,8 @@ def export_share(export_sales, total_sales):
 
 
 def input_cost_ratio(input_cost, revenue):
-    rev = float(revenue)
-    cost = float(input_cost)
+    rev = _finite_number(revenue, "revenue")
+    cost = _finite_number(input_cost, "input_cost")
 
     if not isfinite_number(rev) or not isfinite_number(cost):
         raise ValueError("invalid cost or revenue")
@@ -164,7 +175,7 @@ def concentration_hhi(shares):
     raw_values = list(shares)
     if any(isinstance(value, bool) for value in raw_values):
         raise ValueError("boolean shares are not valid numeric inputs")
-    vals = [float(x) for x in raw_values]
+    vals = [_finite_number(value, "share") for value in raw_values]
 
     if not vals or any(not isfinite_number(x) or x < 0 for x in vals):
         raise ValueError("non-negative shares required")
@@ -187,7 +198,7 @@ def peer_comparison(subject, peers, metrics):
 
     for metric in metrics:
         values = [
-            float(p[metric])
+            _finite_number(p[metric], f"peer.{metric}")
             for p in peers
             if p.get(metric) is not None
         ]
