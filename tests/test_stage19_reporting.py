@@ -37,3 +37,24 @@ def test_reporting_repository_uses_read_only_version_lookup(tmp_path):
         result = repository.save_version("19.1.1", "Daily market", {"sections": {}}, src())
     assert result["version"] == 1
     assert result["status"] == "PROVENANCE_VALIDATED"
+
+
+def test_reporting_schedule_reads_are_read_only_and_timestamps_are_aware(tmp_path):
+    from pathlib import Path
+    from unittest.mock import patch
+    from src.core.database import Database
+    from src.reporting.repository import ReportingRepository
+
+    root = Path(__file__).resolve().parents[1]
+    db = Database(tmp_path / "schedules.sqlite3")
+    db.initialize(root / "database" / "schema")
+    repository = ReportingRepository(db)
+    with pytest.raises(ValueError):
+        repository.add_schedule("19.1.1", "DAILY", next_run_at="2026-12-25T10:00:00")
+    repository.add_schedule(
+        "19.1.1", "DAILY", timezone_name="Asia/Tehran",
+        next_run_at="2026-12-25T10:00:00+03:30",
+    )
+    with patch.object(Database, "execute", side_effect=AssertionError("write-capable read path used")):
+        due = repository.due_schedules("2026-12-25T07:00:00+00:00")
+    assert len(due) == 1
