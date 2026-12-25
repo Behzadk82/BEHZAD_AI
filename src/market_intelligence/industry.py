@@ -1,5 +1,7 @@
 """Structured industry and company analysis."""
 
+import math
+
 
 def industry_lifecycle(stage, evidence=None):
     allowed = {"emerging", "growth", "mature", "declining", "unknown"}
@@ -27,7 +29,9 @@ def porter_five_forces(**forces):
 
         if value is not None:
             if (
-                not isinstance(value, (int, float))
+                isinstance(value, bool)
+                or not isinstance(value, (int, float))
+                or not math.isfinite(float(value))
                 or not 1 <= value <= 5
             ):
                 raise ValueError("force scores must be 1..5")
@@ -94,8 +98,12 @@ def market_share(company_sales, total_market_sales):
 
 
 def isfinite_number(value):
-    from math import isfinite
-    return isfinite(float(value))
+    if isinstance(value, bool):
+        return False
+    try:
+        return math.isfinite(float(value))
+    except (TypeError, ValueError, OverflowError):
+        return False
 
 
 def pricing_power(price_change, volume_change):
@@ -153,7 +161,10 @@ def input_cost_ratio(input_cost, revenue):
 
 
 def concentration_hhi(shares):
-    vals = [float(x) for x in shares]
+    raw_values = list(shares)
+    if any(isinstance(value, bool) for value in raw_values):
+        raise ValueError("boolean shares are not valid numeric inputs")
+    vals = [float(x) for x in raw_values]
 
     if not vals or any(not isfinite_number(x) or x < 0 for x in vals):
         raise ValueError("non-negative shares required")
@@ -241,10 +252,11 @@ INDUSTRY_METRICS = {
 
 
 def _finite_nonnegative(value, field):
-    from math import isfinite
+    if isinstance(value, bool):
+        raise ValueError(f"{field} must be numeric, not boolean")
     try:
         number = float(value)
-    except (TypeError, ValueError) as exc:
+    except (TypeError, ValueError, OverflowError) as exc:
         raise ValueError(f"{field} must be numeric") from exc
     if not isfinite(number) or number < 0:
         raise ValueError(f"{field} must be finite and non-negative")
