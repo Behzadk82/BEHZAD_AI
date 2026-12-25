@@ -87,13 +87,36 @@ def _verify_capture_envelope(envelope):
     if not isinstance(envelope, dict):
         raise IngestionEnvelopeError("envelope must be a mapping")
     canonical = _canonical(envelope.get("payload"))
+    canonical_size = len(canonical.encode("utf-8"))
     payload_hash = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
     if payload_hash != envelope.get("payload_hash"):
         raise IngestionEnvelopeError("captured payload hash mismatch")
+    source_id = envelope.get("source_id")
+    if not isinstance(source_id, str) or not source_id.strip():
+        raise IngestionEnvelopeError("captured source_id is invalid")
+    if envelope.get("endpoint") != _endpoint(envelope.get("endpoint")):
+        raise IngestionEnvelopeError("captured endpoint is not sanitized")
+    if envelope.get("fetched_at") != _utc(envelope.get("fetched_at")):
+        raise IngestionEnvelopeError("captured fetched_at is not normalized")
+    status = envelope.get("http_status")
+    if isinstance(status, bool) or not isinstance(status, int) or not 200 <= status < 300:
+        raise IngestionEnvelopeError("captured HTTP status is not successful")
+    media_type = str(envelope.get("content_type") or "").casefold()
+    if media_type != "application/json" and not media_type.endswith("+json"):
+        raise IngestionEnvelopeError("captured content type is not JSON")
+    maximum = envelope.get("max_response_bytes")
+    size = envelope.get("response_bytes")
+    if (
+        isinstance(maximum, bool) or not isinstance(maximum, int)
+        or maximum < 1 or maximum > 64 * 1024 * 1024
+        or isinstance(size, bool) or not isinstance(size, int)
+        or size < canonical_size or size > maximum
+    ):
+        raise IngestionEnvelopeError("captured response size metadata is invalid")
     expected = _capture_integrity_hash(envelope)
     if expected != envelope.get("capture_hash"):
         raise IngestionEnvelopeError("capture envelope integrity hash mismatch")
-    if envelope.get("status") != "captured":
+    if envelope.get("status") != "captured" or envelope.get("issues") != []:
         raise IngestionEnvelopeError("only a successfully captured source envelope can be staged")
     return True
 
