@@ -11,6 +11,7 @@ import { ResearchBacktestPanel } from "./ResearchBacktestPanel";
 import { PortfolioResearchRiskPanel } from "./PortfolioResearchRiskPanel";
 import { StrategyResearchPanel } from "./StrategyResearchPanel";
 import { VirtualPaperTradingPanel } from "./VirtualPaperTradingPanel";
+import { ObservabilityPanel } from "./ObservabilityPanel";
 
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
@@ -25,6 +26,7 @@ createRoot(document.getElementById("root")!).render(
       <PortfolioResearchRiskPanel />
       <StrategyResearchPanel />
       <VirtualPaperTradingPanel />
+      <ObservabilityPanel />
       <ModelHealthDashboardContainer />
     </>
   </React.StrictMode>,
