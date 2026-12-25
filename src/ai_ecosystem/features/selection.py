@@ -167,6 +167,8 @@ def model_feature_importance(estimator, feature_names=None):
         if not math.isfinite(number) or number < 0:
             raise ValueError("feature importance must be finite and non-negative")
         normalized_values.append(number)
+    if feature_names is not None and not isinstance(feature_names, (list, tuple)):
+        raise ValueError("feature_names must be a list or tuple")
     names = list(feature_names) if feature_names is not None else [
         f"feature_{index}" for index in range(len(normalized_values))
     ]
