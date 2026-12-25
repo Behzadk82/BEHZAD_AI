@@ -215,10 +215,25 @@ class MarketDataContractService:
             "adjustment_status": adjustment_status,
             "currency": currency,
         }
+        ingestion_metadata = {
+            key: record[key] for key in (
+                "mapping_version", "capture_hash", "record_index"
+            ) if key in record
+        }
+        if ingestion_metadata:
+            normalized["ingestion_metadata"] = ingestion_metadata
 
         raw = record.get("raw_payload", record)
         if not isinstance(raw, (dict, list, str, int, float, bool, type(None))):
             raise ContractError("raw_payload must be JSON-compatible")
+
+        staging_issues = record.get("quality_issues", [])
+        if not isinstance(staging_issues, list) or any(
+            not isinstance(issue, str) or not issue.strip() for issue in staging_issues
+        ):
+            raise ContractError("quality_issues must be a list of non-empty strings")
+        issues.extend(staging_issues)
+        issues = sorted(set(issues))
 
         canonical = _json(normalized)
         raw_json = _json(raw)
