@@ -529,6 +529,19 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - Area 3: readiness aggregation for required components, with missing/unavailable/degraded status and redacted details.
 - Area 4: declarative threshold alert evaluation with NO_DATA/FIRING/OK states; notification delivery disabled.
 - Area 5: in-memory observability preview/metric APIs and Persian RTL panel.
-- Tests: tests/test_observability_batch22.py added. CI pending exact Batch 22 PR head.
+- Tests: tests/test_observability_batch22.py added. Python 3.11/3.12/3.13 tests PASS on head dee77544a577527060628ce0db66fe11102ddbd1; API image and dashboard build still IN_PROGRESS in run 51730752880.
 - Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live data NOT_RUN. Termux/device NOT_RUN. External notifications NOT_SENT.
+- Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
+
+
+## Batch 23 — API security hardening
+
+- Branch: agent/coordinated-batch-23; cumulative base: agent/coordinated-batch-22.
+- Area 1: bounded process-local sliding-window rate limiter; only SHA-256 caller identity hashes are stored.
+- Area 2: request Content-Length validation and configurable 2 MB body ceiling.
+- Area 3: safe response headers including nosniff, frame denial, no-referrer, permissions policy, no-store and HTTPS-only HSTS.
+- Area 4: explicit CORS origin allowlist; wildcard and credentialed cross-origin requests rejected; default same-origin only.
+- Area 5: GET /security/status policy endpoint; lifecycle promotion/rollback continues to require separate approval token.
+- Tests: tests/test_api_security_batch23.py added. CI pending exact Batch 23 PR head.
+- Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live data NOT_RUN. Termux/device NOT_RUN. External account access NOT_ACCESSED.
 - Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
