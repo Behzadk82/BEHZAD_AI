@@ -6,17 +6,25 @@ from typing import Iterable
 class IndicatorInputError(ValueError): pass
 
 def _nums(values, name="values"):
+    if isinstance(values, (str, bytes)):
+        raise IndicatorInputError(f"{name} must be a numeric sequence")
+    try:
+        iterator = iter(values)
+    except TypeError as exc:
+        raise IndicatorInputError(f"{name} must be a numeric sequence") from exc
     out=[]
-    for x in values:
+    for x in iterator:
         if x is None: out.append(None); continue
+        if isinstance(x, bool):
+            raise IndicatorInputError(f"{name} contains a boolean, not a numeric observation")
         try: v=float(x)
-        except (TypeError,ValueError): raise IndicatorInputError(f"{name} contains a non-numeric value")
+        except (TypeError,ValueError,OverflowError): raise IndicatorInputError(f"{name} contains a non-numeric value")
         if not math.isfinite(v): raise IndicatorInputError(f"{name} contains a non-finite value")
         out.append(v)
     return out
 
 def _period(p):
-    if not isinstance(p,int) or p < 1: raise IndicatorInputError("period must be a positive integer")
+    if isinstance(p, bool) or not isinstance(p,int) or p < 1: raise IndicatorInputError("period must be a positive integer")
 
 def sma(values, period):
     _period(period); x=_nums(values); out=[None]*len(x)
@@ -56,7 +64,8 @@ def _aligned(high,low,close):
     h,l,c=map(_nums,(high,low,close))
     if not (len(h)==len(l)==len(c)): raise IndicatorInputError("OHLC arrays must have equal length")
     for i,(a,b,d) in enumerate(zip(h,l,c)):
-        if None not in (a,b,d) and (a < b or d < 0): raise IndicatorInputError(f"invalid OHLC at index {i}")
+        if None not in (a,b,d) and (a < b or d < 0 or d < b or d > a):
+            raise IndicatorInputError(f"invalid OHLC relationship at index {i}")
     return h,l,c
 
 def rsi(close, period=14):
@@ -79,6 +88,7 @@ def rsi(close, period=14):
     return out
 
 def macd(close, fast=12, slow=26, signal=9):
+    _period(fast); _period(slow); _period(signal)
     if fast>=slow: raise IndicatorInputError("MACD fast period must be less than slow period")
     a,b=ema(close,fast),ema(close,slow)
     line=[None if x is None or y is None else x-y for x,y in zip(a,b)]
@@ -121,7 +131,14 @@ def atr(high,low,close,period=14):
 
 def bollinger(close,period=20,multiplier=2.0):
     _period(period)
-    if multiplier<=0: raise IndicatorInputError("multiplier must be positive")
+    if isinstance(multiplier, bool):
+        raise IndicatorInputError("multiplier must be a finite positive number")
+    try:
+        multiplier=float(multiplier)
+    except (TypeError,ValueError,OverflowError) as exc:
+        raise IndicatorInputError("multiplier must be a finite positive number") from exc
+    if not math.isfinite(multiplier) or multiplier<=0:
+        raise IndicatorInputError("multiplier must be a finite positive number")
     x=_nums(close); mid=sma(x,period); upper=[None]*len(x); lower=[None]*len(x); width=[None]*len(x)
     for i in range(period-1,len(x)):
         w=x[i-period+1:i+1]
@@ -141,6 +158,8 @@ def roc(close,period=12):
 def obv(close,volume):
     c,v=_nums(close),_nums(volume,"volume")
     if len(c)!=len(v): raise IndicatorInputError("close and volume arrays must have equal length")
+    if any(value is not None and value < 0 for value in v):
+        raise IndicatorInputError("volume cannot be negative")
     out=[None]*len(c); running=0.0
     for i in range(len(c)):
         if c[i] is None or v[i] is None: continue
@@ -154,6 +173,8 @@ def obv(close,volume):
 def adl(high,low,close,volume):
     h,l,c=_aligned(high,low,close); v=_nums(volume,"volume")
     if len(v)!=len(c): raise IndicatorInputError("OHLCV arrays must have equal length")
+    if any(value is not None and value < 0 for value in v):
+        raise IndicatorInputError("volume cannot be negative")
     out=[None]*len(c); running=0.0
     for i,(a,b,d,q) in enumerate(zip(h,l,c,v)):
         if None in (a,b,d,q): continue
