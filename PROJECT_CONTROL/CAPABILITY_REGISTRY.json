@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "BEHZAD_AI",
   "updated_at_utc": "2026-12-25",
-  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_19",
+  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_20",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
     {
@@ -1783,7 +1783,7 @@
     {
       "id": "BATCH19-COVARIANCE-SHRINKAGE",
       "name": "Aligned sample covariance with explicit diagonal shrinkage and PSD validation",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "11",
       "files": [
         "src/portfolio/research_risk.py"
@@ -1793,13 +1793,14 @@
         "positive_semidefinite_checked": true
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD"
+        "ci": "PASS_ON_350b8b0e2ad1484b36a46d987d6e9e2b28388695",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH19-PORTFOLIO-RISK-CONTRIBUTIONS",
       "name": "Marginal and component risk decomposition with volatility reconciliation",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "11",
       "files": [
         "src/portfolio/research_risk.py"
@@ -1808,13 +1809,14 @@
         "risk_contribution_sum_checked": true
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD"
+        "ci": "PASS_ON_350b8b0e2ad1484b36a46d987d6e9e2b28388695",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH19-RISK-BUDGET-ALLOCATION",
       "name": "Long-only bounded-simplex risk-budget allocation with convergence diagnostics",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "11",
       "files": [
         "src/portfolio/research_risk.py"
@@ -1825,13 +1827,14 @@
         "real_order_execution": false
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD"
+        "ci": "PASS_ON_350b8b0e2ad1484b36a46d987d6e9e2b28388695",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH19-CONSTRAINTS-STRESS-ENGINE",
       "name": "Asset/group exposure constraint validation and deterministic stress scenario P&L",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "11",
       "files": [
         "src/portfolio/research_risk.py",
@@ -1842,18 +1845,109 @@
         "scenario_inputs_explicit": true
       },
       "acceptance": {
-        "ci": "PENDING_LATEST_HEAD"
+        "ci": "PASS_ON_350b8b0e2ad1484b36a46d987d6e9e2b28388695",
+        "termux": "NOT_RUN"
       }
     },
     {
       "id": "BATCH19-PORTFOLIO-RISK-API-DASHBOARD",
       "name": "In-memory portfolio risk preview API and Persian RTL panel",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
       "stage": "11",
       "files": [
         "src/ai_ecosystem/serving/project_app.py",
         "frontend/src/PortfolioResearchRiskPanel.tsx",
         "frontend/src/portfolio-research-risk.css",
+        "frontend/src/main.tsx"
+      ],
+      "safety": {
+        "persistence": "DISABLED",
+        "brokerage_connection": false,
+        "real_order_execution": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_350b8b0e2ad1484b36a46d987d6e9e2b28388695",
+        "dashboard_deployment": "NOT_RUN",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH20-STRATEGY-SIGNAL-CONTRACT",
+      "name": "Versioned research strategy signal contract with model/data lineage and availability times",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "12",
+      "files": [
+        "src/strategy/contracts.py",
+        "tests/test_strategy_pipeline_batch20.py"
+      ],
+      "safety": {
+        "stable_instrument_required": true,
+        "model_dataset_schema_hashes_required": true,
+        "order_submission": false
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH20-HYSTERESIS-WEIGHT-RULES",
+      "name": "Long-only entry/exit hysteresis strategy with max positions caps and explicit cash",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "12",
+      "files": [
+        "src/strategy/rules.py"
+      ],
+      "safety": {
+        "short_selling": false,
+        "leverage": false,
+        "cash_residual_explicit": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH20-STRATEGY-BACKTEST-ADAPTER",
+      "name": "Chronological strategy weights adapter to next-bar backtest contract",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "12",
+      "files": [
+        "src/strategy/adapter.py"
+      ],
+      "safety": {
+        "next_bar_execution": true,
+        "weights_sum_to_one": true,
+        "order_submission": false
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH20-STRATEGY-MODEL-ATTRIBUTION",
+      "name": "Next-bar held-weight strategy and model contribution attribution",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "12",
+      "files": [
+        "src/strategy/attribution.py"
+      ],
+      "safety": {
+        "future_signals_excluded": true,
+        "chronology_required": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH20-STRATEGY-API-DASHBOARD",
+      "name": "In-memory strategy preview and attribution API with Persian RTL panel",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "12",
+      "files": [
+        "src/ai_ecosystem/serving/project_app.py",
+        "frontend/src/StrategyResearchPanel.tsx",
+        "frontend/src/strategy-research.css",
         "frontend/src/main.tsx"
       ],
       "safety": {
@@ -1919,6 +2013,7 @@
     "Batch 16 corrected CI PASS on 2e4d00a41eff9c1883955fc515b840c06a6e1eca; GitHub Actions run 51726273152. The previous PR #20 was closed as superseded by PR #21.",
     "Batch 16 corrected CI PASS on 2e4d00a41eff9c1883955fc515b840c06a6e1eca; documentation head 65437681eeb905b7f23c94a7faecd4a0bf2a4130 also passed full CI. Batch 17 pending CI.",
     "Batch 17 corrected full CI PASS on f1d303b0f5e96b6784f3334e0850f2261361248d; run 51727361831. Batch 18 pending CI.",
-    "Batch 18 corrected full CI PASS on 9b2f57dfa8a59f6d3e4040a95fefbbde09dafcbc; run 51728170520. Batch 19 pending CI."
+    "Batch 18 corrected full CI PASS on 9b2f57dfa8a59f6d3e4040a95fefbbde09dafcbc; run 51728170520. Batch 19 pending CI.",
+    "Batch 19 corrected full CI PASS on 350b8b0e2ad1484b36a46d987d6e9e2b28388695; run 51728763033. Batch 20 pending CI."
   ]
 }
