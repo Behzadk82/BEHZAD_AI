@@ -17,7 +17,7 @@ def _date_ok(value, *, require_timezone=False):
     if not isinstance(value, str) or not value.strip():
         return False
     try:
-        if re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", value):
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
             date.fromisoformat(value)
             return not require_timezone
         parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
