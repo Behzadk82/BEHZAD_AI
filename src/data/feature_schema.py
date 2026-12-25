@@ -46,8 +46,13 @@ def compare_feature_schemas(previous, candidate):
     new_features = candidate.get("features", [])
     if not isinstance(old_features, list) or not isinstance(new_features, list):
         raise ValueError("schema features must be lists")
-    old = {item["name"]: (item["dtype"], item["unit"]) for item in old_features}
-    new = {item["name"]: (item["dtype"], item["unit"]) for item in new_features}
+    try:
+        old = {item["name"]: (item["dtype"], item["unit"]) for item in old_features}
+        new = {item["name"]: (item["dtype"], item["unit"]) for item in new_features}
+    except (KeyError, TypeError) as exc:
+        raise ValueError("schema feature definitions are invalid") from exc
+    if len(old) != len(old_features) or len(new) != len(new_features):
+        raise ValueError("schema feature names must be unique")
     reasons = []
     for name, spec in old.items():
         if name not in new:
