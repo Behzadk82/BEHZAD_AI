@@ -8,6 +8,8 @@ from datetime import datetime, timezone
 def attribute_strategy_returns(weight_snapshots, period_returns, *, lineage=None):
     if not isinstance(weight_snapshots, list) or not isinstance(period_returns, list):
         raise ValueError("weight_snapshots and period_returns must be lists")
+    if lineage is not None and not isinstance(lineage, dict):
+        raise ValueError("lineage must be a mapping")
     lineage = lineage or {}
     normalized_snapshots = []
     for item in weight_snapshots:
@@ -30,6 +32,7 @@ def attribute_strategy_returns(weight_snapshots, period_returns, *, lineage=None
     if any(normalized_snapshots[i][1] == normalized_snapshots[i - 1][1] for i in range(1, len(normalized_snapshots))):
         raise ValueError("duplicate strategy snapshot timestamps")
     total_by_strategy, total_by_model, periods = {}, {}, []
+    previous_period_time = None
     for period in period_returns:
         if not isinstance(period, dict):
             raise ValueError("period return entries must be mappings")
@@ -39,6 +42,10 @@ def attribute_strategy_returns(weight_snapshots, period_returns, *, lineage=None
         when = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
         if when.tzinfo is None or when.utcoffset() is None:
             raise ValueError("period timestamp timezone is required")
+        when = when.astimezone(timezone.utc)
+        if previous_period_time is not None and when <= previous_period_time:
+            raise ValueError("period return timestamps must be strictly chronological")
+        previous_period_time = when
         eligible = [
             item for item, stamp in normalized_snapshots if stamp < when
         ]
