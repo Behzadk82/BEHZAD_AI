@@ -196,3 +196,11 @@ def test_readiness_blocks_degraded_source_even_with_policy_and_budget():
     assert result["health"]["status"] == "degraded"
     assert result["status"] == "BLOCKED"
     assert result["acquisition_allowed"] is False
+
+
+
+def test_source_catalog_rejects_non_finite_freshness_sla():
+    definition = approved_definition().as_dict()
+    definition["freshness_sla_hours"] = float("nan")
+    with pytest.raises(ValueError, match="freshness_sla_hours"):
+        validate_source_definition(definition)
