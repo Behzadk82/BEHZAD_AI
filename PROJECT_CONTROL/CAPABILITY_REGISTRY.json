@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "BEHZAD_AI",
   "updated_at_utc": "2026-12-25",
-  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_10",
+  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_11",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
     {
@@ -1003,6 +1003,101 @@
         "ci": "PENDING",
         "production_report_runtime": "NOT_RUN"
       }
+    },
+    {
+      "id": "BATCH11-RESEARCH-INPUT-GATE",
+      "name": "Stable identity, timezone, chronology and as-of acceptance gate",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/core/research_contracts.py",
+        "tests/test_stage08_unified_research_orchestration.py"
+      ],
+      "acceptance": {
+        "ci": "PENDING",
+        "termux": "NOT_RUN",
+        "real_source": "NOT_RUN"
+      },
+      "safety": {
+        "operational_database_opened": false,
+        "operational_database_modified": false,
+        "order_execution": false
+      }
+    },
+    {
+      "id": "BATCH11-UNIFIED-RESEARCH-ORCHESTRATOR",
+      "name": "Unified market, fundamental, event and model report orchestration",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/core/research_orchestration.py",
+        "tests/test_stage08_unified_research_orchestration.py"
+      ],
+      "acceptance": {
+        "ci": "PENDING",
+        "termux": "NOT_RUN",
+        "real_source": "NOT_RUN"
+      },
+      "safety": {
+        "operational_database_opened": false,
+        "operational_database_modified": false,
+        "order_execution": false
+      }
+    },
+    {
+      "id": "BATCH11-RESEARCH-LINEAGE-MANIFEST",
+      "name": "SHA-256 snapshot manifest with market/fundamental/event/model lineage",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/core/research_orchestration.py",
+        "tests/test_stage08_unified_research_orchestration.py"
+      ],
+      "acceptance": {
+        "ci": "PENDING",
+        "termux": "NOT_RUN",
+        "real_source": "NOT_RUN"
+      },
+      "safety": {
+        "operational_database_opened": false,
+        "operational_database_modified": false,
+        "order_execution": false
+      }
+    },
+    {
+      "id": "BATCH11-READONLY-API-ENVELOPE",
+      "name": "Versioned finite-JSON read-only research response contract",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/reporting/api_contract.py",
+        "tests/test_stage08_unified_research_orchestration.py"
+      ],
+      "acceptance": {
+        "ci": "PENDING",
+        "termux": "NOT_RUN",
+        "real_source": "NOT_RUN"
+      },
+      "safety": {
+        "operational_database_opened": false,
+        "operational_database_modified": false,
+        "order_execution": false
+      }
+    },
+    {
+      "id": "BATCH11-DASHBOARD-CONSUMER-CONTRACT",
+      "name": "Documented read-only dashboard consumption contract and regression coverage",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "docs/CROSS_LAYER_BATCH_11.md",
+        "tests/test_stage08_unified_research_orchestration.py"
+      ],
+      "acceptance": {
+        "ci": "PENDING",
+        "termux": "NOT_RUN",
+        "real_source": "NOT_RUN"
+      },
+      "safety": {
+        "operational_database_opened": false,
+        "operational_database_modified": false,
+        "order_execution": false
+      }
     }
   ],
   "global_gates": {
@@ -1045,6 +1140,7 @@
     "Batch 09 adds explicit-scale financial normalization with publication/receipt availability, point-in-time statement/restatement selection, as-of fundamental feature snapshots, timestamp-aligned event studies, and integrated per-instrument research report assembly. No real data or operational DB is used.",
     "Batch 08 full CI PASS on 8c4abd6c56bf54896ff5f0e45828b44dfd92c8cc: Python 3.11/3.12/3.13, persistent API image, and dashboard build. Termux and real-source acceptance remain NOT_RUN.",
     "Batch 10 joins point-in-time fundamental values to market feature datasets without forward fill/backfill/imputation, adds horizon-purged hybrid research training, global feature-importance summaries, inference-time explainability, and optional report explainability sections.",
-    "Batch 09 full CI PASS on e34f0bb599fd45b5ba4591d7b77fec49761ff009: Python 3.11/3.12/3.13, persistent API image, and dashboard build. Termux and real-source acceptance remain NOT_RUN."
+    "Batch 09 full CI PASS on e34f0bb599fd45b5ba4591d7b77fec49761ff009: Python 3.11/3.12/3.13, persistent API image, and dashboard build. Termux and real-source acceptance remain NOT_RUN.",
+    "Batch 11 implements the unified research orchestration, strict input acceptance, source lineage manifest and read-only API response contract. Dashboard UI wiring and API route wiring remain explicitly pending; no operational database or real source was accessed."
   ]
 }
