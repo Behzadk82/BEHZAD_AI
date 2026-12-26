@@ -109,6 +109,12 @@ def snapshot(repo: Path):
         "git_status_mode": "read-only"
     }
 
+def extract_task_ids(text: str):
+    # The canonical task entries use ASCII IDs. Persian-numbered execution rules
+    # after item 240 are not part of the 240 primary tasks.
+    return [int(m.group(1)) for m in re.finditer(r"(?m)^\\s*([0-9]{1,3})[.)]\\s+", text)]
+
+
 def audit_task_list(repo: Path):
     path = repo / TASK_CANDIDATE
     if not path.is_file():
