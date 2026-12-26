@@ -602,3 +602,33 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - PHONE_SYNC_PR_36: NOT_MERGED / DIVERGED.
 - SQLITE: NOT_OPENED / NOT_MODIFIED / MIGRATION_NOT_APPLIED.
 - TERMUX_INSTALLATION: NOT_RUN.
+
+
+## وضعیت اجرایی یکپارچه‌سازی — 2026-12-26T20:00Z
+
+### وضعیت مخزن و پل Termux
+- آخرین main پس از ادغام PR #38: `89ac4e75a3d4103267e8f5f87557bef3aa999a8e`.
+- PR #40 (پل محدود Termux v1) در main ادغام شده است؛ CI مربوط به merge commit شماره run 367 با نتیجه SUCCESS ثبت شده است.
+- ارتباط واقعی Issue #39 ↔ Termux تأیید شد. پاسخ status گوشی: Android 13 / aarch64، Python 3.13.13، مسیر پروژه `/storage/emulated/0/Download/BEHZAD_AI`.
+- شاخه فعال گوشی: `integration/phone-main-sync-20261226`؛ HEAD گوشی: `ea89ee8c71ad0fcb580cd8897db5c8e6443705ea`؛ upstream: `origin/main`.
+- آخرین snapshot گوشی: tracked_changes=0، untracked_paths=179؛ این 179 مسیر باید حفظ شوند و هنوز طبقه‌بندی/ادغام نشده‌اند.
+- پل v1 فقط status/git_snapshot/python_env را اجرا می‌کند و قابلیت اعمال sync ندارد.
+- PR #41 شاخه `automation/termux-bridge-v2-safe-sync` قابلیت audit فهرست ۲۴۰ و fast-forward محدود روی شاخه integration گوشی را پیشنهاد می‌کند؛ هنوز draft و منتظر CI و اجرای واقعی Termux است. نسخه v1 در حال اجرا نمی‌تواند قابلیت‌های v2 را بدون refresh/restart دریافت کند.
+
+### فهرست ۲۴۰ وظیفه
+- فایل بازیابی‌شده `PROJECT_CONTROL/RECOVERY_CANDIDATES/MASTER_TASK_LIST_240_CANDIDATE.md` در main موجود است.
+- SHA-256 مورد انتظار: `7408e4456f5c0ee2679a4d28695962e495aa5f3820b5591f46411e3e7e91ef9c`.
+- محتوای فایل در GitHub بررسی شد: دقیقاً 240 مورد شماره‌دار، شناسه‌های یکتا از 1 تا 240، بدون شناسه مفقود.
+- مسیر `PROJECT_CONTROL/MASTER_TASK_LIST.md` در main فعلی یک سند کنترل/وضعیت است، نه فهرست کامل canonical؛ بنابراین candidate بازیابی‌شده هنوز به‌عنوان canonical جایگزین آن نشده است. تطبیق hash با فایل واقعی Termux لازم است.
+
+### PRهای قدیمی همگام‌سازی
+- PR #35: باز، draft، mergeable=false، شامل 1036 فایل؛ مواردی از جمله PID، گزارش/داده تاریخی، فایل‌های `.pyc`، PDF، migration و اسکریپت‌های دارای عملیات DB. ادغام کور ممنوع؛ فقط فایل‌های کد/تست/مستندات مشخص پس از diff مستقل قابل انتخاب‌اند.
+- PR #36: باز، draft، mergeable=false، شامل 1057 فایل؛ 841 مورد در `_history/` و بقیه شامل reports، database، scripts، source، tests و dashboard. این PR نیز یک بسته قابل ادغام یک‌جا نیست.
+- هیچ‌یک از PR #35 و #36 ادغام نشده‌اند.
+
+### وضعیت پایگاه داده و اقدام بعدی
+- در بررسی پل، SQLite باز یا تغییر داده نشد؛ migrations اجرا نشدند.
+- گام بعدی مجاز: پذیرش CI برای PR #41، نصب کنترل‌شده bridge v2 روی Termux، اجرای `audit_task_list`، سپس fast-forward محدود گوشی با backup ref و حفظ تمام 179 مسیر untracked.
+- پس از همگام‌سازی، انتخاب کدهای قابل ارتقا از PRهای بزرگ باید بر اساس فایل‌های مشخص، diff و تست انجام شود؛ گزارش‌ها، تاریخچه، PID، cache، bytecode، secrets و SQLite به‌صورت پیش‌فرض وارد main نمی‌شوند.
+- Stage08 طبق شواهد قبلی IN_PROGRESS است؛ profiler جدید باید روی Termux و SQLite واقعی به‌صورت read-only اجرا شود. هیچ آموزش مدل یا پذیرش داده از روی وجود کد اعلام نمی‌شود.
+- وضعیت این سند، ثبت شواهد مخزن و پل است؛ هنوز ادعای اجرای کد جدید روی گوشی یا تغییر SQLite وجود ندارد.
