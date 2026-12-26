@@ -138,7 +138,7 @@ def sync_main(repo: Path):
     if branch != EXPECTED_BRANCH:
         stop("BRANCH_NOT_ALLOWLISTED: " + branch)
     remote = git(repo, "remote", "get-url", "origin")
-    if remote.rstrip("/") not in (EXPECTED_REMOTE, EXPECTED_REMOTE[:-4]):
+    if remote.rstrip("/") not in (EXPECTED_REMOTE, EXPECTED_REMOTE[:-4], "git@github.com:Behzadk82/BEHZAD_AI.git", "git@github.com:Behzadk82/BEHZAD_AI"):
         stop("ORIGIN_URL_NOT_ALLOWLISTED: " + remote)
     status = git(repo, "status", "--porcelain=v1")
     dirty_tracked = [x for x in status.splitlines() if x.strip() and x[:2] != "??"]
