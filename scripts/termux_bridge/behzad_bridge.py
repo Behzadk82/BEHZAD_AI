@@ -169,7 +169,7 @@ def stage08_profile_summary(report: dict):
         "adjustment_status_distribution": daily.get("adjustment_status_distribution"),
         "daily_history_group_count": len(daily.get("groups") or []),
         "database_health": report.get("database_health"),
-        "read_only": report.get("read_only") is True and daily.get("read_only", True) is True,
+        "read_only": report.get("read_only") is True and daily.get("read_only", True) is True and report.get("writes_performed") is False,
         "writes_performed": report.get("writes_performed"),
         "training_performed": report.get("training_performed"),
         "training_eligible": report.get("training_eligible"),
