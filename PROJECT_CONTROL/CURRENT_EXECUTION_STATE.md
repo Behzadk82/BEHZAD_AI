@@ -560,3 +560,45 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - Operational SQLite: NOT_OPENED; NOT_MODIFIED; NOT_COPIED; NOT_MIGRATED.
 - Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be.
 - Main-branch correction disclosure: safe_installer.py was accidentally committed directly to main in commit 7eb76a8e58ce92ad57f33814a4cc6cd00bdf1379 because the branch argument was omitted. It was immediately deleted in revert commit 958e62efcb40305201ccaf68791c7ed85523f510. Verification confirms the file is absent from main and the canonical 240-task master-list blob SHA is unchanged. No Batch 24 implementation is merged to main.
+
+
+## به‌روزرسانی اجرایی — ادغام بسته‌های هماهنگ 01–24 در GitHub — 2026-12-26
+
+### نتیجه ادغام
+- PR #34 با عنوان «Coordinated implementation batches 01–24: source release and safe Termux installer» با موفقیت در main ادغام شد.
+- Commit ادغام: `5a5e84e29bb09418b9cb4ca7cf6ebf752911bdf8`.
+- آخرین commit شاخه پیش از ادغام: `1c7dbe1e7b7d5b45e535154b5ea77d1ec9e64a39`.
+- PR head پس از بازبینی نهایی mergeable و clean بود.
+- CI روی PR head، run #360 / id `51935920807`: Python 3.11 PASS، Python 3.12 PASS، Python 3.13 PASS، ساخت داشبورد PASS، ساخت imageهای API/dashboard، Compose validation و container smoke test همگی PASS.
+- ساخت بسته source-only، run #6 / id `51935918195`: PASS.
+- اصلاح امنیت بسته‌ساز: مسیر `PROJECT_CONTROL/TRANSFER` و فایل‌های snapshot رمزگذاری‌شده و split archive از بسته source-only حذف شدند؛ تست regression به `tests/test_safe_release_tools_batch24.py` افزوده شد.
+- تغییرات PR شامل 201 فایل کد/تست/مستندات و یک migration افزایشی `0034_market_data_contract_registry.sql` است. این migration فقط commit شده و اجرا/اعمال نشده است.
+
+### حفاظت فهرست وظایف مادر
+- SHA فایل `PROJECT_CONTROL/MASTER_TASK_LIST.md` در main پس از ادغام: `426409cc54c2ba4bed331f29162d4a883dd7f0be`.
+- این SHA با مقدار پیش از ادغام یکسان است؛ فایل و محتوای آن در این ادغام تغییر نکرد.
+- هشدار: محتوای فعلی این فایل یک فهرست کنترل وضعیت است و نسخه کامل 240 وظیفه را اثبات نمی‌کند. وضعیت یافتن و تأیید منبع canonical کامل 240 وظیفه همچنان `NOT_VERIFIED` است. هیچ فهرست ناقص یا خلاصه‌ای جایگزین آن نشده است.
+
+### همگام‌سازی گوشی — نتیجه بررسی PR #35 و #36
+- PR #35 (شاخه `integration/github-to-phone-20261226_082255`) ادغام نشد: 1,036 فایل تغییر‌یافته؛ شامل 841 مورد زیر `_history`، 88 گزارش و تعداد زیادی ZIP، log، PID، bytecode و فایل عملیاتی؛ وضعیت GitHub آن dirty / mergeable=false بود.
+- در شاخه گوشی migration با نام `0034_db02_instrument_extraction.sql` وجود دارد که با شماره migration جدید `0034_market_data_contract_registry.sql` در main تداخل دارد. این تعارض باید پیش از انتقال حل شود؛ شماره migration یا وضعیت اعمال‌شدن آن در SQLite حدس زده نشود.
+- PR #36 نیز به‌دلیل واگرایی و همپوشانی تغییرات به‌صورت خودکار ادغام نشده است.
+- فایل‌های آرشیوی، log، گزارش‌های اجرایی، PID، داده و bytecode گوشی به main منتقل نشدند.
+- SQLite گوشی باز یا تغییر داده نشد؛ migration اجرا نشد؛ Termux از این اتصال اجرا/دسترسی نشده است.
+
+### گام بعدی
+1. انتقال گوشی را از PR #35/#36 به‌صورت انتخابی و فایل‌به‌فایل انجام دهید؛ فقط source/test/docs جاری پس از مقایسه با main قابل انتقال است.
+2. migration شماره 0034 گوشی و main را با بررسی read-only وضعیت schema_migrations و سوابق معتبر حل کنید؛ هیچ migration روی DB عملیاتی بدون backup قابل‌بازیابی، dry-run، گزارش diff و مجوز صریح اجرا نشود.
+3. نسخه canonical کامل 240 وظیفه از منبع معتبر بازیابی و تعداد/شماره/عنوان/ترتیب آن مستقل کنترل شود؛ تا آن زمان `CANONICAL_240_NOT_VERIFIED`.
+4. پس از آماده‌شدن بسته کد، همگام‌سازی Termux باید با preflight، backup، dry-run، حفظ تفاوت‌های محلی و گزارش نصب انجام شود؛ SQLite و فایل‌های runtime از ZIP کد خارج بمانند.
+
+### وضعیت پایان این اجرا
+- GITHUB_BATCHES_01_24: MERGED.
+- CI_FOR_MERGED_PR_HEAD: PASS.
+- SOURCE_PACKAGE_BUILD: PASS.
+- MASTER_TASK_LIST_BLOB: UNCHANGED.
+- CANONICAL_240_CONTENT: NOT_VERIFIED.
+- PHONE_SYNC_PR_35: NOT_MERGED / DIRTY.
+- PHONE_SYNC_PR_36: NOT_MERGED / DIVERGED.
+- SQLITE: NOT_OPENED / NOT_MODIFIED / MIGRATION_NOT_APPLIED.
+- TERMUX_INSTALLATION: NOT_RUN.
