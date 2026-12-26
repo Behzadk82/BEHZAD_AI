@@ -632,3 +632,64 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - پس از همگام‌سازی، انتخاب کدهای قابل ارتقا از PRهای بزرگ باید بر اساس فایل‌های مشخص، diff و تست انجام شود؛ گزارش‌ها، تاریخچه، PID، cache، bytecode، secrets و SQLite به‌صورت پیش‌فرض وارد main نمی‌شوند.
 - Stage08 طبق شواهد قبلی IN_PROGRESS است؛ profiler جدید باید روی Termux و SQLite واقعی به‌صورت read-only اجرا شود. هیچ آموزش مدل یا پذیرش داده از روی وجود کد اعلام نمی‌شود.
 - وضعیت این سند، ثبت شواهد مخزن و پل است؛ هنوز ادعای اجرای کد جدید روی گوشی یا تغییر SQLite وجود ندارد.
+
+
+## به‌روزرسانی اجرایی قطعی — 2026-12-27
+
+این بخش پس از بررسی مستقیم GitHub و دریافت خروجی واقعی پل Termux ثبت شده است. بخش‌های تاریخی قبل از این تاریخ حذف یا بازنویسی نشده‌اند.
+
+### 1. همگام‌سازی گوشی
+
+- مسیر پروژه: `/storage/emulated/0/Download/BEHZAD_AI`
+- شاخه گوشی: `integration/phone-main-sync-20261226`
+- HEAD تأییدشده گوشی و main پس از همگام‌سازی: `6af52013cbaf4b2105187518c1aa42db3afc4737`
+- نتیجه آخرین `sync_main`: SUCCESS؛ یک فایل جدید دریافت شد.
+- تعداد مسیرهای Untracked حفظ‌شده: 179؛ تغییرات tracked: صفر.
+- Backup ref آخر: `backup/bridge-v2-before-sync-20261226T210150Z`.
+- SQLite: دسترسی انجام نشد؛ تغییر انجام نشد.
+- Migration، تست دستگاه، commit و push اجرا نشدند.
+
+شاهد: https://github.com/Behzadk82/BEHZAD_AI/issues/39#issuecomment-8103187280
+
+### 2. بازیابی و صحت فهرست ۲۴۰ وظیفه
+
+- نامزد بازیابی: `PROJECT_CONTROL/RECOVERY_CANDIDATES/MASTER_TASK_LIST_240_CANDIDATE.md`.
+- اندازه: 10,048 bytes؛ SHA-256: `7408e4456f5c0ee2679a4d28695962e495aa5f3820b5591f46411e3e7e91ef9c`.
+- پنج نسخه از سه آرشیو مستقل در گزارش بازیابی بایت‌به‌بایت یکسان ثبت شده‌اند.
+- خروجی Termux تطابق SHA-256 فایل candidate با مقدار مورد انتظار را تأیید کرده است.
+- بررسی مستقل متن: دقیقاً 240 مورد ASCII-numbered، شناسه‌های 1 تا 240، بدون فاصله و تکرار.
+- پل قدیمی به‌علت استفاده از `\\d`، 11 قانون اجرایی با ارقام فارسی را نیز می‌شمرد و 251 گزارش می‌کرد. این false negative در PR #44 اصلاح شده است؛ تست regression و CI آن موفق شده‌اند.
+- فایل مادر فعلی `PROJECT_CONTROL/MASTER_TASK_LIST.md` جایگزین نشده است؛ ارتقای candidate به canonical هنوز انجام نشده است.
+
+### 3. خط مبنای شواهد ۲۴۰ وظیفه
+
+- دفتر مستقل `PROJECT_CONTROL/EXECUTION_UPDATES/240_TASK_EVIDENCE_BASELINE_20261227.md` از طریق PR #43 در main ادغام شد.
+- PR #43: CI موفق؛ merge commit برابر `6af52013cbaf4b2105187518c1aa42db3afc4737`.
+- هر 240 شناسه و عنوان در دفتر مستقل ثبت شده‌اند؛ وضعیت آغازین هر ردیف `NOT_ASSESSED` است تا شواهد همان وظیفه بررسی شود.
+- هیچ وظیفه‌ای صرفاً با وجود کد یا قابلیت VERIFIED اعلام نشده است.
+
+### 4. رجیستری قابلیت‌ها و گیت‌های پذیرش
+
+فایل `PROJECT_CONTROL/CAPABILITY_REGISTRY.json` در نسخه main با تاریخ داخلی 2026-12-25، تعداد 123 قابلیت ثبت کرده است. فیلد `canonical_task_mapping` همچنان `NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST` است؛ بنابراین این قابلیت‌ها هنوز به شناسه‌های 1–240 نگاشت نشده‌اند.
+
+توزیع وضعیت رجیستری: 80 CI_PASSED_AWAITING_DEVICE_ACCEPTANCE؛ 15 CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE؛ 10 IMPLEMENTED_AWAITING_CI؛ 6 IMPLEMENTED_CI_PENDING؛ 5 FIXED_AWAITING_BATCH06_CI؛ 5 FIXED_AWAITING_BATCH07_CI؛ 2 IN_PROGRESS.
+
+گیت‌های ثبت‌شده: Stage 08 IN_PROGRESS؛ پذیرش منبع واقعی AWAITING_DEVICE_AND_SEMANTIC_REVIEW؛ آموزش مدل مسدود تا پذیرش منبع و target؛ Migration NOT_AUTHORIZED؛ Stage 09 مسدود تا پذیرش Stage 08.
+
+### 5. PRهای باز و کنترل انتشار
+
+- PR #44: اصلاح parser ممیزی ۲۴۰ وظیفه؛ تست‌های regression و CI کامل PASS. هنوز در main ادغام نشده و باید پس از نصب نسخه اصلاح‌شده روی Termux، پذیرش دستگاه ثبت شود.
+- PR #43: ادغام‌شده در main؛ فقط دفتر شواهد را افزوده و فایل مادر ۲۴۰ وظیفه را تغییر نداده است.
+- main پس از merge PR #43 در CI push قرار گرفته است؛ نتیجه نهایی workflow باید از GitHub Actions تأیید شود.
+
+### 6. گام اجرایی بعدی
+
+1. ثبت نتیجه نهایی CI مربوط به main و سپس sync کنترل‌شده گوشی.
+2. پذیرش Termux برای اصلاح parser پل؛ تا آن زمان PR #44 در main ادغام نشود.
+3. ساخت crosswalk دقیق بین 240 وظیفه، 123 قابلیت، فایل‌های کد، تست‌ها و شواهد. انتساب فقط با تطبیق صریح شرح/معیار پذیرش انجام شود؛ شباهت نام کافی نیست.
+4. پس از crosswalk، ارزیابی هر وظیفه و تغییر وضعیت فقط با شواهد مستقل.
+5. سپس ادامه گیت‌های Stage 08 و DB بر مبنای گزارش‌های واقعی Termux؛ SQLite و Migration همچنان خارج از محدوده sync کد هستند.
+
+### 7. حفاظت
+
+در این به‌روزرسانی هیچ SQLite باز/خوانده/نوشته نشده، Migration اجرا نشده، فایل محلی یا Untracked حذف نشده و هیچ داده عملیاتی تغییر نکرده است. فهرست 240 وظیفه حذف، ادغام، خلاصه یا بازشماری نشده است.
