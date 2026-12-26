@@ -112,7 +112,7 @@ def snapshot(repo: Path):
 def extract_task_ids(text: str):
     # The canonical task entries use ASCII IDs. Persian-numbered execution rules
     # after item 240 are not part of the 240 primary tasks.
-    return [int(m.group(1)) for m in re.finditer(r"(?m)^\\s*([0-9]{1,3})[.)]\\s+", text)]
+    return [int(m.group(1)) for m in re.finditer(r"(?m)^\s*([0-9]{1,3})[.)]\s+", text)]
 
 
 def audit_task_list(repo: Path):
@@ -121,7 +121,7 @@ def audit_task_list(repo: Path):
         return {"op": "audit_task_list", "status": "NOT_PRESENT", "path": str(path)}
     raw = path.read_bytes()
     text = raw.decode("utf-8-sig")
-    ids = [int(m.group(1)) for m in re.finditer(r"(?m)^\s*([0-9]{1,3})[.)]\s+", text)]
+    ids = extract_task_ids(text)
     unique = sorted(set(ids))
     expected = list(range(1, 241))
     return {
