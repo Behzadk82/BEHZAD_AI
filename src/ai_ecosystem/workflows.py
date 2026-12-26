@@ -8,8 +8,8 @@ from .evaluation.metrics import regression_metrics, classification_metrics
 def train_chronological(estimator, X, y, *, task="regression", test_fraction=0.2,
                         model_name="unnamed", model_version="0.1.0", feature_names=None,
                         parameters=None, code_version=None, random_seed=None, environment=None,
-                        limitations=None):
-    split=chronological_holdout(X,y,test_fraction)
+                        limitations=None, gap=0):
+    split=chronological_holdout(X,y,test_fraction,gap=gap)
     fit=fit_optional_estimator(estimator,split["X_train"],split["y_train"],split["X_test"],task=task)
     metrics=(regression_metrics(split["y_test"],fit["predictions"]) if task=="regression"
              else classification_metrics(split["y_test"],fit["predictions"]))
@@ -17,7 +17,7 @@ def train_chronological(estimator, X, y, *, task="regression", test_fraction=0.2
         feature_names=feature_names or [f"feature_{i}" for i in range(len(X[0]))],
         parameters=parameters or {},dataset_hash=dataset_fingerprint(X,y),code_version=code_version,
         random_seed=random_seed,environment=environment,limitations=limitations)
-    return {"model_card":card,"split":{k:split[k] for k in ("split","train_indices","test_indices","leakage_guard")},
+    return {"model_card":card,"split":{k:split[k] for k in ("split","train_indices","gap_indices","test_indices","gap","leakage_guard")},
             "metrics":metrics,"predictions":fit["predictions"],"estimator":estimator}
 
 
@@ -36,3 +36,49 @@ def walk_forward_evaluate(estimator_factory, X, y, *, task="regression", min_tra
         results.append({"fold":fold_no,"train_count":len(train),"test_count":len(test),"metrics":metrics})
     return {"method":"expanding_walk_forward","folds":results,"fold_count":len(results),
             "aggregation":"per_fold_only_no_implicit_average"}
+
+
+
+def aggregate_walk_forward_metrics(result, *, metrics=None):
+    """Aggregate already-computed folds while preserving fold dispersion."""
+    import math
+    if not isinstance(result, dict) or result.get("method") != "expanding_walk_forward":
+        raise ValueError("result must be an expanding_walk_forward evaluation")
+    folds = result.get("folds")
+    if not isinstance(folds, list) or not folds:
+        raise ValueError("walk-forward result must contain folds")
+    names = list(metrics or sorted(set.intersection(*[
+        set((fold.get("metrics") or {}).keys()) for fold in folds
+    ])))
+    if not names:
+        raise ValueError("no common metrics available across folds")
+    summary = {}
+    for name in names:
+        values = []
+        for fold in folds:
+            value = (fold.get("metrics") or {}).get(name)
+            if value is None:
+                continue
+            if isinstance(value, bool):
+                raise ValueError(f"metric {name} contains a boolean")
+            try:
+                number = float(value)
+            except (TypeError, ValueError, OverflowError) as exc:
+                raise ValueError(f"metric {name} must be numeric") from exc
+            if not math.isfinite(number):
+                raise ValueError(f"metric {name} must be finite")
+            values.append(number)
+        if len(values) != len(folds):
+            raise ValueError(f"metric {name} must be present in every fold")
+        mean = sum(values) / len(values)
+        variance = sum((value - mean) ** 2 for value in values) / len(values)
+        summary[name] = {
+            "mean": mean, "population_std": math.sqrt(variance),
+            "minimum": min(values), "maximum": max(values),
+            "fold_values": values,
+        }
+    return {
+        "method": result["method"], "fold_count": len(folds),
+        "metrics": summary, "aggregation": "descriptive_fold_mean_and_dispersion",
+        "promotion_decision": "not_decided_by_aggregate",
+    }

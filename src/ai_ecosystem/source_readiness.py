@@ -88,7 +88,7 @@ class Stage08SourceReadinessProfiler:
         self.numeric_coverage_threshold = float(numeric_coverage_threshold)
 
     def _profile_observations(self, total: int) -> list[dict[str, Any]]:
-        grouped = self.db.execute("""
+        grouped = self.db.execute_readonly("""
             SELECT instrument_id, observation_type, source_id, COUNT(*) AS row_count,
                    MIN(COALESCE(observed_at, fetched_at)) AS first_seen,
                    MAX(COALESCE(observed_at, fetched_at)) AS last_seen
@@ -98,7 +98,7 @@ class Stage08SourceReadinessProfiler:
         """)
         profiles = []
         for group in grouped:
-            rows = self.db.execute("""
+            rows = self.db.execute_readonly("""
                 SELECT observation_id, observed_at, fetched_at, payload_json
                 FROM market_observations
                 WHERE instrument_id=? AND observation_type=? AND source_id=?
@@ -128,12 +128,19 @@ class Stage08SourceReadinessProfiler:
         return profiles
 
     def _profile_daily_history(self) -> dict[str, Any]:
-        exists = self.db.execute(
+        exists = self.db.execute_readonly(
             "SELECT name FROM sqlite_master WHERE type='table' AND name='market_history_records'")
         if not exists:
             return {"table_available": False, "record_count": 0, "groups": []}
 
-        totals = self.db.execute("""
+        # Inspect the actual table contract before profiling optional quality fields.
+        # All identifiers below come from this fixed allow-list, never from user input.
+        table_columns = {
+            row["name"] for row in self.db.execute_readonly(
+                "PRAGMA table_info(market_history_records)"
+            )
+        }
+        totals = self.db.execute_readonly("""
             SELECT COUNT(*) AS total,
                    SUM(CASE WHEN source_date_raw IS NULL OR TRIM(source_date_raw)='' THEN 1 ELSE 0 END) AS missing_date,
                    SUM(CASE WHEN source_date_raw IS NOT NULL AND
@@ -141,7 +148,55 @@ class Stage08SourceReadinessProfiler:
                        THEN 1 ELSE 0 END) AS invalid_date_shape
             FROM market_history_records
         """)[0]
-        grouped = self.db.execute("""
+
+        coverage_candidates = (
+            "open_price", "high_price", "low_price", "close_price", "volume",
+            "value", "trade_count", "price_unit", "volume_unit", "currency",
+            "source_calendar", "quality_status", "adjustment_status",
+            "raw_json", "normalized_json",
+        )
+        coverage_fields = [name for name in coverage_candidates if name in table_columns]
+        if coverage_fields:
+            expressions = ["COUNT(*) AS total"]
+            expressions.extend(
+                f"SUM(CASE WHEN {name} IS NOT NULL"
+                + (f" AND TRIM(CAST({name} AS TEXT))<>''" if name in {
+                    "price_unit", "volume_unit", "currency", "source_calendar",
+                    "quality_status", "adjustment_status", "raw_json", "normalized_json"
+                } else "")
+                + f" THEN 1 ELSE 0 END) AS {name}_present"
+                for name in coverage_fields
+            )
+            coverage_row = self.db.execute_readonly(
+                "SELECT " + ", ".join(expressions) + " FROM market_history_records"
+            )[0]
+            total_for_coverage = int(coverage_row["total"] or 0)
+            field_coverage = {
+                name: {
+                    "present_rows": int(coverage_row[f"{name}_present"] or 0),
+                    "missing_rows": total_for_coverage - int(coverage_row[f"{name}_present"] or 0),
+                    "coverage": round(
+                        int(coverage_row[f"{name}_present"] or 0) / total_for_coverage, 6
+                    ) if total_for_coverage else 0.0,
+                }
+                for name in coverage_fields
+            }
+        else:
+            field_coverage = {}
+
+        def value_distribution(column: str) -> list[dict[str, Any]]:
+            if column not in table_columns:
+                return []
+            rows = self.db.execute_readonly(
+                f"SELECT {column} AS value, COUNT(*) AS row_count "
+                f"FROM market_history_records GROUP BY {column} ORDER BY {column}"
+            )
+            return [
+                {"value": row["value"], "row_count": int(row["row_count"])}
+                for row in rows
+            ]
+
+        grouped = self.db.execute_readonly("""
             SELECT instrument_id, source_id, source_calendar, COUNT(*) AS row_count,
                    MIN(source_date_raw) AS source_date_min,
                    MAX(source_date_raw) AS source_date_max
@@ -151,7 +206,7 @@ class Stage08SourceReadinessProfiler:
         """)
         profiles = []
         for group in grouped:
-            rows = self.db.execute("""
+            rows = self.db.execute_readonly("""
                 SELECT history_id, source_date_raw, source_calendar, normalized_json
                 FROM market_history_records
                 WHERE instrument_id=? AND source_id=?
@@ -184,9 +239,15 @@ class Stage08SourceReadinessProfiler:
             "record_count": int(totals["total"] or 0),
             "missing_source_date_count": int(totals["missing_date"] or 0),
             "invalid_source_date_shape_count": int(totals["invalid_date_shape"] or 0),
+            "field_coverage": field_coverage,
+            "quality_status_distribution": value_distribution("quality_status"),
+            "adjustment_status_distribution": value_distribution("adjustment_status"),
+            "coverage_scope": "ALL_ROWS_IN_MARKET_HISTORY_RECORDS",
             "groups": profiles,
             "calendar_inferred": False,
             "training_eligible": False,
+            "read_only": True,
+            "integrity_check_performed": False,
         }
 
     def profile(self) -> dict[str, Any]:
@@ -195,21 +256,28 @@ class Stage08SourceReadinessProfiler:
                     "observation_count": 0, "history_record_count": 0,
                     "groups": [], "daily_history": {"table_available": False, "record_count": 0, "groups": []},
                     "writes_performed": False}
-        health = self.db.health_check()
+        health = self.db.read_only_health_check()
         if not health.get("ok"):
             return {"status": "DATABASE_UNHEALTHY", "database_health": health,
                     "observation_count": None, "history_record_count": None,
                     "groups": [], "writes_performed": False}
-        names = {row["name"] for row in self.db.execute(
+        names = {row["name"] for row in self.db.execute_readonly(
             "SELECT name FROM sqlite_master WHERE type='table'")}
-        if "market_observations" not in names:
-            return {"status": "MARKET_OBSERVATIONS_TABLE_MISSING",
+        has_observations = "market_observations" in names
+        has_daily_history = "market_history_records" in names
+        if not has_observations and not has_daily_history:
+            return {"status": "MARKET_DATA_TABLES_MISSING",
                     "database_path": str(self.db.path), "observation_count": None,
-                    "history_record_count": None, "groups": [], "writes_performed": False}
+                    "history_record_count": None, "groups": [],
+                    "writes_performed": False, "read_only": True}
 
-        total_rows = self.db.execute("SELECT COUNT(*) AS n FROM market_observations")
-        observation_count = int(total_rows[0]["n"])
-        profiles = self._profile_observations(observation_count)
+        if has_observations:
+            total_rows = self.db.execute_readonly("SELECT COUNT(*) AS n FROM market_observations")
+            observation_count = int(total_rows[0]["n"])
+            profiles = self._profile_observations(observation_count)
+        else:
+            observation_count = 0
+            profiles = []
         daily_history = self._profile_daily_history()
         history_count = int(daily_history.get("record_count", 0))
         status = ("AWAITING_SOURCE" if observation_count == 0 and history_count == 0
@@ -230,4 +298,6 @@ class Stage08SourceReadinessProfiler:
             "synthetic_data_used": False,
             "target_selection": "NOT_INFERRED",
             "training_eligible": False,
+            "read_only": True,
+            "integrity_check_performed": False,
         }

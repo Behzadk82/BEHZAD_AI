@@ -30,3 +30,19 @@ def test_factor_style_allocation():
     assert factor_style_allocation({'A':.5,'B':.5},{'A':{'value':1},'B':{'value':-1}})['value']==pytest.approx(0)
 def test_invalid_return_lengths():
     with pytest.raises(ValueError): covariance_matrix({'A':[1,2], 'B':[1]})
+
+def test_non_finite_return_series_are_rejected():
+    with pytest.raises(ValueError):
+        capm_beta([0.01, float("nan"), 0.02], [0.01, 0.02, 0.03])
+
+
+def test_boolean_or_negative_weights_are_rejected():
+    with pytest.raises(ValueError):
+        active_share({"A": True, "B": 0.0}, {"A": 0.5, "B": 0.5})
+    with pytest.raises(ValueError):
+        active_share({"A": -0.1, "B": 1.1}, {"A": 0.5, "B": 0.5})
+
+
+def test_tracking_error_requires_positive_annualization_factor():
+    with pytest.raises(ValueError):
+        tracking_error([1, 2, 3], [1, 2, 3], periods_per_year=0)

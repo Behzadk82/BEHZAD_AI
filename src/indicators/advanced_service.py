@@ -90,7 +90,14 @@ class AdvancedIndicatorService:
         persist=True,
     ):
         key = str(name).upper()
+        if not isinstance(inputs, dict):
+            raise ValueError("inputs must be a mapping")
+        if params is not None and not isinstance(params, dict):
+            raise ValueError("params must be a mapping")
         params = dict(params or {})
+        if not isinstance(timeframe, str) or not timeframe.strip():
+            raise ValueError("timeframe must be a non-empty string")
+        timeframe = timeframe.strip()
 
         if key not in registry.FUNCTIONS:
             raise ValueError(f"Unknown indicator: {name}")
@@ -121,14 +128,18 @@ class AdvancedIndicatorService:
             elif len(values) != expected_length:
                 raise ValueError("All named output series must have equal lengths")
 
-            for value in values:
+            for index, value in enumerate(values):
                 if value is None:
                     continue
-                number = float(value)
+                if isinstance(value, bool):
+                    raise ValueError(f"Boolean value in numeric output '{output_name}'")
+                try:
+                    number = float(value)
+                except (TypeError, ValueError, OverflowError) as exc:
+                    raise ValueError(f"Non-numeric value in output '{output_name}'") from exc
                 if not math.isfinite(number):
-                    raise ValueError(
-                        f"Non-finite value in output '{output_name}'"
-                    )
+                    raise ValueError(f"Non-finite value in output '{output_name}'")
+                values[index] = number
 
             normalized[output_name] = values
 

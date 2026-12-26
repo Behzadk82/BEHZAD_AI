@@ -25,7 +25,12 @@ export function ModelHealthDashboardContainer() {
         if (!response.ok) throw new Error(`API returned HTTP ${response.status}`);
         return response.json();
       })
-      .then((payload) => setModels(Array.isArray(payload.models) ? payload.models : []))
+      .then((payload) => {
+        if (!payload || !Array.isArray(payload.models)) {
+          throw new Error("Model API response does not contain a models array");
+        }
+        setModels(payload.models);
+      })
       .catch((cause: unknown) => {
         if (cause instanceof Error && cause.name !== "AbortError") setError(cause.message);
       })

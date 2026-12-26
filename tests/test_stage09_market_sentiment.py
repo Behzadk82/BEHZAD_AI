@@ -20,8 +20,8 @@ def test_transcript_and_calibration():
 def test_db_ingestion(tmp_path):
  db=Database(tmp_path/'db.sqlite3'); svc=MarketSentimentService(db); svc.settings=type('S',(),{'project_root':Path(__file__).resolve().parents[1]})(); svc.initialize(); sid=svc.register_source(name='test',source_type='news'); r=svc.ingest_items([{'source_id':sid,'source_type':'news','title':'رشد سود','body':'بهبود'}]); assert len(r['inserted'])==1 and len(svc.history(sid))==1
 def test_observation_type_enforced(tmp_path):
- svc=MarketSentimentService(Database(tmp_path/'db.sqlite3')); svc.settings=type('S',(),{'project_root':Path(__file__).resolve().parents[1]})(); svc.initialize(); sid=svc.register_source(name='survey',source_type='survey'); svc.save_survey(source_id=sid,survey_name='pulse',observed_at='2026-01-01',sample_size=20,population='retail',results={'bullish':.5})
- with pytest.raises(ValueError): svc.save_fund_flow(source_id=sid,fund_id='f',observed_at='2026-01-01',inflow=10,outflow=2,currency='IRR',unit='million')
+ svc=MarketSentimentService(Database(tmp_path/'db.sqlite3')); svc.settings=type('S',(),{'project_root':Path(__file__).resolve().parents[1]})(); svc.initialize(); sid=svc.register_source(name='survey',source_type='survey'); svc.save_survey(source_id=sid,survey_name='pulse',observed_at='2026-01-01T00:00:00+03:30',sample_size=20,population='retail',results={'bullish':.5})
+ with pytest.raises(ValueError): svc.save_fund_flow(source_id=sid,fund_id='f',observed_at='2026-01-01T00:00:00+03:30',inflow=10,outflow=2,currency='IRR',unit='million')
 
 
 def test_source_register_covers_stage09_external_sources():
@@ -125,12 +125,12 @@ def test_source_rights_metadata_requires_terms_basis_and_retention(tmp_path):
     assert result['rights_metadata_recorded'] is True
 
 @pytest.mark.parametrize('kind,payload', [
-    ('survey', {'survey_name':'weekly pulse','observed_at':'2026-12-10','sample_size':250,
+    ('survey', {'survey_name':'weekly pulse','observed_at':'2026-12-10T00:00:00+03:30','sample_size':250,
         'population':'retail investors','results':{'bullish':0.42},'questionnaire':'Q1 wording',
         'field_start':'2026-12-08','field_end':'2026-12-10','methodology':'stratified random sample','weighting':'portfolio size'}),
-    ('fund_flow', {'fund_id':'F-01','observed_at':'2026-12-10','inflow':100.0,'outflow':80.0,
+    ('fund_flow', {'fund_id':'F-01','observed_at':'2026-12-10T00:00:00+03:30','inflow':100.0,'outflow':80.0,
         'currency':'IRR','unit':'million','data_basis':'unit_change'}),
-    ('positioning', {'instrument_id':'INS-01','observed_at':'2026-12-10','positions':{'long':120,'short':80},
+    ('positioning', {'instrument_id':'INS-01','observed_at':'2026-12-10T00:00:00+03:30','positions':{'long':120,'short':80},
         'methodology':'published exchange positioning report','participant_definition':'reporting members','coverage':0.85}),
     ('earnings_call', {'company_id':'CO-01','call_date':'2026-12-10','transcript':'Prepared remarks: رشد فروش\nپرسش و پاسخ\nکاهش هزینه',
         'transcript_version':'licensed-v1','rights_confirmed':True}),

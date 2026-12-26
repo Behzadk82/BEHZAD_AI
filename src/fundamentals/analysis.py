@@ -7,12 +7,18 @@ class FundamentalAnalysisError(ValueError): pass
 def _n(d,k):
     v=d.get(k)
     if v is None or v=="": return None
+    if isinstance(v, bool): raise FundamentalAnalysisError(f"{k} must be numeric, not boolean")
     try: x=float(v)
-    except (TypeError,ValueError) as e: raise FundamentalAnalysisError(f"{k} must be numeric") from e
+    except (TypeError,ValueError,OverflowError) as e: raise FundamentalAnalysisError(f"{k} must be numeric") from e
     if not math.isfinite(x): raise FundamentalAnalysisError(f"{k} must be finite")
     return x
 
-def _r(a,b): return None if a is None or b in (None,0) else a/b
+def _r(a,b):
+    if a is None or b in (None,0): return None
+    try: result=a/b
+    except (ArithmeticError, OverflowError) as exc: raise FundamentalAnalysisError("ratio calculation overflowed") from exc
+    if not math.isfinite(result): raise FundamentalAnalysisError("ratio calculation produced a non-finite result")
+    return result
 
 def calculate_ratios(data):
     if not isinstance(data,dict): raise FundamentalAnalysisError("data must be a dictionary")
@@ -66,7 +72,11 @@ def compare_peers(target, peers, *, required_fields=("currency","period_end","fr
     out=[]
     for i,p in enumerate(peers):
         if not isinstance(p,dict): raise FundamentalAnalysisError(f"peers[{i}] must be a dictionary")
-        mismatches=[k for k in required_fields if target.get(k)!=p.get(k)]
+        comparable_fields = list(required_fields)
+        for field in ("unit", "scale", "adjustment_status"):
+            if field in target or field in p:
+                comparable_fields.append(field)
+        mismatches=[k for k in comparable_fields if target.get(k)!=p.get(k)]
         ratios=calculate_ratios(p)["ratios"]
         out.append({"peer_id":p.get("company_id",p.get("name",str(i))),"comparability":"comparable" if not mismatches else "not_comparable",
                     "mismatch_fields":mismatches,"ratios":ratios})

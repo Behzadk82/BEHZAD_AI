@@ -1,0 +1,9 @@
+.research-snapshot{direction:rtl;max-width:1100px;margin:2rem auto;padding:24px;font:14px/1.7 system-ui,sans-serif;color:#e5edf8;background:#101827}
+.research-snapshot header{display:block}.research-snapshot h1{font-size:1.6rem}
+.research-snapshot form{display:grid;gap:12px;margin:20px 0;padding:16px;border:1px solid #40516b;border-radius:12px}
+.research-snapshot textarea{width:100%;box-sizing:border-box;direction:ltr;text-align:left;background:#0b1220;color:#e5edf8;border:1px solid #52627a;border-radius:8px;padding:12px;font:13px/1.5 ui-monospace,monospace}
+.research-snapshot button{justify-self:start;padding:10px 18px;border:0;border-radius:8px;cursor:pointer}
+.research-snapshot button:disabled{opacity:.55;cursor:wait}
+.research-snapshot section article{margin:12px 0;padding:14px;border:1px solid #40516b;border-radius:8px}
+.research-snapshot pre{direction:ltr;text-align:left;overflow:auto;max-height:360px;background:#0b1220;padding:12px;border-radius:8px}
+.research-snapshot .research-error{color:#ffb4ab}.research-snapshot .research-note{color:#b7c5d8;font-size:.9rem}

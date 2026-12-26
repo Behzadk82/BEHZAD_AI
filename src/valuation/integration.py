@@ -88,6 +88,12 @@ def select_peer_set(target, candidates, *, metric, max_period_days=120, min_peer
     """Build a defensible peer set; reject context mismatches and invalid multiples."""
     if not isinstance(target, Mapping) or not isinstance(candidates, (list, tuple)):
         raise ValuationIntegrationError("target and candidates are required")
+    if not isinstance(metric, str) or not metric.strip():
+        raise ValuationIntegrationError("metric must be a non-empty string")
+    if isinstance(max_period_days, bool) or not isinstance(max_period_days, int) or max_period_days < 0:
+        raise ValuationIntegrationError("max_period_days must be a non-negative integer")
+    if isinstance(min_peers, bool) or not isinstance(min_peers, int) or min_peers < 1:
+        raise ValuationIntegrationError("min_peers must be a positive integer")
     required = ("industry_code", "currency", "period_end", "frequency", "valuation_basis")
     for key in required:
         if not target.get(key):
@@ -97,6 +103,7 @@ def select_peer_set(target, candidates, *, metric, max_period_days=120, min_peer
     seen = set()
     for i, peer in enumerate(candidates):
         reason = None
+        metric_value = None
         if not isinstance(peer, Mapping):
             reason = "invalid_record"
         else:
@@ -118,8 +125,13 @@ def select_peer_set(target, candidates, *, metric, max_period_days=120, min_peer
                     delta = max_period_days + 1
                 if delta > max_period_days:
                     reason = "period_too_distant"
-            if reason is None and (metric not in peer or _number(peer[metric], f"peer.{metric}") <= 0):
-                reason = "invalid_metric"
+            if reason is None:
+                try:
+                    metric_value = _number(peer.get(metric), f"peer.{metric}")
+                    if metric_value <= 0:
+                        reason = "invalid_metric"
+                except ValuationIntegrationError:
+                    reason = "invalid_metric"
             if reason is None:
                 try:
                     _lineage(peer, "peer")
@@ -130,7 +142,7 @@ def select_peer_set(target, candidates, *, metric, max_period_days=120, min_peer
                              "reason": reason})
         else:
             seen.add(peer["company_id"])
-            accepted.append({"company_id": peer["company_id"], "multiple": _number(peer[metric], metric),
+            accepted.append({"company_id": peer["company_id"], "multiple": metric_value,
                              "lineage": _lineage(peer, "peer")})
     return {"status": "ready" if len(accepted) >= min_peers else "insufficient_peers",
             "metric": metric, "peer_count": len(accepted), "excluded_count": len(excluded),

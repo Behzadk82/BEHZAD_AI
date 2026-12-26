@@ -1,0 +1,2427 @@
+{
+  "schema_version": 1,
+  "project": "BEHZAD_AI",
+  "updated_at_utc": "2026-12-25",
+  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_24",
+  "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
+  "capabilities": [
+    {
+      "id": "STAGE08-SOURCE-READINESS-PROFILER",
+      "name": "Read-only source readiness profiling",
+      "status": "IN_PROGRESS",
+      "stage": "08",
+      "roadmap_reference": "PHASE08_STATUS.md",
+      "files": [
+        "scripts/stage08_market_data_preflight.py",
+        "src/ai_ecosystem/source_readiness.py",
+        "src/core/database.py",
+        "tests/test_stage08_source_readiness.py"
+      ],
+      "inputs": [
+        "existing central SQLite database path"
+      ],
+      "outputs": [
+        "source group inventory",
+        "timestamp and JSON quality",
+        "numeric mapping candidates",
+        "market-history coverage"
+      ],
+      "safety": {
+        "sqlite_mode": "read-only",
+        "query_only": true,
+        "writes_performed": false,
+        "database_creation_allowed": false,
+        "migrations_allowed": false,
+        "synthetic_market_data_allowed": false,
+        "target_inference_allowed": false
+      },
+      "acceptance": {
+        "unit_and_ci": "PENDING_LATEST_BRANCH_RUN",
+        "termux_device": "NOT_RUN",
+        "real_source_semantics": "AWAITING_REVIEW",
+        "training": "BLOCKED"
+      },
+      "evidence": [
+        "https://github.com/Behzadk82/BEHZAD_AI/pull/5",
+        "tests/test_stage08_source_readiness.py",
+        "docs/PHASE08_SOURCE_READINESS.md"
+      ]
+    },
+    {
+      "id": "STAGE08-MARKET-HISTORY-FIELD-COVERAGE",
+      "name": "Whole-table OHLCV, unit, currency, quality and adjustment coverage",
+      "status": "IN_PROGRESS",
+      "stage": "08",
+      "files": [
+        "src/ai_ecosystem/source_readiness.py",
+        "tests/test_stage08_source_readiness.py"
+      ],
+      "coverage_scope": "ALL_ROWS_IN_MARKET_HISTORY_RECORDS",
+      "fields": [
+        "open_price",
+        "high_price",
+        "low_price",
+        "close_price",
+        "volume",
+        "value",
+        "trade_count",
+        "price_unit",
+        "volume_unit",
+        "currency",
+        "source_calendar",
+        "quality_status",
+        "adjustment_status",
+        "raw_json",
+        "normalized_json"
+      ],
+      "outputs": [
+        "field_coverage",
+        "quality_status_distribution",
+        "adjustment_status_distribution"
+      ],
+      "acceptance": {
+        "unit_test": "ADDED_CI_PENDING",
+        "sqlite_immutability_test": "ADDED_CI_PENDING",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH01-CENTRAL-DATABASE-CONTRACT-GATEWAY",
+      "name": "Central gateway for market-data contract storage",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "files": [
+        "src/core/market_data_contracts.py",
+        "src/core/database.py",
+        "database/schema/0034_market_data_contract_registry.sql",
+        "tests/test_market_data_contracts.py"
+      ],
+      "safety": {
+        "constructor_side_effects": false,
+        "implicit_database_creation": false,
+        "implicit_ddl": false,
+        "production_migration_applied": false
+      },
+      "acceptance": {
+        "ci": "PASS",
+        "termux": "NOT_RUN",
+        "production_database": "UNCHANGED"
+      }
+    },
+    {
+      "id": "BATCH01-STABLE-INSTRUMENT-IDENTITY",
+      "name": "Resolve market-data instrument references through stable identity registry first",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "files": [
+        "src/core/market_data_contracts.py",
+        "database/schema/0033_instrument_identity_registry.sql",
+        "tests/test_market_data_contracts.py"
+      ],
+      "safety": {
+        "synthetic_identity_creation": false,
+        "legacy_table_fallback": true
+      },
+      "acceptance": {
+        "ci": "PASS",
+        "termux": "NOT_RUN",
+        "real_source_semantics": "AWAITING_REVIEW"
+      }
+    },
+    {
+      "id": "BATCH01-MARKET-DATA-CONTRACT-SCHEMA",
+      "name": "Migration-owned source registry, canonical contract records and audit log",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "files": [
+        "database/schema/0034_market_data_contract_registry.sql",
+        "src/core/market_data_contracts.py",
+        "tests/test_market_data_contracts.py"
+      ],
+      "safety": {
+        "migration_file_added": true,
+        "migration_applied": false,
+        "backup_required_before_apply": true
+      }
+    },
+    {
+      "id": "BATCH01-MARKET-DATA-INGESTION-BOUNDARY",
+      "name": "Centralized market-data contract persistence boundary",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "files": [
+        "src/core/market_data_contracts.py",
+        "src/core/market_data_service.py",
+        "tests/test_market_data_contracts.py",
+        "tests/test_market_data_service.py"
+      ],
+      "safety": {
+        "single_gateway": true,
+        "raw_payload_preserved": true,
+        "missing_metadata_inferred": false
+      },
+      "acceptance": {
+        "ci": "PASS",
+        "device_db": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH01-TEMPORAL-ML-EVALUATION",
+      "name": "Chronological holdout with explicit purged gap",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "files": [
+        "src/ai_ecosystem/evaluation/splits.py",
+        "tests/test_temporal_splits.py"
+      ],
+      "safety": {
+        "shuffle": false,
+        "gap_rows_excluded": true,
+        "automatic_target_selection": false
+      },
+      "acceptance": {
+        "ci": "PASS",
+        "out_of_sample_validation": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH02-BOUNDED-DATA-INGESTION",
+      "name": "Bound JSON provider response sizes",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "files": [
+        "src/data/http.py",
+        "tests/test_data_http.py"
+      ],
+      "safety": {
+        "max_response_bytes_configurable": true,
+        "content_length_checked": true,
+        "actual_body_bounded": true
+      },
+      "acceptance": {
+        "ci": "PASS",
+        "live_provider": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH02-CODAL-CENTRAL-GATEWAY",
+      "name": "Codal financial concept mapping through central database gateway",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "files": [
+        "src/core/codal_concepts.py",
+        "tests/test_stage01_codal_concept_mapping.py"
+      ],
+      "safety": {
+        "writes_use_central_gateway": true,
+        "label_resolution_read_only": true,
+        "fuzzy_mapping": false,
+        "verified_mapping_required": true
+      },
+      "acceptance": {
+        "ci": "PASS",
+        "operational_database": "NOT_OPENED"
+      }
+    },
+    {
+      "id": "BATCH02-INDICATOR-NUMERIC-CONTRACT",
+      "name": "Strict indicator input and numeric output validation",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "files": [
+        "src/indicators/advanced_service.py",
+        "tests/test_indicators.py"
+      ],
+      "safety": {
+        "boolean_numeric_output_rejected": true,
+        "nonfinite_output_rejected": true,
+        "missing_values_preserved": true
+      },
+      "acceptance": {
+        "ci": "PASS",
+        "indicator_catalog_regression": "PENDING"
+      }
+    },
+    {
+      "id": "BATCH02-AI-PURGED-WORKFLOW",
+      "name": "Expose purged gap through chronological AI training workflow",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "files": [
+        "src/ai_ecosystem/workflows.py",
+        "src/ai_ecosystem/evaluation/splits.py",
+        "src/ai_ecosystem/project_integration.py",
+        "tests/test_ai_workflow_gap.py",
+        "tests/test_stage08_project_integration.py"
+      ],
+      "safety": {
+        "chronological_order": true,
+        "gap_rows_excluded_from_train_and_test": true,
+        "automatic_target_selection": false
+      },
+      "acceptance": {
+        "ci": "PASS",
+        "out_of_sample_real_data": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH02-API-DASHBOARD-CONTRACT",
+      "name": "Align in-memory model API with dashboard response and validate prediction payloads",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "files": [
+        "src/ai_ecosystem/serving/app.py",
+        "src/ai_ecosystem/serving/project_app.py",
+        "src/ai_ecosystem/project_dashboard.py",
+        "src/ai_ecosystem/project_integration.py",
+        "frontend/src/ModelHealthDashboardContainer.tsx",
+        "tests/test_stage08_api_dashboard_contract.py",
+        "tests/test_stage08_dashboard.py"
+      ],
+      "safety": {
+        "market_data_persistence": "DISABLED",
+        "real_order_submission": "DISABLED",
+        "prediction_input_shape_validated": true
+      },
+      "acceptance": {
+        "ci": "PASS",
+        "container_smoke": "PENDING"
+      }
+    },
+    {
+      "id": "BATCH03-FINANCIAL-TIME-SEMANTICS",
+      "name": "Strict ISO financial periods and timezone-aware publication/receipt chronology",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "files": [
+        "src/fundamentals/periods.py",
+        "tests/test_package04_fundamentals.py"
+      ],
+      "safety": {
+        "exact_iso_dates": true,
+        "timezone_required_for_timestamps": true,
+        "utc_instant_comparison": true
+      },
+      "acceptance": {
+        "ci": "PASS",
+        "source_calendar_mapping": "AWAITING_SOURCE_REVIEW"
+      }
+    },
+    {
+      "id": "BATCH03-BOUNDED-STATEMENT-EXTRACTION",
+      "name": "Bound statement file size, XLSX expansion, rows and PDF pages",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "files": [
+        "src/fundamentals/statement_pipeline.py",
+        "tests/test_package04_fundamentals.py"
+      ],
+      "safety": {
+        "max_file_bytes_configurable": true,
+        "max_xlsx_uncompressed_bytes_configurable": true,
+        "row_limit_configurable": true,
+        "pdf_page_limit_configurable": true
+      },
+      "acceptance": {
+        "ci": "PASS",
+        "ocr_and_layout_review": "AWAITING_DEPENDENCY_OR_REVIEW"
+      }
+    },
+    {
+      "id": "BATCH03-VALUATION-PEER-GUARDS",
+      "name": "Validate peer-set selection limits and quarantine invalid multiples",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "files": [
+        "src/valuation/integration.py",
+        "tests/test_package05_valuation_integration.py"
+      ],
+      "safety": {
+        "invalid_peers_excluded_with_reason": true,
+        "source_lineage_required": true,
+        "synthetic_peers": false
+      },
+      "acceptance": {
+        "ci": "PASS",
+        "real_peer_data": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH03-RISK-INPUT-AND-REPOSITORY-GUARDS",
+      "name": "Strict risk numeric validation and read-only assessment history",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "files": [
+        "src/risk/operational.py",
+        "tests/test_stage13_risk_operational.py"
+      ],
+      "safety": {
+        "boolean_inputs_rejected": true,
+        "nonfinite_json_rejected": true,
+        "history_read_only": true,
+        "evidence_references_required": true
+      },
+      "acceptance": {
+        "ci": "PASS",
+        "operational_db": "NOT_OPENED"
+      }
+    },
+    {
+      "id": "BATCH03-PORTFOLIO-ANALYTICS-GUARDS",
+      "name": "Finite aligned return series, long-only simplex weights and factor exposure validation",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "files": [
+        "src/portfolio/analytics.py",
+        "tests/test_stage14_portfolio.py"
+      ],
+      "safety": {
+        "finite_series_required": true,
+        "weights_nonnegative": true,
+        "weights_sum_to_one": true,
+        "real_order_submission": false
+      },
+      "acceptance": {
+        "ci": "PASS",
+        "market_data_acceptance": "AWAITING_SOURCE_VALIDATION"
+      }
+    },
+    {
+      "id": "BATCH04-SENTIMENT-QUALITY-TIMEZONE",
+      "name": "Timezone-aware sentiment observation quality and read-only source coverage",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "files": [
+        "src/market_sentiment/quality.py",
+        "tests/test_stage09_quality.py"
+      ],
+      "safety": {
+        "observed_at_timezone_required": true,
+        "coverage_query_read_only": true,
+        "stale_window_bounded": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_4f381c46",
+        "live_sources": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH04-INDUSTRY-NUMERIC-GUARDS",
+      "name": "Reject boolean and non-finite industry analysis metrics",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "files": [
+        "src/market_intelligence/industry.py",
+        "tests/test_stage11_industry.py"
+      ],
+      "safety": {
+        "boolean_numeric_inputs_rejected": true,
+        "nonfinite_inputs_rejected": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_4f381c46",
+        "source_evidence": "AWAITING_SOURCE_REVIEW"
+      }
+    },
+    {
+      "id": "BATCH04-EVENT-TIMESTAMP-AND-READS",
+      "name": "Normalize persisted event timestamps to UTC and make event history read-only",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "files": [
+        "src/market_intelligence/event_repository.py",
+        "tests/test_stage12_event_driven.py"
+      ],
+      "safety": {
+        "timezone_required": true,
+        "stored_timestamp_utc": true,
+        "history_read_only": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_4f381c46",
+        "market_observation_link": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH04-REPORT-PROVENANCE-TIMEZONE",
+      "name": "Require timezone-aware report source timestamps and structured provenance errors",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "files": [
+        "src/reporting/provenance.py",
+        "tests/test_stage19_reporting.py"
+      ],
+      "safety": {
+        "source_timestamp_timezone_required": true,
+        "invalid_records_reported": true,
+        "canonical_hash_finite_json": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_4f381c46",
+        "source_lineage_review": "PENDING"
+      }
+    },
+    {
+      "id": "BATCH04-REPORTING-SCHEDULE-GATEWAY",
+      "name": "Read-only report version/schedule lookups and timezone-validated UTC scheduling",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "files": [
+        "src/reporting/repository.py",
+        "tests/test_stage19_reporting.py"
+      ],
+      "safety": {
+        "version_lookup_read_only": true,
+        "due_schedule_lookup_read_only": true,
+        "schedule_execution_not_implied": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_4f381c46",
+        "scheduler_runtime": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH05-AI-EVALUATION-METRICS",
+      "name": "Strict finite regression and classification metric contracts",
+      "status": "FIXED_AWAITING_BATCH06_CI",
+      "files": [
+        "src/ai_ecosystem/evaluation/metrics.py",
+        "tests/test_stage08_unified.py"
+      ],
+      "safety": {
+        "boolean_inputs_rejected": true,
+        "nonfinite_inputs_rejected": true,
+        "zero_denominator_handled_explicitly": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD",
+        "real_model_evaluation": "BLOCKED_UNTIL_SOURCE_AND_TARGET_ACCEPTANCE"
+      }
+    },
+    {
+      "id": "BATCH05-DRIFT-DIAGNOSTICS",
+      "name": "PSI and standardized mean-shift drift diagnostics with bounded thresholds",
+      "status": "FIXED_AWAITING_BATCH06_CI",
+      "files": [
+        "src/ai_ecosystem/evaluation/drift.py",
+        "tests/test_stage08_unified.py"
+      ],
+      "safety": {
+        "finite_samples_required": true,
+        "thresholds_validated": true,
+        "synthetic_production_data": false
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD",
+        "production_baseline": "NOT_CONFIGURED"
+      }
+    },
+    {
+      "id": "BATCH05-MODEL-HEALTH-MONITORING",
+      "name": "Distinguish healthy models from monitoring with missing evaluation metrics",
+      "status": "FIXED_AWAITING_BATCH06_CI",
+      "files": [
+        "src/ai_ecosystem/evaluation/monitoring.py",
+        "tests/test_stage08_unified.py"
+      ],
+      "safety": {
+        "missing_metrics_reported_not_evaluated": true,
+        "alert_delivery": "NOT_CONFIGURED"
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD",
+        "monitoring_runtime": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH05-MICROSTRUCTURE-NUMERIC-GUARDS",
+      "name": "Reject boolean and non-finite order book, trade and execution inputs",
+      "status": "FIXED_AWAITING_BATCH06_CI",
+      "files": [
+        "src/market_intelligence/microstructure.py",
+        "tests/test_stage10_microstructure.py"
+      ],
+      "safety": {
+        "boolean_inputs_rejected": true,
+        "nonfinite_inputs_rejected": true,
+        "synthetic_order_book_data": false
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD",
+        "live_order_book_source": "AWAITING_AUTHORIZED_FEED"
+      }
+    },
+    {
+      "id": "BATCH05-UTC-READONLY-MARKET-HISTORY",
+      "name": "Normalize market-intelligence timestamps to UTC and keep history queries read-only",
+      "status": "FIXED_AWAITING_BATCH06_CI",
+      "files": [
+        "src/market_intelligence/service.py",
+        "tests/test_stage10_microstructure.py"
+      ],
+      "safety": {
+        "utc_normalization": true,
+        "history_read_only": true,
+        "limit_bounded": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD",
+        "operational_database": "NOT_OPENED"
+      }
+    },
+    {
+      "id": "BATCH06-FEATURE-SCREENING-CONTRACT",
+      "name": "Validate finite rectangular feature matrices and screening thresholds",
+      "status": "FIXED_AWAITING_BATCH07_CI",
+      "files": [
+        "src/ai_ecosystem/features/selection.py",
+        "tests/test_stage08_ml_contracts.py"
+      ],
+      "safety": {
+        "boolean_features_rejected": true,
+        "nonfinite_features_rejected": true,
+        "implicit_imputation": false
+      },
+      "acceptance": {
+        "ci": "PENDING_BATCH07_HEAD",
+        "real_data": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH06-FEATURE-IMPORTANCE-CONTRACT",
+      "name": "Validate feature importance values, coefficient matrices and unique feature names",
+      "status": "FIXED_AWAITING_BATCH07_CI",
+      "files": [
+        "src/ai_ecosystem/features/selection.py",
+        "tests/test_stage08_ml_contracts.py"
+      ],
+      "safety": {
+        "boolean_coefficients_rejected": true,
+        "nonfinite_importance_rejected": true,
+        "feature_names_unique": true
+      },
+      "acceptance": {
+        "ci": "PENDING_BATCH07_HEAD",
+        "model_fit": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH06-DATASET-FINGERPRINT",
+      "name": "Create deterministic SHA-256 dataset fingerprints from finite numeric matrices and JSON labels",
+      "status": "FIXED_AWAITING_BATCH07_CI",
+      "files": [
+        "src/ai_ecosystem/modeling.py",
+        "tests/test_stage08_ml_contracts.py"
+      ],
+      "safety": {
+        "nonfinite_values_rejected": true,
+        "unsupported_objects_not_stringified": true,
+        "feature_matrix_rectangular": true
+      },
+      "acceptance": {
+        "ci": "PENDING_BATCH07_HEAD",
+        "operational_db": "NOT_OPENED"
+      }
+    },
+    {
+      "id": "BATCH06-MODEL-CARD-METADATA",
+      "name": "Validate model identity, task, feature names, parameters, environment and dataset hash",
+      "status": "FIXED_AWAITING_BATCH07_CI",
+      "files": [
+        "src/ai_ecosystem/modeling.py",
+        "tests/test_stage08_ml_contracts.py"
+      ],
+      "safety": {
+        "sha256_dataset_reference_required": true,
+        "unique_features_required": true,
+        "metadata_finite_json": true
+      },
+      "acceptance": {
+        "ci": "PENDING_BATCH07_HEAD",
+        "model_registry_promotion": "NOT_AUTHORIZED"
+      }
+    },
+    {
+      "id": "BATCH06-REGIME-DIAGNOSTICS",
+      "name": "Validate rolling market-regime classifier windows and finite thresholds",
+      "status": "FIXED_AWAITING_BATCH07_CI",
+      "files": [
+        "src/ai_ecosystem/evaluation/regimes.py",
+        "tests/test_stage08_ml_contracts.py"
+      ],
+      "safety": {
+        "boolean_returns_rejected": true,
+        "nonfinite_thresholds_rejected": true,
+        "method": "transparent_rolling_rule"
+      },
+      "acceptance": {
+        "ci": "PENDING_BATCH07_HEAD",
+        "forecast_claims": false
+      }
+    },
+    {
+      "id": "BATCH07-CAUSAL-MARKET-FEATURES",
+      "name": "Causal OHLCV feature engineering with source, identity, time and price-basis validation",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "files": [
+        "src/ai_ecosystem/features/engineering.py",
+        "tests/test_stage08_research_pipeline.py"
+      ],
+      "safety": {
+        "features_use_current_and_past_only": true,
+        "stable_instrument_required": true,
+        "source_provenance_required": true,
+        "price_basis_consistent": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_2d5b55f3",
+        "real_market_source": "NOT_ACCESSED"
+      }
+    },
+    {
+      "id": "BATCH07-HORIZON-SUPERVISED-DATASET",
+      "name": "Build forward-return labels with future values isolated to target and preserved timestamps",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "files": [
+        "src/ai_ecosystem/datasets.py",
+        "tests/test_stage08_research_pipeline.py"
+      ],
+      "safety": {
+        "future_data_in_features": false,
+        "target_horizon_explicit": true,
+        "dataset_sha256": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_2d5b55f3",
+        "real_data": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH07-PURGED-RESEARCH-PIPELINE",
+      "name": "Train chronological research models with purge gap at least target horizon and OOS provenance",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "files": [
+        "src/ai_ecosystem/research_pipeline.py",
+        "tests/test_stage08_research_pipeline.py"
+      ],
+      "safety": {
+        "purge_gap_at_least_horizon": true,
+        "order_execution": false,
+        "automatic_promotion": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_2d5b55f3",
+        "real_model_training": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH07-MODEL-LIFECYCLE",
+      "name": "Register model candidates and require explicit approval for research-serving promotion",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "files": [
+        "src/ai_ecosystem/serving/registry.py",
+        "tests/test_stage08_research_pipeline.py"
+      ],
+      "safety": {
+        "oos_evaluation_required": true,
+        "explicit_approval_required": true,
+        "process_local_only": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_2d5b55f3",
+        "persistent_registry": "NOT_IMPLEMENTED"
+      }
+    },
+    {
+      "id": "BATCH07-RESEARCH-INFERENCE",
+      "name": "Serve approved research models with exact feature schema and finite numeric validation",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "files": [
+        "src/ai_ecosystem/serving/prediction.py",
+        "tests/test_stage08_research_pipeline.py"
+      ],
+      "safety": {
+        "exact_feature_schema": true,
+        "nonfinite_inputs_rejected": true,
+        "order_submission": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_2d5b55f3",
+        "device_runtime": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH08-FUNDAMENTAL-RATIO-GUARDS",
+      "name": "Reject boolean/non-finite fundamental inputs and prevent non-finite ratio outputs",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "files": [
+        "src/fundamentals/analysis.py",
+        "tests/test_stage08_fundamental_indicator_integration.py"
+      ],
+      "safety": {
+        "boolean_inputs_rejected": true,
+        "nonfinite_inputs_rejected": true,
+        "missing_values_fabricated": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_8c4abd6c",
+        "real_statements": "NOT_ACCESSED"
+      }
+    },
+    {
+      "id": "BATCH08-PEER-COMPARABILITY",
+      "name": "Compare financial peers on currency, period, frequency, unit, scale and adjustment status",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "files": [
+        "src/fundamentals/analysis.py",
+        "tests/test_stage08_fundamental_indicator_integration.py"
+      ],
+      "safety": {
+        "incomparable_peers_excluded": true,
+        "mismatch_reasons_preserved": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_8c4abd6c",
+        "real_peer_universe": "NOT_CONFIGURED"
+      }
+    },
+    {
+      "id": "BATCH08-FUNDAMENTAL-LINEAGE",
+      "name": "Validate finite deterministic source document and row lineage for fundamental metrics",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "files": [
+        "src/fundamentals/provenance.py",
+        "tests/test_stage08_fundamental_indicator_integration.py"
+      ],
+      "safety": {
+        "duplicate_source_ids_rejected": true,
+        "nonfinite_payloads_rejected": true,
+        "sha256_lineage": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_8c4abd6c",
+        "source_documents": "NOT_ACCESSED"
+      }
+    },
+    {
+      "id": "BATCH08-INDICATOR-ENGINE-GUARDS",
+      "name": "Validate indicator numeric inputs, periods, OHLC relationships and volume semantics",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "files": [
+        "src/indicators/engine.py",
+        "tests/test_stage08_fundamental_indicator_integration.py"
+      ],
+      "safety": {
+        "boolean_numeric_inputs_rejected": true,
+        "negative_volume_rejected": true,
+        "invalid_ohlc_rejected": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_8c4abd6c",
+        "device_runtime": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH08-CANONICAL-INDICATOR-ADAPTER",
+      "name": "Produce source-aware point-in-time indicator snapshots from canonical OHLCV bars",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "files": [
+        "src/indicators/market_data_adapter.py",
+        "tests/test_stage08_fundamental_indicator_integration.py"
+      ],
+      "safety": {
+        "stable_identity_and_source_required": true,
+        "input_hash": true,
+        "trading_signal_generated": false,
+        "order_execution": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_8c4abd6c",
+        "real_market_feed": "AWAITING_AUTHORIZED_SOURCE"
+      }
+    },
+    {
+      "id": "BATCH09-FINANCIAL-VALUE-NORMALIZATION",
+      "name": "Normalize financial values with explicit currency, unit, scale and publication/receipt availability",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "files": [
+        "src/fundamentals/normalization.py",
+        "tests/test_stage08_pit_research_reporting.py"
+      ],
+      "safety": {
+        "scale_explicit": true,
+        "currency_conversion": false,
+        "stable_source_lineage_required": true,
+        "timezone_aware_availability": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_e34f0bb5",
+        "real_statements": "NOT_ACCESSED"
+      }
+    },
+    {
+      "id": "BATCH09-POINT-IN-TIME-STATEMENT-SELECTION",
+      "name": "Exclude future-unavailable statements and select latest restatements by concept and period",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "files": [
+        "src/fundamentals/point_in_time.py",
+        "tests/test_stage08_pit_research_reporting.py"
+      ],
+      "safety": {
+        "future_records_excluded": true,
+        "restatement_versions_preserved": true,
+        "conflicting_versions_reported": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_e34f0bb5",
+        "real_codal_feed": "NOT_ACCESSED"
+      }
+    },
+    {
+      "id": "BATCH09-POINT-IN-TIME-FUNDAMENTAL-FEATURES",
+      "name": "Build as-of fundamental features with source lineage and stale-data controls",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "files": [
+        "src/fundamentals/point_in_time.py",
+        "tests/test_stage08_pit_research_reporting.py"
+      ],
+      "safety": {
+        "publication_receipt_metadata": true,
+        "stale_values_classified": true,
+        "missing_values_fabricated": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_e34f0bb5",
+        "real_fundamental_dataset": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH09-TIMESTAMP-ALIGNED-EVENT-STUDY",
+      "name": "Align events to first market observation at or after timezone-aware event timestamps",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "files": [
+        "src/market_intelligence/event_study.py",
+        "tests/test_stage08_pit_research_reporting.py"
+      ],
+      "safety": {
+        "timestamp_alignment_explicit": true,
+        "partial_windows_marked": true,
+        "causal_attribution_claimed": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_e34f0bb5",
+        "authorized_event_feed": "NOT_ACCESSED"
+      }
+    },
+    {
+      "id": "BATCH09-INTEGRATED-RESEARCH-REPORT",
+      "name": "Assemble source-aware per-instrument reports from market, fundamental, model and event outputs",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "files": [
+        "src/reporting/research_bundle.py",
+        "tests/test_stage08_pit_research_reporting.py"
+      ],
+      "safety": {
+        "identity_mismatch_visible": true,
+        "missing_sections_visible": true,
+        "verification_status_unverified": true,
+        "order_execution": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_e34f0bb5",
+        "production_report_runtime": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH10-HYBRID-MARKET-FUNDAMENTAL-DATASET",
+      "name": "Join causal market features with point-in-time fundamentals at each market observation time",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/ai_ecosystem/datasets.py",
+        "tests/test_stage08_hybrid_research.py"
+      ],
+      "safety": {
+        "point_in_time_guard": true,
+        "no_forward_fill": true,
+        "no_backfill": true,
+        "no_imputation": true,
+        "future_values_target_only": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "real_data": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH10-HYBRID-RESEARCH-TRAINING",
+      "name": "Train chronological market/fundamental models with target-horizon purge and source manifest",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/ai_ecosystem/research_pipeline.py",
+        "tests/test_stage08_hybrid_research.py"
+      ],
+      "safety": {
+        "purge_gap_at_least_horizon": true,
+        "oos_evaluation": true,
+        "order_execution": false
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "real_model_training": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH10-GLOBAL-FEATURE-EXPLAINABILITY",
+      "name": "Normalize global estimator feature importance and report concentration with non-causal disclaimer",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/ai_ecosystem/explainability.py",
+        "tests/test_stage08_hybrid_research.py"
+      ],
+      "safety": {
+        "causal_claims": false,
+        "importance_normalized": true,
+        "unsupported_estimators_report_unavailable": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "shap_local_explanations": "NOT_IMPLEMENTED"
+      }
+    },
+    {
+      "id": "BATCH10-INFERENCE-EXPLAINABILITY",
+      "name": "Attach global feature importance metadata to approved research inference responses",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/ai_ecosystem/serving/prediction.py",
+        "tests/test_stage08_hybrid_research.py"
+      ],
+      "safety": {
+        "exact_feature_schema": true,
+        "model_approval_required": true,
+        "order_submission": false
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "device_runtime": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH10-REPORT-EXPLAINABILITY",
+      "name": "Include explicitly non-causal model feature importance in integrated research reports",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/reporting/research_bundle.py",
+        "tests/test_stage08_hybrid_research.py"
+      ],
+      "safety": {
+        "non_causal_label_required": true,
+        "missing_components_visible": true,
+        "verification_status_unverified": true
+      },
+      "acceptance": {
+        "ci": "PENDING",
+        "production_report_runtime": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH11-RESEARCH-INPUT-GATE",
+      "name": "Stable identity, timezone, chronology and as-of acceptance gate",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/core/research_contracts.py",
+        "tests/test_stage08_unified_research_orchestration.py"
+      ],
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD",
+        "termux": "NOT_RUN",
+        "real_source": "NOT_RUN"
+      },
+      "safety": {
+        "operational_database_opened": false,
+        "operational_database_modified": false,
+        "order_execution": false
+      }
+    },
+    {
+      "id": "BATCH11-UNIFIED-RESEARCH-ORCHESTRATOR",
+      "name": "Unified market, fundamental, event and model report orchestration",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/core/research_orchestration.py",
+        "tests/test_stage08_unified_research_orchestration.py"
+      ],
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD",
+        "termux": "NOT_RUN",
+        "real_source": "NOT_RUN"
+      },
+      "safety": {
+        "operational_database_opened": false,
+        "operational_database_modified": false,
+        "order_execution": false
+      }
+    },
+    {
+      "id": "BATCH11-RESEARCH-LINEAGE-MANIFEST",
+      "name": "SHA-256 snapshot manifest with market/fundamental/event/model lineage",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/core/research_orchestration.py",
+        "tests/test_stage08_unified_research_orchestration.py"
+      ],
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD",
+        "termux": "NOT_RUN",
+        "real_source": "NOT_RUN"
+      },
+      "safety": {
+        "operational_database_opened": false,
+        "operational_database_modified": false,
+        "order_execution": false
+      }
+    },
+    {
+      "id": "BATCH11-READONLY-API-ENVELOPE",
+      "name": "Versioned finite-JSON read-only research response contract",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "src/reporting/api_contract.py",
+        "src/ai_ecosystem/serving/project_app.py",
+        "tests/test_stage08_unified_research_orchestration.py"
+      ],
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD",
+        "termux": "NOT_RUN",
+        "real_source": "NOT_RUN"
+      },
+      "safety": {
+        "operational_database_opened": false,
+        "operational_database_modified": false,
+        "order_execution": false
+      }
+    },
+    {
+      "id": "BATCH11-DASHBOARD-CONSUMER-CONTRACT",
+      "name": "Persian RTL dashboard panel connected to the read-only research snapshot API",
+      "status": "IMPLEMENTED_AWAITING_CI",
+      "files": [
+        "frontend/src/ResearchSnapshotPanel.tsx",
+        "frontend/src/research-snapshot.css",
+        "frontend/src/main.tsx",
+        "docs/CROSS_LAYER_BATCH_11.md"
+      ],
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD",
+        "termux": "NOT_RUN",
+        "real_source": "NOT_RUN"
+      },
+      "safety": {
+        "database_write": false,
+        "order_execution": false,
+        "caller_supplied_data_only": true
+      }
+    },
+    {
+      "id": "BATCH12-RESEARCH-MODEL-LIFECYCLE",
+      "name": "Candidate assessment, approval-gated research promotion and rollback",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "08",
+      "files": [
+        "src/ai_ecosystem/model_lifecycle.py",
+        "src/ai_ecosystem/serving/project_app.py",
+        "tests/test_stage08_model_lifecycle.py"
+      ],
+      "safety": {
+        "same_dataset_baseline_required": true,
+        "chronological_oos_required": true,
+        "leakage_guard_required": true,
+        "artifact_sha256_verified": true,
+        "explicit_approval_required": true,
+        "real_order_execution": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_00e3e06cab07af687f72503a02d5d04bc50ae974",
+        "operational_database": "NOT_OPENED",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH12-WALK-FORWARD-AGGREGATION",
+      "name": "Per-fold metric aggregation with dispersion and no automatic promotion decision",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "08",
+      "files": [
+        "src/ai_ecosystem/workflows.py"
+      ],
+      "safety": {
+        "per_fold_values_preserved": true,
+        "automatic_promotion_decision": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_00e3e06cab07af687f72503a02d5d04bc50ae974",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH12-PROBABILITY-CALIBRATION",
+      "name": "Brier score, reliability bins, expected calibration error and explicit threshold diagnostics",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "08",
+      "files": [
+        "src/ai_ecosystem/calibration.py",
+        "tests/test_stage08_calibration_monitoring_batch12.py"
+      ],
+      "safety": {
+        "threshold_optimization_automatic": false,
+        "probability_range_validated": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_00e3e06cab07af687f72503a02d5d04bc50ae974",
+        "real_model_calibration": "NOT_RUN",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH12-FEATURE-DRIFT-MONITORING",
+      "name": "Per-feature PSI and standardized mean-shift monitoring persisted through the central artifact service",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "08",
+      "files": [
+        "src/ai_ecosystem/model_monitoring.py",
+        "src/ai_ecosystem/serving/project_app.py",
+        "tests/test_stage08_calibration_monitoring_batch12.py"
+      ],
+      "safety": {
+        "feature_names_must_match": true,
+        "timezone_required": true,
+        "central_database_gateway_only": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_00e3e06cab07af687f72503a02d5d04bc50ae974",
+        "production_baseline": "NOT_CONFIGURED",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH12-API-DASHBOARD-LIFECYCLE",
+      "name": "Read-only lifecycle visibility and approval-token-gated research model lifecycle API",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "08",
+      "files": [
+        "src/ai_ecosystem/project_dashboard.py",
+        "src/ai_ecosystem/serving/project_app.py",
+        "docs/CROSS_LAYER_BATCH_12.md"
+      ],
+      "safety": {
+        "promotion_requires_configured_secret": true,
+        "rollback_requires_configured_secret": true,
+        "real_order_execution": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_00e3e06cab07af687f72503a02d5d04bc50ae974",
+        "dashboard_deployment": "NOT_RUN",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH13-DATASET-ACCEPTANCE",
+      "name": "Fail-closed research dataset identity, schema, numeric and temporal acceptance gate",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "08",
+      "files": [
+        "src/ai_ecosystem/data_acceptance.py",
+        "tests/test_stage08_dataset_acceptance_batch13.py"
+      ],
+      "safety": {
+        "source_authorization_required": true,
+        "calendar_verification_required": true,
+        "price_basis_verification_required": true,
+        "hash_verified": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_cebb1292f8e589c06a0d89f0b4566130f7a4a0fb",
+        "real_source": "NOT_RUN",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH13-SOURCE-SEMANTICS-EVIDENCE",
+      "name": "Separate operator evidence flags for source authorization, market calendar and price basis",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "08",
+      "files": [
+        "src/ai_ecosystem/data_acceptance.py",
+        "frontend/src/DatasetAcceptancePanel.tsx"
+      ],
+      "safety": {
+        "missing_evidence_blocks_acceptance": true,
+        "operator_flags_are_not_independent_proof": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_cebb1292f8e589c06a0d89f0b4566130f7a4a0fb",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH13-DATASET-MANIFEST",
+      "name": "Deterministic SHA-256 research dataset manifest with source and target lineage",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "08",
+      "files": [
+        "src/ai_ecosystem/data_acceptance.py"
+      ],
+      "safety": {
+        "manifest_canonical_json": true,
+        "nonfinite_json_rejected": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_cebb1292f8e589c06a0d89f0b4566130f7a4a0fb",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH13-HORIZON-PURGED-TEMPORAL-EVALUATION",
+      "name": "Holdout and expanding walk-forward split wrappers with target-horizon purge",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "08",
+      "files": [
+        "src/ai_ecosystem/temporal_validation.py",
+        "tests/test_stage08_dataset_acceptance_batch13.py"
+      ],
+      "safety": {
+        "chronological_order": true,
+        "purge_gap_at_least_target_horizon": true,
+        "shuffle": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_cebb1292f8e589c06a0d89f0b4566130f7a4a0fb",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH13-DATASET-ACCEPTANCE-API-DASHBOARD",
+      "name": "In-memory dataset acceptance API and Persian RTL evidence panel",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "08",
+      "files": [
+        "src/ai_ecosystem/serving/project_app.py",
+        "frontend/src/DatasetAcceptancePanel.tsx",
+        "frontend/src/dataset-acceptance.css",
+        "frontend/src/main.tsx"
+      ],
+      "safety": {
+        "database_persistence": "DISABLED",
+        "real_order_execution": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_cebb1292f8e589c06a0d89f0b4566130f7a4a0fb",
+        "dashboard_deployment": "NOT_RUN",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH14-RAW-SOURCE-CAPTURE",
+      "name": "Bounded raw response envelope with source metadata redaction and integrity hashes",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "04",
+      "files": [
+        "src/data/ingestion_pipeline.py",
+        "tests/test_data_ingestion_pipeline_batch14.py"
+      ],
+      "safety": {
+        "endpoint_query_secrets_removed": true,
+        "nested_request_secrets_redacted": true,
+        "response_size_bounded": true,
+        "payload_and_envelope_hashes": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_ff7ffabbd151e955cdb855c706808230fdf2f4d3",
+        "live_provider": "NOT_RUN",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH14-EXPLICIT-STAGING-MAPPER",
+      "name": "Versioned explicit source-to-canonical mapping with identity and timestamp validation",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "04",
+      "files": [
+        "src/data/ingestion_pipeline.py"
+      ],
+      "safety": {
+        "instrument_identity_inferred": false,
+        "timezone_inferred": false,
+        "unsupported_mapping_targets_rejected": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_ff7ffabbd151e955cdb855c706808230fdf2f4d3",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH14-QUARANTINE-QUALITY",
+      "name": "Retain invalid source rows with reason codes and preserve unknown unit/currency/adjustment metadata",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "04",
+      "files": [
+        "src/data/ingestion_pipeline.py",
+        "src/core/market_data_contracts.py"
+      ],
+      "safety": {
+        "invalid_rows_dropped": false,
+        "unknown_metadata_fabricated": false,
+        "staging_quality_persisted": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_ff7ffabbd151e955cdb855c706808230fdf2f4d3",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH14-DETERMINISTIC-REPLAY",
+      "name": "Offline capture replay with payload/envelope verification and injected central contract gateway",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "04",
+      "files": [
+        "src/data/ingestion_pipeline.py",
+        "tests/test_data_ingestion_pipeline_batch14.py"
+      ],
+      "safety": {
+        "new_database_created": false,
+        "migration_created": false,
+        "per_record_idempotent_commits": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_ff7ffabbd151e955cdb855c706808230fdf2f4d3",
+        "operational_database": "NOT_OPENED",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH14-STAGING-API-DASHBOARD",
+      "name": "In-memory source staging preview API and Persian RTL quarantine panel",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "04",
+      "files": [
+        "src/ai_ecosystem/serving/project_app.py",
+        "frontend/src/SourceStagingPanel.tsx",
+        "frontend/src/source-staging.css",
+        "frontend/src/main.tsx"
+      ],
+      "safety": {
+        "preview_persistence": "DISABLED",
+        "real_order_execution": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_ff7ffabbd151e955cdb855c706808230fdf2f4d3",
+        "dashboard_deployment": "NOT_RUN",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH15-CONSERVATIVE-SOURCE-CATALOG",
+      "name": "Declarative source catalog with official status, domains, hosts and bounded policies",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "04",
+      "files": [
+        "src/data/source_catalog.py"
+      ],
+      "safety": {
+        "tsetmc_default": "UNOFFICIAL_AWAITING_REVIEW",
+        "codal_default": "UNOFFICIAL_AWAITING_REVIEW",
+        "auto_approval": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_5b62e95586589ff343c6530daa2aba421a43fe0c",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH15-SOURCE-PERMISSION-POLICY",
+      "name": "Fail-closed source permission and semantic approval gate",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "04",
+      "files": [
+        "src/data/source_policy.py"
+      ],
+      "safety": {
+        "authorization_reference_required": true,
+        "terms_review_required": true,
+        "operator_approval_required": true,
+        "unofficial_acknowledgement_required": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_5b62e95586589ff343c6530daa2aba421a43fe0c",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH15-SOURCE-HEALTH-FRESHNESS",
+      "name": "Source success rate latency freshness and last-success diagnostics from recorded observations",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "04",
+      "files": [
+        "src/data/source_health.py"
+      ],
+      "safety": {
+        "live_network_calls": false,
+        "timezone_required": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_5b62e95586589ff343c6530daa2aba421a43fe0c",
+        "live_source": "NOT_RUN",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH15-ACQUISITION-BUDGET",
+      "name": "Per-cycle and per-source request retry byte and record budgets",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "04",
+      "files": [
+        "src/data/acquisition_budget.py"
+      ],
+      "safety": {
+        "requests_bounded": true,
+        "bytes_bounded": true,
+        "records_bounded": true,
+        "retries_bounded": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_5b62e95586589ff343c6530daa2aba421a43fe0c",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH15-SOURCE-READINESS-API-DASHBOARD",
+      "name": "Combined source policy health and budget readiness API and Persian RTL panel",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "04",
+      "files": [
+        "src/data/source_readiness.py",
+        "src/ai_ecosystem/serving/project_app.py",
+        "frontend/src/SourceReadinessPanel.tsx",
+        "frontend/src/source-readiness.css",
+        "frontend/src/main.tsx"
+      ],
+      "safety": {
+        "acquisition_ready_requires_all_gates": true,
+        "real_order_execution": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_5b62e95586589ff343c6530daa2aba421a43fe0c",
+        "dashboard_deployment": "NOT_RUN",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH16-VERSIONED-CHECKPOINTS",
+      "name": "Process-local compare-and-swap checkpoints with monotonic cursor and hash validation",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "04",
+      "files": [
+        "src/data/checkpoints.py",
+        "tests/test_acquisition_control_batch16.py"
+      ],
+      "safety": {
+        "cursor_rewind_rejected": true,
+        "version_conflicts_rejected": true,
+        "durability": "PROCESS_LOCAL_NOT_PERSISTED"
+      },
+      "acceptance": {
+        "ci": "PASS_ON_2e4d00a41eff9c1883955fc515b840c06a6e1eca",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH16-BOUNDED-RETRY-POLICY",
+      "name": "Transient/permanent error classification with capped deterministic retry decisions",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "04",
+      "files": [
+        "src/data/retry_policy.py"
+      ],
+      "safety": {
+        "retry_attempts_bounded": true,
+        "automatic_retries": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_2e4d00a41eff9c1883955fc515b840c06a6e1eca",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH16-DETERMINISTIC-SCHEDULING",
+      "name": "Timezone-aware due-source planning with minimum intervals and due-source caps",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "04",
+      "files": [
+        "src/data/scheduling.py"
+      ],
+      "safety": {
+        "network_calls": false,
+        "timers": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_2e4d00a41eff9c1883955fc515b840c06a6e1eca",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH16-INGESTION-RECONCILIATION",
+      "name": "Count-balance reconciliation across capture staging quarantine and persistence",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "04",
+      "files": [
+        "src/data/reconciliation.py"
+      ],
+      "safety": {
+        "silent_record_drops": false,
+        "discrepancies_explicit": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_2e4d00a41eff9c1883955fc515b840c06a6e1eca",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH16-ACQUISITION-CONTROL-API",
+      "name": "Read-only acquisition schedule retry and reconciliation API with Persian RTL panel",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "04",
+      "files": [
+        "src/data/acquisition_control.py",
+        "src/ai_ecosystem/serving/project_app.py",
+        "frontend/src/AcquisitionControlPanel.tsx",
+        "frontend/src/acquisition-control.css",
+        "frontend/src/main.tsx"
+      ],
+      "safety": {
+        "network_calls": 0,
+        "database_writes": 0,
+        "real_order_execution": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_2e4d00a41eff9c1883955fc515b840c06a6e1eca",
+        "dashboard_deployment": "NOT_RUN",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH17-MULTIDIMENSIONAL-DATA-QUALITY",
+      "name": "Completeness numeric timestamp lineage duplicate chronology and freshness profile",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "05",
+      "files": [
+        "src/data/quality_profile.py",
+        "tests/test_feature_data_quality_batch17.py"
+      ],
+      "safety": {
+        "invalid_rows_quarantined": true,
+        "records_dropped_silently": false,
+        "identity_stability_required": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_f1d303b0f5e96b6784f3334e0850f2261361248d",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH17-FINANCIAL-CANONICALIZATION",
+      "name": "Explicit currency unit scale period and point-in-time availability normalization without FX conversion",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "05",
+      "files": [
+        "src/data/canonicalization.py"
+      ],
+      "safety": {
+        "currency_conversion": "NOT_PERFORMED",
+        "availability_time_max_of_published_received_processed": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_f1d303b0f5e96b6784f3334e0850f2261361248d",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH17-VERSIONED-FEATURE-SCHEMAS",
+      "name": "Immutable feature schema hashes with additive-only compatibility",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "05",
+      "files": [
+        "src/data/feature_schema.py",
+        "src/data/feature_store.py"
+      ],
+      "safety": {
+        "feature_removal_rejected": true,
+        "type_or_unit_change_rejected": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_f1d303b0f5e96b6784f3334e0850f2261361248d",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH17-POINT-IN-TIME-FEATURE-SNAPSHOTS",
+      "name": "As-of feature selection excludes future records and blocks timestamp/conflict defects",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "05",
+      "files": [
+        "src/data/feature_snapshot.py",
+        "tests/test_feature_data_quality_batch17.py"
+      ],
+      "safety": {
+        "future_records_used": false,
+        "imputation": false,
+        "same_time_conflicts_blocked": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_f1d303b0f5e96b6784f3334e0850f2261361248d",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH17-INMEMORY-FEATURE-STORE-API",
+      "name": "Schema-gated process-local feature store and read-only quality/PIT APIs with Persian RTL panel",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "05",
+      "files": [
+        "src/data/feature_store.py",
+        "src/ai_ecosystem/serving/project_app.py",
+        "frontend/src/FeatureDataQualityPanel.tsx",
+        "frontend/src/feature-data-quality.css",
+        "frontend/src/main.tsx"
+      ],
+      "safety": {
+        "durability": "PROCESS_LOCAL_NOT_PERSISTED",
+        "database_writes": 0,
+        "real_order_execution": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_f1d303b0f5e96b6784f3334e0850f2261361248d",
+        "dashboard_deployment": "NOT_RUN",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH18-NEXT-BAR-RESEARCH-BACKTEST",
+      "name": "Synchronized long-only backtest with next-bar execution and lookahead rejection",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "10",
+      "files": [
+        "src/backtesting/engine.py",
+        "tests/test_research_backtesting_batch18.py"
+      ],
+      "safety": {
+        "next_bar_execution": true,
+        "short_selling": false,
+        "leverage": false,
+        "order_submission": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_9b2f57dfa8a59f6d3e4040a95fefbbde09dafcbc",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH18-EXPLICIT-TRANSACTION-COSTS",
+      "name": "Turnover-based explicit fee slippage and market-impact cost model",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "10",
+      "files": [
+        "src/backtesting/execution_model.py"
+      ],
+      "safety": {
+        "cost_assumptions_explicit": true,
+        "brokerage_connection": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_9b2f57dfa8a59f6d3e4040a95fefbbde09dafcbc",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH18-CORPORATE-ACTION-ADJUSTMENT",
+      "name": "Provenance-backed price adjustment with explicit factor convention and coverage gate",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "10",
+      "files": [
+        "src/backtesting/corporate_actions.py"
+      ],
+      "safety": {
+        "coverage_confirmation_required": true,
+        "action_provenance_required": true,
+        "volume_adjustment": "NOT_PERFORMED",
+        "missing_action_data_inferred": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_9b2f57dfa8a59f6d3e4040a95fefbbde09dafcbc",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH18-RISK-PERFORMANCE-REPORT",
+      "name": "Backtest NAV performance risk cost and benchmark report",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "10",
+      "files": [
+        "src/backtesting/report.py",
+        "src/risk/engine.py"
+      ],
+      "safety": {
+        "report_scope": "RESEARCH_ONLY",
+        "real_order_execution": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_9b2f57dfa8a59f6d3e4040a95fefbbde09dafcbc",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH18-BACKTEST-API-DASHBOARD",
+      "name": "In-memory research backtest preview API and Persian RTL panel",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "10",
+      "files": [
+        "src/ai_ecosystem/serving/project_app.py",
+        "frontend/src/ResearchBacktestPanel.tsx",
+        "frontend/src/research-backtest.css",
+        "frontend/src/main.tsx"
+      ],
+      "safety": {
+        "persistence": "DISABLED",
+        "brokerage_connection": false,
+        "real_order_execution": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_9b2f57dfa8a59f6d3e4040a95fefbbde09dafcbc",
+        "dashboard_deployment": "NOT_RUN",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH19-COVARIANCE-SHRINKAGE",
+      "name": "Aligned sample covariance with explicit diagonal shrinkage and PSD validation",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "11",
+      "files": [
+        "src/portfolio/research_risk.py"
+      ],
+      "safety": {
+        "finite_returns_required": true,
+        "positive_semidefinite_checked": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_350b8b0e2ad1484b36a46d987d6e9e2b28388695",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH19-PORTFOLIO-RISK-CONTRIBUTIONS",
+      "name": "Marginal and component risk decomposition with volatility reconciliation",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "11",
+      "files": [
+        "src/portfolio/research_risk.py"
+      ],
+      "safety": {
+        "risk_contribution_sum_checked": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_350b8b0e2ad1484b36a46d987d6e9e2b28388695",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH19-RISK-BUDGET-ALLOCATION",
+      "name": "Long-only bounded-simplex risk-budget allocation with convergence diagnostics",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "11",
+      "files": [
+        "src/portfolio/research_risk.py"
+      ],
+      "safety": {
+        "short_selling": false,
+        "weight_bounds_enforced": true,
+        "real_order_execution": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_350b8b0e2ad1484b36a46d987d6e9e2b28388695",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH19-CONSTRAINTS-STRESS-ENGINE",
+      "name": "Asset/group exposure constraint validation and deterministic stress scenario P&L",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "11",
+      "files": [
+        "src/portfolio/research_risk.py",
+        "tests/test_portfolio_research_risk_batch19.py"
+      ],
+      "safety": {
+        "long_only": true,
+        "scenario_inputs_explicit": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_350b8b0e2ad1484b36a46d987d6e9e2b28388695",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH19-PORTFOLIO-RISK-API-DASHBOARD",
+      "name": "In-memory portfolio risk preview API and Persian RTL panel",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "11",
+      "files": [
+        "src/ai_ecosystem/serving/project_app.py",
+        "frontend/src/PortfolioResearchRiskPanel.tsx",
+        "frontend/src/portfolio-research-risk.css",
+        "frontend/src/main.tsx"
+      ],
+      "safety": {
+        "persistence": "DISABLED",
+        "brokerage_connection": false,
+        "real_order_execution": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_350b8b0e2ad1484b36a46d987d6e9e2b28388695",
+        "dashboard_deployment": "NOT_RUN",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH20-STRATEGY-SIGNAL-CONTRACT",
+      "name": "Versioned research strategy signal contract with model/data lineage and availability times",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "12",
+      "files": [
+        "src/strategy/contracts.py",
+        "tests/test_strategy_pipeline_batch20.py"
+      ],
+      "safety": {
+        "stable_instrument_required": true,
+        "model_dataset_schema_hashes_required": true,
+        "order_submission": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_b7ebb1cb63944cb19fe52e48b4c410ad24273d2c",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH20-HYSTERESIS-WEIGHT-RULES",
+      "name": "Long-only entry/exit hysteresis strategy with max positions caps and explicit cash",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "12",
+      "files": [
+        "src/strategy/rules.py"
+      ],
+      "safety": {
+        "short_selling": false,
+        "leverage": false,
+        "cash_residual_explicit": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_b7ebb1cb63944cb19fe52e48b4c410ad24273d2c",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH20-STRATEGY-BACKTEST-ADAPTER",
+      "name": "Chronological strategy weights adapter to next-bar backtest contract",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "12",
+      "files": [
+        "src/strategy/adapter.py"
+      ],
+      "safety": {
+        "next_bar_execution": true,
+        "weights_sum_to_one": true,
+        "order_submission": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_b7ebb1cb63944cb19fe52e48b4c410ad24273d2c",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH20-STRATEGY-MODEL-ATTRIBUTION",
+      "name": "Next-bar held-weight strategy and model contribution attribution",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "12",
+      "files": [
+        "src/strategy/attribution.py"
+      ],
+      "safety": {
+        "future_signals_excluded": true,
+        "chronology_required": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_b7ebb1cb63944cb19fe52e48b4c410ad24273d2c",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH20-STRATEGY-API-DASHBOARD",
+      "name": "In-memory strategy preview and attribution API with Persian RTL panel",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "12",
+      "files": [
+        "src/ai_ecosystem/serving/project_app.py",
+        "frontend/src/StrategyResearchPanel.tsx",
+        "frontend/src/strategy-research.css",
+        "frontend/src/main.tsx"
+      ],
+      "safety": {
+        "persistence": "DISABLED",
+        "brokerage_connection": false,
+        "real_order_execution": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_b7ebb1cb63944cb19fe52e48b4c410ad24273d2c",
+        "dashboard_deployment": "NOT_RUN",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH21-VIRTUAL-PORTFOLIO-LEDGER",
+      "name": "Process-local virtual portfolio cash/positions with hash chain and payload-aware idempotency",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "13",
+      "files": [
+        "src/paper_trading/ledger.py",
+        "tests/test_virtual_paper_trading_batch21.py"
+      ],
+      "safety": {
+        "durability": "PROCESS_LOCAL_NOT_PERSISTED",
+        "real_order_submission": false,
+        "hash_chain": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_b23da144a508d75cca89e1b133f0d242d1bbdcb4",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH21-NEXT-BAR-FILL-SIMULATOR",
+      "name": "Next-bar virtual fill simulation with preflight and explicit costs",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "13",
+      "files": [
+        "src/paper_trading/fill_simulator.py"
+      ],
+      "safety": {
+        "external_orders": false,
+        "external_accounts": false,
+        "atomic_risk_block": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_b23da144a508d75cca89e1b133f0d242d1bbdcb4",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH21-VIRTUAL-RISK-LIMITS",
+      "name": "Maximum position cash reserve turnover and post-cost risk controls",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "13",
+      "files": [
+        "src/paper_trading/risk_limits.py",
+        "src/paper_trading/fill_simulator.py"
+      ],
+      "safety": {
+        "long_only": true,
+        "post_cost_cash_gate": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_b23da144a508d75cca89e1b133f0d242d1bbdcb4",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH21-LEDGER-RECONCILIATION",
+      "name": "Event replay cash/position reconciliation and tamper-evident hash-chain validation",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "13",
+      "files": [
+        "src/paper_trading/reconciliation.py",
+        "src/paper_trading/ledger.py"
+      ],
+      "safety": {
+        "independent_replay": true,
+        "hash_chain_verification": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_b23da144a508d75cca89e1b133f0d242d1bbdcb4",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH21-VIRTUAL-PAPER-API-DASHBOARD",
+      "name": "Ephemeral virtual paper simulation API and Persian RTL panel",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "13",
+      "files": [
+        "src/ai_ecosystem/serving/project_app.py",
+        "frontend/src/VirtualPaperTradingPanel.tsx",
+        "frontend/src/virtual-paper-trading.css",
+        "frontend/src/main.tsx"
+      ],
+      "safety": {
+        "persistence": "DISABLED",
+        "external_account_access": false,
+        "real_order_submission": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_b23da144a508d75cca89e1b133f0d242d1bbdcb4",
+        "dashboard_deployment": "NOT_RUN",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH22-STRUCTURED-REDACTED-EVENTS",
+      "name": "Structured event envelope with recursive secret redaction trace ID and content hash",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "14",
+      "files": [
+        "src/observability/events.py",
+        "tests/test_observability_batch22.py"
+      ],
+      "safety": {
+        "secret_redaction": true,
+        "persistence": "PROCESS_LOCAL_NOT_PERSISTED"
+      },
+      "acceptance": {
+        "ci": "PASS_ON_dee77544a577527060628ce0db66fe11102ddbd1",
+        "python_ci": "PASS_ON_dee77544a577527060628ce0db66fe11102ddbd1",
+        "api_image": "IN_PROGRESS",
+        "dashboard": "IN_PROGRESS",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH22-INMEMORY-METRICS",
+      "name": "Thread-safe counters gauges histograms with finite/cardinality/sensitive-label controls",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "14",
+      "files": [
+        "src/observability/metrics.py"
+      ],
+      "safety": {
+        "max_series": 5000,
+        "pii_labels_rejected": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_dee77544a577527060628ce0db66fe11102ddbd1",
+        "python_ci": "PASS_ON_dee77544a577527060628ce0db66fe11102ddbd1",
+        "api_image": "IN_PROGRESS",
+        "dashboard": "IN_PROGRESS",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH22-COMPONENT-READINESS",
+      "name": "Required component readiness aggregation with degraded and unavailable states",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "14",
+      "files": [
+        "src/observability/health.py"
+      ],
+      "safety": {
+        "live_probe": false,
+        "detail_redaction": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_dee77544a577527060628ce0db66fe11102ddbd1",
+        "python_ci": "PASS_ON_dee77544a577527060628ce0db66fe11102ddbd1",
+        "api_image": "IN_PROGRESS",
+        "dashboard": "IN_PROGRESS",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH22-THRESHOLD-ALERTS",
+      "name": "Declarative metric threshold evaluation with no notification delivery",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "14",
+      "files": [
+        "src/observability/alerts.py"
+      ],
+      "safety": {
+        "notification_delivery": "DISABLED",
+        "missing_metrics_reported": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_dee77544a577527060628ce0db66fe11102ddbd1",
+        "python_ci": "PASS_ON_dee77544a577527060628ce0db66fe11102ddbd1",
+        "api_image": "IN_PROGRESS",
+        "dashboard": "IN_PROGRESS",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH22-OBSERVABILITY-API-DASHBOARD",
+      "name": "In-memory observability readiness metrics alert APIs and Persian RTL panel",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "14",
+      "files": [
+        "src/ai_ecosystem/serving/project_app.py",
+        "frontend/src/ObservabilityPanel.tsx",
+        "frontend/src/observability-panel.css",
+        "frontend/src/main.tsx"
+      ],
+      "safety": {
+        "persistence": "DISABLED",
+        "external_notifications": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_dee77544a577527060628ce0db66fe11102ddbd1",
+        "dashboard_deployment": "NOT_RUN",
+        "python_ci": "PASS_ON_dee77544a577527060628ce0db66fe11102ddbd1",
+        "api_image": "IN_PROGRESS",
+        "dashboard": "IN_PROGRESS",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH23-SLIDING-WINDOW-RATE-LIMIT",
+      "name": "Bounded process-local sliding-window API rate limiter with hashed caller identity",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "15",
+      "files": [
+        "src/security/api_security.py"
+      ],
+      "safety": {
+        "raw_caller_identity_stored": false,
+        "tracked_clients_bounded": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_94794207c821ff256a9d95344220d18456c91329",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH23-REQUEST-BODY-LIMIT",
+      "name": "Request Content-Length validation and bounded body size",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "15",
+      "files": [
+        "src/security/api_security.py",
+        "src/ai_ecosystem/serving/project_app.py"
+      ],
+      "safety": {
+        "max_body_bytes": 2000000,
+        "oversized_requests_rejected": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_94794207c821ff256a9d95344220d18456c91329",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH23-SECURITY-HEADERS",
+      "name": "API security headers with HTTPS-only HSTS",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "15",
+      "files": [
+        "src/security/api_security.py",
+        "src/ai_ecosystem/serving/project_app.py"
+      ],
+      "safety": {
+        "frame_denied": true,
+        "content_type_nosniff": true,
+        "no_store": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_94794207c821ff256a9d95344220d18456c91329",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH23-CORS-ALLOWLIST",
+      "name": "Explicit CORS origin allowlist with wildcard and credentialed CORS disabled",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "15",
+      "files": [
+        "src/security/api_security.py",
+        "src/ai_ecosystem/serving/project_app.py"
+      ],
+      "safety": {
+        "wildcard_origins": false,
+        "credentials": false,
+        "default_same_origin": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_94794207c821ff256a9d95344220d18456c91329",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH23-SECURITY-STATUS",
+      "name": "Read-only API security policy status endpoint",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "15",
+      "files": [
+        "src/ai_ecosystem/serving/project_app.py"
+      ],
+      "safety": {
+        "secrets_exposed": false,
+        "caller_identity_exposed": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_94794207c821ff256a9d95344220d18456c91329",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH24-TERMUX-READONLY-PREFLIGHT",
+      "name": "Read-only Android/Termux Python architecture disk and SQLite runtime preflight",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "16",
+      "files": [
+        "tools/release/termux_preflight.py"
+      ],
+      "safety": {
+        "database_opened": false,
+        "database_modified": false,
+        "packages_installed": false,
+        "device_deployed": false
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD",
+        "termux": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH24-SOURCE-ONLY-PACKAGE-BUILDER",
+      "name": "Allowlisted source-only ZIP package with SHA-256 manifest and runtime data exclusions",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "16",
+      "files": [
+        "tools/release/package_builder.py"
+      ],
+      "safety": {
+        "operational_database_included": false,
+        "market_data_included": false,
+        "secrets_included": false
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH24-PACKAGE-INTEGRITY-VERIFIER",
+      "name": "Release package path traversal duplicate entry and SHA-256 integrity verification",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "16",
+      "files": [
+        "tools/release/package_builder.py",
+        "tools/release/safe_installer.py"
+      ],
+      "safety": {
+        "forbidden_paths_rejected": true,
+        "hashes_verified": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH24-DRYRUN-INSTALL-ROLLBACK",
+      "name": "Dry-run-first installer with local difference preservation explicit replacement backups and hash-guarded rollback",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "16",
+      "files": [
+        "tools/release/safe_installer.py"
+      ],
+      "safety": {
+        "master_task_list_replace": false,
+        "database_touch": false,
+        "local_differences_preserved": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH24-TERMUX-RELEASE-CLI",
+      "name": "JSON preflight package plan apply and rollback CLI with safety markers",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "16",
+      "files": [
+        "tools/release/termux_preflight.py",
+        "tools/release/package_builder.py",
+        "tools/release/safe_installer.py",
+        "tests/test_safe_release_tools_batch24.py"
+      ],
+      "safety": {
+        "device_installation": "NOT_RUN",
+        "database_modified": false
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH24-CI-SOURCE-ARTIFACT",
+      "name": "GitHub Actions build and upload of verified source-only release ZIP",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "16",
+      "files": [
+        ".github/workflows/source-package.yml",
+        "tools/release/package_builder.py"
+      ],
+      "safety": {
+        "artifact_excludes_database": true,
+        "artifact_excludes_market_data": true,
+        "retention_days": 14
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD"
+      }
+    }
+  ],
+  "global_gates": {
+    "stage_08": "IN_PROGRESS",
+    "real_source_acceptance": "AWAITING_DEVICE_AND_SEMANTIC_REVIEW",
+    "infrastructure_acceptance": "AWAITING_DEPLOYMENT_EVIDENCE",
+    "model_training": "BLOCKED_UNTIL_REAL_SOURCE_AND_TARGET_ACCEPTANCE",
+    "database_migration": "NOT_AUTHORIZED",
+    "stage_09": "BLOCKED_UNTIL_STAGE_08_ACCEPTANCE"
+  },
+  "database_policy": {
+    "one_operational_sqlite": true,
+    "database_file_in_code_zip": false,
+    "production_database_modified_by_this_update": false
+  },
+  "notes": [
+    "No canonical 240-task number or title has been guessed.",
+    "IN_PROGRESS is not equivalent to VERIFIED or COMPLETED.",
+    "Batch 01 updates five connected implementation layers together; statuses remain pending until CI and device acceptance.",
+    "Migration 0034 is committed as code only; it has not been applied to any operational SQLite database.",
+    "Batch 02 adds five coordinated product-layer changes: bounded data acquisition, Codal gateway, indicator contracts, purged AI workflow and API/dashboard contract.",
+    "All new statuses are awaiting CI; no live source, Termux, or operational database execution is claimed.",
+    "The actual Docker API entrypoint is serving.project_app; its health and dashboard read paths now use read-only Database methods. The optional in-memory serving.app remains a separate inference surface.",
+    "The purge gap is now propagated through Stage08ProjectIntegration.train_from_market_observations as well as the in-memory workflow.",
+    "Batch 03 improves financial period semantics, bounded statement extraction, peer-set comparability, risk controls and portfolio analytics in parallel.",
+    "All Batch 03 statuses await CI; no live market data or operational database execution is claimed.",
+    "Batch 02 CI PASS on 52d9d7e; Batch 03 CI PASS on 9734b2c. Device/Termux acceptance remains NOT_RUN.",
+    "Batch 04 advances sentiment quality, industry metrics, event storage, report provenance and report scheduling in parallel.",
+    "This registry is intentionally partial: it tracks implemented cross-layer batches 01–05 and does not replace or renumber the canonical 240-task master list.",
+    "Batch 04 initial CI exposed nine regressions: one industry finite-check namespace error and timezone-incompatible Stage 09 fixtures. Fixes are included in the integrated batch 05 branch and await its full CI run.",
+    "Batch 05 adds finite regression metrics, distribution/mean drift, model health monitoring, microstructure numeric validation and UTC/read-only history integration.",
+    "Batch 06 hardens feature screening, feature importance, dataset fingerprinting, model-card metadata, and transparent regime diagnostics; no training or live-source access is performed.",
+    "Batch 04 full CI PASS on 4f381c46: Python 3.11/3.12/3.13, dashboard build, and persistent API image.",
+    "Batch 05 integrated CI at e9db333 failed only because pytest was not imported at module scope in the shared Stage08 test module; Batch 06 branch adds the missing import. Latest Batch 06 head must complete CI before its status changes.",
+    "Batch 07 adds a functional causal OHLCV feature builder, forward-return supervised dataset builder, horizon-purged research training pipeline, candidate/approval model registry, and schema-validated research inference. No real market data or order execution is used.",
+    "Batch 07 repairs Batch 06 CI test failures by rejecting string rows before list conversion and aligning the dataset fingerprint non-finite error contract.",
+    "Batch 07 adds a functional causal OHLCV feature builder, forward-return supervised dataset builder, horizon-purged research training pipeline, candidate/approval model registry, and schema-validated research inference. No real market data or order execution is used.",
+    "Batch 08 hardens fundamental numeric ratios, peer unit/scale/adjustment comparability, deterministic metric lineage, indicator input contracts, and a canonical OHLCV indicator snapshot adapter. No external market data or production DB was accessed.",
+    "Batch 07 full CI PASS on 2d5b55f301280aad7987b8eceab10a267a9e1491: Python 3.11/3.12/3.13, persistent API image, and dashboard build. Termux and real-source acceptance remain NOT_RUN.",
+    "Batch 09 adds explicit-scale financial normalization with publication/receipt availability, point-in-time statement/restatement selection, as-of fundamental feature snapshots, timestamp-aligned event studies, and integrated per-instrument research report assembly. No real data or operational DB is used.",
+    "Batch 08 full CI PASS on 8c4abd6c56bf54896ff5f0e45828b44dfd92c8cc: Python 3.11/3.12/3.13, persistent API image, and dashboard build. Termux and real-source acceptance remain NOT_RUN.",
+    "Batch 10 joins point-in-time fundamental values to market feature datasets without forward fill/backfill/imputation, adds horizon-purged hybrid research training, global feature-importance summaries, inference-time explainability, and optional report explainability sections.",
+    "Batch 09 full CI PASS on e34f0bb599fd45b5ba4591d7b77fec49761ff009: Python 3.11/3.12/3.13, persistent API image, and dashboard build. Termux and real-source acceptance remain NOT_RUN.",
+    "Batch 11 implements the unified research orchestration, strict input acceptance, source lineage manifest and read-only API response contract. Dashboard UI wiring and API route wiring remain explicitly pending; no operational database or real source was accessed.",
+    "Batch 12 implements research-model release gates, fold aggregation, probability calibration, per-feature drift monitoring, and lifecycle API/dashboard integration. CI pending on exact branch head; operational DB and real sources not accessed.",
+    "Batch 13 adds strict dataset acceptance, evidence gates, deterministic manifests, target-horizon purged temporal evaluation and a Persian RTL dashboard panel. CI pending on exact PR head.",
+    "Batch 12 full CI PASS on 00e3e06cab07af687f72503a02d5d04bc50ae974; Batch 13 full CI PASS on cebb1292f8e589c06a0d89f0b4566130f7a4a0fb. Both remain awaiting Termux/device acceptance.",
+    "Batch 14 adds raw response envelopes, versioned staging, quarantine, offline replay and injected central-gateway persistence. CI pending.",
+    "Batch 14 full CI PASS on ff7ffabbd151e955cdb855c706808230fdf2f4d3; run 51724877684. Batch 15 pending CI.",
+    "Batch 15 source governance implementation completed in feature branch agent/coordinated-batch-15. CI pending. Default TSETMC and Codal source entries remain unofficial and awaiting review.",
+    "Batch 15 full CI PASS on 5b62e95586589ff343c6530daa2aba421a43fe0c; run 51725550696. Batch 16 pending CI.",
+    "Batch 16 corrected CI PASS on 2e4d00a41eff9c1883955fc515b840c06a6e1eca; GitHub Actions run 51726273152. The previous PR #20 was closed as superseded by PR #21.",
+    "Batch 16 corrected CI PASS on 2e4d00a41eff9c1883955fc515b840c06a6e1eca; documentation head 65437681eeb905b7f23c94a7faecd4a0bf2a4130 also passed full CI. Batch 17 pending CI.",
+    "Batch 17 corrected full CI PASS on f1d303b0f5e96b6784f3334e0850f2261361248d; run 51727361831. Batch 18 pending CI.",
+    "Batch 18 corrected full CI PASS on 9b2f57dfa8a59f6d3e4040a95fefbbde09dafcbc; run 51728170520. Batch 19 pending CI.",
+    "Batch 19 corrected full CI PASS on 350b8b0e2ad1484b36a46d987d6e9e2b28388695; run 51728763033. Batch 20 pending CI.",
+    "Batch 20 full CI PASS on b7ebb1cb63944cb19fe52e48b4c410ad24273d2c; run 51729272165. Batch 21 pending CI.",
+    "Batch 21 full CI PASS on b23da144a508d75cca89e1b133f0d242d1bbdcb4; run 51730287687. Batch 22 pending CI.",
+    "Batch 22 Python 3.11/3.12/3.13 PASS on dee77544a577527060628ce0db66fe11102ddbd1; API image and dashboard build still running. Batch 23 pending CI.",
+    "Batch 22 full CI PASS on dee77544a577527060628ce0db66fe11102ddbd1; run 51730752880. Batch 23 run 51731031411 pending. Batch 24 pending.",
+    "An accidental direct-to-main creation of tools/release/safe_installer.py (commit 7eb76a8e58ce92ad57f33814a4cc6cd00bdf1379) was immediately reverted by deleting the file (commit 958e62efcb40305201ccaf68791c7ed85523f510); verified absent from main. Canonical 240-task file SHA remains unchanged.",
+    "Batch 23 full CI PASS on 94794207c821ff256a9d95344220d18456c91329; run 51731031411. Batch 24 pending."
+  ]
+}

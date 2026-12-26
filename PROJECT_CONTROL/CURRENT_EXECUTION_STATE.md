@@ -85,3 +85,478 @@ Branch: main
 - `docs/PROJECT_STATUS.md` — commit `f12252c66817f5fab62a915c40221bff8ea02f45` (ارجاع از سابقه وضعیت به مرجع جاری).
 
 این تغییرات مستندسازی و تحویل هستند؛ آن‌ها را با اجرای کد، تست Termux یا به‌روزرسانی SQLite اشتباه نگیرید. کار عملیاتی بعدی همچنان نیازمند sync کنترل‌شده روی گوشی و گزارش اجرای واقعی است.
+
+## به‌روزرسانی اجرایی — 2026-12-25 (شاخه مستقل Stage 08)
+
+این بخش وضعیت تغییرات انجام‌شده روی شاخه `agent/stage08-readonly-profiler` را ثبت می‌کند؛ هنوز به معنی ادغام در `main` یا پذیرش روی Termux نیست.
+
+- PR مرتبط: https://github.com/Behzadk82/BEHZAD_AI/pull/5
+- تغییر کد در `src/ai_ecosystem/source_readiness.py`: پروفایل کامل پوشش ستون‌های OHLCV، value، trade_count، price_unit، volume_unit، currency، source_calendar، quality_status، adjustment_status و JSONها؛ به‌علاوه توزیع وضعیت کیفیت و تعدیل.
+- پوشش ستون‌ها بر اساس تمام ردیف‌های `market_history_records` محاسبه می‌شود؛ نمونه‌گیری محدود فقط برای تحلیل گروه‌ها و فیلدهای عددی payload استفاده می‌شود.
+- تغییر آزمون در `tests/test_stage08_source_readiness.py`: بررسی coverage واقعی، توزیع quality/adjustment و ثابت ماندن بایت‌های SQLite پس از profiling.
+- مستند `docs/PHASE08_SOURCE_READINESS.md` به‌روزرسانی شد تا خروجی‌های جدید و فرمان CLI فعلی را توضیح دهد.
+- commitهای شاخه در این نوبت: `2f184782cf088e1ecbee506521606b69b8276826`، `8c72a7f4dcf53528093ab4d0a6d749ed391cb922` و `1ac5a2302e9561a84d1d05497bc62b55ffc78886`.
+- وضعیت تست پس از این تغییرات: منتظر GitHub Actions برای commit نهایی شاخه؛ تا زمان دریافت نتیجه، NOT_RUN/CI_PENDING محسوب می‌شود.
+- وضعیت Termux و SQLite دستگاه: NOT_RUN در این نشست؛ هیچ پایگاه داده‌ای باز یا تغییر داده نشده است.
+- پذیرش داده و آموزش مدل: همچنان AWAITING_REAL_SOURCE_MAPPING_AND_TRAINING؛ هیچ feature یا target خودکار انتخاب نشده است.
+
+### گام بعدی
+1. دریافت نتیجه GitHub Actions برای آخرین commit شاخه.
+2. در صورت PASS، اجرای فرمان profiler روی Termux با مسیر واقعی DB و ذخیره گزارش بیرون از SQLite.
+3. بررسی گزارش واقعی و سپس اصلاحات بعدی DB-02 تا DB-05؛ هیچ migration یا apply بدون backup و تأیید صریح انجام نشود.
+
+
+
+## بسته ارتقای هماهنگ پنج‌بخشی — 2026-12-25
+
+این بسته روی همان شاخه مستقل PR #5 ثبت شد و پنج لایه مرتبط را به‌صورت هماهنگ بهبود می‌دهد:
+
+1. **Database Gateway:** سرویس قرارداد داده بازار به درگاه مرکزی SQLite متصل شد؛ ساخت DB و اجرای DDL از سازنده سرویس حذف شد.
+2. **هویت پایدار ابزار:** اعتبارسنجی وجود instrument ابتدا رجیستری `instrument_identity_registry` را بررسی می‌کند و سپس به جدول سازگاری قدیمی رجوع می‌کند؛ هیچ شناسه‌ای ساخته یا حدس زده نمی‌شود.
+3. **قرارداد و کیفیت داده:** ساختار source registry، contract records و audit log در migration افزایشی `0034_market_data_contract_registry.sql` ثبت شد.
+4. **پایداری ingest:** مسیر ذخیره قرارداد بازار فقط از اتصال مرکزی استفاده می‌کند و اجرای migration را به ابزار مهاجرت جداگانه واگذار می‌کند.
+5. **AI/ML و جلوگیری از leakage:** `chronological_holdout` امکان gap/purge بین train و test دارد و ردیف‌های gap را از هر دو مجموعه حذف و صریحاً گزارش می‌کند.
+
+فایل‌های تغییر یافته:
+- `src/core/market_data_contracts.py`
+- `database/schema/0034_market_data_contract_registry.sql`
+- `tests/test_market_data_contracts.py`
+- `src/ai_ecosystem/evaluation/splits.py`
+- `tests/test_temporal_splits.py`
+
+آزمون‌های جدید اضافه شده‌اند؛ نتیجه CI برای آخرین commit هنوز دریافت نشده و تا آن زمان `CI_PENDING` است. اجرای Termux و SQLite دستگاه `NOT_RUN` است. migration شماره 0034 فقط در مخزن ثبت شده و روی پایگاه عملیاتی اجرا نشده است. هیچ داده خامی جابه‌جا یا حذف نشده و فهرست مادر 240 وظیفه تغییر نکرده است.
+
+آخرین commit این بسته: `f8e16bcd435a54e66deb06ca40f378fec416c05a`.
+
+
+## بسته ارتقای هماهنگ پنج‌بخشی شماره ۲ — 2026-12-25
+
+این بسته روی شاخه مستقل `agent/coordinated-batch-02` و بر مبنای سرشاخه بسته قبلی ثبت شده است. پنج حوزه محصول به‌صورت هم‌زمان اصلاح شده‌اند:
+
+1. **دریافت داده:** `JsonHttpClient` اکنون سقف پاسخ قابل‌تنظیم دارد؛ اندازه اعلام‌شده پیش از خواندن و اندازه واقعی پس از خواندن کنترل می‌شود.
+2. **داده بنیادی کدال:** عملیات ثبت/اعمال نگاشت مفاهیم از `Database` مرکزی استفاده می‌کند؛ حل نگاشت در حالت read-only اجرا می‌شود.
+3. **اندیکاتورها:** ورودی‌ها و پارامترها باید mapping باشند، timeframe خالی رد می‌شود، خروجی بولی/غیرعددی/غیرمتناهی رد و مقادیر عددی به float نرمال می‌شوند.
+4. **AI/ML:** `train_chronological` پارامتر purge gap را دریافت و gap indices را همراه گزارش split برمی‌گرداند.
+5. **API و داشبورد:** خروجی `GET /models` با قرارداد مورد انتظار داشبورد هماهنگ شد؛ پاسخ نامعتبر API در فرانت‌اند دیگر به فهرست خالیِ ظاهراً موفق تبدیل نمی‌شود؛ ورودی پیش‌بینی از نظر تعداد، شکل و مقادیر غیرمتناهی کنترل می‌شود.
+
+آزمون‌های regression جدید:
+- `tests/test_data_http.py`
+- `tests/test_ai_workflow_gap.py`
+- `tests/test_stage08_api_dashboard_contract.py`
+- توسعه `tests/test_stage01_codal_concept_mapping.py`
+- توسعه `tests/test_indicators.py`
+
+نتیجه آزمون‌ها تا دریافت GitHub Actions هنوز `CI_PENDING` است؛ اجرای محلی/Termux `NOT_RUN`. این تغییرات هیچ migration را اجرا نکرده و به SQLite عملیاتی دست نزده‌اند. فهرست مادر 240 وظیفه تغییر نکرده است.
+
+شاخه: `agent/coordinated-batch-02`
+وضعیت: کدنویسی ثبت شده؛ منتظر CI و بازبینی.
+
+
+### تکمیل اتصال API پایدار و داشبورد در بسته ۲
+
+در بازبینی مسیر واقعی استقرار مشخص شد Docker از `src.ai_ecosystem.serving.project_app:app` استفاده می‌کند، نه از اپ اختیاری حافظه‌ای `serving.app`. بنابراین مسیر واقعی نیز اصلاح شد:
+
+- `Stage08ProjectIntegration` برای inventory و بارگذاری dataset از `execute_readonly` استفاده می‌کند.
+- `dashboard_snapshot` اکنون فقط query خواندنی اجرا می‌کند، limit را به بازه 1..500 محدود می‌کند و آخرین رکورد monitoring هر مدل را با query محدود برمی‌گرداند.
+- endpoint سلامت API پایدار از `read_only_health_check` استفاده می‌کند و صریحاً اعلام می‌کند integrity scan انجام نشده است.
+- gap به `train_from_market_observations` نیز منتقل شد؛ بنابراین از مسیر یکپارچه Stage08 قابل تنظیم است.
+- آزمون‌های جدید این مسیر را با پایگاه موقت و کنترل عدم استفاده از query نوشتنی پوشش می‌دهند.
+
+این تکمیل نیز فقط در کد/آزمون مخزن است؛ پایگاه عملیاتی یا دستگاه اجرا نشده است.
+
+
+## بسته ارتقای هماهنگ پنج‌بخشی شماره ۳ — 2026-12-25
+
+این بسته پنج لایه بنیادی/ارزش‌گذاری/ریسک/پرتفوی را با هم ارتقا می‌دهد:
+
+1. **دوره‌های مالی و زمان انتشار:** تاریخ‌های دوره با قالب دقیق ISO اعتبارسنجی می‌شوند؛ زمان انتشار و دریافت باید timezone صریح داشته باشند و بر مبنای UTC مقایسه شوند، نه مقایسه رشته‌ای.
+2. **استخراج صورت‌های مالی:** اندازه فایل، حجم بازشده XLSX، تعداد ردیف‌ها و تعداد صفحات PDF سقف قابل تنظیم دارند؛ ارجاع shared-string نامعتبر نیز رد می‌شود.
+3. **ارزش‌گذاری و peer selection:** پارامترهای انتخاب peer اعتبارسنجی می‌شوند؛ multiple غیرعددی یا نامعتبر باعث توقف کل peer set نمی‌شود و با دلیل مشخص در excluded ثبت می‌شود.
+4. **ریسک:** ورودی‌های بولی و غیرمتناهی رد می‌شوند؛ شواهد باید شناسه متنی معتبر باشند؛ تاریخچه ارزیابی از مسیر read-only خوانده می‌شود و JSON غیرمتناهی ذخیره نمی‌شود.
+5. **تحلیل پرتفوی:** سری‌های بازده، وزن‌ها، exposureها و annualization factor از نظر finite بودن و قیود simplex کنترل می‌شوند؛ وزن منفی و مقادیر بولی پذیرفته نمی‌شوند.
+
+آزمون‌های regression در فایل‌های موجود مراحل 04، 05، 13 و 14 توسعه یافته‌اند. CI برای سرشاخه این بسته پس از ایجاد PR اجرا می‌شود؛ تا دریافت نتیجه `CI_PENDING` و اجرای Termux `NOT_RUN` است. هیچ migration یا پایگاه عملیاتی اجرا نشده و master list 240 وظیفه تغییر نکرده است.
+
+شاخه: `agent/coordinated-batch-03`.
+
+
+### نتیجه CI بسته‌های قبلی
+
+- بسته هماهنگ شماره ۲، commit `52d9d7e33471f06b9076dbe15c652355732dbc3f`: همه کنترل‌های Python 3.11/3.12/3.13، ساخت داشبورد، ساخت API/داشبورد کانتینری، Compose و smoke test موفق شدند. Run: `51690142838`.
+- بسته هماهنگ شماره ۳، commit `9734b2c0df7d91a366d8b64b275a1bafc7e96f88`: همه کنترل‌های Python 3.11/3.12/3.13، ساخت داشبورد، ساخت API/داشبورد کانتینری، Compose و smoke test موفق شدند. Run: `51690517916`.
+- این نتایج مربوط به همان SHAهای ذکرشده‌اند؛ اجرای بسته شماره ۴ هنوز انجام نشده است.
+- اجرای Termux و پذیرش روی SQLite دستگاه همچنان `NOT_RUN` است.
+
+## بسته ارتقای هماهنگ پنج‌بخشی شماره ۴ — 2026-12-25
+
+1. **کیفیت داده احساسات/منابع:** timestampهای observed_at باید timezone داشته باشند؛ تاریخ‌های میدانی ISO هستند؛ sample size و stale_after_days کنترل عددی سخت‌گیرانه دارند؛ snapshot پوشش منابع از اتصال read-only استفاده می‌کند.
+2. **تحلیل صنعت:** ورودی‌های بولی و غیرمتناهی در سنجه‌های فروش، ظرفیت، قیمت‌گذاری، HHI و peer metrics رد می‌شوند.
+3. **رویدادها:** زمان رویداد و زمان اندازه‌گیری واکنش باید timezone داشته باشند و به UTC نرمال می‌شوند؛ تاریخچه و تقویم رویداد read-only هستند.
+4. **پرووننس گزارش:** رکوردهای منبع ساختارمندند و timestampهای دریافت/زمان داده باید timezone داشته باشند؛ رکورد خراب به‌صورت issue گزارش می‌شود.
+5. **مخزن گزارش و زمان‌بندی:** جست‌وجوی نسخه و برنامه‌های سررسید read-only است؛ timezone نامعتبر و زمان اجرای بدون timezone رد می‌شود؛ زمان‌های schedule به UTC نرمال می‌شوند.
+
+آزمون‌های جدید/تکمیلی در مراحل 09، 11، 12 و 19 اضافه شده‌اند. CI بسته ۴ پس از ایجاد PR اجرا می‌شود. هیچ پایگاه عملیاتی یا migration اجرا نشده و master list 240 وظیفه تغییر نکرده است.
+
+شاخه: `agent/coordinated-batch-04`.
+
+
+## بسته ارتقای هماهنگ پنج‌بخشی شماره ۵ — 2026-12-25
+
+این بسته پنج لایه مکمل مدل و تحلیل بازار را با هم ارتقا می‌دهد:
+
+1. **معیارهای ارزیابی AI/ML:** ورودی‌های بولی، غیرعددی و غیرمتناهی رد می‌شوند؛ MAE، RMSE، MAPE و R² با قواعد روشن و رفتار مشخص در مخرج صفر محاسبه می‌شوند.
+2. **تشخیص Drift:** محاسبه PSI، mean shift و آستانه‌های هشدار/بحرانی با کنترل نمونه، عدد و threshold انجام می‌شود.
+3. **پایش سلامت مدل:** نبود داده خطا/تأخیر با وضعیت `awaiting_metrics` گزارش می‌شود و به‌اشتباه سلامت مدل اعلام نمی‌شود؛ نرخ خطا و latency محدود و finite هستند.
+4. **ریزساختار بازار:** مقادیر قیمت، حجم، سفارش و معامله، بولی یا غیرمتناهی پذیرفته نمی‌شوند؛ TWAP زمان‌وزن‌دار با timestampهای timezone-aware و پوشش کامل پنجره محاسبه می‌شود.
+5. **لایه سرویس و تاریخچه بازار:** timestampها به UTC نرمال می‌شوند؛ history فقط read-only است؛ limitها integer و محدود هستند و ورودی معامله با نوع عددی معتبر کنترل می‌شود.
+
+آزمون‌های این بسته:
+- `tests/test_stage08_unified.py`
+- `tests/test_stage10_microstructure.py`
+
+این شاخه از سرشاخه اصلاح‌شده بسته چهارم ساخته شده تا تغییرات پنج‌گانه به‌صورت تجمعی CI شوند. خطای قبلی بسته چهارم نیز در همین شاخه اصلاح شده است: import تابع finite در تحلیل صنعت و fixtureهای آزمون برای observed_at با timezone صریح. CI یکپارچه این شاخه در انتظار اجرا/نتیجه است. Termux/device `NOT_RUN`، پایگاه عملیاتی `NOT_OPENED` و migration `0034` همچنان `NOT_APPLIED` است.
+
+
+## بسته ارتقای هماهنگ پنج‌بخشی شماره ۶ — 2026-12-25
+
+این بسته پنج قرارداد AI/ML را به‌صورت هماهنگ سخت‌گیرانه‌تر می‌کند:
+
+1. **Feature Screening:** ماتریس ویژگی باید مستطیلی، عددی و finite باشد؛ مقدار boolean، NaN و infinity رد می‌شوند؛ thresholdها نیز اعتبارسنجی می‌شوند.
+2. **Feature Importance:** اهمیت ویژگی و ضرایب مدل از نظر نوع، finite بودن، عدم منفی بودن importance، تعداد و یکتایی نام ویژگی‌ها کنترل می‌شوند.
+3. **Dataset Fingerprint:** fingerprint فقط از ماتریس عددی معتبر و labelهای JSON-serializable ساخته می‌شود؛ تبدیل ضمنی object به رشته و hash کردن NaN/Infinity حذف شده است؛ ترتیب کلیدهای object در hash پایدار است.
+4. **Model Card:** نوع task، نام/نسخه مدل، SHA-256 dataset، نام‌های یکتا و غیرخالی feature، پارامترها، محیط، محدودیت‌ها و random_seed اعتبارسنجی می‌شوند.
+5. **Market Regime Diagnostics:** returns، window، حد trend و حد volatility از نظر عددی، finite بودن و قیود دامنه بررسی می‌شوند؛ تشخیص regime همچنان قاعده‌محور و توضیح‌پذیر است، نه پیش‌بینی قطعی.
+
+آزمون جدید:
+- `tests/test_stage08_ml_contracts.py`
+
+این بسته هیچ منبع داده واقعی یا پایگاه عملیاتی را فراخوانی نمی‌کند و مدل را train نمی‌کند. CI شاخه مستقل در انتظار اجراست؛ Termux/device `NOT_RUN`.
+
+
+### نتایج CI تکمیلی تا این commit
+
+- بسته ۴ پس از اصلاح namespace و timezone fixtures، در commit `4f381c46bafa63b84d4807dbf147185b1a910ffd` موفق شد: Python 3.11/3.12/3.13، ساخت داشبورد و ساخت تصویر API پایدار همگی PASS. Run: `51691468570`.
+- اجرای یکپارچه بسته ۵ در SHA اولیه `e9db3334d3ce882a3c03763e7bbd318aad5c4997` فقط به‌دلیل import سراسری pytest در تست اشتراکی Stage08 شکست خورد؛ آزمون‌ها کد runtime را در آن run خطادار گزارش نکردند. import در بسته ۶ اصلاح شد.
+- CI بسته ۶ برای SHA `258fba16addbda1801b1d044ec0c0d8702f8c56d` در حال اجرا بود؛ سپس اصلاح import با commit `c6a39ddafdee4974ff10e29e1e34eaf533e162d3` ثبت شد و باید روی آخرین SHA دوباره تأیید شود.
+- هیچ‌یک از این نتایج به معنی پذیرش داده واقعی، اجرای Termux یا تأیید migration نیست.
+
+
+## بسته ارتقای هماهنگ پنج‌بخشی شماره ۷ — 2026-12-25
+
+این بسته یک مسیر اجرایی AI/ML پژوهشی را از داده کندلی استاندارد تا inference کنترل‌شده اضافه می‌کند:
+
+1. **مهندسی ویژگی بازار:** محاسبه causal بازده، فاصله از میانگین متحرک، نوسان تحقق‌یافته، z-score حجم، دامنه کندل و موقعیت قیمت بسته‌شدن؛ فقط داده‌های همان زمان و گذشته استفاده می‌شوند.
+2. **ساخت Dataset نظارت‌شده:** ساخت برچسب بازده آینده با افق قابل تنظیم؛ قیمت آینده فقط در target مصرف می‌شود و هرگز وارد feature نمی‌شود؛ timestamp، منبع، شناسه ابزار و مبنای تعدیل حفظ می‌شوند.
+3. **خط لوله آموزش پژوهشی:** اتصال ساخت dataset به آموزش زمانی موجود؛ purge gap خودکار حداقل برابر horizon است؛ مدل با معیارهای OOS و Model Card ثبت نتیجه می‌کند.
+4. **چرخه عمر مدل:** ثبت candidate فقط با Model Card و ارزیابی خارج از نمونه معتبر؛ ارتقا به research serving فقط با تأیید صریح اپراتور.
+5. **سرویس inference:** کنترل تطابق دقیق نام/ترتیب ویژگی‌ها، رد boolean/NaN/Infinity و سرویس‌دهی فقط به مدل تأییدشده برای کاربرد پژوهشی.
+
+فایل‌های اصلی:
+- `src/ai_ecosystem/features/engineering.py`
+- `src/ai_ecosystem/datasets.py`
+- `src/ai_ecosystem/research_pipeline.py`
+- `src/ai_ecosystem/serving/registry.py`
+- `src/ai_ecosystem/serving/prediction.py`
+- `tests/test_stage08_research_pipeline.py`
+- `docs/CROSS_LAYER_BATCH_07.md`
+
+در همین بسته دو نقص CI قبلی بسته ششم در کد واقعی اصلاح شد: تبدیل ناخواسته رشته به ردیف کاراکتری در Feature Screening/Fingerprint و ناسازگاری متن خطای مقدار غیرمتناهی. CI سرشاخه بسته هفتم هنوز باید نتیجه دهد. هیچ داده واقعی به مدل داده نشده است؛ تست‌ها فقط از fixture مصنوعی استفاده می‌کنند.
+  
+پایگاه عملیاتی `NOT_OPENED`، migration `NOT_APPLIED`، داده خام `NOT_MOVED_OR_DELETED`، سفارش واقعی `NOT_SUPPORTED`، Termux/device `NOT_RUN`. فهرست مادر ۲۴۰ وظیفه تغییر نکرده است.
+
+شاخه: `agent/coordinated-batch-07`.
+
+
+## بسته ارتقای هماهنگ پنج‌بخشی شماره ۸ — 2026-12-25
+
+این بسته پنج لایه بنیادی و تکنیکال را به‌صورت عملیاتی در کد ارتقا می‌دهد:
+
+1. **محاسبات بنیادی:** رد ورودی boolean و غیرمتناهی، کنترل overflow نسبت‌ها و حفظ null در صورت نبود مخرج معتبر.
+2. **قابلیت مقایسه همتاها:** مقایسه ارز، دوره و تناوب گزارش؛ در صورت وجود، واحد، مقیاس و وضعیت تعدیل نیز کنترل می‌شوند.
+3. **پرووننس سنجه بنیادی:** اعتبارسنجی JSON متناهی، شناسه اسناد/ردیف‌ها، جلوگیری از شناسه تکراری و هش قطعی SHA-256.
+4. **موتور اندیکاتور:** کنترل boolean، دوره‌های نامعتبر، multiplier نامتناهی، حجم منفی و روابط نامعتبر OHLC.
+5. **اتصال داده کندلی به اندیکاتورها:** snapshot نقطه‌ای از SMA/EMA/RSI/MACD/ATR/Bollinger/OBV/ADL/Stochastic/ROC/Support-Resistance همراه با شناسه ابزار، منبع، timestamp، price basis و input hash؛ بدون سیگنال یا سفارش.
+
+فایل‌های اصلی:
+- `src/fundamentals/analysis.py`
+- `src/fundamentals/provenance.py`
+- `src/indicators/engine.py`
+- `src/indicators/market_data_adapter.py`
+- `tests/test_stage08_fundamental_indicator_integration.py`
+- `docs/CROSS_LAYER_BATCH_08.md`
+
+CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داده عملیاتی یا منبع بیرونی فراخوانی نشده است. پایگاه عملیاتی `NOT_OPENED`، migration `NOT_APPLIED`، Termux/device `NOT_RUN` و master list 240 وظیفه بدون تغییر است.
+
+شاخه: `agent/coordinated-batch-08`.
+
+
+### پذیرش CI بسته هفتم
+
+بسته هفتم در SHA `2d5b55f301280aad7987b8eceab10a267a9e1491` با موفقیت کامل CI شد:
+- Python 3.11: PASS
+- Python 3.12: PASS
+- Python 3.13: PASS
+- ساخت تصویر API پایدار: PASS
+- ساخت داشبورد: PASS
+- GitHub Actions Run: `51693032896`
+
+این نتیجه پذیرش کد و آزمون‌های CI است؛ به‌تنهایی پذیرش داده واقعی یا اجرای Termux را ثابت نمی‌کند.
+
+
+## بسته ارتقای هماهنگ پنج‌بخشی شماره ۹ — 2026-12-25
+
+این بسته پنج قابلیت داده‌محور را به پروژه اضافه می‌کند:
+
+1. **نرمال‌سازی مالی:** تبدیل scale با حفظ currency/unit و دریافت زمان انتشار و دریافت؛ تبدیل ارز انجام نمی‌شود.
+2. **انتخاب Point-in-Time:** حذف رکوردهایی که در زمان as-of هنوز در دسترس نبوده‌اند؛ انتخاب آخرین نسخه/اصلاحیه و گزارش تعارض نسخه‌های هم‌زمان.
+3. **ویژگی بنیادی Point-in-Time:** ساخت featureهای بنیادی بر اساس آخرین دوره قابل دسترس، همراه با source/document/row lineage و کنترل تازگی.
+4. **مطالعه رویداد زمان‌محور:** اتصال event به اولین مشاهده بازار در یا پس از زمان رویداد، محاسبه abnormal return و CAR، و اعلام پنجره ناقص یا رویداد بدون مشاهده بعدی.
+5. **گزارش پژوهشی یکپارچه:** تجمیع snapshot تکنیکال، ویژگی بنیادی، ارزیابی OOS و event study برای یک instrument و زمان مشخص؛ داده ناقص یا هویت ناسازگار حذف پنهانی نمی‌شود.
+
+فایل‌های اصلی:
+- `src/fundamentals/normalization.py`
+- `src/fundamentals/point_in_time.py`
+- `src/market_intelligence/event_study.py`
+- `src/reporting/research_bundle.py`
+- `tests/test_stage08_pit_research_reporting.py`
+- `docs/CROSS_LAYER_BATCH_09.md`
+
+CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داده واقعی یا پایگاه عملیاتی استفاده نشده است. Termux/device `NOT_RUN`، migration `NOT_APPLIED`، سفارش واقعی `NOT_SUPPORTED` و master list 240 وظیفه تغییر نکرده است.
+
+شاخه: `agent/coordinated-batch-09`.
+
+
+### پذیرش CI بسته هشتم
+
+بسته هشتم در SHA `8c4abd6c56bf54896ff5f0e45828b44dfd92c8cc` با موفقیت کامل CI شد:
+- Python 3.11: PASS
+- Python 3.12: PASS
+- Python 3.13: PASS
+- ساخت تصویر API پایدار: PASS
+- ساخت داشبورد: PASS
+- GitHub Actions Run: `51693390459`
+
+این پذیرش مربوط به کد بسته هشتم در SHA مشخص‌شده است؛ اجرای Termux و پذیرش داده واقعی جداگانه باقی می‌ماند.
+
+
+## بسته ارتقای هماهنگ پنج‌بخشی شماره ۱۰ — 2026-12-25
+
+این بسته مسیر بنیادی و تکنیکال را مستقیماً به آموزش و توضیح‌پذیری مدل متصل می‌کند:
+
+1. **Dataset ترکیبی بازار/بنیادی:** featureهای OHLCV با داده بنیادی point-in-time در timestamp هر کندل ادغام می‌شوند؛ فقط ستون‌هایی نگه داشته می‌شوند که در همه نمونه‌ها موجودند؛ هیچ forward-fill/backfill/imputation انجام نمی‌شود.
+2. **آموزش ترکیبی:** آموزش مدل روی dataset ترکیبی با split زمانی و purge gap حداقل برابر horizon هدف؛ Model Card و OOS metrics و source document lineage حفظ می‌شوند.
+3. **توضیح‌پذیری مدل:** اهمیت کلی ویژگی یا قدر مطلق ضرایب نرمال می‌شود و شاخص تمرکز اهمیت گزارش می‌شود؛ خروجی صریحاً غیرعلّی معرفی می‌شود.
+4. **Inference توضیح‌پذیر:** خروجی سرویس مدل علاوه بر prediction، global feature importance را برمی‌گرداند؛ در صورت نبود قابلیت مدل، وضعیت unavailable ثبت می‌شود.
+5. **گزارش پژوهشی:** بخش model explainability به گزارش یکپارچه اضافه شده و تفسیر بدون محدودیت non-causal پذیرفته نمی‌شود.
+
+فایل‌های اصلی:
+- `src/ai_ecosystem/datasets.py`
+- `src/ai_ecosystem/research_pipeline.py`
+- `src/ai_ecosystem/explainability.py`
+- `src/ai_ecosystem/serving/prediction.py`
+- `src/reporting/research_bundle.py`
+- `tests/test_stage08_hybrid_research.py`
+- `docs/CROSS_LAYER_BATCH_10.md`
+
+CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داده واقعی یا پایگاه عملیاتی استفاده نشده است. Termux/device `NOT_RUN`، migration `NOT_APPLIED`، سفارش واقعی `NOT_SUPPORTED` و master list 240 وظیفه تغییر نکرده است.
+
+شاخه: `agent/coordinated-batch-10`.
+
+
+### پذیرش CI بسته نهم
+
+بسته نهم در SHA `e34f0bb599fd45b5ba4591d7b77fec49761ff009` با موفقیت کامل CI شد:
+- Python 3.11: PASS
+- Python 3.12: PASS
+- Python 3.13: PASS
+- ساخت تصویر API پایدار: PASS
+- ساخت داشبورد: PASS
+- GitHub Actions Run: `51693789061`
+
+این نتیجه مربوط به بسته نهم و SHA مشخص‌شده است؛ اجرای Termux و پذیرش داده واقعی جداگانه باقی می‌ماند.
+
+
+## Batch 11 — unified cross-layer research orchestration (2026-12-25)
+
+- Branch: agent/coordinated-batch-11; base: Batch 10 head b0cd845ea78af50eba42b13fe2abc589a2ae14b0.
+- Implemented: strict stable-identity/time/as-of input gate; unified market-indicator and point-in-time fundamental orchestration; optional event-study and OOS model/explainability sections; SHA-256 input lineage manifest; versioned read-only JSON response contract.
+- Central integration: existing src/core/orchestrator.py delegates to src/core/research_orchestration.py; no second orchestrator was created.
+- Tests added: tests/test_stage08_unified_research_orchestration.py. CI result: PENDING at commit preparation.
+- API: POST /research/snapshot is implemented in src/ai_ecosystem/serving/project_app.py; it computes in memory and returns the versioned read-only response envelope.
+- Dashboard: frontend/src/ResearchSnapshotPanel.tsx is mounted from frontend/src/main.tsx; it is Persian RTL, accepts caller-supplied JSON and renders report coverage, sections, limitations and execution-safety metadata.
+- Operational SQLite: DATABASE_OPENED=NO; DATABASE_MODIFIED=NO; migration NOT_APPLIED. No operational database was opened, created, migrated or modified.
+- Real sources/model training: NOT_RUN. Termux/device: NOT_RUN. Order execution: NOT_SUPPORTED.
+- Canonical PROJECT_CONTROL/MASTER_TASK_LIST.md: NOT_MODIFIED.
+
+
+## Batch 12 — research model lifecycle, calibration and monitoring
+
+- Branch: agent/coordinated-batch-12; cumulative base: agent/coordinated-batch-11.
+- Area 1: candidate/baseline release gates compare same dataset hash/task, chronological holdout, leakage guard, target-horizon purge gap, OOS sample count, finite metrics, explicit source authorization and verified model artifact SHA-256.
+- Area 2: walk-forward fold metric aggregation reports per-fold values, mean, population dispersion, min/max; aggregation does not decide promotion.
+- Area 3: probability calibration computes Brier score, reliability bins and ECE; threshold diagnostics accept explicit operator cutoffs only and do not optimize thresholds.
+- Area 4: feature monitoring computes per-feature PSI/standardized mean shift, requires matching feature sets and timezone-aware timestamps, and persists through the existing central artifact service.
+- Area 5: API routes and dashboard adapter expose lifecycle state, candidate assessment, approval-token-gated promotion/rollback, feature drift records and release-gate details.
+- Tests added: tests/test_stage08_model_lifecycle.py and tests/test_stage08_calibration_monitoring_batch12.py. CI: PENDING exact latest SHA.
+- Operational SQLite: DATABASE_OPENED=NO; DATABASE_MODIFIED=NO. No migration applied. No live market source or production model training run.
+- Termux/device and dashboard deployment: NOT_RUN. Real order submission: NOT_SUPPORTED.
+- Canonical PROJECT_CONTROL/MASTER_TASK_LIST.md: NOT_MODIFIED; its exact blob SHA is checked separately against the base branch.
+- Docs: docs/CROSS_LAYER_BATCH_12.md.
+
+
+## Batch 13 — dataset acceptance, manifest and temporal integrity
+
+- Branch: agent/coordinated-batch-13; cumulative base: agent/coordinated-batch-12.
+- Area 1: strict research dataset acceptance for stable instrument identity, source IDs, unique feature schema, finite X/y, aware feature/target timestamps, chronological target alignment and dataset fingerprint.
+- Area 2: source authorization, source-calendar verification and price-basis verification are independent required evidence flags; missing evidence blocks training/promotion.
+- Area 3: deterministic SHA-256 dataset manifest records schema, source lineage, target definition/horizon, price basis, time coverage and acceptance evidence.
+- Area 4: horizon-purged holdout and expanding walk-forward wrappers require purge gap >= target horizon.
+- Area 5: in-memory POST /research/dataset-acceptance API and Persian RTL dashboard panel display acceptance status, blockers and manifest.
+- Tests: tests/test_stage08_dataset_acceptance_batch13.py added; CI pending.
+- Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Real sources NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
+- Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
+
+
+## Batch 14 — raw capture, staging, quarantine and replay
+
+- Branch: agent/coordinated-batch-14; cumulative base: agent/coordinated-batch-13.
+- Area 1: raw source envelope captures source ID, sanitized endpoint, timezone-aware fetch time, HTTP/content metadata, redacted request parameters, bounded response size, payload hash and envelope-integrity hash.
+- Area 2: explicit versioned field mapping stages source-native records into canonical instrument/time/OHLCV/unit/currency fields.
+- Area 3: invalid records are retained in quarantine with reason codes; missing units/currency/adjustment metadata remains unknown and produces warnings.
+- Area 4: deterministic offline replay verifies payload and envelope hashes; durable writes require an injected existing MarketDataContractService; per-record idempotent outcomes and partial batches are explicit.
+- Area 5: in-memory POST /data/stage-preview API and Persian RTL staging panel expose accepted/quarantined counts and reason codes.
+- Tests: tests/test_data_ingestion_pipeline_batch14.py added. CI PASS on exact Batch 14 head ff7ffabbd151e955cdb855c706808230fdf2f4d3; GitHub Actions run 51724877684 passed all five jobs.
+- Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live provider requests NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
+- Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
+
+
+## Batch 15 — source governance and acquisition readiness
+
+- Branch: agent/coordinated-batch-15; cumulative base: agent/coordinated-batch-14.
+- Area 1: conservative source catalog with official/unofficial state, supported domains, allowlisted HTTPS hosts, freshness SLA and bounded budgets. TSETMC/Codal default to unofficial and awaiting review.
+- Area 2: fail-closed permission policy requires authorization reference, reviewed terms, explicit operator approval, domain support and acknowledgement for unofficial sources.
+- Area 3: source health from recorded observations only: success rate, p50 latency, last success and freshness.
+- Area 4: deterministic per-cycle/per-source request, retry, byte and record budgets.
+- Area 5: GET /data/source-catalog and POST /data/source-readiness APIs plus Persian RTL dashboard panel.
+- Tests: tests/test_source_governance_batch15.py added. CI PASS on exact Batch 15 head 5b62e95586589ff343c6530daa2aba421a43fe0c; GitHub Actions run 51725550696 passed all five jobs.
+- Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live source requests NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
+- Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
+
+
+## Batch 16 — acquisition control, checkpoints and reconciliation
+
+- Branch: agent/coordinated-batch-16; cumulative base: agent/coordinated-batch-15.
+- Area 1: versioned process-local checkpoints with compare-and-swap, monotonic sequence/time, payload hash and idempotent same-sequence behavior. Not durable.
+- Area 2: bounded retry decision logic for transient/permanent HTTP failures, attempt ceiling, exponential delay and capped Retry-After. No retries executed automatically.
+- Area 3: deterministic source schedule from timezone-aware last-attempt times and source minimum intervals; due-source cap and deferred list.
+- Area 4: reconciliation equations for capture/staging/quarantine and staged/persisted/duplicate/failed/not-attempted counts.
+- Area 5: read-only POST /data/acquisition-control-plan API and Persian RTL control panel.
+- Tests: tests/test_acquisition_control_batch16.py added. CI PASS on corrected Batch 16 head 2e4d00a41eff9c1883955fc515b840c06a6e1eca; GitHub Actions run 51726273152 passed all five jobs.
+- Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live sources NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
+- Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
+
+
+## Batch 17 — data quality, financial canonicalization and point-in-time features
+
+- Branch: agent/coordinated-batch-17; cumulative base: agent/coordinated-batch-16-ci.
+- Area 1: multi-dimensional quality profile for completeness, numeric validity, timestamps, lineage, duplicate identity/time keys, chronology and freshness; invalid rows remain quarantined.
+- Area 2: explicit financial value normalization for currency/unit/scale/period and published/received/processed times; no FX conversion; availability is latest relevant timestamp.
+- Area 3: immutable versioned feature schema hashes; additive feature changes allowed, feature removal/type/unit changes rejected.
+- Area 4: point-in-time feature snapshots use explicit availability times, exclude future records, quarantine naive timestamps and block same-time conflicting values; no imputation.
+- Area 5: process-local feature store with schema/snapshot hash checks and as-of query; read-only quality-profile and feature-snapshot APIs plus Persian RTL dashboard panel.
+- Tests: tests/test_feature_data_quality_batch17.py added. CI PASS on corrected Batch 17 head f1d303b0f5e96b6784f3334e0850f2261361248d; GitHub Actions run 51727361831 passed all five jobs.
+- Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live data NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
+- Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
+
+
+## Batch 18 — research backtesting and explicit corporate-action handling
+
+- Branch: agent/coordinated-batch-18; cumulative base: agent/coordinated-batch-17-ci.
+- Area 1: synchronized long-only research backtest; signals at bar t execute at next bar open; signals without a complete next-bar return interval are rejected.
+- Area 2: explicit fee/slippage/impact bps and turnover-based transaction cost accounting.
+- Area 3: corporate-action adjustment requires action ID, factor, source reference, publication/receipt/processing availability, coverage confirmation and explicit factor convention; volume adjustment remains not performed.
+- Area 4: performance/risk report includes NAV, total/annualized return, volatility, max drawdown, costs, trade count, risk metrics and aligned benchmark comparison.
+- Area 5: in-memory POST /backtest/research-preview API and Persian RTL research backtest panel.
+- Tests: tests/test_research_backtesting_batch18.py added. CI PASS on corrected Batch 18 head 9b2f57dfa8a59f6d3e4040a95fefbbde09dafcbc; GitHub Actions run 51728170520 passed all five jobs.
+- Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live data NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
+- Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
+
+
+## Batch 19 — portfolio risk governance and stress testing
+
+- Branch: agent/coordinated-batch-19; cumulative base: agent/coordinated-batch-18-ci2.
+- Area 1: sample covariance with explicit diagonal shrinkage and symmetry/positive-semidefinite validation.
+- Area 2: marginal/component portfolio risk contributions with reconciliation to total volatility.
+- Area 3: deterministic long-only risk-budget allocation with bounded-simplex weight constraints and convergence diagnostics.
+- Area 4: maximum asset/group exposure constraints and deterministic per-asset stress scenarios with P&L attribution.
+- Area 5: in-memory POST /portfolio/research-risk-preview API and Persian RTL panel.
+- Tests: tests/test_portfolio_research_risk_batch19.py added. CI PASS on corrected Batch 19 head 350b8b0e2ad1484b36a46d987d6e9e2b28388695; GitHub Actions run 51728763033 passed all five jobs.
+- Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live market data NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
+- Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
+
+
+## Batch 20 — research strategy signals, portfolio weights and attribution
+
+- Branch: agent/coordinated-batch-20; cumulative base: agent/coordinated-batch-19-ci.
+- Area 1: strict strategy signal contract with stable instrument/model identity, model version, dataset and feature-schema hashes, generated/available timestamps and confidence.
+- Area 2: long-only hysteresis rule engine with entry/exit thresholds, maximum active positions, per-asset cap and explicit cash residual.
+- Area 3: chronological strategy-weight to next-bar backtest adapter; weights must sum to 1 including cash.
+- Area 4: strategy/model contribution attribution using prior available snapshots and strictly chronological asset returns.
+- Area 5: in-memory POST /strategy/research-preview API and Persian RTL strategy panel.
+- Tests: tests/test_strategy_pipeline_batch20.py added. CI PASS on Batch 20 head b7ebb1cb63944cb19fe52e48b4c410ad24273d2c; GitHub Actions run 51729272165 passed all five jobs.
+- Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live market data NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
+- Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
+
+
+## Batch 21 — virtual paper portfolio and simulated fills
+
+- Branch: agent/coordinated-batch-21; cumulative base: agent/coordinated-batch-20.
+- Area 1: process-local virtual cash/position ledger with append-only SHA-256 chain, payload-aware idempotency and replay.
+- Area 2: next-bar virtual fill simulation with explicit signal/execution timestamps, caller-supplied prices, fee/slippage, sell-first/buy-second preflight and atomic block before writes.
+- Area 3: long-only risk gates for maximum position weight, minimum cash reserve, turnover and post-cost portfolio weights.
+- Area 4: independent ledger replay, cash/position reconciliation and tamper detection.
+- Area 5: ephemeral POST /paper-trading/virtual-simulation API and Persian RTL panel.
+- Tests: tests/test_virtual_paper_trading_batch21.py added. CI PASS on corrected Batch 21 head b23da144a508d75cca89e1b133f0d242d1bbdcb4; GitHub Actions run 51730287687 passed all five jobs.
+- Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. External accounts NOT_ACCESSED. Live data NOT_RUN. Termux/device NOT_RUN. Real orders NOT_SUPPORTED.
+- Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
+
+
+## Batch 22 — observability, readiness and alert evaluation
+
+- Branch: agent/coordinated-batch-22; cumulative base: agent/coordinated-batch-21-ci.
+- Area 1: structured operational event envelope with recursive secret redaction, trace ID, timestamp, severity and content hash.
+- Area 2: thread-safe process-local counters, gauges and histograms with finite-value, label-sensitivity and cardinality guards.
+- Area 3: readiness aggregation for required components, with missing/unavailable/degraded status and redacted details.
+- Area 4: declarative threshold alert evaluation with NO_DATA/FIRING/OK states; notification delivery disabled.
+- Area 5: in-memory observability preview/metric APIs and Persian RTL panel.
+- Tests: tests/test_observability_batch22.py added. Python 3.11/3.12/3.13 tests PASS on head dee77544a577527060628ce0db66fe11102ddbd1; API image and dashboard build still IN_PROGRESS in run 51730752880.
+- Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live data NOT_RUN. Termux/device NOT_RUN. External notifications NOT_SENT.
+- Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
+
+
+## Batch 23 — API security hardening
+
+- Branch: agent/coordinated-batch-23; cumulative base: agent/coordinated-batch-22.
+- Area 1: bounded process-local sliding-window rate limiter; only SHA-256 caller identity hashes are stored.
+- Area 2: request Content-Length validation and configurable 2 MB body ceiling.
+- Area 3: safe response headers including nosniff, frame denial, no-referrer, permissions policy, no-store and HTTPS-only HSTS.
+- Area 4: explicit CORS origin allowlist; wildcard and credentialed cross-origin requests rejected; default same-origin only.
+- Area 5: GET /security/status policy endpoint; lifecycle promotion/rollback continues to require separate approval token.
+- Tests: tests/test_api_security_batch23.py added. CI PASS on Batch 23 head 94794207c821ff256a9d95344220d18456c91329; GitHub Actions run 51731031411 passed all five jobs.
+- Operational SQLite: NOT_OPENED; NOT_MODIFIED. Migration NOT_APPLIED. Live data NOT_RUN. Termux/device NOT_RUN. External account access NOT_ACCESSED.
+- Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be; no canonical task number or content changed.
+
+
+## Batch 24 — source-only release and safe Termux installation preparation
+
+- Branch: agent/coordinated-batch-24; cumulative base: agent/coordinated-batch-23.
+- Area 1: read-only Termux preflight for Python, Android architecture, free disk, SQLite runtime availability and project directory structure.
+- Area 2: allowlisted source-only ZIP builder with SHA-256 manifest; excludes database, market data, logs, backups, node_modules, secrets and key stores.
+- Area 3: package verifier rejects path traversal, duplicate entries, forbidden runtime data and file hash mismatches.
+- Area 4: dry-run-first installer; preserves local differences; replacement requires exact relative-path allowlist and creates code backup; rollback only reverses unchanged installed files.
+- Area 5: JSON CLI reports with DB/master-list safety markers and GitHub Actions source-only ZIP artifact workflow.
+- Tests: tests/test_safe_release_tools_batch24.py added. CI pending exact Batch 24 PR head.
+- Device/Termux execution: NOT_RUN. No package installed on device.
+- Operational SQLite: NOT_OPENED; NOT_MODIFIED; NOT_COPIED; NOT_MIGRATED.
+- Canonical master list blob SHA in this branch equals main: 426409cc54c2ba4bed331f29162d4a883dd7f0be.
+- Main-branch correction disclosure: safe_installer.py was accidentally committed directly to main in commit 7eb76a8e58ce92ad57f33814a4cc6cd00bdf1379 because the branch argument was omitted. It was immediately deleted in revert commit 958e62efcb40305201ccaf68791c7ed85523f510. Verification confirms the file is absent from main and the canonical 240-task master-list blob SHA is unchanged. No Batch 24 implementation is merged to main.

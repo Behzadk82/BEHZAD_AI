@@ -1,0 +1,39 @@
+name: Build source-only release package
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - agent/coordinated-batch-24
+
+permissions:
+  contents: read
+
+jobs:
+  source-package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build and verify source-only package
+        run: |
+          python tools/release/package_builder.py --project-root . --output dist/BEHZAD_AI_SOURCE_ONLY.zip --version 0.1.0
+          python - <<'PY'
+          from tools.release.package_builder import verify_source_package
+          result = verify_source_package("dist/BEHZAD_AI_SOURCE_ONLY.zip")
+          assert result["status"] == "PASS"
+          assert result["operational_database_included"] is False
+          assert result["market_data_included"] is False
+          print(result)
+          PY
+      - name: Upload source package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BEHZAD_AI_SOURCE_ONLY
+          path: dist/BEHZAD_AI_SOURCE_ONLY.zip
+          if-no-files-found: error
+          retention-days: 14

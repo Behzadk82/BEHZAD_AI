@@ -71,3 +71,14 @@ def test_industry_persistence_and_analysis(tmp_path):
     assert run["analysis_id"]
     with pytest.raises(ValueError):
         svc.save_industry_analysis("co-2", "bad", "2026-01-02T00:00:00+03:30", [first["observation_id"]], {}, {}, [EVIDENCE])
+
+
+def test_industry_metrics_reject_boolean_and_non_finite_values():
+    with pytest.raises(ValueError):
+        market_share(True, 100)
+    with pytest.raises(ValueError):
+        porter_five_forces(new_entrants=True)
+    with pytest.raises(ValueError):
+        concentration_hhi([True, 99])
+    with pytest.raises(ValueError):
+        pricing_power(float("nan"), 1)

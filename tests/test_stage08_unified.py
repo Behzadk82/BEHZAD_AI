@@ -1,7 +1,10 @@
+import pytest
 from src.ai_ecosystem import all_components, categories, get_component, get_components_by_name, plan_profile, validate_inventory, roadmap_coverage
 from src.ai_ecosystem.modeling import fit_optional_estimator, dataset_fingerprint, model_card
 from src.ai_ecosystem.evaluation.splits import chronological_holdout, walk_forward_splits, purged_time_splits
 from src.ai_ecosystem.evaluation.metrics import regression_metrics, classification_metrics
+from src.ai_ecosystem.evaluation.drift import assess_drift
+from src.ai_ecosystem.evaluation.monitoring import evaluate_model_health
 from src.ai_ecosystem.evaluation.drift import population_stability_index, mean_shift
 from src.ai_ecosystem.features.selection import variance_filter, correlation_prune
 
@@ -42,3 +45,32 @@ def test_feature_selection_and_drift_diagnostics():
  vf=variance_filter([[1,2],[1,4],[1,6]]); assert 'selected_indices' in vf
  cp=correlation_prune([[1,2],[2,4],[3,6]],threshold=0.9); assert 'selected_indices' in cp
  assert population_stability_index([1,2,3,4],[1,2,3,5]) >= 0; assert mean_shift([1,2,3],[2,3,4])['standardized_mean_shift'] > 0
+
+
+def test_evaluation_metrics_and_drift_reject_boolean_or_invalid_thresholds():
+ import pytest
+ with pytest.raises(ValueError):
+  regression_metrics([1, True], [1, 2])
+ with pytest.raises(ValueError):
+  regression_metrics([1, float("nan")], [1, 2])
+ with pytest.raises(ValueError):
+  assess_drift([1, 2], [1, 2], psi_warning=0.3, psi_critical=0.2)
+ with pytest.raises(ValueError):
+  assess_drift([1, 2], [1, 2], mean_shift_warning=True)
+
+
+def test_model_monitoring_distinguishes_missing_metrics_from_healthy():
+ result = evaluate_model_health(
+  reference_features={"close": [1, 2, 3]},
+  current_features={"close": [1, 2, 3]},
+  max_error_rate=0.1,
+ )
+ assert result["status"] == "awaiting_metrics"
+ assert result["not_evaluated"] == ["observed_error_rate"]
+ with pytest.raises(ValueError):
+  evaluate_model_health(
+   reference_features={"close": [1, 2, 3]},
+   current_features={"close": [1, 2, 3]},
+   max_error_rate=float("nan"),
+   observed_error_rate=0.0,
+  )

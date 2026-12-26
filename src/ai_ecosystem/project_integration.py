@@ -67,7 +67,7 @@ class Stage08ProjectIntegration:
     def _require_tables(self) -> None:
         if not self.database_path.is_file():
             raise Stage08IntegrationError(f'Central database not found: {self.database_path}')
-        rows = self.db.execute("SELECT name FROM sqlite_master WHERE type='table'")
+        rows = self.db.execute_readonly("SELECT name FROM sqlite_master WHERE type='table'")
         names = {x['name'] for x in rows}
         required = {'market_observations', 'quant_ai_sentiment_artifacts'}
         missing = sorted(required - names)
@@ -76,7 +76,7 @@ class Stage08ProjectIntegration:
 
     def source_inventory(self) -> dict[str, Any]:
         self._require_tables()
-        rows = self.db.execute("""
+        rows = self.db.execute_readonly("""
             SELECT instrument_id, observation_type, source_id,
                    COUNT(*) AS observation_count,
                    MIN(COALESCE(observed_at, fetched_at)) AS first_seen,
@@ -107,7 +107,7 @@ class Stage08ProjectIntegration:
             raise ValueError('feature keys must be unique and separate from target key')
         if missing_policy not in {'reject', 'drop_rows'}:
             raise ValueError("missing_policy must be 'reject' or 'drop_rows'")
-        rows = self.db.execute("""
+        rows = self.db.execute_readonly("""
             SELECT observation_id, instrument_id, observation_type, observed_at,
                    fetched_at, source_id, payload_json
             FROM market_observations
@@ -163,13 +163,21 @@ class Stage08ProjectIntegration:
             source_id: str | None = None, model_name: str, model_version: str = '1.0.0', task: str = 'regression',
             test_fraction: float = 0.2, parameters: dict | None = None,
             min_rows: int = 30, missing_policy: str = 'reject',
-            random_seed: int | None = None) -> dict[str, Any]:
+            random_seed: int | None = None, gap: int = 0,
+            target_horizon_bars: int | None = None) -> dict[str, Any]:
+        if target_horizon_bars is not None and (
+            isinstance(target_horizon_bars, bool) or not isinstance(target_horizon_bars, int)
+            or target_horizon_bars < 1
+        ):
+            raise ValueError('target_horizon_bars must be a positive integer when supplied')
+        if target_horizon_bars is not None and gap < target_horizon_bars:
+            raise ValueError('purge gap must be at least target_horizon_bars')
         dataset = self.load_market_dataset(instrument_id=instrument_id,
             observation_type=observation_type, feature_keys=feature_keys,
             target_key=target_key, source_id=source_id, min_rows=min_rows, missing_policy=missing_policy)
         result = train_chronological(estimator, dataset['X'], dataset['y'], task=task,
             test_fraction=test_fraction, model_name=model_name, model_version=model_version,
-            feature_names=dataset['feature_names'], parameters=parameters or {},
+            feature_names=dataset['feature_names'], parameters=parameters or {}, gap=gap,
             random_seed=random_seed,
             environment={'python': __import__('sys').version, 'platform': __import__('platform').platform()},
             limitations=['Training data selected from central market_observations table.',
@@ -187,10 +195,12 @@ class Stage08ProjectIntegration:
             record = {
                 'run_id': run_id, 'model_name': model_name, 'model_version': model_version,
                 'task': task, 'model_card': result['model_card'], 'split': result['split'],
-                'metrics': result['metrics'], 'dataset': {k: dataset[k] for k in (
+                'metrics': result['metrics'],
+                'dataset': {**{k: dataset[k] for k in (
                     'instrument_id','observation_type','observation_count','source_row_count',
                     'feature_names','target_name','source_ids','first_observed_at',
                     'last_observed_at','dataset_hash','missing_policy')},
+                    'target_horizon_bars': target_horizon_bars},
                 'artifact': {'path': str(artifact_path.relative_to(self.project_root)),
                              'sha256': digest, 'serialization': 'python_pickle_trusted_local_only'},
                 'created_at': _now(), 'status': 'chronological_holdout_evaluated',

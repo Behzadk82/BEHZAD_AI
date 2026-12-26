@@ -49,6 +49,24 @@ def make_integration(tmp_path):
     return obj, db_path
 
 
+def test_train_from_market_observations_passes_purged_gap(tmp_path):
+    obj, _ = make_integration(tmp_path)
+    result = obj.train_from_market_observations(
+        MeanRegressor(),
+        instrument_id="INS-1",
+        observation_type="daily_bar",
+        feature_keys=["close", "volume"],
+        target_key="target",
+        model_name="gap-model",
+        test_fraction=0.25,
+        gap=2,
+        min_rows=30,
+    )
+    assert result["split"]["gap"] == 2
+    assert result["split"]["gap_indices"]
+    assert max(result["split"]["train_indices"]) < min(result["split"]["test_indices"])
+
+
 def test_source_inventory_reads_central_observations(tmp_path):
     obj, _ = make_integration(tmp_path)
     out = obj.source_inventory()

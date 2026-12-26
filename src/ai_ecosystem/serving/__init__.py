@@ -1,2 +1,4 @@
 from .registry import InMemoryModelRegistry, registry
-__all__=["InMemoryModelRegistry","registry"]
+from .prediction import ModelPredictionService
+
+__all__ = ["InMemoryModelRegistry", "ModelPredictionService", "registry"]

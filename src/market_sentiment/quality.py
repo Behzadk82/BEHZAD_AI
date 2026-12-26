@@ -1,7 +1,9 @@
 """Stage 09 typed-observation quality gates and source coverage diagnostics."""
 from __future__ import annotations
 from datetime import datetime, date, timezone
+from contextlib import closing
 import math
+import re
 
 _REQUIRED = {
     'survey': ('survey_name','observed_at','sample_size','population','results','questionnaire','field_start','field_end','methodology','weighting'),
@@ -11,24 +13,28 @@ _REQUIRED = {
 }
 
 
-def _date_ok(value):
+def _date_ok(value, *, require_timezone=False):
     if not isinstance(value, str) or not value.strip():
         return False
     try:
-        if len(value) == 10:
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
             date.fromisoformat(value)
-        else:
-            datetime.fromisoformat(value.replace('Z', '+00:00'))
-        return True
+            return not require_timezone
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return not require_timezone or (
+            parsed.tzinfo is not None and parsed.utcoffset() is not None
+        )
     except (TypeError, ValueError):
         return False
 
 
 def _finite_nonnegative(value):
+    if isinstance(value, bool):
+        return False
     try:
         n = float(value)
         return math.isfinite(n) and n >= 0
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return False
 
 
@@ -43,15 +49,25 @@ def assess_observation(kind: str, payload: dict) -> dict:
     date_fields = {'survey':('observed_at','field_start','field_end'), 'fund_flow':('observed_at',),
                    'positioning':('observed_at',), 'earnings_call':('call_date',)}[kind]
     for key in date_fields:
-        if key in payload and payload[key] not in (None,'') and not _date_ok(payload[key]):
-            errors.append(f'{key}: invalid ISO date/time')
+        if key in payload and payload[key] not in (None,''):
+            requires_timezone = key == 'observed_at'
+            if not _date_ok(payload[key], require_timezone=requires_timezone):
+                errors.append(f'{key}: invalid ISO date/time or missing timezone')
     if kind == 'survey':
         try:
-            if int(payload.get('sample_size',0)) <= 0: errors.append('sample_size must be positive')
-        except (TypeError,ValueError): errors.append('sample_size must be an integer')
+            raw_size = payload.get('sample_size', 0)
+            if isinstance(raw_size, bool) or int(raw_size) != float(raw_size):
+                raise ValueError
+            if int(raw_size) <= 0:
+                errors.append('sample_size must be positive')
+        except (TypeError, ValueError, OverflowError):
+            errors.append('sample_size must be a positive integer')
         if 'results' in payload and not isinstance(payload['results'],dict): errors.append('results must be an object')
         if _date_ok(payload.get('field_start','')) and _date_ok(payload.get('field_end','')):
-            if str(payload['field_start']) > str(payload['field_end']): errors.append('field_start must not follow field_end')
+            start_date = date.fromisoformat(payload['field_start'])
+            end_date = date.fromisoformat(payload['field_end'])
+            if start_date > end_date:
+                errors.append('field_start must not follow field_end')
     elif kind == 'fund_flow':
         for key in ('inflow','outflow'):
             if key in payload and not _finite_nonnegative(payload[key]): errors.append(f'{key} must be finite and non-negative')
@@ -73,10 +89,10 @@ def assess_observation(kind: str, payload: dict) -> dict:
 
 def source_coverage_snapshot(db, *, stale_after_days=7):
     """Summarize registered sources, latest technical check and stored observations."""
-    if not 1 <= int(stale_after_days) <= 365:
-        raise ValueError('stale_after_days must be 1..365')
+    if isinstance(stale_after_days, bool) or not isinstance(stale_after_days, int) or not 1 <= stale_after_days <= 365:
+        raise ValueError('stale_after_days must be an integer from 1..365')
     now=datetime.now(timezone.utc)
-    with db.connect() as conn:
+    with closing(db.connect_readonly()) as conn:
         rows=conn.execute('''SELECT s.source_id,s.name,s.source_type,s.enabled,
           s.terms_url,s.access_basis,s.last_rights_reviewed_at,s.retention_policy,
           (SELECT status FROM market_sentiment_source_checks c WHERE c.source_id=s.source_id ORDER BY checked_at DESC LIMIT 1) last_check_status,

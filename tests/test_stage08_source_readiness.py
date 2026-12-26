@@ -1,8 +1,10 @@
+import pytest
 import json
 import sqlite3
 from datetime import datetime, timezone
 
 from src.ai_ecosystem.source_readiness import Stage08SourceReadinessProfiler
+from src.core.database import Database
 
 
 def _database(path, rows):
@@ -119,3 +121,112 @@ def test_configured_numeric_coverage_threshold_is_respected(tmp_path):
     ).profile()
     candidates = set(out["groups"][0]["mapping_candidates"])
     assert candidates == {"close"}
+
+
+
+def test_profiler_uses_read_only_gateway_without_running_quick_check(tmp_path, monkeypatch):
+    path = tmp_path / "central.sqlite3"
+    _database(path, [{"close": 10}])
+
+    def forbidden_health_check(self):
+        raise AssertionError("full quick_check must not run during source profiling")
+
+    monkeypatch.setattr(Database, "health_check", forbidden_health_check)
+    before = path.read_bytes()
+    out = Stage08SourceReadinessProfiler(str(path)).profile()
+
+    assert out["database_health"]["integrity"] == "NOT_CHECKED_READ_ONLY_PROFILE"
+    assert out["database_health"]["integrity_check_performed"] is False
+    assert out["read_only"] is True
+    assert out["writes_performed"] is False
+    assert path.read_bytes() == before
+
+
+def test_profiler_supports_history_only_database(tmp_path):
+    path = tmp_path / "central.sqlite3"
+    _database(path, [])
+    conn = sqlite3.connect(path)
+    conn.execute("DROP TABLE market_observations")
+    conn.execute("""
+        INSERT INTO market_history_records(
+            history_id,instrument_id,symbol,source_id,source_date_raw,source_calendar,
+            open_price,high_price,low_price,close_price,volume,adjustment_status,
+            raw_json,normalized_json,content_hash,quality_status,batch_id,fetched_at
+        ) VALUES(1,'INS-1','نماد','TSETMC','14020101',NULL,10,11,9,10,100,
+                 'unknown','{}',?,'history-hash','unverified',1,'2026-12-24T10:00:00+00:00')
+    """, (json.dumps({"close_price": 10, "volume": 100}),))
+    conn.commit()
+    conn.close()
+
+    out = Stage08SourceReadinessProfiler(str(path)).profile()
+    assert out["status"] == "SOURCE_PRESENT_MAPPING_REVIEW_REQUIRED"
+    assert out["observation_count"] == 0
+    assert out["history_record_count"] == 1
+    assert out["daily_history"]["table_available"] is True
+
+
+def test_database_readonly_connection_blocks_mutations_and_does_not_create_missing_db(tmp_path):
+    path = tmp_path / "central.sqlite3"
+    _database(path, [])
+    db = Database(path)
+    with db.connect_readonly() as conn:
+        with pytest.raises(sqlite3.OperationalError, match="readonly"):
+            conn.execute("DELETE FROM market_observations")
+
+    missing = tmp_path / "missing" / "central.sqlite3"
+    with pytest.raises(Exception, match="Database not found"):
+        Database(missing).connect_readonly()
+    assert not missing.parent.exists()
+
+def test_daily_history_reports_full_table_field_and_quality_coverage(tmp_path):
+    path = tmp_path / "central.sqlite3"
+    _database(path, [])
+    conn = sqlite3.connect(path)
+    rows = [
+        (1, "INS-1", "نماد", "TSETMC", "14020101", None, 10, 11, 9, 10, 100,
+         "unadjusted", "{}", json.dumps({"close_price": 10}), "h1", "accepted", 1,
+         "2026-12-24T10:00:00+00:00", "IRR", "shares", "IRR"),
+        (2, "INS-1", "نماد", "TSETMC", "14020102", None, 11, 12, 10, 11, 110,
+         "unknown", "{}", json.dumps({"close_price": 11}), "h2", "accepted", 1,
+         "2026-12-24T10:01:00+00:00", None, None, None),
+        (3, "INS-1", "نماد", "TSETMC", "14020103", None, 12, 13, 11, 12, 120,
+         "unknown", "{}", json.dumps({"close_price": 12}), "h3", "rejected", 1,
+         "2026-12-24T10:02:00+00:00", "IRR", "shares", "IRR"),
+    ]
+    for row in rows:
+        conn.execute("""
+            INSERT INTO market_history_records(
+              history_id,instrument_id,symbol,source_id,source_date_raw,source_calendar,
+              open_price,high_price,low_price,close_price,volume,adjustment_status,
+              raw_json,normalized_json,content_hash,quality_status,batch_id,fetched_at,
+              price_unit,volume_unit,currency
+            ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+        """, row)
+    conn.commit()
+    conn.close()
+
+    before = path.read_bytes()
+    out = Stage08SourceReadinessProfiler(str(path)).profile()
+    history = out["daily_history"]
+
+    assert history["record_count"] == 3
+    assert history["coverage_scope"] == "ALL_ROWS_IN_MARKET_HISTORY_RECORDS"
+    assert history["field_coverage"]["close_price"] == {
+        "present_rows": 3, "missing_rows": 0, "coverage": 1.0
+    }
+    assert history["field_coverage"]["price_unit"] == {
+        "present_rows": 2, "missing_rows": 1, "coverage": round(2 / 3, 6)
+    }
+    assert history["field_coverage"]["currency"]["present_rows"] == 2
+    assert history["quality_status_distribution"] == [
+        {"value": "accepted", "row_count": 2},
+        {"value": "rejected", "row_count": 1},
+    ]
+    assert history["adjustment_status_distribution"] == [
+        {"value": "unadjusted", "row_count": 1},
+        {"value": "unknown", "row_count": 2},
+    ]
+    assert history["read_only"] is True
+    assert out["writes_performed"] is False
+    assert path.read_bytes() == before
+

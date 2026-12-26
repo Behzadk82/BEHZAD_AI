@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 import tempfile
 import pytest
+from unittest.mock import patch
 from src.market_intelligence import microstructure as m
 from src.market_intelligence.service import MarketIntelligenceService
 from src.core.database import Database
@@ -85,3 +86,50 @@ def test_persistence_rejects_unattributed_or_invalid_data():
             svc.save_order_book_snapshot('IR123','TSETMC','2026-01-01T09:00:00+03:30',BIDS,ASKS,{})
         with pytest.raises(ValueError):
             svc.save_order_book_snapshot('IR123','TSETMC','2026-01-01T09:00:00+03:30',[(101,1)],[(100,1)],{'provider':'x'})
+
+
+def test_microstructure_rejects_boolean_numeric_values():
+    with pytest.raises(ValueError):
+        m.validate_order_book([(True, 1)], ASKS)
+    with pytest.raises(ValueError):
+        m.trade_imbalance([{"quantity": True, "side": "buy"}])
+    with pytest.raises(ValueError):
+        m.volume_imbalance(True, 10)
+    with pytest.raises(ValueError):
+        m.depth_by_side(BIDS, True)
+
+
+def test_market_intelligence_timestamps_are_normalized_and_history_is_read_only(tmp_path):
+    root = Path(__file__).resolve().parents[1]
+    schema = tmp_path / "schema"; schema.mkdir()
+    base = root / "database" / "schema"
+    for name in ("0007_market_industry_events.sql", "0019_market_microstructure_observations.sql"):
+        (schema / name).write_bytes((base / name).read_bytes())
+    db = Database(tmp_path / "history.sqlite3"); db.initialize(schema)
+    service = MarketIntelligenceService(db)
+    normalized = service._timestamp("2026-01-01T10:00:00+03:30", "observed_at")
+    assert normalized.endswith("+00:00")
+    service.save("industry", "company-1", "test_record", {"value": 1})
+    with patch.object(Database, "execute", side_effect=AssertionError("write-capable history query used")):
+        history = service.history("industry", "company-1")
+    assert len(history) == 1
+    assert history[0]["payload"] == {"value": 1}
+
+
+def test_trade_batch_compares_mixed_timezones_as_utc_instants(tmp_path):
+    root = Path(__file__).resolve().parents[1]
+    schema = tmp_path / "schema"; schema.mkdir()
+    base = root / "database" / "schema"
+    for name in ("0007_market_industry_events.sql", "0019_market_microstructure_observations.sql"):
+        (schema / name).write_bytes((base / name).read_bytes())
+    service = MarketIntelligenceService(Database(tmp_path / "mixed-time.sqlite3"))
+    service.initialize()
+    result = service.save_trade_batch(
+        "IR123", "TSETMC",
+        "2026-01-01T09:00:00+03:30",
+        "2026-01-01T06:00:00+00:00",
+        [{"timestamp": "2026-01-01T09:30:00+03:30",
+          "price": 100, "quantity": 2, "side": "buy"}],
+        {"provider": "test", "source_record_id": "trade-1"},
+    )
+    assert result["batch_id"]
