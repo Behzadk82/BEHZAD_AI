@@ -734,10 +734,13 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 ### 4. وضعیت همگام‌سازی گوشی پس از PR #47
 
 - فرمان `sync_main` با شناسه `sync-after-pr47-20261227-01` در Issue #39 ثبت شده است.
-- در زمان ثبت این گزارش، پاسخ متناظر `BEHZAD_BRIDGE_RESULT` هنوز مشاهده نشده است.
-- بنابراین sync پس از PR #47 در وضعیت PENDING_DEVICE_RESULT است؛ HEAD گوشی را به‌روز فرض نکنید.
-- آخرین HEAD تأییدشده گوشی: `d1829c253b24652e63a68b4afda2c97dac4afea2`.
-- آخرین وضعیت تأییدشده: 179 مسیر untracked حفظ‌شده، صفر tracked changes، SQLite دسترسی‌نیافته و بدون تغییر.
+- فرمان `sync_main` با شناسه `sync-after-pr47-20261227-01` در Issue #39 اجرا و نتیجه SUCCESS دریافت شد.
+- HEAD قبل: `d1829c253b24652e63a68b4afda2c97dac4afea2`.
+- HEAD بعد: `3413bd1ada05d728d0df1c2f0dcf3f41628e320c`؛ برابر merge commit مربوط به PR #47.
+- Backup ref: `backup/bridge-v2-before-sync-20261226T231510Z`.
+- یک فایل remote دریافت شد؛ 179 مسیر untracked حفظ شدند؛ tracked changes پس از sync صفر است.
+- SQLite باز یا تغییر داده نشد؛ تست، migration، commit و push اجرا نشدند.
+- شاهد مستقیم: Issue #39، نتیجه فرمان `sync-after-pr47-20261227-01`.
 
 ### 5. گام بعدی واحد
 
