@@ -311,6 +311,50 @@ Commit مبنا: `a5c0023b389e52cb20b61a4f89278f5f140ef723`
 | 239 | ممیزی نهایی پروژه | NOT_ASSESSED | شواهد مستقل هنوز به این شناسه متصل نشده است |
 | 240 | تأیید نسخه نهایی | NOT_ASSESSED | شواهد مستقل هنوز به این شناسه متصل نشده است |
 
+## 4.1 موجودی شواهد قابلیت‌ها در مخزن (بدون انتساب حدسی به ۲۴۰ وظیفه)
+
+فایل `PROJECT_CONTROL/CAPABILITY_REGISTRY.json` در main با SHA blob `f99a6e44f5a8dafa0819503ee4c32fb012114be2` و تاریخ داخلی `2026-12-25` بررسی شد.
+
+- تعداد قابلیت‌های ثبت‌شده: 123
+- فیلد `canonical_task_mapping`: `NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST`
+- بنابراین این 123 قابلیت هنوز به شناسه‌های 1 تا 240 نگاشت معتبر ندارند؛ هیچ تطبیق شناسه‌ای از روی شباهت نام انجام نشده است.
+
+توزیع وضعیت در همان رجیستری:
+| وضعیت ثبت‌شده | تعداد |
+|---|---:|
+| CI_PASSED_AWAITING_DEVICE_ACCEPTANCE | 80 |
+| CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE | 15 |
+| IMPLEMENTED_AWAITING_CI | 10 |
+| IMPLEMENTED_CI_PENDING | 6 |
+| FIXED_AWAITING_BATCH06_CI | 5 |
+| FIXED_AWAITING_BATCH07_CI | 5 |
+| IN_PROGRESS | 2 |
+| **جمع** | **123** |
+
+این وضعیت‌ها عیناً وضعیت داخلی رجیستری قابلیت‌ها هستند؛ آن‌ها به معنی تکمیل وظیفه canonical، پذیرش Termux یا پذیرش منبع واقعی نیستند.
+
+گیت‌های سراسری همان فایل:
+- Stage 08: `IN_PROGRESS`
+- پذیرش منبع واقعی: `AWAITING_DEVICE_AND_SEMANTIC_REVIEW`
+- پذیرش زیرساخت: `AWAITING_DEPLOYMENT_EVIDENCE`
+- آموزش مدل: `BLOCKED_UNTIL_REAL_SOURCE_AND_TARGET_ACCEPTANCE`
+- Migration پایگاه داده: `NOT_AUTHORIZED`
+- Stage 09: `BLOCKED_UNTIL_STAGE_08_ACCEPTANCE`
+
+توزیع رجیستری بر اساس Stage:
+- Stage 04: 15 قابلیت؛ Stage 05: 5؛ Stage 08: 12؛ Stage 10 تا 15: هرکدام 5؛ Stage 16: 6؛ 55 قابلیت بدون فیلد stage.
+- در این فایل، capabilityها در Stage 13 نیز ثبت شده‌اند؛ این به‌تنهایی مجوز تغییر تصمیم پروژه درباره ترتیب اجرای Stage 13 نیست.
+
+## 4.2 شواهد Stage و کنترل تاریخ گزارش
+
+درخت main شامل گزارش‌های نصب Stage 08، 09، 10، 11، 12، 14 و 15 و وضعیت‌های Stage 16 تا 19 است. گزارش‌های نصب Stage 09 تا 15 عمدتاً `IN_PROGRESS` و `AWAITING_SOURCE` را ثبت می‌کنند؛ گزارش‌های کوتاه نصب به‌تنهایی پذیرش عملیاتی یا تکمیل مرحله را اثبات نمی‌کنند.
+
+- گزارش جامع Stage 08 موجود است: `PROJECT_CONTROL/STAGE08_FINAL_INTEGRATION_REPORT.json`؛ در آن 20 مورد PASS، یک IN_PROGRESS و یک AWAITING_SOURCE ثبت شده است. گیت کلی Stage 08 در Capability Registry همچنان IN_PROGRESS است.
+- Stage 16 تا 19 هرکدام فایل وضعیت جدا دارند؛ متن‌های وضعیت فعلی صرفاً IN_PROGRESS/AWAITING_SOURCE را ثبت می‌کنند و برای پذیرش مرحله کافی نیستند.
+- فایل‌های تکمیلی `MASTER_TASK_LIST_11_15.md` و `MASTER_TASK_LIST_16_19.md` مکمل‌اند و جایگزین 240 فهرست مادر نیستند.
+
+**نتیجه خط مبنا:** 123 قابلیت ثبت‌شده، 240 وظیفه canonical-نامزد، و 19 مرحله سه لایهٔ متفاوت‌اند. تا ایجاد crosswalk مستند، هیچ عددی از یک لایه به‌عنوان درصد پیشرفت لایه دیگر گزارش نمی‌شود.
+
 ## 5. گام ممیزی بعدی
 
 برای هر وظیفه، بررسی به‌ترتیب زیر ثبت می‌شود:
