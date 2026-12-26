@@ -17,6 +17,26 @@ Commit مبنا: `a5c0023b389e52cb20b61a4f89278f5f140ef723`
 
 **محدودیت مرجع:** فایل در پوشه `RECOVERY_CANDIDATES` قرار دارد؛ بنابراین تا زمان بازیابی و تطبیق با نسخه کامل canonical از GitHub history/منبع اصلی، عنوان‌ها و ترتیب آن به‌عنوان نامزد بازیابی ثبت می‌شوند، نه تأیید قطعی canonical. هیچ عنوان یا شماره‌ای در فایل منبع تغییر نکرده است.
 
+## 1.1 شواهد منشأ نسخهٔ ۲۴۰تایی
+
+گزارش بازیابی ثبت‌شده در `PROJECT_CONTROL/RECOVERY_CANDIDATES/RECOVERY_EVIDENCE_20261226.md` پنج نسخهٔ داخل سه آرشیو مستقل را بایت‌به‌بایت یکسان گزارش می‌کند:
+
+- `BEHZAD_AI_CODE_PACKAGE.zip`: مسیرهای `PROJECT_CONTROL/MASTER_TASK_LIST.md` و `reference/MASTER_TASK_LIST.md`
+- `BEHZAD_AI_FULL_COMPLETION_V2.zip`: مسیر `BEHZAD_AI_FULL_COMPLETION_V2/reference/MASTER_TASK_LIST.md`
+- `BEHZAD_AI_COMPLETE_INTEGRATED_UPDATE_20261209.zip`: دو مسیر در `SOURCE_SNAPSHOT/reference` و `SOURCE_SNAPSHOT/PROJECT_CONTROL`
+
+مشخصات مشترک پنج نسخه:
+- اندازه: 10,048 bytes
+- SHA-256: `7408e4456f5c0ee2679a4d28695962e495aa5f3820b5591f46411e3e7e91ef9c`
+- Git blob SHA-1: `42cbe320ba0962c38b1dc53235ad0e78d284c6c6`
+- metadata زمانی داخل ZIPها: 2026-12-08 10:00:10، 2026-12-09 03:57:24 و 2026-12-09 09:25:50.
+
+گزارش Termux فقط‌خواندنی 2026-12-26 تعداد 11 فایل محلی شبیه فهرست مادر و 270 آرشیو ZIP را یافته است؛ 43 ورودی ZIP شبیه فهرست مادر بوده‌اند. هیچ‌یک از 11 فایل محلی با SHA-256 نامزد بازیابی برابر نبوده‌اند. دو آرشیو با خطای BadZipFile خوانده نشده‌اند. بنابراین منشأ آرشیوی candidate با شواهد قوی و تکرارپذیر پشتیبانی می‌شود، اما هنوز نسخهٔ محلی نهایی کاربر و canonical بودن رسمی آن به‌طور مستقل اثبات نشده است.
+
+**تصمیم حفاظتی:** این شواهد برای حفظ نسخهٔ بازیابی‌شده و استفاده از آن به‌عنوان مبنای تطبیق کافی است؛ برای overwrite یا ارتقای خودکار `PROJECT_CONTROL/MASTER_TASK_LIST.md` کافی نیست. فایل مادر فعلی و تمام 240 عنوان دست‌نخورده می‌مانند تا نسخهٔ محلی/تأیید نهایی تطبیق شود.
+
+شاهد جزئیات: `PROJECT_CONTROL/RECOVERY_CANDIDATES/RECOVERY_EVIDENCE_20261226.md` و `PROJECT_CONTROL/RECOVERY_CANDIDATES/PHONE_AUDIT_20261226_173842.md`.
+
 ## 2. خط مبنای همگام‌سازی گوشی
 
 گزارش پل Termux در Issue #39:
