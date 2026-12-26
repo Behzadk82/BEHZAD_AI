@@ -1,13 +1,27 @@
 #!/usr/bin/env python3
-"""BEHZAD_AI Termux Bridge v1 - restricted, read-only command queue.
-GitHub issue #39 command format:
+"""BEHZAD_AI Termux Bridge v2: restricted GitHub command queue.
+
+Issue #39 commands:
 BEHZAD_BRIDGE {"id":"unique-id","op":"status"}
-Allowed operations: status, git_snapshot, python_env.
-Only the repository owner may submit commands. No arbitrary shell execution.
+Allowed: status, git_snapshot, python_env, audit_task_list, sync_main.
+No arbitrary shell, database access, migrations, staging, commit, push, or merge to main.
+sync_main is a guarded fast-forward of the phone integration branch only.
 """
 from __future__ import annotations
-import argparse, json, os, platform, subprocess, sys, time, urllib.error, urllib.request
+import argparse
+import hashlib
+import json
+import os
+import platform
+import re
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
+
 OWNER = "Behzadk82"
 REPO = "BEHZAD_AI"
 ISSUE = 39
@@ -16,26 +30,30 @@ PREFIX = "BEHZAD_BRIDGE "
 STATE = Path.home() / ".behzad_ai_bridge_state.json"
 POLL_SECONDS = 15
 MAX_COMMENT = 8000
+EXPECTED_PROJECT = Path("/storage/emulated/0/Download/BEHZAD_AI")
+EXPECTED_BRANCH = "integration/phone-main-sync-20261226"
+EXPECTED_REMOTE = "https://github.com/Behzadk82/BEHZAD_AI.git"
+TASK_CANDIDATE = "PROJECT_CONTROL/RECOVERY_CANDIDATES/MASTER_TASK_LIST_240_CANDIDATE.md"
+TASK_SHA256 = "7408e4456f5c0ee2679a4d28695962e495aa5f3820b5591f46411e3e7e91ef9c"
 
-def stop(message: str, code: int = 2) -> None:
-    print("BRIDGE_ERROR=" + message, file=sys.stderr)
-    raise SystemExit(code)
+def stop(message: str) -> None:
+    raise RuntimeError(message)
 
 def gh_token() -> str:
-    try:
-        p = subprocess.run(["gh", "auth", "token"], check=True, capture_output=True, text=True)
-        token = p.stdout.strip()
-        if not token: stop("GITHUB_TOKEN_EMPTY")
-        return token
-    except FileNotFoundError: stop("GH_CLI_NOT_INSTALLED")
-    except subprocess.CalledProcessError: stop("GH_AUTH_REQUIRED")
+    p = subprocess.run(["gh", "auth", "token"], check=True, capture_output=True, text=True, timeout=15)
+    token = p.stdout.strip()
+    if not token:
+        stop("GITHUB_TOKEN_EMPTY")
+    return token
 
 def api(token: str, path: str, method: str = "GET", payload=None):
     data = None if payload is None else json.dumps(payload).encode()
     req = urllib.request.Request(API + path, data=data, method=method, headers={
-        "Accept": "application/vnd.github+json", "Authorization": "Bearer " + token,
-        "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json",
-        "User-Agent": "BEHZAD_AI-Termux-Bridge/1.0"})
+        "Accept": "application/vnd.github+json",
+        "Authorization": "Bearer " + token,
+        "X-GitHub-Api-Version": "2022-11-28",
+        "Content-Type": "application/json",
+        "User-Agent": "BEHZAD_AI-Termux-Bridge/2.0"})
     try:
         with urllib.request.urlopen(req, timeout=25) as response:
             raw = response.read()
@@ -43,60 +61,151 @@ def api(token: str, path: str, method: str = "GET", payload=None):
     except urllib.error.HTTPError as e:
         detail = e.read(1000).decode("utf-8", "replace")
         raise RuntimeError(f"GITHUB_HTTP_{e.code}: {detail}") from e
-    except Exception as e:
-        raise RuntimeError(f"GITHUB_API_ERROR: {type(e).__name__}: {e}") from e
 
 def load_state():
-    if not STATE.exists(): return {"last_comment_id": 0, "processed": []}
+    if not STATE.exists():
+        return {"last_comment_id": 0, "processed": []}
     try:
         obj = json.loads(STATE.read_text(encoding="utf-8"))
-        if not isinstance(obj, dict): raise ValueError("state is not an object")
-        obj.setdefault("last_comment_id", 0); obj.setdefault("processed", [])
+        if not isinstance(obj, dict):
+            raise ValueError("state is not an object")
+        obj.setdefault("last_comment_id", 0)
+        obj.setdefault("processed", [])
         return obj
-    except Exception: stop("STATE_FILE_INVALID; preserve it and inspect manually")
+    except Exception as exc:
+        stop(f"STATE_FILE_INVALID; preserved; {exc}")
 
 def save_state(state):
     tmp = STATE.with_suffix(".tmp")
     tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
-    os.chmod(tmp, 0o600); tmp.replace(STATE)
+    os.chmod(tmp, 0o600)
+    tmp.replace(STATE)
 
 def find_repo(start: Path) -> Path:
     p = start.resolve()
     for candidate in (p, *p.parents):
-        if (candidate / ".git").exists(): return candidate
+        if (candidate / ".git").exists():
+            return candidate
     stop("PROJECT_GIT_REPOSITORY_NOT_FOUND")
 
-def git(repo: Path, *args: str) -> str:
-    p = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, timeout=20)
-    if p.returncode: return "ERROR: " + (p.stderr.strip() or f"git exit {p.returncode}")
-    return p.stdout.strip()
+def git(repo: Path, *args: str, check=True) -> str:
+    p = subprocess.run(["git", "-C", str(repo), *args], capture_output=True,
+                       text=True, timeout=60)
+    if check and p.returncode:
+        stop("GIT_FAILED: " + " ".join(args) + ": " + (p.stderr.strip() or str(p.returncode)))
+    return p.stdout.strip() if p.returncode == 0 else ""
 
 def snapshot(repo: Path):
-    branch = git(repo, "branch", "--show-current")
-    head = git(repo, "rev-parse", "HEAD")
-    upstream = git(repo, "rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}")
     status = git(repo, "status", "--porcelain=v1")
     lines = [x for x in status.splitlines() if x.strip()]
-    tracked = sum(1 for x in lines if x[0:2] != "??")
-    untracked = sum(1 for x in lines if x[0:2] == "??")
-    return {"project": str(repo), "branch": branch, "head": head, "upstream": upstream,
-            "worktree_entries": len(lines), "tracked_changes": tracked, "untracked_paths": untracked,
-            "git_status_mode": "read-only"}
+    return {
+        "project": str(repo),
+        "branch": git(repo, "branch", "--show-current"),
+        "head": git(repo, "rev-parse", "HEAD"),
+        "upstream": git(repo, "rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}", check=False),
+        "worktree_entries": len(lines),
+        "tracked_changes": sum(1 for x in lines if x[0:2] != "??"),
+        "untracked_paths": sum(1 for x in lines if x[0:2] == "??"),
+        "git_status_mode": "read-only"
+    }
+
+def audit_task_list(repo: Path):
+    path = repo / TASK_CANDIDATE
+    if not path.is_file():
+        return {"op": "audit_task_list", "status": "NOT_PRESENT", "path": str(path)}
+    raw = path.read_bytes()
+    text = raw.decode("utf-8-sig")
+    ids = [int(m.group(1)) for m in re.finditer(r"(?m)^\s*(\d{1,3})[.)]\s+", text)]
+    unique = sorted(set(ids))
+    expected = list(range(1, 241))
+    return {
+        "op": "audit_task_list",
+        "path": str(path),
+        "bytes": len(raw),
+        "sha256": hashlib.sha256(raw).hexdigest(),
+        "expected_sha256_match": hashlib.sha256(raw).hexdigest() == TASK_SHA256,
+        "numbered_items": len(ids),
+        "unique_ids": len(unique),
+        "ids_1_to_240_complete": unique == expected and len(ids) == 240,
+        "canonical_promotion": "NOT_PERFORMED",
+        "control_file_overwrite": "NOT_PERFORMED"
+    }
+
+def sync_main(repo: Path):
+    if repo != EXPECTED_PROJECT.resolve():
+        stop("PROJECT_PATH_NOT_ALLOWLISTED")
+    branch = git(repo, "branch", "--show-current")
+    if branch != EXPECTED_BRANCH:
+        stop("BRANCH_NOT_ALLOWLISTED: " + branch)
+    remote = git(repo, "remote", "get-url", "origin")
+    if remote.rstrip("/") not in (EXPECTED_REMOTE, EXPECTED_REMOTE[:-4]):
+        stop("ORIGIN_URL_NOT_ALLOWLISTED: " + remote)
+    status = git(repo, "status", "--porcelain=v1")
+    dirty_tracked = [x for x in status.splitlines() if x.strip() and x[:2] != "??"]
+    if dirty_tracked:
+        stop("TRACKED_WORKTREE_NOT_CLEAN; no fetch/merge performed")
+    for marker in ("MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "rebase-merge", "rebase-apply"):
+        if (repo / ".git" / marker).exists():
+            stop("GIT_OPERATION_IN_PROGRESS: " + marker)
+    old_head = git(repo, "rev-parse", "HEAD")
+    git(repo, "fetch", "--no-tags", "origin", "main")
+    target = git(repo, "rev-parse", "refs/remotes/origin/main")
+    changed = git(repo, "diff", "--name-only", old_head, target).splitlines()
+    blocked = [p for p in changed if re.search(
+        r"(^|/)(\.env|secrets?)(/|$)|\.(db|sqlite|sqlite3)(-|\.|$)|-(wal|shm)$|(^|/)(runtime|cache|checkpoints?)/",
+        p, re.I)]
+    if blocked:
+        stop("REMOTE_DIFF_CONTAINS_PROTECTED_PATHS: " + ", ".join(blocked[:20]))
+    ancestor = subprocess.run(["git", "-C", str(repo), "merge-base", "--is-ancestor", old_head, target],
+                              capture_output=True)
+    if ancestor.returncode != 0:
+        stop("NON_FAST_FORWARD_DIVERGENCE; local branch preserved")
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    backup = "backup/bridge-v2-before-sync-" + stamp
+    git(repo, "branch", backup, old_head)
+    if old_head != target:
+        git(repo, "merge", "--ff-only", target)
+    new_head = git(repo, "rev-parse", "HEAD")
+    if new_head != target:
+        stop("POST_SYNC_HEAD_MISMATCH")
+    after = snapshot(repo)
+    if after["tracked_changes"] != 0:
+        stop("POST_SYNC_TRACKED_WORKTREE_NOT_CLEAN")
+    return {
+        "op": "sync_main",
+        "result": "SUCCESS" if old_head != target else "ALREADY_CURRENT",
+        "old_head": old_head,
+        "new_head": new_head,
+        "backup_ref": backup,
+        "remote_changed_files": len(changed),
+        "protected_paths_in_remote_diff": blocked,
+        "untracked_paths_preserved": after["untracked_paths"],
+        "post_sync": after,
+        "database_access": "NOT_PERFORMED",
+        "database_modified": "NO",
+        "tests_executed": "NO",
+        "commit_created": "NO",
+        "push_executed": "NO"
+    }
 
 def execute(repo: Path, command: dict):
     op = command.get("op")
     if op == "status":
-        return {"op": op, "cwd": str(Path.cwd()), "project": str(repo),
-                "device": platform.node(), "system": platform.platform(),
-                "python": sys.version.split()[0], "git": snapshot(repo),
-                "database_access": "NOT_PERFORMED"}
+        return {"op": op, "cwd": str(Path.cwd()), "device": platform.node(),
+                "system": platform.platform(), "python": sys.version.split()[0],
+                "git": snapshot(repo), "database_access": "NOT_PERFORMED"}
     if op == "git_snapshot":
         return {"op": op, "git": snapshot(repo), "database_access": "NOT_PERFORMED"}
     if op == "python_env":
         return {"op": op, "python": sys.version, "executable": sys.executable,
                 "platform": platform.platform(), "cwd": str(Path.cwd()),
                 "database_access": "NOT_PERFORMED"}
-    return {"error": "OPERATION_NOT_ALLOWED", "allowed": ["status", "git_snapshot", "python_env"]}
+    if op == "audit_task_list":
+        return audit_task_list(repo)
+    if op == "sync_main":
+        return sync_main(repo)
+    return {"error": "OPERATION_NOT_ALLOWED",
+            "allowed": ["status", "git_snapshot", "python_env", "audit_task_list", "sync_main"]}
 
 def post_result(token: str, request_id: str, result: dict):
     body = "BEHZAD_BRIDGE_RESULT " + request_id + "\n"
@@ -109,15 +218,17 @@ def parse_command(body: str):
         if line.startswith(PREFIX):
             try:
                 value = json.loads(line[len(PREFIX):])
-                if isinstance(value, dict) and isinstance(value.get("id"), str): return value
-            except json.JSONDecodeError: return None
+                if isinstance(value, dict) and isinstance(value.get("id"), str):
+                    return value
+            except json.JSONDecodeError:
+                return None
     return None
 
 def run(repo: Path, once: bool):
     token = gh_token()
     state = load_state()
-    print(f"BRIDGE=READY ISSUE={ISSUE} PROJECT={repo}")
-    print("ALLOWED=status,git_snapshot,python_env")
+    print(f"BRIDGE=READY_V2 ISSUE={ISSUE} PROJECT={repo}")
+    print("ALLOWED=status,git_snapshot,python_env,audit_task_list,sync_main")
     print("DATABASE_ACCESS=DISABLED")
     print("ARBITRARY_SHELL=DISABLED")
     while True:
@@ -126,37 +237,44 @@ def run(repo: Path, once: bool):
             comments = sorted(comments, key=lambda x: int(x.get("id", 0)))
             for item in comments:
                 cid = int(item.get("id", 0))
-                if cid <= int(state["last_comment_id"]): continue
+                if cid <= int(state["last_comment_id"]):
+                    continue
                 state["last_comment_id"] = cid
                 author = (item.get("user") or {}).get("login", "")
                 command = parse_command(item.get("body", ""))
                 if author == OWNER and command:
                     request_id = command["id"][:100]
                     if request_id not in state["processed"]:
-                        try: result = execute(repo, command)
+                        try:
+                            result = execute(repo, command)
                         except Exception as exc:
-                            result = {"error": type(exc).__name__, "message": str(exc)[:1000]}
+                            result = {"error": type(exc).__name__, "message": str(exc)[:1500],
+                                      "operation": command.get("op"), "changes_applied": "NO"}
                         post_result(token, request_id, result)
                         state["processed"].append(request_id)
                         state["processed"] = state["processed"][-500:]
                         print(f"COMMAND_COMPLETED={request_id} OP={command.get('op')}")
                 save_state(state)
             if once:
-                print("BRIDGE_ONCE=COMPLETE"); return
+                print("BRIDGE_ONCE=COMPLETE")
+                return
             time.sleep(POLL_SECONDS)
         except KeyboardInterrupt:
-            print("\nBRIDGE=STOPPED_BY_USER"); return
+            print("\nBRIDGE=STOPPED_BY_USER")
+            return
         except Exception as exc:
             print(f"BRIDGE_RETRY={type(exc).__name__}: {exc}", file=sys.stderr)
-            if once: raise
+            if once:
+                raise
             time.sleep(POLL_SECONDS)
 
 def main():
-    parser = argparse.ArgumentParser(description="Restricted BEHZAD_AI GitHub-to-Termux bridge")
-    parser.add_argument("--project", default=".", help="Path inside the BEHZAD_AI Git worktree")
-    parser.add_argument("--once", action="store_true", help="Poll once and exit")
+    parser = argparse.ArgumentParser(description="Restricted BEHZAD_AI GitHub-to-Termux bridge v2")
+    parser.add_argument("--project", default=".")
+    parser.add_argument("--once", action="store_true")
     args = parser.parse_args()
     repo = find_repo(Path(args.project))
     run(repo, args.once)
 
-if __name__ == "__main__": main()
+if __name__ == "__main__":
+    main()
