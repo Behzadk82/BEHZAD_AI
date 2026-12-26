@@ -12,7 +12,7 @@ def test_task_audit_counts_ascii_numbered_240_items_only():
     task_lines = [f"{i}. Task {i}" for i in range(1, 241)]
     persian_digits = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
     rule_lines = [
-        f"{i.translate(persian_digits)}. قانون اجرایی {i}"
+        f"{str(i).translate(persian_digits)}. قانون اجرایی {i}"
         for i in range(1, 12)
     ]
     content = "\n".join(task_lines + ["", "## ۱۹. قوانین اجرا"] + rule_lines)
