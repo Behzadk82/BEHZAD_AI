@@ -41,3 +41,51 @@ def test_task_audit_detects_duplicate_ascii_task_id():
 
     assert len(ids) == 241
     assert ids.count(17) == 2
+
+
+def test_stage08_profile_summary_reports_read_only_and_aggregate_fields_only():
+    report = {
+        "status": "SOURCE_PRESENT_MAPPING_REVIEW_REQUIRED",
+        "observation_count": 12,
+        "source_group_count": 2,
+        "history_record_count": 450,
+        "read_only": True,
+        "writes_performed": False,
+        "training_performed": False,
+        "training_eligible": False,
+        "target_selection": "NOT_INFERRED",
+        "integrity_check_performed": False,
+        "synthetic_data_used": False,
+        "raw_payload_example": "must not be forwarded",
+        "daily_history": {
+            "table_available": True,
+            "read_only": True,
+            "field_coverage": {"close_price": {"coverage": 1.0}},
+            "quality_status_distribution": [{"value": "accepted", "row_count": 450}],
+            "adjustment_status_distribution": [{"value": "unknown", "row_count": 450}],
+            "groups": [{"instrument_id": "ID-1"}],
+        },
+    }
+
+    summary = BRIDGE.stage08_profile_summary(report)
+
+    assert summary["read_only"] is True
+    assert summary["writes_performed"] is False
+    assert summary["training_performed"] is False
+    assert summary["training_eligible"] is False
+    assert summary["observation_count"] == 12
+    assert summary["history_record_count"] == 450
+    assert "raw_payload_example" not in summary
+    assert "instrument_id" not in str(summary)
+
+
+def test_stage08_profile_summary_does_not_claim_read_only_when_writes_reported():
+    report = {
+        "read_only": True,
+        "writes_performed": True,
+        "daily_history": {"read_only": True},
+    }
+
+    summary = BRIDGE.stage08_profile_summary(report)
+
+    assert summary["read_only"] is False
