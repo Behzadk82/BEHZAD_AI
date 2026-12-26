@@ -3,8 +3,9 @@
 
 Issue #39 commands:
 BEHZAD_BRIDGE {"id":"unique-id","op":"status"}
-Allowed: status, git_snapshot, python_env, audit_task_list, sync_main.
-No arbitrary shell, database access, migrations, staging, commit, push, or merge to main.
+Allowed: status, git_snapshot, python_env, audit_task_list, stage08_profile, sync_main.
+No arbitrary shell, database writes, migrations, staging, commit, push, or merge to main.
+stage08_profile invokes only the pinned read-only Stage 08 profiler against the fixed operational SQLite path.
 sync_main is a guarded fast-forward of the phone integration branch only.
 """
 from __future__ import annotations
