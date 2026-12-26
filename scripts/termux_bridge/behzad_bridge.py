@@ -35,6 +35,13 @@ EXPECTED_BRANCH = "integration/phone-main-sync-20261226"
 EXPECTED_REMOTE = "https://github.com/Behzadk82/BEHZAD_AI.git"
 TASK_CANDIDATE = "PROJECT_CONTROL/RECOVERY_CANDIDATES/MASTER_TASK_LIST_240_CANDIDATE.md"
 TASK_SHA256 = "7408e4456f5c0ee2679a4d28695962e495aa5f3820b5591f46411e3e7e91ef9c"
+EXPECTED_DATABASE = "database/behzad_ai.sqlite3"
+STAGE08_PINNED_FILES = {
+    "scripts/stage08_market_data_preflight.py": "b407de40c0f3b01dcec8d18bfc3dea4cbec772c0",
+    "src/ai_ecosystem/source_readiness.py": "30eb9a80deaf43eecb6446eeafc940f56715c175",
+    "src/core/database.py": "4ebafefa4a8e3aa89c13f2f42920ce66e936df60",
+    "src/core/config.py": "ac49846bfdfc43560979404a61bfcec054a23e6d",
+}
 
 def stop(message: str) -> None:
     raise RuntimeError(message)
@@ -137,6 +144,117 @@ def audit_task_list(repo: Path):
         "control_file_overwrite": "NOT_PERFORMED"
     }
 
+def git_blob_sha(data: bytes) -> str:
+    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+
+
+def file_metadata(path: Path):
+    if not path.exists():
+        return {"exists": False}
+    stat = path.stat()
+    return {"exists": True, "size": stat.st_size,
+            "mtime_ns": stat.st_mtime_ns, "inode": getattr(stat, "st_ino", None)}
+
+
+def stage08_profile_summary(report: dict):
+    daily = report.get("daily_history") or {}
+    return {
+        "status": report.get("status"),
+        "observation_count": report.get("observation_count"),
+        "source_group_count": report.get("source_group_count"),
+        "history_record_count": report.get("history_record_count"),
+        "daily_history_table_available": daily.get("table_available"),
+        "daily_history_field_coverage": daily.get("field_coverage"),
+        "quality_status_distribution": daily.get("quality_status_distribution"),
+        "adjustment_status_distribution": daily.get("adjustment_status_distribution"),
+        "daily_history_group_count": len(daily.get("groups") or []),
+        "database_health": report.get("database_health"),
+        "read_only": report.get("read_only") is True and daily.get("read_only", True) is True,
+        "writes_performed": report.get("writes_performed"),
+        "training_performed": report.get("training_performed"),
+        "training_eligible": report.get("training_eligible"),
+        "target_selection": report.get("target_selection"),
+        "integrity_check_performed": report.get("integrity_check_performed"),
+        "synthetic_data_used": report.get("synthetic_data_used"),
+    }
+
+
+def stage08_profile(repo: Path):
+    if repo.resolve() != EXPECTED_PROJECT.resolve():
+        stop("PROJECT_PATH_NOT_ALLOWLISTED")
+    database = repo / EXPECTED_DATABASE
+    if database.is_symlink() or not database.is_file():
+        stop("EXPECTED_OPERATIONAL_DATABASE_NOT_FOUND_OR_IS_SYMLINK")
+    script = repo / "scripts/stage08_market_data_preflight.py"
+    if not script.is_file():
+        stop("STAGE08_PROFILER_SCRIPT_NOT_FOUND")
+
+    verified = {}
+    for relative, expected in STAGE08_PINNED_FILES.items():
+        path = repo / relative
+        if not path.is_file() or path.is_symlink():
+            stop("STAGE08_PINNED_FILE_MISSING_OR_SYMLINK: " + relative)
+        actual = git_blob_sha(path.read_bytes())
+        verified[relative] = actual
+        if actual != expected:
+            stop("STAGE08_PINNED_FILE_SHA_MISMATCH: " + relative)
+
+    db_before = file_metadata(database)
+    wal_path = Path(str(database) + "-wal")
+    shm_path = Path(str(database) + "-shm")
+    wal_before = file_metadata(wal_path)
+    shm_before = file_metadata(shm_path)
+
+    env = os.environ.copy()
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    command = [
+        sys.executable, str(script), "--database", str(database),
+        "--sample-limit", "100", "--numeric-coverage-threshold", "0.8",
+    ]
+    try:
+        completed = subprocess.run(
+            command, cwd=str(repo), capture_output=True, text=True,
+            timeout=900, env=env,
+        )
+    except subprocess.TimeoutExpired:
+        stop("STAGE08_PROFILE_TIMEOUT_900_SECONDS")
+    if completed.returncode != 0:
+        stop("STAGE08_PROFILE_FAILED: " + (completed.stderr or completed.stdout)[-2500:])
+    try:
+        report = json.loads(completed.stdout)
+    except json.JSONDecodeError as exc:
+        stop("STAGE08_PROFILE_JSON_INVALID: " + str(exc))
+
+    db_after = file_metadata(database)
+    wal_after = file_metadata(wal_path)
+    shm_after = file_metadata(shm_path)
+    db_unchanged = db_before == db_after
+    sidecars_unchanged = wal_before == wal_after and shm_before == shm_after
+    summary = stage08_profile_summary(report)
+    return {
+        "op": "stage08_profile",
+        "result": "SUCCESS",
+        "database_path": str(database),
+        "database_bytes": db_before.get("size"),
+        "database_file_metadata_unchanged": db_unchanged,
+        "wal_metadata_before": wal_before,
+        "wal_metadata_after": wal_after,
+        "shm_metadata_before": shm_before,
+        "shm_metadata_after": shm_after,
+        "sidecar_metadata_unchanged": sidecars_unchanged,
+        "pinned_code_sha": verified,
+        "profile": summary,
+        "profile_json_sha256": hashlib.sha256(completed.stdout.encode("utf-8")).hexdigest(),
+        "profile_json_bytes": len(completed.stdout.encode("utf-8")),
+        "database_access": "READ_ONLY_FIXED_STAGE08_PROFILER",
+        "database_modified": "NO" if db_unchanged and summary["writes_performed"] is False else "REVIEW_REQUIRED",
+        "database_sidecars_modified": "NO" if sidecars_unchanged else "METADATA_CHANGED_REVIEW_REQUIRED",
+        "arbitrary_shell": "DISABLED",
+        "project_files_modified": "NO",
+        "stderr_excerpt": completed.stderr[-1000:],
+    }
+
+
 def sync_main(repo: Path):
     if repo != EXPECTED_PROJECT.resolve():
         stop("PROJECT_PATH_NOT_ALLOWLISTED")
@@ -208,10 +326,12 @@ def execute(repo: Path, command: dict):
                 "database_access": "NOT_PERFORMED"}
     if op == "audit_task_list":
         return audit_task_list(repo)
+    if op == "stage08_profile":
+        return stage08_profile(repo)
     if op == "sync_main":
         return sync_main(repo)
     return {"error": "OPERATION_NOT_ALLOWED",
-            "allowed": ["status", "git_snapshot", "python_env", "audit_task_list", "sync_main"]}
+            "allowed": ["status", "git_snapshot", "python_env", "audit_task_list", "stage08_profile", "sync_main"]}
 
 def post_result(token: str, request_id: str, result: dict):
     body = "BEHZAD_BRIDGE_RESULT " + request_id + "\n"
@@ -234,8 +354,8 @@ def run(repo: Path, once: bool):
     token = gh_token()
     state = load_state()
     print(f"BRIDGE=READY_V2 ISSUE={ISSUE} PROJECT={repo}")
-    print("ALLOWED=status,git_snapshot,python_env,audit_task_list,sync_main")
-    print("DATABASE_ACCESS=DISABLED")
+    print("ALLOWED=status,git_snapshot,python_env,audit_task_list,stage08_profile,sync_main")
+    print("DATABASE_ACCESS=READ_ONLY_STAGE08_PROFILE_ONLY")
     print("ARBITRARY_SHELL=DISABLED")
     while True:
         try:
