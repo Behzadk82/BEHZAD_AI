@@ -89,3 +89,16 @@ def test_stage08_profile_summary_does_not_claim_read_only_when_writes_reported()
     summary = BRIDGE.stage08_profile_summary(report)
 
     assert summary["read_only"] is False
+
+
+def test_stage08_profile_rejects_unapproved_project_path():
+    try:
+        BRIDGE.stage08_profile(Path("/tmp/not-the-approved-project"))
+    except RuntimeError as exc:
+        assert "PROJECT_PATH_NOT_ALLOWLISTED" in str(exc)
+    else:
+        raise AssertionError("unapproved project path must be rejected")
+
+
+def test_git_blob_sha_matches_git_object_format():
+    assert BRIDGE.git_blob_sha(b"hello\n") == "ce013625030ba8dba906f756967f9e9ca394464a"
