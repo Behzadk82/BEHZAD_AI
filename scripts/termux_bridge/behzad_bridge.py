@@ -115,7 +115,11 @@ def audit_task_list(repo: Path):
         return {"op": "audit_task_list", "status": "NOT_PRESENT", "path": str(path)}
     raw = path.read_bytes()
     text = raw.decode("utf-8-sig")
-    ids = [int(m.group(1)) for m in re.finditer(r"(?m)^\s*(\d{1,3})[.)]\s+", text)]
+    # Section 19 contains separately numbered execution rules (1..11),
+    # not main tasks. Exclude it before parsing the 240 task entries.
+    rules_heading = re.search(r"(?m)^##\\s+(?:19|۱۹)\\.\\s+", text)
+    task_text = text[:rules_heading.start()] if rules_heading else text
+    ids = [int(m.group(1)) for m in re.finditer(r"(?m)^\\s*([0-9۰-۹]{1,3})[.)]\\s+", task_text)]
     unique = sorted(set(ids))
     expected = list(range(1, 241))
     return {
