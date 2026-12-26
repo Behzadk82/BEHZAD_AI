@@ -26,6 +26,8 @@ def test_source_package_excludes_database_market_data_and_secrets(tmp_path):
     write(root, "README.md", "BEHZAD_AI\n")
     write(root, "requirements.txt", "pytest\n")
     write(root, "PROJECT_CONTROL/MASTER_TASK_LIST.md", "1. exact master list\n")
+    write(root, "PROJECT_CONTROL/TRANSFER/SNAPSHOTS/BEHZAD_AI_FULL.age.part000", "encrypted snapshot fragment")
+    write(root, "PROJECT_CONTROL/TRANSFER/TRANSFER_MANIFEST.txt", "transfer metadata")
     write(root, "database/behzad_ai.db", "not a real database")
     write(root, "data/raw/market.json", '{"secret":"market"}')
     write(root, ".env", "API_KEY=never-package")
@@ -43,6 +45,10 @@ def test_source_package_excludes_database_market_data_and_secrets(tmp_path):
     assert "src/app.py" in names
     assert "PROJECT_CONTROL/MASTER_TASK_LIST.md" in names
     assert MANIFEST_NAME in names
+    assert not any(name.startswith("PROJECT_CONTROL/TRANSFER/") for name in names)
+    assert not any(".age" in name.lower() or (
+        ".part" in name.lower() and name.lower().rsplit(".part", 1)[-1].isdigit()
+    ) for name in names)
     assert not any("database/" in name or "data/" in name or "node_modules/" in name for name in names)
     assert ".env" not in names
     assert verify_source_package(package)["status"] == "PASS"
