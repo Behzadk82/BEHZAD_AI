@@ -115,7 +115,7 @@ def audit_task_list(repo: Path):
         return {"op": "audit_task_list", "status": "NOT_PRESENT", "path": str(path)}
     raw = path.read_bytes()
     text = raw.decode("utf-8-sig")
-    ids = [int(m.group(1)) for m in re.finditer(r"(?m)^\s*(\d{1,3})[.)]\s+", text)]
+    ids = [int(m.group(1)) for m in re.finditer(r"(?m)^\s*([0-9]{1,3})[.)]\s+", text)]
     unique = sorted(set(ids))
     expected = list(range(1, 241))
     return {
