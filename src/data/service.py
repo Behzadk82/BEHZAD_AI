@@ -463,8 +463,8 @@ class DataService:
         source_id = TsetmcProvider.SOURCE_ID
         field_map = {
             "open_price": ("pf", "priceFirst", "pFirst", "open"),
-            "high_price": ("pmx", "priceMax", "pMax", "high"),
-            "low_price": ("pmn", "priceMin", "pMin", "low"),
+            "high_price": ("pmx", "priceMax", "high"),
+            "low_price": ("pmn", "priceMin", "low"),
             "close_price": ("pcl", "pClosing", "closingPrice", "close"),
             "last_price": ("pdv", "pDrCotVal", "last", "lastPrice"),
             "previous_close": ("py", "priceYesterday", "yClose", "pYesterday"),
@@ -480,7 +480,7 @@ class DataService:
                    (source_id,dataset_type,started_at,status,metadata_json)
                    VALUES(?,?,?,'running',?)""",
                 (source_id, dataset_type, started,
-                 canonical({"normalization_version": "tsetmc_quote_alias_v1",
+                 canonical({"normalization_version": "tsetmc_quote_alias_v2",
                             "observation_time_inferred": False, "units_verified": False})),
             ).lastrowid
             for index, pair in enumerate(records):
@@ -518,7 +518,7 @@ class DataService:
                         "source_time_raw": pick(raw, "hEven", "time", "timestamp"),
                         **normalized_values, "price_unit": None, "volume_unit": None,
                         "currency": None, "adjustment_status": "unknown",
-                        "normalization_version": "tsetmc_quote_alias_v1",
+                        "normalization_version": "tsetmc_quote_alias_v2",
                         "units_verified": False, "observation_time_inferred": False,
                     }
                     quality = "unverified" if recognized and not invalid_fields else "raw_only" if not recognized else "incomplete"
