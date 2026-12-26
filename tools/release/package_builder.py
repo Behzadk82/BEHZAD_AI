@@ -22,6 +22,9 @@ EXCLUDED_PARTS = {
     ".git", ".venv", "venv", "node_modules", "__pycache__", "database",
     "data", "logs", "backups", ".update_backups", ".pytest_cache",
 }
+# Transfer staging may contain encrypted full-project/database snapshots and
+# split archive parts. Never include it in a source-only release package.
+EXCLUDED_PATH_PREFIXES = ("PROJECT_CONTROL/TRANSFER",)
 EXCLUDED_SUFFIXES = {".db", ".sqlite", ".sqlite3", ".wal", ".shm", ".pem", ".key", ".p12", ".pfx", ".zip", ".pyc"}
 EXCLUDED_NAMES = {".env", ".env.local", ".env.production", "id_rsa", "id_ed25519"}
 
@@ -49,6 +52,13 @@ def is_allowed(relative):
     if any(token in lowered for token in ("secret", "credential", "private_key", "apikey")):
         return False
     text = path.as_posix()
+    if any(text == prefix or text.startswith(prefix + "/") for prefix in EXCLUDED_PATH_PREFIXES):
+        return False
+    lowered_name = path.name.lower()
+    if ".age" in lowered_name or (
+        ".part" in lowered_name and lowered_name.rsplit(".part", 1)[-1].isdigit()
+    ):
+        return False
     return any(text == root or text.startswith(root + "/") for root in ALLOWED_DIRS) or text in ALLOWED_ROOT_FILES
 
 
