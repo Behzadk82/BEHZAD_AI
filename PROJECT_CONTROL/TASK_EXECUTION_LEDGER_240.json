@@ -3473,10 +3473,11 @@
   ],
   "summary": {
     "total_tasks": 240,
-    "partial_tasks": 10,
+    "partial_tasks": 9,
     "not_assessed_tasks": 230,
     "verified_tasks": 0,
-    "note": "Task 01 is IN_PROGRESS with explicit acceptance gates; tasks 02-10 remain PARTIAL and tasks 11-240 remain NOT_ASSESSED. No task is marked VERIFIED."
+    "note": "Task 01 is IN_PROGRESS with explicit acceptance gates; tasks 02-10 remain PARTIAL and tasks 11-240 remain NOT_ASSESSED. No task is marked VERIFIED.",
+    "in_progress_tasks": 1
   },
   "task_01_control": {
     "status": "IN_PROGRESS",
