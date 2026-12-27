@@ -948,3 +948,12 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - نتیجه اجرای واقعی: هر ۳ قابلیت مرحله ۵ `UNIT_VERIFIED`؛ کل مجموعه آزمون ۱۱۲۲ passed و ۱۷ subtests passed.
 - گزارش‌ها: `PROJECT_CONTROL/STAGE_ACCEPTANCE/STAGE05_ACCEPTANCE_20261227T101123Z.json` و `.md`.
 - CI شاخه: در انتظار نتیجه. Termux: `NOT_RUN`. منبع واقعی: `AWAITING_SOURCE`. تکمیل مرحله ۵ اعلام نمی‌شود.
+
+## دروازه پذیرش مرحله ۶ — 2026-12-27
+
+- رجیستری: ۳ رکورد `STAGE06-*` برای موتور اقتصاد کلان، کاتالوگ اندیکاتورها و مخزن مشاهدات ثبت شد.
+- شکاف تست بسته‌شده: شش تابع عمومی هیچ ارجاعی در آزمون‌ها نداشتند (`list_indicators`، `rate_differential`، `inflation_adjusted_return`، `series_change`، `intermarket_correlations`، `macro_intermarket_snapshot`). `tests/test_stage06_macro_gaps.py` با ۱۸ آزمون افزوده شد: فهرست و پالایش کاتالوگ، تفاضل نرخ، بازده تعدیل‌شده با تورم بر پایه رابطه فیشر، تغییر سری بر مبنای اولین و آخرین مشاهده، ماتریس همبستگی متقارن با بنچمارک اختیاری و snapshot کامل/ناقص.
+- قرارداد تثبیت‌شده: کاتالوگ فقط تعریف و واحد و تواتر را اعلام می‌کند و هیچ مقدار مشاهده‌شده‌ای ذخیره نمی‌کند. خروجی همبستگی صریحاً `causality_claimed: False` دارد و snapshot صریحاً `investment_signal: False`؛ ورودی غیرمتناهی یا سری‌های با طول نابرابر با خطا رد می‌شوند.
+- نتیجه اجرای واقعی: هر ۳ قابلیت مرحله ۶ `UNIT_VERIFIED`؛ کل مجموعه آزمون ۱۱۴۰ passed و ۱۷ subtests passed.
+- گزارش‌ها: `PROJECT_CONTROL/STAGE_ACCEPTANCE/STAGE06_ACCEPTANCE_20261227T101216Z.json` و `.md`.
+- CI شاخه: در انتظار نتیجه. Termux: `NOT_RUN`. منبع واقعی: `AWAITING_SOURCE`. تکمیل مرحله ۶ اعلام نمی‌شود.

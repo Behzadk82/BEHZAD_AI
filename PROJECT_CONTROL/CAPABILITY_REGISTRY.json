@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "BEHZAD_AI",
-  "updated_at_utc": "2026-12-27T10:11:19.021107+00:00",
+  "updated_at_utc": "2026-12-27T10:12:11.001749+00:00",
   "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_24",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
@@ -3522,6 +3522,85 @@
         "termux": "NOT_RUN",
         "real_source": "AWAITING_SOURCE"
       }
+    },
+    {
+      "id": "STAGE06-MACRO-ENGINE",
+      "name": "Macroeconomic derived metrics and intermarket association",
+      "status": "IN_PROGRESS",
+      "stage": "06",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE06_STATUS.md",
+      "files": [
+        "src/macro/engine.py",
+        "tests/test_stage06_macro.py",
+        "tests/test_stage06_macro_gaps.py"
+      ],
+      "inputs": [
+        "supplied macro observations",
+        "supplied rate and series values"
+      ],
+      "outputs": [
+        "real and adjusted rates",
+        "series change",
+        "correlation matrix",
+        "intermarket snapshot"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE06-MACRO-CATALOG",
+      "name": "Controlled macro indicator catalog with contracts only",
+      "status": "IN_PROGRESS",
+      "stage": "06",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE06_STATUS.md",
+      "files": [
+        "src/macro/catalog.py",
+        "tests/test_stage06_macro_gaps.py"
+      ],
+      "inputs": [
+        "indicator code or category"
+      ],
+      "outputs": [
+        "indicator definitions",
+        "indicator listing"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE06-MACRO-REPOSITORY",
+      "name": "Macro observation repository and persistence",
+      "status": "IN_PROGRESS",
+      "stage": "06",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE06_STATUS.md",
+      "files": [
+        "src/macro/repository.py",
+        "tests/test_stage06_macro.py"
+      ],
+      "inputs": [
+        "macro observations"
+      ],
+      "outputs": [
+        "persisted observations",
+        "retrieved series"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
     }
   ],
   "global_gates": {
@@ -3589,6 +3668,7 @@
     "Batch 03 records descriptive technical-analysis coverage only; every record keeps trading_signal false and no order path is declared.",
     "Stage 03 closes three untested engine functions and fixes a look-ahead defect: swing levels are now compared against a close only after right-side confirmation.",
     "Batch 04 registers the fundamental-analysis layer against the 19-stage numbering; batch-named records that carried a colliding stage number are reported as excluded by the acceptance tool instead of being mixed in.",
-    "Batch 05 covers valuation: model arithmetic, provenance audit and reconciliation; no valuation output is presented as market data or a trading signal."
+    "Batch 05 covers valuation: model arithmetic, provenance audit and reconciliation; no valuation output is presented as market data or a trading signal.",
+    "Batch 06 covers macro contracts and derived metrics; the catalog declares definitions only and no indicator value is stored as observed data."
   ]
 }
