@@ -150,7 +150,11 @@ def main():
         probe_status("tsetmc_market_watch","https://cdn.tsetmc.com/api/ClosingPrice/GetMarketWatch",
               {"market":0,"paperTypes[]":[1,2,3,4,5,6,7,8,9],"withBestLimits":"false","hEven":0,"RefID":0}),
         probe("codal_search","https://search.codal.ir/api/search/v2/q",
-              {"PageNumber":1,"PageSize":1,"LetterType":-1,"Category":0})
+              {"Audited":True,"AuditorRef":-1,"Category":-1,"Childs":True,
+               "CompanyState":-1,"CompanyType":-1,"Consolidatable":True,
+               "IsNotAudited":False,"Length":-1,"LetterType":-1,
+               "Mains":True,"NotAudited":True,"NotConsolidatable":True,
+               "PageNumber":1,"Publisher":False,"TracingNo":-1,"search":True})
     ]
     rss=probe_configured_rss(project_root/"config"/"stage01_rss_feeds.json")
     http_pass=all(x["status"]=="PASS" for x in checks)
