@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "BEHZAD_AI",
-  "updated_at_utc": "2026-12-27T10:20:02.753831+00:00",
+  "updated_at_utc": "2026-12-27T10:35:14Z",
   "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_24",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
@@ -4392,7 +4392,8 @@
       "files": [
         "src/portfolio/engine.py",
         "src/portfolio/analytics.py",
-        "tests/test_stage14_portfolio.py"
+        "tests/test_stage14_portfolio.py",
+        "tests/test_stage14_portfolio_deep.py"
       ],
       "inputs": [
         "position and weight inputs"
@@ -4406,7 +4407,11 @@
         "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
         "termux": "NOT_RUN",
         "real_source": "AWAITING_SOURCE"
-      }
+      },
+      "evidence": [
+        "tests/test_stage14_portfolio.py",
+        "tests/test_stage14_portfolio_deep.py"
+      ]
     },
     {
       "id": "STAGE14-PORTFOLIO-OPTIMIZATION",
@@ -4417,7 +4422,8 @@
       "files": [
         "src/portfolio/optimization.py",
         "src/portfolio/research_risk.py",
-        "tests/test_stage14_portfolio.py"
+        "tests/test_stage14_portfolio.py",
+        "tests/test_stage14_portfolio_deep.py"
       ],
       "inputs": [
         "return and risk inputs"
@@ -4432,7 +4438,11 @@
         "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
         "termux": "NOT_RUN",
         "real_source": "AWAITING_SOURCE"
-      }
+      },
+      "evidence": [
+        "tests/test_stage14_portfolio.py",
+        "tests/test_stage14_portfolio_deep.py"
+      ]
     },
     {
       "id": "STAGE15-DERIVATIVES-PRICING",
