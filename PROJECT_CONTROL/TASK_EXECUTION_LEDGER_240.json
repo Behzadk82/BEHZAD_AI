@@ -7,7 +7,7 @@
     "path": "PROJECT_CONTROL/RECOVERY_CANDIDATES/MASTER_TASK_LIST_240_CANDIDATE.md",
     "git_blob_sha": "42cbe320ba0962c38b1dc53235ad0e78d284c6c6",
     "sha256": "7408e4456f5c0ee2679a4d28695962e495aa5f3820b5591f46411e3e7e91ef9c",
-    "provenance": "RECOVERY_CANDIDATE_PENDING_CANONICAL_CONFIRMATION"
+    "provenance": "ARCHIVE_CROSSCHECKED_RECOVERY_CANDIDATE_PENDING_TERMUX_AND_OWNER_CONFIRMATION"
   },
   "invariants": {
     "main_task_count": 240,
@@ -42,14 +42,17 @@
         "PROJECT_CONTROL/RECOVERY_CANDIDATES/MASTER_TASK_LIST_240_CANDIDATE.md#sha256=7408e4456f5c0ee2679a4d28695962e495aa5f3820b5591f46411e3e7e91ef9c",
         "PROJECT_CONTROL/TASK_EXECUTION_LEDGER_240.json",
         "tests/test_termux_bridge_task_audit.py::test_supplemental_ledger_preserves_all_240_task_ids_and_titles",
-        "tests/test_termux_bridge_task_audit.py::test_supplemental_ledger_matches_protected_source"
+        "tests/test_termux_bridge_task_audit.py::test_supplemental_ledger_matches_protected_source",
+        "PROJECT_CONTROL/RECOVERY_CANDIDATES/RECOVERY_EVIDENCE_20261226.md"
       ],
       "blockers": [
-        "The recovered 240-task source is preserved and hash-identified, but its canonical provenance has not been independently corroborated against an earlier authoritative GitHub source.",
-        "Task-owner assignments and task-specific acceptance/evidence records for tasks 2-240 are not yet complete."
+        "Five archived copies were documented as byte-identical (10,048 bytes; SHA-256 7408e4456f5c0ee2679a4d28695962e495aa5f3820b5591f46411e3e7e91ef9c), but the archives are not part of the current Git history; Termux-side hash comparison and explicit confirmation of the approved canonical source remain pending.",
+        "Task-owner assignments and task-specific acceptance/evidence records for tasks 2-240 remain incomplete."
       ],
       "last_reviewed_utc": "2026-12-27",
-      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT"
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "DEFINED",
+      "evidence_status": "LINKED"
     },
     {
       "task_number": 2,
@@ -70,7 +73,10 @@
       "blockers": [
         "status records are distributed and require current-device refresh"
       ],
-      "last_reviewed_utc": "2026-12-27"
+      "last_reviewed_utc": "2026-12-27",
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "DEFINED",
+      "evidence_status": "LINKED"
     },
     {
       "task_number": 3,
@@ -92,7 +98,10 @@
       "blockers": [
         "bridge pagination fix awaits phone-side activation"
       ],
-      "last_reviewed_utc": "2026-12-27"
+      "last_reviewed_utc": "2026-12-27",
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "DEFINED",
+      "evidence_status": "LINKED"
     },
     {
       "task_number": 4,
@@ -112,7 +121,10 @@
       "blockers": [
         "task-to-change traceability is not complete"
       ],
-      "last_reviewed_utc": "2026-12-27"
+      "last_reviewed_utc": "2026-12-27",
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "DEFINED",
+      "evidence_status": "LINKED"
     },
     {
       "task_number": 5,
@@ -133,7 +145,10 @@
       "blockers": [
         "no unified report index covers all 240 tasks"
       ],
-      "last_reviewed_utc": "2026-12-27"
+      "last_reviewed_utc": "2026-12-27",
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "DEFINED",
+      "evidence_status": "LINKED"
     },
     {
       "task_number": 6,
@@ -158,7 +173,10 @@
       "blockers": [
         "no consolidated lock/SBOM and complete Termux ARM64 verification"
       ],
-      "last_reviewed_utc": "2026-12-27"
+      "last_reviewed_utc": "2026-12-27",
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "DEFINED",
+      "evidence_status": "LINKED"
     },
     {
       "task_number": 7,
@@ -181,7 +199,10 @@
       "blockers": [
         "device, operational SQLite and real-source acceptance remain separate gates"
       ],
-      "last_reviewed_utc": "2026-12-27"
+      "last_reviewed_utc": "2026-12-27",
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "DEFINED",
+      "evidence_status": "LINKED"
     },
     {
       "task_number": 8,
@@ -202,7 +223,10 @@
       "blockers": [
         "documentation versions are distributed across legacy packages and snapshots"
       ],
-      "last_reviewed_utc": "2026-12-27"
+      "last_reviewed_utc": "2026-12-27",
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "DEFINED",
+      "evidence_status": "LINKED"
     },
     {
       "task_number": 9,
@@ -226,7 +250,10 @@
       "blockers": [
         "centralized structured exception handling and end-to-end correlation are not proven"
       ],
-      "last_reviewed_utc": "2026-12-27"
+      "last_reviewed_utc": "2026-12-27",
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "DEFINED",
+      "evidence_status": "LINKED"
     },
     {
       "task_number": 10,
@@ -248,7 +275,10 @@
       "blockers": [
         "roadmap and stage statuses need a single reconciled execution plan"
       ],
-      "last_reviewed_utc": "2026-12-27"
+      "last_reviewed_utc": "2026-12-27",
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "DEFINED",
+      "evidence_status": "LINKED"
     },
     {
       "task_number": 11,
@@ -262,7 +292,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 12,
@@ -276,7 +309,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 13,
@@ -290,7 +326,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 14,
@@ -304,7 +343,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 15,
@@ -318,7 +360,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 16,
@@ -332,7 +377,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 17,
@@ -346,7 +394,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 18,
@@ -360,7 +411,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 19,
@@ -374,7 +428,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 20,
@@ -388,7 +445,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 21,
@@ -402,7 +462,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 22,
@@ -416,7 +479,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 23,
@@ -430,7 +496,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 24,
@@ -444,7 +513,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 25,
@@ -458,7 +530,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 26,
@@ -472,7 +547,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 27,
@@ -486,7 +564,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 28,
@@ -500,7 +581,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 29,
@@ -514,7 +598,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 30,
@@ -528,7 +615,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 31,
@@ -542,7 +632,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 32,
@@ -556,7 +649,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 33,
@@ -570,7 +666,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 34,
@@ -584,7 +683,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 35,
@@ -598,7 +700,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 36,
@@ -612,7 +717,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 37,
@@ -626,7 +734,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 38,
@@ -640,7 +751,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 39,
@@ -654,7 +768,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 40,
@@ -668,7 +785,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 41,
@@ -682,7 +802,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 42,
@@ -696,7 +819,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 43,
@@ -710,7 +836,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 44,
@@ -724,7 +853,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 45,
@@ -738,7 +870,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 46,
@@ -752,7 +887,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 47,
@@ -766,7 +904,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 48,
@@ -780,7 +921,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 49,
@@ -794,7 +938,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 50,
@@ -808,7 +955,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 51,
@@ -822,7 +972,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 52,
@@ -836,7 +989,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 53,
@@ -850,7 +1006,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 54,
@@ -864,7 +1023,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 55,
@@ -878,7 +1040,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 56,
@@ -892,7 +1057,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 57,
@@ -906,7 +1074,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 58,
@@ -920,7 +1091,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 59,
@@ -934,7 +1108,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 60,
@@ -948,7 +1125,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 61,
@@ -962,7 +1142,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 62,
@@ -976,7 +1159,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 63,
@@ -990,7 +1176,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 64,
@@ -1004,7 +1193,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 65,
@@ -1018,7 +1210,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 66,
@@ -1032,7 +1227,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 67,
@@ -1046,7 +1244,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 68,
@@ -1060,7 +1261,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 69,
@@ -1074,7 +1278,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 70,
@@ -1088,7 +1295,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 71,
@@ -1102,7 +1312,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 72,
@@ -1116,7 +1329,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 73,
@@ -1130,7 +1346,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 74,
@@ -1144,7 +1363,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 75,
@@ -1158,7 +1380,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 76,
@@ -1172,7 +1397,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 77,
@@ -1186,7 +1414,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 78,
@@ -1200,7 +1431,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 79,
@@ -1214,7 +1448,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 80,
@@ -1228,7 +1465,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 81,
@@ -1242,7 +1482,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 82,
@@ -1256,7 +1499,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 83,
@@ -1270,7 +1516,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 84,
@@ -1284,7 +1533,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 85,
@@ -1298,7 +1550,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 86,
@@ -1312,7 +1567,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 87,
@@ -1326,7 +1584,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 88,
@@ -1340,7 +1601,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 89,
@@ -1354,7 +1618,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 90,
@@ -1368,7 +1635,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 91,
@@ -1382,7 +1652,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 92,
@@ -1396,7 +1669,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 93,
@@ -1410,7 +1686,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 94,
@@ -1424,7 +1703,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 95,
@@ -1438,7 +1720,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 96,
@@ -1452,7 +1737,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 97,
@@ -1466,7 +1754,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 98,
@@ -1480,7 +1771,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 99,
@@ -1494,7 +1788,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 100,
@@ -1508,7 +1805,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 101,
@@ -1522,7 +1822,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 102,
@@ -1536,7 +1839,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 103,
@@ -1550,7 +1856,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 104,
@@ -1564,7 +1873,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 105,
@@ -1578,7 +1890,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 106,
@@ -1592,7 +1907,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 107,
@@ -1606,7 +1924,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 108,
@@ -1620,7 +1941,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 109,
@@ -1634,7 +1958,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 110,
@@ -1648,7 +1975,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 111,
@@ -1662,7 +1992,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 112,
@@ -1676,7 +2009,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 113,
@@ -1690,7 +2026,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 114,
@@ -1704,7 +2043,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 115,
@@ -1718,7 +2060,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 116,
@@ -1732,7 +2077,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 117,
@@ -1746,7 +2094,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 118,
@@ -1760,7 +2111,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 119,
@@ -1774,7 +2128,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 120,
@@ -1788,7 +2145,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 121,
@@ -1802,7 +2162,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 122,
@@ -1816,7 +2179,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 123,
@@ -1830,7 +2196,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 124,
@@ -1844,7 +2213,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 125,
@@ -1858,7 +2230,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 126,
@@ -1872,7 +2247,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 127,
@@ -1886,7 +2264,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 128,
@@ -1900,7 +2281,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 129,
@@ -1914,7 +2298,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 130,
@@ -1928,7 +2315,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 131,
@@ -1942,7 +2332,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 132,
@@ -1956,7 +2349,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 133,
@@ -1970,7 +2366,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 134,
@@ -1984,7 +2383,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 135,
@@ -1998,7 +2400,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 136,
@@ -2012,7 +2417,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 137,
@@ -2026,7 +2434,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 138,
@@ -2040,7 +2451,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 139,
@@ -2054,7 +2468,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 140,
@@ -2068,7 +2485,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 141,
@@ -2082,7 +2502,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 142,
@@ -2096,7 +2519,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 143,
@@ -2110,7 +2536,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 144,
@@ -2124,7 +2553,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 145,
@@ -2138,7 +2570,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 146,
@@ -2152,7 +2587,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 147,
@@ -2166,7 +2604,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 148,
@@ -2180,7 +2621,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 149,
@@ -2194,7 +2638,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 150,
@@ -2208,7 +2655,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 151,
@@ -2222,7 +2672,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 152,
@@ -2236,7 +2689,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 153,
@@ -2250,7 +2706,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 154,
@@ -2264,7 +2723,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 155,
@@ -2278,7 +2740,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 156,
@@ -2292,7 +2757,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 157,
@@ -2306,7 +2774,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 158,
@@ -2320,7 +2791,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 159,
@@ -2334,7 +2808,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 160,
@@ -2348,7 +2825,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 161,
@@ -2362,7 +2842,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 162,
@@ -2376,7 +2859,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 163,
@@ -2390,7 +2876,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 164,
@@ -2404,7 +2893,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 165,
@@ -2418,7 +2910,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 166,
@@ -2432,7 +2927,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 167,
@@ -2446,7 +2944,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 168,
@@ -2460,7 +2961,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 169,
@@ -2474,7 +2978,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 170,
@@ -2488,7 +2995,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 171,
@@ -2502,7 +3012,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 172,
@@ -2516,7 +3029,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 173,
@@ -2530,7 +3046,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 174,
@@ -2544,7 +3063,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 175,
@@ -2558,7 +3080,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 176,
@@ -2572,7 +3097,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 177,
@@ -2586,7 +3114,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 178,
@@ -2600,7 +3131,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 179,
@@ -2614,7 +3148,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 180,
@@ -2628,7 +3165,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 181,
@@ -2642,7 +3182,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 182,
@@ -2656,7 +3199,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 183,
@@ -2670,7 +3216,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 184,
@@ -2684,7 +3233,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 185,
@@ -2698,7 +3250,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 186,
@@ -2712,7 +3267,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 187,
@@ -2726,7 +3284,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 188,
@@ -2740,7 +3301,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 189,
@@ -2754,7 +3318,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 190,
@@ -2768,7 +3335,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 191,
@@ -2782,7 +3352,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 192,
@@ -2796,7 +3369,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 193,
@@ -2810,7 +3386,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 194,
@@ -2824,7 +3403,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 195,
@@ -2838,7 +3420,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 196,
@@ -2852,7 +3437,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 197,
@@ -2866,7 +3454,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 198,
@@ -2880,7 +3471,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 199,
@@ -2894,7 +3488,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 200,
@@ -2908,7 +3505,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 201,
@@ -2922,7 +3522,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 202,
@@ -2936,7 +3539,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 203,
@@ -2950,7 +3556,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 204,
@@ -2964,7 +3573,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 205,
@@ -2978,7 +3590,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 206,
@@ -2992,7 +3607,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 207,
@@ -3006,7 +3624,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 208,
@@ -3020,7 +3641,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 209,
@@ -3034,7 +3658,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 210,
@@ -3048,7 +3675,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 211,
@@ -3062,7 +3692,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 212,
@@ -3076,7 +3709,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 213,
@@ -3090,7 +3726,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 214,
@@ -3104,7 +3743,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 215,
@@ -3118,7 +3760,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 216,
@@ -3132,7 +3777,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 217,
@@ -3146,7 +3794,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 218,
@@ -3160,7 +3811,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 219,
@@ -3174,7 +3828,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 220,
@@ -3188,7 +3845,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 221,
@@ -3202,7 +3862,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 222,
@@ -3216,7 +3879,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 223,
@@ -3230,7 +3896,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 224,
@@ -3244,7 +3913,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 225,
@@ -3258,7 +3930,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 226,
@@ -3272,7 +3947,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 227,
@@ -3286,7 +3964,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 228,
@@ -3300,7 +3981,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 229,
@@ -3314,7 +3998,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 230,
@@ -3328,7 +4015,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 231,
@@ -3342,7 +4032,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 232,
@@ -3356,7 +4049,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 233,
@@ -3370,7 +4066,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 234,
@@ -3384,7 +4083,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 235,
@@ -3398,7 +4100,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 236,
@@ -3412,7 +4117,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 237,
@@ -3426,7 +4134,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 238,
@@ -3440,7 +4151,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 239,
@@ -3454,7 +4168,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     },
     {
       "task_number": 240,
@@ -3468,7 +4185,10 @@
       "blockers": [
         "task-specific evidence and acceptance criteria have not yet been assessed"
       ],
-      "last_reviewed_utc": null
+      "last_reviewed_utc": null,
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT",
+      "acceptance_criteria_status": "NOT_DEFINED",
+      "evidence_status": "NOT_LINKED"
     }
   ],
   "summary": {
@@ -3476,7 +4196,7 @@
     "partial_tasks": 9,
     "not_assessed_tasks": 230,
     "verified_tasks": 0,
-    "note": "Task 01 is IN_PROGRESS with explicit acceptance gates; tasks 02-10 remain PARTIAL and tasks 11-240 remain NOT_ASSESSED. No task is marked VERIFIED.",
+    "note": "Task 01 is IN_PROGRESS: archive copies are reported byte-identical and the 240-entry integrity checks pass in CI; Termux-side source comparison and canonical confirmation remain pending. Tasks 02-10 are PARTIAL; tasks 11-240 are NOT_ASSESSED. Owner/criteria/evidence coverage is explicitly marked per task.",
     "in_progress_tasks": 1
   },
   "task_01_control": {
@@ -3484,9 +4204,12 @@
     "source_protection": "HASH_PINNED_READ_ONLY",
     "source_sha256": "7408e4456f5c0ee2679a4d28695962e495aa5f3820b5591f46411e3e7e91ef9c",
     "source_git_blob_sha": "42cbe320ba0962c38b1dc53235ad0e78d284c6c6",
-    "source_provenance": "RECOVERED_CANDIDATE_NOT_YET_INDEPENDENTLY_CORROBORATED",
+    "source_provenance": "ARCHIVE_CROSSCHECKED; TERMUX_CURRENT_FILE_AND_OWNER_CONFIRMATION_PENDING",
     "owner_assignment": "PENDING",
     "scope": "Task 01 only; no task renumbering or title changes.",
-    "updated_at_utc": "2026-12-27"
+    "updated_at_utc": "2026-12-27",
+    "archive_evidence": "PROJECT_CONTROL/RECOVERY_CANDIDATES/RECOVERY_EVIDENCE_20261226.md",
+    "archive_copies_reported": 5,
+    "archive_size_bytes": 10048
   }
 }
