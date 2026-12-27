@@ -22,70 +22,210 @@
       "task_title": "مدیریت وظایف",
       "section": "۱. کنترل پروژه",
       "capability_ids": [],
-      "link_status": "UNMAPPED_PENDING_EXPLICIT_EVIDENCE"
+      "link_status": "DIRECT_EVIDENCE_LINKED_PARTIAL_ACCEPTANCE_PENDING",
+      "evidence_refs": [
+        "scripts/termux_bridge/behzad_bridge.py#audit_task_list",
+        "tests/test_termux_bridge_task_audit.py",
+        "PROJECT_CONTROL/RECOVERY_CANDIDATES/MASTER_TASK_LIST_240_CANDIDATE.md"
+      ],
+      "acceptance_criteria": [
+        "240 IDs are unique and contiguous",
+        "each task has owner, acceptance criteria, evidence, status and dependency"
+      ],
+      "open_gaps": [
+        "candidate provenance is not canonical",
+        "no task-level owner/acceptance/evidence ledger for all 240",
+        "bridge runtime audit awaits current phone response"
+      ]
     },
     {
       "task_number": 2,
       "task_title": "پیگیری پیشرفت",
       "section": "۱. کنترل پروژه",
       "capability_ids": [],
-      "link_status": "UNMAPPED_PENDING_EXPLICIT_EVIDENCE"
+      "link_status": "DIRECT_EVIDENCE_LINKED_PARTIAL_ACCEPTANCE_PENDING",
+      "evidence_refs": [
+        "PROJECT_CONTROL/CURRENT_EXECUTION_STATE.md",
+        "PROJECT_CONTROL/EXECUTION_UPDATES/240_TASK_EVIDENCE_BASELINE_20261227.md",
+        "PROJECT_CONTROL/EXECUTION_UPDATES/240_TASK_EVIDENCE_UPDATE_20261227_02.md",
+        "PROJECT_CONTROL/EXECUTION_UPDATES/PHASE_STATUS_UPDATE_20261227_03.md"
+      ],
+      "acceptance_criteria": [
+        "progress records include timestamp, baseline commit, current state and blockers",
+        "status transitions cite new evidence"
+      ],
+      "open_gaps": [
+        "reports are distributed across files and not one live status source",
+        "some reports are historical and require current-device refresh"
+      ]
     },
     {
       "task_number": 3,
       "task_title": "کنترل نسخه‌ها",
       "section": "۱. کنترل پروژه",
       "capability_ids": [],
-      "link_status": "UNMAPPED_PENDING_EXPLICIT_EVIDENCE"
+      "link_status": "DIRECT_EVIDENCE_LINKED_PARTIAL_ACCEPTANCE_PENDING",
+      "evidence_refs": [
+        ".github/workflows/ci.yml",
+        "scripts/termux_bridge/behzad_bridge.py",
+        "docs/AUTOMATIC_SYNC.md"
+      ],
+      "acceptance_criteria": [
+        "branch and commit identity are traceable",
+        "sync preserves untracked and protected data",
+        "CI validates each proposed change"
+      ],
+      "open_gaps": [
+        "bridge pagination fix awaits phone-side activation",
+        "full phone/GitHub reconciliation is not current"
+      ]
     },
     {
       "task_number": 4,
       "task_title": "ثبت تغییرات",
       "section": "۱. کنترل پروژه",
       "capability_ids": [],
-      "link_status": "UNMAPPED_PENDING_EXPLICIT_EVIDENCE"
+      "link_status": "DIRECT_EVIDENCE_LINKED_PARTIAL_ACCEPTANCE_PENDING",
+      "evidence_refs": [
+        "docs/CHANGELOG.md",
+        "PROJECT_CONTROL/EXECUTION_UPDATES/PHASE_STATUS_UPDATE_20261227_03.md",
+        "GitHub PR and commit history"
+      ],
+      "acceptance_criteria": [
+        "each change records scope, commit, tests and acceptance status",
+        "device/database changes have separate evidence"
+      ],
+      "open_gaps": [
+        "changelog is not consistently linked to every task and runtime artifact",
+        "historical records need per-task traceability"
+      ]
     },
     {
       "task_number": 5,
       "task_title": "گزارش‌گیری",
       "section": "۱. کنترل پروژه",
       "capability_ids": [],
-      "link_status": "UNMAPPED_PENDING_EXPLICIT_EVIDENCE"
+      "link_status": "DIRECT_EVIDENCE_LINKED_PARTIAL_ACCEPTANCE_PENDING",
+      "evidence_refs": [
+        "PROJECT_CONTROL/DB_AUDITS/",
+        "PROJECT_CONTROL/EXECUTION_UPDATES/",
+        "PROJECT_CONTROL/PACKAGE_01_INSTALL_REPORT.json",
+        "docs/CHANGELOG.md"
+      ],
+      "acceptance_criteria": [
+        "reports identify run time, input revision, result, evidence and limitations",
+        "reports distinguish CI, fixture, device and source acceptance"
+      ],
+      "open_gaps": [
+        "reports are distributed and no single report index aggregates all 240 tasks"
+      ]
     },
     {
       "task_number": 6,
       "task_title": "مدیریت وابستگی‌ها",
       "section": "۱. کنترل پروژه",
       "capability_ids": [],
-      "link_status": "UNMAPPED_PENDING_EXPLICIT_EVIDENCE"
+      "link_status": "DIRECT_EVIDENCE_LINKED_PARTIAL_ACCEPTANCE_PENDING",
+      "evidence_refs": [
+        "requirements.txt",
+        "requirements-dev-termux.txt",
+        "requirements-api.txt",
+        "requirements-server.txt",
+        "requirements-codal-extraction.txt",
+        ".github/workflows/ci.yml"
+      ],
+      "acceptance_criteria": [
+        "runtime and optional dependencies are separated",
+        "ARM64/Termux compatibility and supported versions are verified",
+        "dependency changes are tested"
+      ],
+      "open_gaps": [
+        "dependency manifests are split across multiple files",
+        "no consolidated dependency lock/SBOM and complete Termux ARM64 verification evidence"
+      ]
     },
     {
       "task_number": 7,
       "task_title": "کنترل کیفیت",
       "section": "۱. کنترل پروژه",
       "capability_ids": [],
-      "link_status": "UNMAPPED_PENDING_EXPLICIT_EVIDENCE"
+      "link_status": "DIRECT_EVIDENCE_LINKED_PARTIAL_ACCEPTANCE_PENDING",
+      "evidence_refs": [
+        ".github/workflows/ci.yml",
+        "tests/",
+        "PR #61 CI run 52075153665",
+        "PR #62 CI run 52079716806"
+      ],
+      "acceptance_criteria": [
+        "unit/integration checks pass on Python 3.11, 3.12 and 3.13",
+        "build and container smoke tests pass",
+        "device and real-source acceptance are tracked separately"
+      ],
+      "open_gaps": [
+        "CI does not replace device, operational SQLite or real-source acceptance"
+      ]
     },
     {
       "task_number": 8,
       "task_title": "مستندسازی",
       "section": "۱. کنترل پروژه",
       "capability_ids": [],
-      "link_status": "UNMAPPED_PENDING_EXPLICIT_EVIDENCE"
+      "link_status": "DIRECT_EVIDENCE_LINKED_PARTIAL_ACCEPTANCE_PENDING",
+      "evidence_refs": [
+        "docs/",
+        "PROJECT_CONTROL/",
+        "scripts/termux_bridge/README.md"
+      ],
+      "acceptance_criteria": [
+        "installation, architecture, API, database and operations docs match current code",
+        "instructions identify safety boundaries and known limitations"
+      ],
+      "open_gaps": [
+        "documentation is distributed across legacy packages and snapshots; consistency and currentness require review"
+      ]
     },
     {
       "task_number": 9,
       "task_title": "مدیریت خطاها",
       "section": "۱. کنترل پروژه",
       "capability_ids": [],
-      "link_status": "UNMAPPED_PENDING_EXPLICIT_EVIDENCE"
+      "link_status": "DIRECT_EVIDENCE_LINKED_PARTIAL_ACCEPTANCE_PENDING",
+      "evidence_refs": [
+        "src/core/cli.py",
+        "src/core/orchestrator.py",
+        "src/observability/alerts.py",
+        "src/observability/events.py",
+        "src/observability/health.py",
+        "src/observability/metrics.py"
+      ],
+      "acceptance_criteria": [
+        "errors are classified, logged with correlation/run IDs and surfaced without secrets",
+        "health and alert paths have regression tests"
+      ],
+      "open_gaps": [
+        "central exception handling and structured correlation across all modules are not proven by this evidence set"
+      ]
     },
     {
       "task_number": 10,
       "task_title": "برنامه‌ریزی توسعه",
       "section": "۱. کنترل پروژه",
       "capability_ids": [],
-      "link_status": "UNMAPPED_PENDING_EXPLICIT_EVIDENCE"
+      "link_status": "DIRECT_EVIDENCE_LINKED_PARTIAL_ACCEPTANCE_PENDING",
+      "evidence_refs": [
+        "docs/ROADMAP.md",
+        "PROJECT_CONTROL/PHASE_STATUS.md",
+        "PROJECT_CONTROL/PHASE_STATUS_11_15.md",
+        "PROJECT_CONTROL/PHASE_STATUS_16_19.md",
+        "PROJECT_CONTROL/CURRENT_EXECUTION_STATE.md"
+      ],
+      "acceptance_criteria": [
+        "execution order and dependency gates are explicit",
+        "stage changes are evidence-driven and preserve deferred stages"
+      ],
+      "open_gaps": [
+        "roadmap and status records require reconciliation into one current execution plan"
+      ]
     },
     {
       "task_number": 11,
@@ -7665,5 +7805,11 @@
       193,
       194
     ]
+  },
+  "task_control_audit": {
+    "updated_at_utc": "2026-12-27",
+    "scope": "TASKS_001_010_FIRST_PASS",
+    "status": "PARTIAL_NOT_VERIFIED",
+    "policy": "Task numbers, titles, order and descriptions are unchanged. Direct evidence links do not constitute completion; gaps remain explicit."
   }
 }
