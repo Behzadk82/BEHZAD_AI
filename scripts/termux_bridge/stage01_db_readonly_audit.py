@@ -38,11 +38,13 @@ def audit_database(db_path, report_dir):
     else:
         wal=Path(str(path)+"-wal")
         shm=Path(str(path)+"-shm")
-        before={str(item):_signature(item) for item in (path,wal,shm)}
-        if before[str(wal)]["exists"] != before[str(shm)]["exists"]:
-            result={"status":"BLOCKED_INCOMPLETE_WAL_SHM_PAIR",
+        journal=Path(str(path)+"-journal")
+        sidecars=(wal,shm,journal)
+        before={str(item):_signature(item) for item in (path,*sidecars)}
+        if any(before[str(item)]["exists"] for item in sidecars):
+            result={"status":"BLOCKED_SQLITE_SIDECAR_PRESENT",
                     "database_access":"NOT_OPENED","database_path":str(path),
-                    "sidecars":{"wal":before[str(wal)],"shm":before[str(shm)]}}
+                    "sidecars":{item.name:before[str(item)] for item in sidecars}}
         else:
             connection=None
             try:
@@ -82,7 +84,7 @@ def audit_database(db_path, report_dir):
             finally:
                 if connection is not None:
                     connection.close()
-            after={str(item):_signature(item) for item in (path,wal,shm)}
+            after={str(item):_signature(item) for item in (path,*sidecars)}
             result["file_signatures_before"]=before
             result["file_signatures_after"]=after
             result["database_modified"]="NO" if before==after else "YES_OR_EXTERNAL_CHANGE"
