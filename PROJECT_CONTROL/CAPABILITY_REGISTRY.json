@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "BEHZAD_AI",
-  "updated_at_utc": "2026-12-27T10:18:29.963294+00:00",
+  "updated_at_utc": "2026-12-27T10:20:02.753831+00:00",
   "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_24",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
@@ -4374,6 +4374,250 @@
         "mean CAR",
         "positive ratio",
         "explicit empty-study None values"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE14-PORTFOLIO-ENGINE",
+      "name": "Portfolio construction and analytics engine with existing coverage",
+      "status": "IN_PROGRESS",
+      "stage": "14",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/portfolio/engine.py",
+        "src/portfolio/analytics.py",
+        "tests/test_stage14_portfolio.py"
+      ],
+      "inputs": [
+        "position and weight inputs"
+      ],
+      "outputs": [
+        "portfolio analytics outputs"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE14-PORTFOLIO-OPTIMIZATION",
+      "name": "Portfolio optimization and research risk helpers with existing coverage",
+      "status": "IN_PROGRESS",
+      "stage": "14",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/portfolio/optimization.py",
+        "src/portfolio/research_risk.py",
+        "tests/test_stage14_portfolio.py"
+      ],
+      "inputs": [
+        "return and risk inputs"
+      ],
+      "outputs": [
+        "optimized weights",
+        "research risk metrics"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE15-DERIVATIVES-PRICING",
+      "name": "Derivatives pricing and market data helpers with existing coverage",
+      "status": "IN_PROGRESS",
+      "stage": "15",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/derivatives/pricing.py",
+        "src/derivatives/market_data.py",
+        "src/derivatives/engine.py",
+        "tests/test_stage15_derivatives.py"
+      ],
+      "inputs": [
+        "option parameters",
+        "derivative market data"
+      ],
+      "outputs": [
+        "pricing outputs",
+        "derivatives analytics"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE16-BEHAVIORAL-REPOSITORY",
+      "name": "Behavioral evidence persistence restricted to confirmed master-catalog biases",
+      "status": "IN_PROGRESS",
+      "stage": "16",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/behavioral_finance/repository.py",
+        "src/behavioral_finance/master_catalog.py",
+        "tests/test_stage16_behavioral_repository.py",
+        "tests/test_stage16_behavioral.py"
+      ],
+      "inputs": [
+        "bias reference identifier",
+        "evidence record with provenance"
+      ],
+      "outputs": [
+        "persisted evidence row",
+        "newest-first listing",
+        "ValueError for unknown or unresolved references"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE17-BACKTEST-ENGINE",
+      "name": "Return computation for backtests",
+      "status": "IN_PROGRESS",
+      "stage": "17",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/backtest/engine.py",
+        "tests/test_stage17_backtest_gaps.py"
+      ],
+      "inputs": [
+        "price series"
+      ],
+      "outputs": [
+        "simple period returns",
+        "validation errors"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE17-BACKTEST-VALIDATION",
+      "name": "Cost perturbation, universe provenance and parameter sensitivity harnesses",
+      "status": "IN_PROGRESS",
+      "stage": "17",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/backtest/validation.py",
+        "tests/test_stage17_backtest_gaps.py"
+      ],
+      "inputs": [
+        "price and signal series",
+        "cost settings",
+        "universe snapshot",
+        "parameter sets"
+      ],
+      "outputs": [
+        "perturbation scenarios",
+        "point-in-time universe validation",
+        "parameter sensitivity results"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE17-BACKTEST-REPOSITORY",
+      "name": "Backtest run persistence and paper-fill receipts",
+      "status": "IN_PROGRESS",
+      "stage": "17",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/backtest/repository.py",
+        "tests/test_stage17_backtest_gaps.py"
+      ],
+      "inputs": [
+        "backtest run metadata and metrics",
+        "paper fill details"
+      ],
+      "outputs": [
+        "persisted backtest run",
+        "paper-only fill receipt",
+        "validation errors"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE18-COMPETENCY-REPOSITORY",
+      "name": "Analyst competency evidence persistence against master catalog pairs",
+      "status": "IN_PROGRESS",
+      "stage": "18",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/analyst_knowledge/evidence.py",
+        "tests/test_stage18_competency_repository.py"
+      ],
+      "inputs": [
+        "competency reference and name",
+        "assessment record"
+      ],
+      "outputs": [
+        "persisted assessment",
+        "assessment type summary",
+        "ValueError for unknown pairs"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE19-REPORTING-SCHEDULE",
+      "name": "Report schedule execution marking with timezone-aware timestamps",
+      "status": "IN_PROGRESS",
+      "stage": "19",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/reporting/repository.py",
+        "tests/test_stage19_reporting_schedule.py"
+      ],
+      "inputs": [
+        "schedule identifier",
+        "run timestamp",
+        "next run timestamp"
+      ],
+      "outputs": [
+        "advanced schedule state",
+        "explicit scheduler_not_implied receipt",
+        "ValueError for disabled or unknown schedules"
       ],
       "acceptance": {
         "code_present": "DECLARED_FILES_MUST_EXIST",
