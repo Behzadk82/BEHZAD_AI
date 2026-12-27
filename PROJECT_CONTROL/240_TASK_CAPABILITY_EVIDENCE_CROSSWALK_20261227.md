@@ -22,7 +22,7 @@
 
 | # | Task title (verbatim) | Candidate capability links | Status |
 |---:|---|---|---|
-| 1 | مدیریت وظایف | — | DIRECT_EVIDENCE_LINKED_PARTIAL_ACCEPTANCE_PENDING | scripts/termux_bridge/behzad_bridge.py#audit_task_list<br>tests/test_termux_bridge_task_audit.py<br>فهرست ۲۴۰تایی و آزمون parser وجود دارد؛ منشأ canonical و دفتر کامل مالک/معیار/شاهد هر وظیفه هنوز تأیید نشده است. |
+| 1 | مدیریت وظایف | — | DIRECT_EVIDENCE_LINKED_PARTIAL_ACCEPTANCE_PENDING | scripts/termux_bridge/behzad_bridge.py#audit_task_list<br>tests/test_termux_bridge_task_audit.py<br>فهرست ۲۴۰تایی و آزمون مستقیم منبع/دفتر موجود است؛ پنج نسخه آرشیوی یکسان گزارش شده‌اند؛ تطبیق hash گوشی و تأیید canonical هنوز باز است. |
 | 2 | پیگیری پیشرفت | — | DIRECT_EVIDENCE_LINKED_PARTIAL_ACCEPTANCE_PENDING | PROJECT_CONTROL/CURRENT_EXECUTION_STATE.md<br>PROJECT_CONTROL/EXECUTION_UPDATES/<br>گزارش‌های وضعیت و به‌روزرسانی وجود دارند؛ یک منبع واحد زنده و همگام با گوشی هنوز برقرار نیست. |
 | 3 | کنترل نسخه‌ها | — | DIRECT_EVIDENCE_LINKED_PARTIAL_ACCEPTANCE_PENDING | .github/workflows/ci.yml<br>scripts/termux_bridge/behzad_bridge.py<br>docs/AUTOMATIC_SYNC.md<br>Git و CI و قواعد sync موجودند؛ اصلاح صفحه‌بندی پل هنوز پذیرش دستگاهی نشده است. |
 | 4 | ثبت تغییرات | — | DIRECT_EVIDENCE_LINKED_PARTIAL_ACCEPTANCE_PENDING | docs/CHANGELOG.md<br>PROJECT_CONTROL/EXECUTION_UPDATES/<br>GitHub PR/commit history<br>تاریخچه و changelog موجود است؛ اتصال یکنواخت هر تغییر به وظیفه، تست و پذیرش هنوز ناقص است. |
