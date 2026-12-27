@@ -71,7 +71,8 @@ class TaskListAuditTests(unittest.TestCase):
         required_fields = {
             "task_number", "task_title", "section", "status", "owner",
             "dependencies", "acceptance_criteria", "evidence_refs",
-            "blockers", "last_reviewed_utc",
+            "blockers", "last_reviewed_utc", "owner_assignment_status",
+            "acceptance_criteria_status", "evidence_status",
         }
 
         self.assertEqual(len(ledger["tasks"]), 240)
@@ -82,6 +83,9 @@ class TaskListAuditTests(unittest.TestCase):
             self.assertIsInstance(task["acceptance_criteria"], list)
             self.assertIsInstance(task["evidence_refs"], list)
             self.assertIsInstance(task["blockers"], list)
+            self.assertIn(task["owner_assignment_status"], {"ASSIGNED", "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT"})
+            self.assertEqual(task["acceptance_criteria_status"], "DEFINED" if task["acceptance_criteria"] else "NOT_DEFINED")
+            self.assertEqual(task["evidence_status"], "LINKED" if task["evidence_refs"] else "NOT_LINKED")
             if task["status"] == "VERIFIED":
                 self.assertTrue(task["acceptance_criteria"])
                 self.assertTrue(task["evidence_refs"])
