@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "BEHZAD_AI",
-  "updated_at_utc": "2026-12-27T10:13:09.228799+00:00",
+  "updated_at_utc": "2026-12-27T10:14:24.075025+00:00",
   "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_24",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
@@ -3645,6 +3645,300 @@
       "outputs": [
         "persisted run identifier",
         "retrieved and listed runs"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE08-CAPABILITY-MAP",
+      "name": "Roadmap capability map and per-item lookup for the AI/ML ecosystem",
+      "status": "IN_PROGRESS",
+      "stage": "08",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/ai_ecosystem/capabilities.py",
+        "src/ai_ecosystem/catalog.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "inputs": [
+        "roadmap coverage rows from the AI/ML catalog"
+      ],
+      "outputs": [
+        "capability map",
+        "single capability lookup",
+        "KeyError on unknown item"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE08-RUNTIME-REPORT",
+      "name": "Runtime environment report without accelerator claims",
+      "status": "IN_PROGRESS",
+      "stage": "08",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/ai_ecosystem/catalog.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "inputs": [
+        "current interpreter and platform"
+      ],
+      "outputs": [
+        "python/implementation/system/machine report",
+        "explicit cuda not_probed state"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE08-INSTALL-PLANNING",
+      "name": "Read-only component inventory and install planning",
+      "status": "IN_PROGRESS",
+      "stage": "08",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/ai_ecosystem/installation.py",
+        "src/ai_ecosystem/catalog.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "inputs": [
+        "catalog component entries",
+        "runtime profile name"
+      ],
+      "outputs": [
+        "inventory summary",
+        "install plan with automatic_install false",
+        "profile policy"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE08-FEATURE-SELECTION-VARIANCE",
+      "name": "Per-column variance scoring and variance filtering",
+      "status": "IN_PROGRESS",
+      "stage": "08",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/ai_ecosystem/features/selection.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "inputs": [
+        "numeric feature matrix"
+      ],
+      "outputs": [
+        "per-column population variance",
+        "selected feature indices"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE08-WALK-FORWARD-EVALUATION",
+      "name": "Expanding walk-forward evaluation with per-fold metrics",
+      "status": "IN_PROGRESS",
+      "stage": "08",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/ai_ecosystem/workflows.py",
+        "src/ai_ecosystem/modeling.py",
+        "src/ai_ecosystem/evaluation/splits.py",
+        "src/ai_ecosystem/evaluation/metrics.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "inputs": [
+        "feature matrix",
+        "labels",
+        "estimator factory",
+        "split sizes"
+      ],
+      "outputs": [
+        "per-fold metrics",
+        "fold counts",
+        "explicit no-implicit-average aggregation"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE08-CLASSICAL-ESTIMATORS",
+      "name": "Optional classical estimator probes and lazy construction",
+      "status": "IN_PROGRESS",
+      "stage": "08",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/ai_ecosystem/models/classical.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "inputs": [
+        "estimator kind",
+        "task",
+        "params"
+      ],
+      "outputs": [
+        "availability probe results",
+        "validated estimator construction",
+        "ImportError without scikit-learn"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE08-DEEP-LEARNING-ARCHITECTURES",
+      "name": "Optional PyTorch architecture builders with fail-closed imports",
+      "status": "IN_PROGRESS",
+      "stage": "08",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/ai_ecosystem/models/deep_learning.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "inputs": [
+        "architecture kind",
+        "model dimensions"
+      ],
+      "outputs": [
+        "untrained torch module or ImportError"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE08-REINFORCEMENT-BRIDGE",
+      "name": "Optional Gymnasium and Stable-Baselines3 bridge",
+      "status": "IN_PROGRESS",
+      "stage": "08",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/ai_ecosystem/models/reinforcement.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "inputs": [
+        "environment id",
+        "algorithm name"
+      ],
+      "outputs": [
+        "gymnasium environment or ImportError",
+        "agent construction or ImportError"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE08-AUTOML-INTEGRATIONS",
+      "name": "Lazy FLAML and AutoGluon entry points with explicit budgets",
+      "status": "IN_PROGRESS",
+      "stage": "08",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/ai_ecosystem/integrations/automl.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "inputs": [
+        "training data",
+        "time budget",
+        "task"
+      ],
+      "outputs": [
+        "AutoML model or ImportError",
+        "budget validation errors"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE08-EXPLAINABILITY-INTEGRATIONS",
+      "name": "Optional SHAP and LIME explanations without fake substitutes",
+      "status": "IN_PROGRESS",
+      "stage": "08",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/ai_ecosystem/integrations/explainability.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "inputs": [
+        "model or predict function",
+        "background and sample data"
+      ],
+      "outputs": [
+        "explanation payloads",
+        "RuntimeError when the framework is absent"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE08-ACCEPTANCE-ERROR-CONTRACTS",
+      "name": "Dataset acceptance and model monitoring error contracts",
+      "status": "IN_PROGRESS",
+      "stage": "08",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/ai_ecosystem/data_acceptance.py",
+        "src/ai_ecosystem/model_monitoring.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "inputs": [
+        "invalid acceptance or monitoring evidence"
+      ],
+      "outputs": [
+        "ValueError-compatible typed rejection"
       ],
       "acceptance": {
         "code_present": "DECLARED_FILES_MUST_EXIST",
