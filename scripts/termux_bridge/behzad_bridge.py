@@ -272,6 +272,22 @@ def parse_command(body: str):
                 return None
     return None
 
+def fetch_issue_comments(token: str):
+    """Fetch every page of the fixed Issue #39 comment queue."""
+    comments = []
+    for page in range(1, 21):
+        batch = api(
+            token,
+            f"/repos/{OWNER}/{REPO}/issues/{ISSUE}/comments?per_page=100&page={page}"
+        )
+        if not isinstance(batch, list):
+            stop("ISSUE_COMMENTS_RESPONSE_NOT_A_LIST")
+        comments.extend(batch)
+        if len(batch) < 100:
+            return sorted(comments, key=lambda item: int(item.get("id", 0)))
+    stop("ISSUE_COMMENT_PAGINATION_LIMIT_REACHED")
+
+
 def run(repo: Path, once: bool):
     token = gh_token()
     state = load_state()
@@ -281,8 +297,7 @@ def run(repo: Path, once: bool):
     print("ARBITRARY_SHELL=DISABLED")
     while True:
         try:
-            comments = api(token, f"/repos/{OWNER}/{REPO}/issues/{ISSUE}/comments?per_page=100")
-            comments = sorted(comments, key=lambda x: int(x.get("id", 0)))
+            comments = fetch_issue_comments(token)
             for item in comments:
                 cid = int(item.get("id", 0))
                 if cid <= int(state["last_comment_id"]):
