@@ -55,6 +55,11 @@ class Stage01ReadOnlyDiagnosticTests(unittest.TestCase):
         self.assertFalse(result["body_validated"])
         self.assertEqual(result["inspection"],"HTTP_STATUS_ONLY")
 
+    def test_probe_accepts_a_bounded_custom_timeout(self):
+        source=SCRIPT.read_text(encoding="utf-8")
+        self.assertIn("def probe(name, base, params, timeout=TIMEOUT):",source)
+        self.assertIn("},timeout=45)",source)
+
     def test_empty_query_url_has_no_trailing_question_mark(self):
         self.assertEqual(MODULE._url("https://cdn.tsetmc.com/api/test",{}),"https://cdn.tsetmc.com/api/test")
 
