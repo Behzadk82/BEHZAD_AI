@@ -27,7 +27,9 @@
       "evidence_refs": [
         "scripts/termux_bridge/behzad_bridge.py#audit_task_list",
         "tests/test_termux_bridge_task_audit.py",
-        "PROJECT_CONTROL/RECOVERY_CANDIDATES/MASTER_TASK_LIST_240_CANDIDATE.md"
+        "PROJECT_CONTROL/RECOVERY_CANDIDATES/MASTER_TASK_LIST_240_CANDIDATE.md",
+        "PROJECT_CONTROL/RECOVERY_CANDIDATES/RECOVERY_EVIDENCE_20261226.md",
+        "PROJECT_CONTROL/TASK_01_GOVERNANCE.md"
       ],
       "acceptance_criteria": [
         "Protected source has exactly 240 unique contiguous task IDs.",
@@ -36,9 +38,8 @@
         "All 240 task records carry valid control fields and VERIFIED requires evidence."
       ],
       "open_gaps": [
-        "Recovered source provenance has not been independently corroborated against an earlier authoritative GitHub source.",
-        "Task-owner assignment and task-specific acceptance/evidence coverage for tasks 2-240 remain incomplete.",
-        "Final CI for this exact revision is pending."
+        "Five archived copies are documented as byte-identical; current Termux file hash comparison and explicit canonical confirmation remain pending.",
+        "Owner assignments and task-specific acceptance/evidence definitions remain incomplete for tasks 2-240."
       ]
     },
     {
@@ -7812,7 +7813,7 @@
   "task_control_audit": {
     "updated_at_utc": "2026-12-27",
     "scope": "TASKS_001_010_FIRST_PASS",
-    "status": "TASK_001_IN_PROGRESS_NOT_VERIFIED",
+    "status": "TASK_001_IN_PROGRESS_ARCHIVE_CROSSCHECKED_TERMUX_ACCEPTANCE_PENDING",
     "policy": "Task numbers, titles, order and descriptions are unchanged. Direct evidence links do not constitute completion; gaps remain explicit."
   }
 }
