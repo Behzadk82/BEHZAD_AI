@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "BEHZAD_AI",
-  "updated_at_utc": "2026-12-25",
+  "updated_at_utc": "2026-12-27T10:39:14Z",
   "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_24",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
@@ -2361,6 +2361,2374 @@
       "acceptance": {
         "ci": "PENDING_LATEST_HEAD"
       }
+    },
+    {
+      "id": "STAGE01-CENTRAL-CONFIG-AND-DATABASE",
+      "name": "Central configuration and single SQLite database gateway",
+      "status": "IN_PROGRESS",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE01_ZIP02_STATUS.md",
+      "files": [
+        "src/core/config.py",
+        "src/core/database.py",
+        "tests/test_core.py"
+      ],
+      "inputs": [
+        "project root configuration",
+        "SQLite database path"
+      ],
+      "outputs": [
+        "database connection factory",
+        "migration bookkeeping"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-SOURCE-HTTP-CLIENT",
+      "name": "Bounded JSON HTTP client with retry and response-size limits",
+      "status": "IN_PROGRESS",
+      "stage": "01",
+      "roadmap_reference": "docs/PHASE01_DATA_CATALOG.md",
+      "files": [
+        "src/data/http.py",
+        "tests/test_data_http.py"
+      ],
+      "inputs": [
+        "source endpoint",
+        "timeout and byte budget"
+      ],
+      "outputs": [
+        "parsed JSON response",
+        "SourceError classification"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-TSETMC-PROVIDER",
+      "name": "TSETMC provider endpoint mapping and market-watch row extraction",
+      "status": "IN_PROGRESS",
+      "stage": "01",
+      "roadmap_reference": "docs/PHASE01_DATA_CATALOG.md",
+      "files": [
+        "src/data/providers.py",
+        "tests/test_stage01_market_watch_normalization.py"
+      ],
+      "inputs": [
+        "TSETMC JSON endpoints"
+      ],
+      "outputs": [
+        "raw source rows",
+        "normalized market-watch candidates"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-RSS-FEED-SECURITY",
+      "name": "RSS/Atom feed fetching restricted to public hosts with size and item caps",
+      "status": "IN_PROGRESS",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE01_ZIP02_STATUS.md",
+      "files": [
+        "src/data/providers.py",
+        "tests/test_rss_provider_security.py"
+      ],
+      "inputs": [
+        "operator-provided feed URL"
+      ],
+      "outputs": [
+        "feed items",
+        "rejected-host error"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-OBSERVATION-CONTRACTS",
+      "name": "Observation, source-result and instrument-identity validation contracts",
+      "status": "IN_PROGRESS",
+      "stage": "01",
+      "roadmap_reference": "docs/PHASE01_DATA_CATALOG.md",
+      "files": [
+        "src/data/contracts.py",
+        "tests/test_data_contracts.py"
+      ],
+      "inputs": [
+        "source payload",
+        "observation kind"
+      ],
+      "outputs": [
+        "validity verdict",
+        "issue list with severity"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-DATA-SERVICE-INGESTION",
+      "name": "Data service ingestion runs, provenance and duplicate handling",
+      "status": "IN_PROGRESS",
+      "stage": "01",
+      "roadmap_reference": "docs/PHASE01_DATA_CATALOG.md",
+      "files": [
+        "src/data/service.py",
+        "tests/test_data.py",
+        "tests/test_quality_issue_provenance.py"
+      ],
+      "inputs": [
+        "provider payloads",
+        "central database"
+      ],
+      "outputs": [
+        "ingestion run record",
+        "persisted observations",
+        "quality issues"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-PARTICIPANT-AND-SHAREHOLDER",
+      "name": "Client-type and shareholder payload projection with unknown units preserved",
+      "status": "IN_PROGRESS",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "files": [
+        "src/data/service.py",
+        "tests/test_stage01_source_units.py"
+      ],
+      "inputs": [
+        "client_type and shareholder payloads"
+      ],
+      "outputs": [
+        "raw-only projection",
+        "unit and currency unknowns"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-INSTRUMENT-IDENTITY",
+      "name": "Stable instrument identity registry with alias resolution",
+      "status": "IN_PROGRESS",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "files": [
+        "src/core/instrument_identity.py",
+        "tests/test_instrument_identity.py",
+        "tests/test_instrument_identity_reconciliation.py"
+      ],
+      "inputs": [
+        "instrument rows from providers"
+      ],
+      "outputs": [
+        "instrument identity registry",
+        "alias records"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-MARKET-DATA-CONTRACTS",
+      "name": "Market data contract records and canonical ingestion boundary",
+      "status": "IN_PROGRESS",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "files": [
+        "src/core/market_data_contracts.py",
+        "tests/test_market_data_contracts.py"
+      ],
+      "inputs": [
+        "dataset type and raw records"
+      ],
+      "outputs": [
+        "canonical market data records",
+        "contract audit entries"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-MARKET-DATA-SERVICE",
+      "name": "Central market data service read/write facade",
+      "status": "IN_PROGRESS",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "files": [
+        "src/core/market_data_service.py",
+        "tests/test_market_data_service.py",
+        "tests/test_stage01_02_runtime.py"
+      ],
+      "inputs": [
+        "central database connection"
+      ],
+      "outputs": [
+        "stored market observations",
+        "read models"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-MARKET-WATCH-PERSISTENCE",
+      "name": "Market-watch persistence with price-field semantics and duplicate hash guard",
+      "status": "IN_PROGRESS",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "files": [
+        "src/data/service.py",
+        "src/data/providers.py",
+        "tests/test_stage01_market_watch_persistence.py",
+        "tests/test_market_watch_persistence.py"
+      ],
+      "inputs": [
+        "market-watch payload"
+      ],
+      "outputs": [
+        "market_data_records rows",
+        "rejection reason for invalid semantics"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-CODAL-FINANCIAL-EXTRACTION",
+      "name": "Codal financial table extraction and statement classification",
+      "status": "IN_PROGRESS",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "files": [
+        "src/core/codal_financial_extractor.py",
+        "tests/test_code47_codal_extraction.py"
+      ],
+      "inputs": [
+        "Codal document HTML"
+      ],
+      "outputs": [
+        "financial tables",
+        "statement classification"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-CODAL-BINARY-EXTRACTION",
+      "name": "Codal PDF and spreadsheet attachment text extraction",
+      "status": "IN_PROGRESS",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "files": [
+        "src/core/codal_binary_extractor.py",
+        "tests/test_stage01_binary_extraction.py"
+      ],
+      "inputs": [
+        "attachment bytes"
+      ],
+      "outputs": [
+        "extracted text",
+        "extraction failure reason"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-CODAL-CONCEPT-MAPPING",
+      "name": "Versioned Codal concept mapping and read-only mapping resolution",
+      "status": "IN_PROGRESS",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "files": [
+        "src/core/codal_concepts.py",
+        "src/core/codal_financial_extractor.py",
+        "tests/test_stage01_codal_concept_mapping.py"
+      ],
+      "inputs": [
+        "extracted line items"
+      ],
+      "outputs": [
+        "concept mapping resolution",
+        "unmapped line item report"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-CODAL-ATTACHMENTS",
+      "name": "Codal attachment discovery, hashing and fetch integration",
+      "status": "IN_PROGRESS",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "files": [
+        "src/data/codal_attachments.py",
+        "src/data/providers.py",
+        "tests/test_stage01_codal_attachments.py",
+        "tests/test_codal_attachments.py"
+      ],
+      "inputs": [
+        "Codal document HTML",
+        "attachment links"
+      ],
+      "outputs": [
+        "attachment metadata with hash",
+        "extraction result"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-CODAL-IDENTITY-LINKAGE",
+      "name": "Codal document to instrument identity linkage with explicit rejection",
+      "status": "IN_PROGRESS",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "files": [
+        "src/core/instrument_identity.py",
+        "src/data/service.py",
+        "tests/test_stage01_codal_identity_linkage.py"
+      ],
+      "inputs": [
+        "document metadata",
+        "instrument identity registry"
+      ],
+      "outputs": [
+        "linked document identity",
+        "unlinked reason"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-DB-READONLY-AUDIT",
+      "name": "Read-only Stage 01 SQLite audit with byte-stability proof",
+      "status": "IN_PROGRESS",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "files": [
+        "scripts/termux_bridge/stage01_db_readonly_audit.py",
+        "tests/test_stage01_db_readonly_audit.py",
+        "scripts/db01_read_only_inventory.py",
+        "tests/test_db01_read_only_inventory.py"
+      ],
+      "inputs": [
+        "operational SQLite path"
+      ],
+      "outputs": [
+        "integrity report",
+        "table inventory",
+        "unchanged file hash"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-READONLY-DIAGNOSTIC",
+      "name": "Read-only Stage 01 live diagnostic runner",
+      "status": "IN_PROGRESS",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "files": [
+        "scripts/termux_bridge/stage01_readonly_diagnostic.py",
+        "tests/test_stage01_readonly_diagnostic.py"
+      ],
+      "inputs": [
+        "operational SQLite path",
+        "source availability"
+      ],
+      "outputs": [
+        "diagnostic JSON report",
+        "blocking condition list"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-INGESTION-PIPELINE",
+      "name": "Bounded ingestion pipeline with staging mapping and quarantine",
+      "status": "IN_PROGRESS",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "files": [
+        "src/data/ingestion_pipeline.py",
+        "tests/test_data_ingestion_pipeline_batch14.py"
+      ],
+      "inputs": [
+        "raw source payloads"
+      ],
+      "outputs": [
+        "staged records",
+        "quarantined rejects"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-DATA-CLI",
+      "name": "Data acquisition command line interface",
+      "status": "IN_PROGRESS",
+      "stage": "01",
+      "roadmap_reference": "docs/PHASE01_DATA_CATALOG.md",
+      "files": [
+        "src/data/cli.py",
+        "tests/test_data_cli.py"
+      ],
+      "inputs": [
+        "CLI arguments"
+      ],
+      "outputs": [
+        "command output",
+        "exit status"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE02-INDICATOR-ENGINE",
+      "name": "Base indicator engine and calculation service",
+      "status": "IN_PROGRESS",
+      "stage": "02",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE02_ZIP01_STATUS.md",
+      "files": [
+        "src/indicators/engine.py",
+        "src/indicators/service.py",
+        "tests/test_indicators.py"
+      ],
+      "inputs": [
+        "price series",
+        "indicator name and parameters"
+      ],
+      "outputs": [
+        "indicator series",
+        "persisted indicator values"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE02-ADVANCED-INDICATOR-LAYER",
+      "name": "Advanced indicator layer and its service",
+      "status": "IN_PROGRESS",
+      "stage": "02",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE02_ZIP01_STATUS.md",
+      "files": [
+        "src/indicators/advanced.py",
+        "src/indicators/advanced_service.py",
+        "tests/test_indicators_advanced.py"
+      ],
+      "inputs": [
+        "price series"
+      ],
+      "outputs": [
+        "advanced indicator series",
+        "indicator definitions"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE02-INDICATOR-REGISTRY",
+      "name": "Unified indicator registry and catalog",
+      "status": "IN_PROGRESS",
+      "stage": "02",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE02_ZIP01_STATUS.md",
+      "files": [
+        "src/indicators/registry.py",
+        "tests/test_indicators.py"
+      ],
+      "inputs": [
+        "engine and advanced indicator maps"
+      ],
+      "outputs": [
+        "CATALOG",
+        "FUNCTIONS mapping"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE02-FAMILY-INDICATOR-CONTRACTS",
+      "name": "Trend, momentum, volume, volatility, statistical, composite, cycle, order-flow and price-structure families",
+      "status": "IN_PROGRESS",
+      "stage": "02",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE02_ZIP01_STATUS.md",
+      "files": [
+        "src/indicators/trend.py",
+        "src/indicators/momentum.py",
+        "src/indicators/volume.py",
+        "src/indicators/volatility.py",
+        "src/indicators/statistical.py",
+        "src/indicators/composite.py",
+        "src/indicators/cycles.py",
+        "src/indicators/orderflow.py",
+        "src/indicators/price_structure.py",
+        "tests/test_indicator_family_contracts.py"
+      ],
+      "inputs": [
+        "numeric series"
+      ],
+      "outputs": [
+        "indicator outputs with validated input contracts"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE02-MOTHER-CATALOG-MAPPING",
+      "name": "Mother catalog to independent indicator function mapping",
+      "status": "IN_PROGRESS",
+      "stage": "02",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE02_ZIP01_STATUS.md",
+      "files": [
+        "src/indicators/mother_catalog.py",
+        "tests/test_code97_stage02_first_five.py",
+        "tests/test_code100_stage02_batch3.py"
+      ],
+      "inputs": [
+        "registry catalog rows"
+      ],
+      "outputs": [
+        "mapped catalog with unmapped reasons"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE02-MOTHER-EXECUTION",
+      "name": "Mother execution engine for catalog indicator names",
+      "status": "IN_PROGRESS",
+      "stage": "02",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE02_ZIP01_STATUS.md",
+      "files": [
+        "src/indicators/mother_execution.py",
+        "tests/test_mother_execution.py"
+      ],
+      "inputs": [
+        "ohlcv mapping",
+        "indicator name"
+      ],
+      "outputs": [
+        "indicator series or components"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE02-BATCH-INDICATOR-MODULES",
+      "name": "Stage 02 batch indicator modules",
+      "status": "IN_PROGRESS",
+      "stage": "02",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE02_ZIP01_STATUS.md",
+      "files": [
+        "src/indicators/stage02_batch1.py",
+        "tests/test_code98_stage02_batch1.py",
+        "tests/test_code99_stage02_batch2.py"
+      ],
+      "inputs": [
+        "price series"
+      ],
+      "outputs": [
+        "batch indicator outputs"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE02-IRAN-MARKET-INDICATORS",
+      "name": "Iran-market specific indicators (real/legal, queue, per-capita)",
+      "status": "IN_PROGRESS",
+      "stage": "02",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE02_ZIP01_STATUS.md",
+      "files": [
+        "src/indicators/iran_market.py",
+        "src/indicators/stage02_iran_batch1.py",
+        "src/indicators/stage02_iran_batch2.py",
+        "src/indicators/stage02_iran_batch3.py",
+        "src/indicators/stage02_iran_batch4.py",
+        "src/indicators/stage02_iran_batch5.py",
+        "tests/test_code101_stage02_iran_batch1.py",
+        "tests/test_code102_stage02_iran_batch2.py",
+        "tests/test_code103_stage02_iran_batch3.py",
+        "tests/test_code104_stage02_iran_batch4.py",
+        "tests/test_code105_stage02_iran_batch5.py"
+      ],
+      "inputs": [
+        "Iran market observations"
+      ],
+      "outputs": [
+        "Iran market indicator outputs"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE02-MARKET-CALCULATION",
+      "name": "Market-level calculation helpers",
+      "status": "IN_PROGRESS",
+      "stage": "02",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE02_ZIP01_STATUS.md",
+      "files": [
+        "src/indicators/market_calculation.py",
+        "tests/test_market_calculation.py"
+      ],
+      "inputs": [
+        "market observations"
+      ],
+      "outputs": [
+        "market aggregates"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE02-INDICATOR-CLI",
+      "name": "Operator command line interfaces for indicator calculation",
+      "status": "IN_PROGRESS",
+      "stage": "02",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE02_ZIP01_STATUS.md",
+      "files": [
+        "src/indicators/cli.py",
+        "src/indicators/advanced_cli.py",
+        "tests/test_indicators_cli.py"
+      ],
+      "inputs": [
+        "CLI arguments and JSON input"
+      ],
+      "outputs": [
+        "JSON output",
+        "exit status"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE03-TECHNICAL-ANALYSIS-ENGINE",
+      "name": "Deterministic price-action and structure analysis engine",
+      "status": "IN_PROGRESS",
+      "stage": "03",
+      "roadmap_reference": "PROJECT_CONTROL/CURRENT_EXECUTION_STATE.md",
+      "files": [
+        "src/technical_analysis/engine.py",
+        "tests/test_technical_analysis.py",
+        "tests/test_stage03_structure_gaps.py"
+      ],
+      "inputs": [
+        "OHLCV series",
+        "analysis parameters"
+      ],
+      "outputs": [
+        "descriptive price-action outputs",
+        "swing points",
+        "break-of-structure events",
+        "supply and demand zones"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE03-TECHNICAL-ANALYSIS-CATALOG",
+      "name": "Analysis output capability catalog for technical analysis",
+      "status": "IN_PROGRESS",
+      "stage": "03",
+      "roadmap_reference": "PROJECT_CONTROL/CURRENT_EXECUTION_STATE.md",
+      "files": [
+        "src/technical_analysis/catalog.py",
+        "tests/test_stage03_provenance.py"
+      ],
+      "inputs": [
+        "analysis output identifiers"
+      ],
+      "outputs": [
+        "capability ids",
+        "output metadata"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE03-TECHNICAL-ANALYSIS-PROVENANCE",
+      "name": "Provenance validation and output lineage for technical analysis",
+      "status": "IN_PROGRESS",
+      "stage": "03",
+      "roadmap_reference": "PROJECT_CONTROL/CURRENT_EXECUTION_STATE.md",
+      "files": [
+        "src/technical_analysis/provenance.py",
+        "tests/test_stage03_provenance.py"
+      ],
+      "inputs": [
+        "provenance block",
+        "analysis outputs"
+      ],
+      "outputs": [
+        "validated provenance",
+        "data hash",
+        "per-output lineage"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE03-TECHNICAL-ANALYSIS-SERVICE",
+      "name": "Technical analysis service with persisted runs and embedded provenance",
+      "status": "IN_PROGRESS",
+      "stage": "03",
+      "roadmap_reference": "PROJECT_CONTROL/CURRENT_EXECUTION_STATE.md",
+      "files": [
+        "src/technical_analysis/service.py",
+        "tests/test_stage03_provenance.py"
+      ],
+      "inputs": [
+        "OHLCV series",
+        "provenance",
+        "persistence flag"
+      ],
+      "outputs": [
+        "persisted analysis run",
+        "structured analysis result"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE03-TECHNICAL-ANALYSIS-CLI",
+      "name": "Operator command line interface for technical analysis",
+      "status": "IN_PROGRESS",
+      "stage": "03",
+      "roadmap_reference": "PROJECT_CONTROL/CURRENT_EXECUTION_STATE.md",
+      "files": [
+        "src/technical_analysis/cli.py",
+        "tests/test_technical_analysis_cli.py"
+      ],
+      "inputs": [
+        "CLI command"
+      ],
+      "outputs": [
+        "JSON status output",
+        "exit status"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE04-FUNDAMENTAL-ENGINE",
+      "name": "Fundamental analysis engine over explicitly supplied statement data",
+      "status": "IN_PROGRESS",
+      "stage": "04",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE04_STATUS.md",
+      "files": [
+        "src/fundamentals/engine.py",
+        "tests/test_finance_bundle.py",
+        "tests/test_stage04_fundamentals_gaps.py"
+      ],
+      "inputs": [
+        "supplied financial statements",
+        "industry, peer and ownership observations",
+        "explicit scenario assumptions"
+      ],
+      "outputs": [
+        "financial ratios",
+        "reconciliation checks",
+        "earnings-quality diagnostics",
+        "operating scenarios"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE04-FUNDAMENTAL-CATALOG",
+      "name": "Fundamental analysis capability catalog",
+      "status": "IN_PROGRESS",
+      "stage": "04",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE04_STATUS.md",
+      "files": [
+        "src/fundamentals/catalog.py",
+        "tests/test_package04_fundamentals.py"
+      ],
+      "inputs": [
+        "fundamental capability identifiers"
+      ],
+      "outputs": [
+        "catalog metadata"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE04-STATEMENT-NORMALIZATION",
+      "name": "Statement normalization and fiscal period validation",
+      "status": "IN_PROGRESS",
+      "stage": "04",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE04_STATUS.md",
+      "files": [
+        "src/fundamentals/normalization.py",
+        "src/fundamentals/periods.py",
+        "tests/test_package04_fundamentals.py"
+      ],
+      "inputs": [
+        "raw statement values",
+        "period labels"
+      ],
+      "outputs": [
+        "normalized values",
+        "validated periods"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE04-STATEMENT-MAPPING",
+      "name": "Statement row mapping and bounded file extraction",
+      "status": "IN_PROGRESS",
+      "stage": "04",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE04_STATUS.md",
+      "files": [
+        "src/fundamentals/mapping.py",
+        "src/fundamentals/statement_pipeline.py",
+        "tests/test_package04_fundamentals.py"
+      ],
+      "inputs": [
+        "statement rows",
+        "statement files within resource limits"
+      ],
+      "outputs": [
+        "canonical mapped rows",
+        "bounded extraction output"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE04-FUNDAMENTAL-ANALYSIS",
+      "name": "Fundamental analysis aggregation with provenance",
+      "status": "IN_PROGRESS",
+      "stage": "04",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE04_STATUS.md",
+      "files": [
+        "src/fundamentals/analysis.py",
+        "src/fundamentals/provenance.py",
+        "tests/test_package04_fundamentals.py"
+      ],
+      "inputs": [
+        "normalized fundamentals",
+        "provenance metadata"
+      ],
+      "outputs": [
+        "aggregated analysis",
+        "provenance lineage"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE04-POINT-IN-TIME-FUNDAMENTALS",
+      "name": "Point-in-time fundamental snapshots for research use",
+      "status": "IN_PROGRESS",
+      "stage": "04",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE04_STATUS.md",
+      "files": [
+        "src/fundamentals/point_in_time.py",
+        "tests/test_stage08_pit_research_reporting.py"
+      ],
+      "inputs": [
+        "dated fundamental observations"
+      ],
+      "outputs": [
+        "point-in-time snapshot without look-ahead"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE05-VALUATION-ENGINE",
+      "name": "Valuation models over explicitly supplied assumptions",
+      "status": "IN_PROGRESS",
+      "stage": "05",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE05_STATUS.md",
+      "files": [
+        "src/valuation/engine.py",
+        "tests/test_phase05_completion.py",
+        "tests/test_stage05_valuation_gaps.py"
+      ],
+      "inputs": [
+        "supplied dividends, discount rates and growth assumptions",
+        "supplied financial inputs"
+      ],
+      "outputs": [
+        "intrinsic value per share",
+        "equity value",
+        "model limitations"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE05-VALUATION-INTEGRATION",
+      "name": "Valuation integration with service and persistence layers",
+      "status": "IN_PROGRESS",
+      "stage": "05",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE05_STATUS.md",
+      "files": [
+        "src/valuation/integration.py",
+        "tests/test_package05_valuation_integration.py"
+      ],
+      "inputs": [
+        "valuation request",
+        "analysis context"
+      ],
+      "outputs": [
+        "integrated valuation output",
+        "provenance"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE05-VALUATION-PROVENANCE-AUDIT",
+      "name": "Input provenance audit and model-output reconciliation for valuation",
+      "status": "IN_PROGRESS",
+      "stage": "05",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE05_STATUS.md",
+      "files": [
+        "src/valuation/engine.py",
+        "tests/test_stage05_valuation_gaps.py"
+      ],
+      "inputs": [
+        "explicit input records",
+        "expected and actual model values"
+      ],
+      "outputs": [
+        "provenance verification report",
+        "reconciliation status"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE06-MACRO-ENGINE",
+      "name": "Macroeconomic derived metrics and intermarket association",
+      "status": "IN_PROGRESS",
+      "stage": "06",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE06_STATUS.md",
+      "files": [
+        "src/macro/engine.py",
+        "tests/test_stage06_macro.py",
+        "tests/test_stage06_macro_gaps.py"
+      ],
+      "inputs": [
+        "supplied macro observations",
+        "supplied rate and series values"
+      ],
+      "outputs": [
+        "real and adjusted rates",
+        "series change",
+        "correlation matrix",
+        "intermarket snapshot"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE06-MACRO-CATALOG",
+      "name": "Controlled macro indicator catalog with contracts only",
+      "status": "IN_PROGRESS",
+      "stage": "06",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE06_STATUS.md",
+      "files": [
+        "src/macro/catalog.py",
+        "tests/test_stage06_macro_gaps.py"
+      ],
+      "inputs": [
+        "indicator code or category"
+      ],
+      "outputs": [
+        "indicator definitions",
+        "indicator listing"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE06-MACRO-REPOSITORY",
+      "name": "Macro observation repository and persistence",
+      "status": "IN_PROGRESS",
+      "stage": "06",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE06_STATUS.md",
+      "files": [
+        "src/macro/repository.py",
+        "tests/test_stage06_macro.py"
+      ],
+      "inputs": [
+        "macro observations"
+      ],
+      "outputs": [
+        "persisted observations",
+        "retrieved series"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE07-QUANTITATIVE-ENGINE",
+      "name": "Quantitative model engine for time series, risk and panel methods",
+      "status": "IN_PROGRESS",
+      "stage": "07",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE07_STATUS.md",
+      "files": [
+        "src/quantitative/engine.py",
+        "tests/test_stage07_quantitative.py"
+      ],
+      "inputs": [
+        "supplied numeric series",
+        "supplied matrices and panel rows"
+      ],
+      "outputs": [
+        "model estimates",
+        "forecasts",
+        "diagnostics"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE07-QUANTITATIVE-REPOSITORY",
+      "name": "Persistence gateway for quantitative model runs",
+      "status": "IN_PROGRESS",
+      "stage": "07",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE07_STATUS.md",
+      "files": [
+        "src/quantitative/repository.py",
+        "tests/test_stage07_quantitative_repository.py"
+      ],
+      "inputs": [
+        "model identifier, name and result payload"
+      ],
+      "outputs": [
+        "persisted run identifier",
+        "retrieved and listed runs"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE08-CAPABILITY-MAP",
+      "name": "Roadmap capability map and per-item lookup for the AI/ML ecosystem",
+      "status": "IN_PROGRESS",
+      "stage": "08",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/ai_ecosystem/capabilities.py",
+        "src/ai_ecosystem/catalog.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "inputs": [
+        "roadmap coverage rows from the AI/ML catalog"
+      ],
+      "outputs": [
+        "capability map",
+        "single capability lookup",
+        "KeyError on unknown item"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE08-RUNTIME-REPORT",
+      "name": "Runtime environment report without accelerator claims",
+      "status": "IN_PROGRESS",
+      "stage": "08",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/ai_ecosystem/catalog.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "inputs": [
+        "current interpreter and platform"
+      ],
+      "outputs": [
+        "python/implementation/system/machine report",
+        "explicit cuda not_probed state"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE08-INSTALL-PLANNING",
+      "name": "Read-only component inventory and install planning",
+      "status": "IN_PROGRESS",
+      "stage": "08",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/ai_ecosystem/installation.py",
+        "src/ai_ecosystem/catalog.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "inputs": [
+        "catalog component entries",
+        "runtime profile name"
+      ],
+      "outputs": [
+        "inventory summary",
+        "install plan with automatic_install false",
+        "profile policy"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE08-FEATURE-SELECTION-VARIANCE",
+      "name": "Per-column variance scoring and variance filtering",
+      "status": "IN_PROGRESS",
+      "stage": "08",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/ai_ecosystem/features/selection.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "inputs": [
+        "numeric feature matrix"
+      ],
+      "outputs": [
+        "per-column population variance",
+        "selected feature indices"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE08-WALK-FORWARD-EVALUATION",
+      "name": "Expanding walk-forward evaluation with per-fold metrics",
+      "status": "IN_PROGRESS",
+      "stage": "08",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/ai_ecosystem/workflows.py",
+        "src/ai_ecosystem/modeling.py",
+        "src/ai_ecosystem/evaluation/splits.py",
+        "src/ai_ecosystem/evaluation/metrics.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "inputs": [
+        "feature matrix",
+        "labels",
+        "estimator factory",
+        "split sizes"
+      ],
+      "outputs": [
+        "per-fold metrics",
+        "fold counts",
+        "explicit no-implicit-average aggregation"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE08-CLASSICAL-ESTIMATORS",
+      "name": "Optional classical estimator probes and lazy construction",
+      "status": "IN_PROGRESS",
+      "stage": "08",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/ai_ecosystem/models/classical.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "inputs": [
+        "estimator kind",
+        "task",
+        "params"
+      ],
+      "outputs": [
+        "availability probe results",
+        "validated estimator construction",
+        "ImportError without scikit-learn"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE08-DEEP-LEARNING-ARCHITECTURES",
+      "name": "Optional PyTorch architecture builders with fail-closed imports",
+      "status": "IN_PROGRESS",
+      "stage": "08",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/ai_ecosystem/models/deep_learning.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "inputs": [
+        "architecture kind",
+        "model dimensions"
+      ],
+      "outputs": [
+        "untrained torch module or ImportError"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE08-REINFORCEMENT-BRIDGE",
+      "name": "Optional Gymnasium and Stable-Baselines3 bridge",
+      "status": "IN_PROGRESS",
+      "stage": "08",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/ai_ecosystem/models/reinforcement.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "inputs": [
+        "environment id",
+        "algorithm name"
+      ],
+      "outputs": [
+        "gymnasium environment or ImportError",
+        "agent construction or ImportError"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE08-AUTOML-INTEGRATIONS",
+      "name": "Lazy FLAML and AutoGluon entry points with explicit budgets",
+      "status": "IN_PROGRESS",
+      "stage": "08",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/ai_ecosystem/integrations/automl.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "inputs": [
+        "training data",
+        "time budget",
+        "task"
+      ],
+      "outputs": [
+        "AutoML model or ImportError",
+        "budget validation errors"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE08-EXPLAINABILITY-INTEGRATIONS",
+      "name": "Optional SHAP and LIME explanations without fake substitutes",
+      "status": "IN_PROGRESS",
+      "stage": "08",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/ai_ecosystem/integrations/explainability.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "inputs": [
+        "model or predict function",
+        "background and sample data"
+      ],
+      "outputs": [
+        "explanation payloads",
+        "RuntimeError when the framework is absent"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE08-ACCEPTANCE-ERROR-CONTRACTS",
+      "name": "Dataset acceptance and model monitoring error contracts",
+      "status": "IN_PROGRESS",
+      "stage": "08",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/ai_ecosystem/data_acceptance.py",
+        "src/ai_ecosystem/model_monitoring.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "inputs": [
+        "invalid acceptance or monitoring evidence"
+      ],
+      "outputs": [
+        "ValueError-compatible typed rejection"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE09-TEXT-NORMALIZATION",
+      "name": "Unicode text normalization and tokenization for Persian/English sentiment",
+      "status": "IN_PROGRESS",
+      "stage": "09",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/market_sentiment/engine.py",
+        "tests/test_stage09_sentiment_gaps.py"
+      ],
+      "inputs": [
+        "raw headline or body text"
+      ],
+      "outputs": [
+        "normalized text",
+        "unicode word tokens"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE09-SOURCE-ADAPTERS",
+      "name": "HTTP, RSS/Atom, JSON feed and local CSV/JSON source adapters",
+      "status": "IN_PROGRESS",
+      "stage": "09",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/market_sentiment/connectors.py",
+        "tests/test_stage09_sentiment_gaps.py"
+      ],
+      "inputs": [
+        "HTTP(S) URL",
+        "RSS/Atom XML",
+        "JSON feed payload",
+        "local CSV or JSON file",
+        "credential environment variable"
+      ],
+      "outputs": [
+        "fetched bytes with content type",
+        "normalized news items",
+        "SourceError on invalid or oversized sources"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE09-SOURCE-GOVERNANCE",
+      "name": "Immutable source readiness and rights assessment records",
+      "status": "IN_PROGRESS",
+      "stage": "09",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/market_sentiment/source_governance.py",
+        "tests/test_stage09_sentiment_gaps.py"
+      ],
+      "inputs": [
+        "source register entries"
+      ],
+      "outputs": [
+        "frozen assessment records",
+        "no READY claim without verified evidence"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE09-SERVICE-PAYLOAD",
+      "name": "Local payload helper for the sentiment service layer",
+      "status": "IN_PROGRESS",
+      "stage": "09",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/market_sentiment/service.py",
+        "tests/test_stage09_sentiment_gaps.py"
+      ],
+      "inputs": [
+        "keyword arguments"
+      ],
+      "outputs": [
+        "payload dictionary"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE09-SENTIMENT-STATISTICS",
+      "name": "Descriptive, risk and evaluation statistics for sentiment models",
+      "status": "IN_PROGRESS",
+      "stage": "09",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/quant_ai_sentiment/engine.py",
+        "tests/test_stage09_sentiment_gaps.py"
+      ],
+      "inputs": [
+        "numeric series",
+        "return series",
+        "label arrays"
+      ],
+      "outputs": [
+        "variance and standard deviation",
+        "z-scores and percentiles",
+        "rolling statistics",
+        "risk ratios",
+        "confusion matrix",
+        "regression evaluation",
+        "model validation summary"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE09-SENTIMENT-AGGREGATES",
+      "name": "Batch scoring, trend aggregation and volatility regimes",
+      "status": "IN_PROGRESS",
+      "stage": "09",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/quant_ai_sentiment/engine.py",
+        "tests/test_stage09_sentiment_gaps.py"
+      ],
+      "inputs": [
+        "text list",
+        "sentiment score series",
+        "numeric series"
+      ],
+      "outputs": [
+        "per-text lexicon scores",
+        "trend summary",
+        "keyword counts",
+        "volatility regime labels"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE10-ORDER-BOOK-TOP",
+      "name": "Validated best bid/ask and weighted depth measurement",
+      "status": "IN_PROGRESS",
+      "stage": "10",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/market_intelligence/microstructure.py",
+        "tests/test_stage10_microstructure_gaps.py"
+      ],
+      "inputs": [
+        "bid levels",
+        "ask levels",
+        "reference price"
+      ],
+      "outputs": [
+        "best bid and ask",
+        "distance-weighted depth",
+        "validation errors for invalid books"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE10-LIQUIDITY-QUALITY",
+      "name": "Order book quality and pressure profile by level group",
+      "status": "IN_PROGRESS",
+      "stage": "10",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/market_intelligence/microstructure.py",
+        "tests/test_stage10_microstructure_gaps.py"
+      ],
+      "inputs": [
+        "bid levels",
+        "ask levels",
+        "level groups"
+      ],
+      "outputs": [
+        "spread and relative spread",
+        "depth per side",
+        "depth imbalance",
+        "per-group pressure"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE10-EXECUTION-QUALITY",
+      "name": "Participation, market impact and execution quality reporting",
+      "status": "IN_PROGRESS",
+      "stage": "10",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/market_intelligence/microstructure.py",
+        "tests/test_stage10_microstructure_gaps.py"
+      ],
+      "inputs": [
+        "order quantity",
+        "market volume",
+        "reference and execution prices",
+        "execution quantities"
+      ],
+      "outputs": [
+        "participation rate",
+        "market impact in absolute and bps",
+        "execution quality report"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE10-AUCTION-IMBALANCE",
+      "name": "Normalized auction and volume imbalance",
+      "status": "IN_PROGRESS",
+      "stage": "10",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/market_intelligence/microstructure.py",
+        "tests/test_stage10_microstructure_gaps.py"
+      ],
+      "inputs": [
+        "buy quantity",
+        "sell quantity"
+      ],
+      "outputs": [
+        "normalized imbalance or None for empty books"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE10-FEATURE-AVAILABILITY",
+      "name": "Explicit microstructure feature availability without fabricated values",
+      "status": "IN_PROGRESS",
+      "stage": "10",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/market_intelligence/microstructure.py",
+        "tests/test_stage10_microstructure_gaps.py"
+      ],
+      "inputs": [
+        "feed capability flags"
+      ],
+      "outputs": [
+        "order book/trade flow/order level availability",
+        "hidden liquidity and iceberg status with reasons"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE11-NUMERIC-FINITENESS-PROBE",
+      "name": "Finiteness probe for industry analysis numeric inputs",
+      "status": "IN_PROGRESS",
+      "stage": "11",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/market_intelligence/industry.py",
+        "tests/test_stage11_industry_gaps.py"
+      ],
+      "inputs": [
+        "raw metric value"
+      ],
+      "outputs": [
+        "boolean finiteness verdict"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE11-COMPANY-BUNDLE",
+      "name": "Company, industry and optional peer comparison bundle",
+      "status": "IN_PROGRESS",
+      "stage": "11",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/market_intelligence/industry.py",
+        "tests/test_stage11_industry_gaps.py"
+      ],
+      "inputs": [
+        "company metrics",
+        "industry descriptor",
+        "peer metric rows"
+      ],
+      "outputs": [
+        "bundle with company and industry",
+        "peer comparison or explicit None",
+        "validation errors for invalid peer values"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE12-EVENT-WINDOW",
+      "name": "Event window extraction with boundary clipping",
+      "status": "IN_PROGRESS",
+      "stage": "12",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/market_intelligence/events.py",
+        "tests/test_stage12_event_gaps.py"
+      ],
+      "inputs": [
+        "observation series",
+        "event index",
+        "window lengths"
+      ],
+      "outputs": [
+        "window start and end indices",
+        "window observations",
+        "validation errors"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE12-ABNORMAL-RETURNS",
+      "name": "Abnormal and cumulative abnormal return computation",
+      "status": "IN_PROGRESS",
+      "stage": "12",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/market_intelligence/events.py",
+        "tests/test_stage12_event_gaps.py"
+      ],
+      "inputs": [
+        "asset return series",
+        "benchmark return series"
+      ],
+      "outputs": [
+        "element-wise abnormal returns",
+        "cumulative abnormal return",
+        "validation errors"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE12-EVENT-EFFECT-SUMMARY",
+      "name": "Aggregate event effect summary across study results",
+      "status": "IN_PROGRESS",
+      "stage": "12",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/market_intelligence/events.py",
+        "tests/test_stage12_event_gaps.py"
+      ],
+      "inputs": [
+        "event study results with CAR values"
+      ],
+      "outputs": [
+        "event count",
+        "mean CAR",
+        "positive ratio",
+        "explicit empty-study None values"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE14-PORTFOLIO-ENGINE",
+      "name": "Portfolio construction and analytics engine with existing coverage",
+      "status": "IN_PROGRESS",
+      "stage": "14",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/portfolio/engine.py",
+        "src/portfolio/analytics.py",
+        "tests/test_stage14_portfolio.py",
+        "tests/test_stage14_portfolio_deep.py"
+      ],
+      "inputs": [
+        "position and weight inputs"
+      ],
+      "outputs": [
+        "portfolio analytics outputs"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      },
+      "evidence": [
+        "tests/test_stage14_portfolio.py",
+        "tests/test_stage14_portfolio_deep.py"
+      ]
+    },
+    {
+      "id": "STAGE14-PORTFOLIO-OPTIMIZATION",
+      "name": "Portfolio optimization and research risk helpers with existing coverage",
+      "status": "IN_PROGRESS",
+      "stage": "14",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/portfolio/optimization.py",
+        "src/portfolio/research_risk.py",
+        "tests/test_stage14_portfolio.py",
+        "tests/test_stage14_portfolio_deep.py"
+      ],
+      "inputs": [
+        "return and risk inputs"
+      ],
+      "outputs": [
+        "optimized weights",
+        "research risk metrics"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      },
+      "evidence": [
+        "tests/test_stage14_portfolio.py",
+        "tests/test_stage14_portfolio_deep.py"
+      ]
+    },
+    {
+      "id": "STAGE15-DERIVATIVES-PRICING",
+      "name": "Derivatives pricing and market data helpers with existing coverage",
+      "status": "IN_PROGRESS",
+      "stage": "15",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/derivatives/pricing.py",
+        "src/derivatives/market_data.py",
+        "src/derivatives/engine.py",
+        "tests/test_stage15_derivatives.py",
+        "tests/test_stage15_derivatives_deep.py"
+      ],
+      "inputs": [
+        "option parameters",
+        "derivative market data"
+      ],
+      "outputs": [
+        "pricing outputs",
+        "derivatives analytics"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      },
+      "evidence": [
+        "tests/test_stage15_derivatives.py",
+        "tests/test_stage15_derivatives_deep.py"
+      ]
+    },
+    {
+      "id": "STAGE16-BEHAVIORAL-REPOSITORY",
+      "name": "Behavioral evidence persistence restricted to confirmed master-catalog biases",
+      "status": "IN_PROGRESS",
+      "stage": "16",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/behavioral_finance/repository.py",
+        "src/behavioral_finance/master_catalog.py",
+        "tests/test_stage16_behavioral_repository.py",
+        "tests/test_stage16_behavioral.py",
+        "src/behavioral_finance/engine.py",
+        "tests/test_stage16_behavioral_deep.py"
+      ],
+      "inputs": [
+        "bias reference identifier",
+        "evidence record with provenance"
+      ],
+      "outputs": [
+        "persisted evidence row",
+        "newest-first listing",
+        "ValueError for unknown or unresolved references"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      },
+      "evidence": [
+        "tests/test_stage16_behavioral.py",
+        "tests/test_stage16_behavioral_repository.py",
+        "tests/test_stage16_behavioral_deep.py"
+      ]
+    },
+    {
+      "id": "STAGE17-BACKTEST-ENGINE",
+      "name": "Return computation for backtests",
+      "status": "IN_PROGRESS",
+      "stage": "17",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/backtest/engine.py",
+        "tests/test_stage17_backtest_gaps.py",
+        "tests/test_stage17_backtest_deep.py"
+      ],
+      "inputs": [
+        "price series"
+      ],
+      "outputs": [
+        "simple period returns",
+        "validation errors"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      },
+      "evidence": [
+        "tests/test_stage17_backtest_gaps.py",
+        "tests/test_stage17_backtest_deep.py"
+      ]
+    },
+    {
+      "id": "STAGE17-BACKTEST-VALIDATION",
+      "name": "Cost perturbation, universe provenance and parameter sensitivity harnesses",
+      "status": "IN_PROGRESS",
+      "stage": "17",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/backtest/validation.py",
+        "tests/test_stage17_backtest_gaps.py",
+        "tests/test_stage17_backtest_deep.py"
+      ],
+      "inputs": [
+        "price and signal series",
+        "cost settings",
+        "universe snapshot",
+        "parameter sets"
+      ],
+      "outputs": [
+        "perturbation scenarios",
+        "point-in-time universe validation",
+        "parameter sensitivity results"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      },
+      "evidence": [
+        "tests/test_stage17_backtest_gaps.py",
+        "tests/test_stage17_backtest_deep.py"
+      ]
+    },
+    {
+      "id": "STAGE17-BACKTEST-REPOSITORY",
+      "name": "Backtest run persistence and paper-fill receipts",
+      "status": "IN_PROGRESS",
+      "stage": "17",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/backtest/repository.py",
+        "tests/test_stage17_backtest_gaps.py",
+        "tests/test_stage17_backtest_deep.py"
+      ],
+      "inputs": [
+        "backtest run metadata and metrics",
+        "paper fill details"
+      ],
+      "outputs": [
+        "persisted backtest run",
+        "paper-only fill receipt",
+        "validation errors"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      },
+      "evidence": [
+        "tests/test_stage17_backtest_gaps.py",
+        "tests/test_stage17_backtest_deep.py"
+      ]
+    },
+    {
+      "id": "STAGE18-COMPETENCY-REPOSITORY",
+      "name": "Analyst competency evidence persistence against master catalog pairs",
+      "status": "IN_PROGRESS",
+      "stage": "18",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/analyst_knowledge/evidence.py",
+        "tests/test_stage18_competency_repository.py",
+        "src/analyst_knowledge/engine.py",
+        "tests/test_stage18_competency_deep.py"
+      ],
+      "inputs": [
+        "competency reference and name",
+        "assessment record"
+      ],
+      "outputs": [
+        "persisted assessment",
+        "assessment type summary",
+        "ValueError for unknown pairs"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      },
+      "evidence": [
+        {
+          "kind": "deep_review",
+          "detail": "Reviewed engine.py and evidence.py line by line; confirmed boolean scores were coerced to a perfect 1.0 in assess_knowledge/assess_competency_evidence and validate_assessment, and list scores raised a raw TypeError.",
+          "date": "2026-12-27"
+        },
+        {
+          "kind": "defect_fix",
+          "detail": "Reject boolean, non-numeric and non-finite score/confidence in all three paths with explicit ValueError; normalise confidence to float before persisting competency evidence.",
+          "date": "2026-12-27"
+        },
+        {
+          "kind": "test_coverage",
+          "detail": "tests/test_stage18_competency_deep.py now holds 68 tests covering catalog counts (20 competencies, 7/7/6), status contracts, provenance requirements, validator bounds, repository persistence and summary counts.",
+          "date": "2026-12-27"
+        },
+        {
+          "kind": "full_suite",
+          "detail": "1637 passed, 1 skipped, 17 subtests passed (Python 3.14.8).",
+          "date": "2026-12-27"
+        },
+        {
+          "kind": "re_review",
+          "detail": "Second pass rejected non-text or blank evidence/source/assessor and non-string assessed_at with an explicit ValueError instead of a SQLite binding ProgrammingError, and treated such values as insufficient evidence rather than a recorded assessment.",
+          "date": "2026-12-27"
+        }
+      ],
+      "updated_at_utc": "2026-12-27T10:53:14Z"
+    },
+    {
+      "id": "STAGE19-REPORTING-SCHEDULE",
+      "name": "Report schedule execution marking with timezone-aware timestamps",
+      "status": "IN_PROGRESS",
+      "stage": "19",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/reporting/repository.py",
+        "tests/test_stage19_reporting_schedule.py",
+        "src/reporting/engine.py",
+        "src/reporting/research_bundle.py",
+        "tests/test_stage19_reporting_deep.py"
+      ],
+      "inputs": [
+        "schedule identifier",
+        "run timestamp",
+        "next run timestamp"
+      ],
+      "outputs": [
+        "advanced schedule state",
+        "explicit scheduler_not_implied receipt",
+        "ValueError for disabled or unknown schedules"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      },
+      "evidence": [
+        {
+          "kind": "deep_review",
+          "detail": "Reviewed engine.py, provenance.py, api_contract.py, research_bundle.py and repository.py; confirmed malformed component metadata crashed and string source ids fabricated provenance.",
+          "date": "2026-12-27"
+        },
+        {
+          "kind": "defect_fix",
+          "detail": "research_bundle no longer iterates a string source_ids into per-character source records and reports malformed feature_metadata as a consistency issue instead of raising AttributeError; validate_report now enforces non-empty title, list sources, dict metadata and report_type matching the reference; save_version rejects non-object report bodies.",
+          "date": "2026-12-27"
+        },
+        {
+          "kind": "re_review",
+          "detail": "Second pass rejected non-string report references with an explicit ValueError instead of a dict-key TypeError and stopped double-flagging non-string provenance timestamps as both missing and invalid.",
+          "date": "2026-12-27"
+        },
+        {
+          "kind": "test_coverage",
+          "detail": "tests/test_stage19_reporting_deep.py now holds 83 tests covering report catalog and tampered-report rejection, provenance issues and canonical hash vector, read-only response contract, integrated report gating and source traceability, versioned storage and schedule execution with timezone normalisation.",
+          "date": "2026-12-27"
+        },
+        {
+          "kind": "full_suite",
+          "detail": "1640 passed, 1 skipped, 17 subtests passed (Python 3.14.8).",
+          "date": "2026-12-27"
+        },
+        {
+          "kind": "re_review",
+          "detail": "Third pass stopped features without a usable source identifier from producing empty source records, deduplicated repeated source entries, and rejected snapshots whose declared schema version differs from the 1.0 response envelope.",
+          "date": "2026-12-27"
+        }
+      ],
+      "updated_at_utc": "2026-12-27T10:58:32Z"
     }
   ],
   "global_gates": {
@@ -2422,6 +4790,14 @@
     "Batch 22 Python 3.11/3.12/3.13 PASS on dee77544a577527060628ce0db66fe11102ddbd1; API image and dashboard build still running. Batch 23 pending CI.",
     "Batch 22 full CI PASS on dee77544a577527060628ce0db66fe11102ddbd1; run 51730752880. Batch 23 run 51731031411 pending. Batch 24 pending.",
     "An accidental direct-to-main creation of tools/release/safe_installer.py (commit 7eb76a8e58ce92ad57f33814a4cc6cd00bdf1379) was immediately reverted by deleting the file (commit 958e62efcb40305201ccaf68791c7ed85523f510); verified absent from main. Canonical 240-task file SHA remains unchanged.",
-    "Batch 23 full CI PASS on 94794207c821ff256a9d95344220d18456c91329; run 51731031411. Batch 24 pending."
+    "Batch 23 full CI PASS on 94794207c821ff256a9d95344220d18456c91329; run 51731031411. Batch 24 pending.",
+    "2026-12-27: added 20 STAGE01 capability records backed by declared implementation and test files; acceptance is measured by tools/stage_acceptance.py, not asserted here.",
+    "2026-12-27: added 10 STAGE02 capability records; composite family input validation aligned with the other indicator families and covered by tests/test_indicator_family_contracts.py.",
+    "Batch 03 records descriptive technical-analysis coverage only; every record keeps trading_signal false and no order path is declared.",
+    "Stage 03 closes three untested engine functions and fixes a look-ahead defect: swing levels are now compared against a close only after right-side confirmation.",
+    "Batch 04 registers the fundamental-analysis layer against the 19-stage numbering; batch-named records that carried a colliding stage number are reported as excluded by the acceptance tool instead of being mixed in.",
+    "Batch 05 covers valuation: model arithmetic, provenance audit and reconciliation; no valuation output is presented as market data or a trading signal.",
+    "Batch 06 covers macro contracts and derived metrics; the catalog declares definitions only and no indicator value is stored as observed data.",
+    "Batch 07 covers the quantitative engine and its SQLite model-run gateway; repository tests use a disposable database and never the operational file."
   ]
 }

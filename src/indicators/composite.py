@@ -1,6 +1,53 @@
 """Phase 02.9 - Advanced and composite indicators."""
 from __future__ import annotations
+import functools
+import inspect
 import math
+
+
+class IndicatorInputError(ValueError):
+    """Raised when a composite indicator receives unusable input."""
+
+
+_PERIOD_PARAMS = {"period", "fast", "slow", "signal", "smooth", "channel", "average"}
+_SERIES_PARAMS = {"close", "high", "low", "volume", "open_", "values", "x", "y"}
+
+
+def _check_period(value, name):
+    if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+        raise IndicatorInputError(f"{name} must be a positive integer")
+
+
+def _check_series(value, name):
+    try:
+        series = [None if item is None else float(item) for item in value]
+    except (TypeError, ValueError) as exc:
+        raise IndicatorInputError(f"{name} must be a numeric series") from exc
+    if any(item is not None and not math.isfinite(item) for item in series):
+        raise IndicatorInputError(f"{name} contains non-finite values")
+    return series
+
+
+def _validated(function):
+    """Validate series and period arguments before the indicator body runs.
+
+    The other indicator families reject non-finite values and non-positive
+    periods; without this guard the composite family silently produced
+    None-filled output for the same invalid input.
+    """
+    signature = inspect.signature(function)
+
+    @functools.wraps(function)
+    def wrapper(*args, **kwargs):
+        bound = signature.bind(*args, **kwargs)
+        for name, value in list(bound.arguments.items()):
+            if name in _PERIOD_PARAMS:
+                _check_period(value, name)
+            elif name in _SERIES_PARAMS:
+                bound.arguments[name] = _check_series(value, name)
+        return function(*bound.args, **bound.kwargs)
+
+    return wrapper
 
 
 def _x(v):
@@ -46,6 +93,7 @@ def _bb(x,p=20,mult=2):
     return up,mid,lo
 
 
+@_validated
 def ttm_squeeze(close,high,low,period=20):
     c,h,l=map(_x,(close,high,low))
     bu,_,bl=_bb(c,period,2)
@@ -59,6 +107,7 @@ def ttm_squeeze(close,high,low,period=20):
             "kc_upper":ku,"kc_lower":kl}
 
 
+@_validated
 def squeeze_pro(close,high,low,period=20):
     c,h,l=map(_x,(close,high,low))
     bu,_,bl=_bb(c,period,2); atr=_atr(h,l,c,period); mid=_sma(c,period)
@@ -72,6 +121,7 @@ def squeeze_pro(close,high,low,period=20):
     return out
 
 
+@_validated
 def qqe(close,period=14,smooth=5,factor=4.236):
     x=_x(close); d=[None]+[None if x[i] is None or x[i-1] is None else x[i]-x[i-1] for i in range(1,len(x))]
     rsi=[None]*len(x)
@@ -87,6 +137,7 @@ def qqe(close,period=14,smooth=5,factor=4.236):
     return {"rsi":rs,"trailing_band":[None if z is None else z*factor for z in band]}
 
 
+@_validated
 def ssl_hybrid(high,low,close,period=10):
     h,l,c=map(_x,(high,low,close))
     hi=_sma(h,period); lo=_sma(l,period)
@@ -101,6 +152,7 @@ def ssl_hybrid(high,low,close,period=10):
     return {"ssl_up":up,"ssl_down":down}
 
 
+@_validated
 def wavetrend(high,low,close,channel=10,average=21):
     h,l,c=map(_x,(high,low,close))
     ap=[None if any(z is None for z in q) else sum(q)/3 for q in zip(h,l,c)]
@@ -112,6 +164,7 @@ def wavetrend(high,low,close,channel=10,average=21):
     return {"wt1":wt1,"wt2":wt2}
 
 
+@_validated
 def vfi(high,low,close,volume,period=20):
     h,l,c,v=map(_x,(high,low,close,volume))
     if len({len(z) for z in (h,l,c,v)})!=1: raise ValueError("series lengths differ")
@@ -124,6 +177,7 @@ def vfi(high,low,close,volume,period=20):
     return out
 
 
+@_validated
 def vortex_trend(high,low,close,period=14):
     h,l,c=map(_x,(high,low,close)); n=len(c)
     if len(h)!=n or len(l)!=n: raise ValueError("series lengths differ")
@@ -138,6 +192,7 @@ def vortex_trend(high,low,close,period=14):
     return {"positive":plus,"negative":minus}
 
 
+@_validated
 def elder_impulse_system(close,fast=13,slow=26):
     c=_x(close); e1=_ema(c,fast); e2=_ema(c,slow)
     mac=[None if a is None or b is None else a-b for a,b in zip(e1,e2)]
@@ -145,6 +200,7 @@ def elder_impulse_system(close,fast=13,slow=26):
     return ["neutral" if a is None or b is None else "bullish" if a>0 and b>0 else "bearish" if a<0 and b<0 else "mixed" for a,b in zip(mac,slope)]
 
 
+@_validated
 def impulse_macd(close,fast=12,slow=26,signal=9):
     c=_x(close); a=_ema(c,fast); b=_ema(c,slow)
     m=[None if x is None or y is None else x-y for x,y in zip(a,b)]
@@ -152,6 +208,7 @@ def impulse_macd(close,fast=12,slow=26,signal=9):
     return {"macd":m,"signal":s,"histogram":[None if x is None or y is None else x-y for x,y in zip(m,s)]}
 
 
+@_validated
 def trend_trigger_factor(high,low,period=15):
     h,l=map(_x,(high,low)); out=[None]*len(h)
     for i in range(period,len(h)):
@@ -162,6 +219,7 @@ def trend_trigger_factor(high,low,period=15):
     return out
 
 
+@_validated
 def vpci(close,volume,period=20):
     c,v=map(_x,(close,volume)); out=[None]*len(c)
     for i in range(period-1,len(c)):
@@ -173,6 +231,7 @@ def vpci(close,volume,period=20):
     return out
 
 
+@_validated
 def relative_volume_at_time(volume,period=20):
     v=_x(volume); out=[None]*len(v)
     for i in range(period,len(v)):
@@ -183,6 +242,7 @@ def relative_volume_at_time(volume,period=20):
     return out
 
 
+@_validated
 def alphatrend(high,low,close,period=14,multiplier=1.0):
     h,l,c=map(_x,(high,low,close)); a=_atr(h,l,c,period)
     out=[None]*len(c); trend=None
@@ -194,6 +254,7 @@ def alphatrend(high,low,close,period=14,multiplier=1.0):
     return out
 
 
+@_validated
 def halftrend(high,low,close,period=6):
     h,l,c=map(_x,(high,low,close)); hh=_sma(h,period); ll=_sma(l,period)
     out=[None]*len(c); direction=1
@@ -205,6 +266,7 @@ def halftrend(high,low,close,period=6):
     return out
 
 
+@_validated
 def ut_bot(high,low,close,period=10,multiplier=2.0):
     h,l,c=map(_x,(high,low,close)); a=_atr(h,l,c,period)
     out=[None]*len(c); stop=None
@@ -216,6 +278,7 @@ def ut_bot(high,low,close,period=10,multiplier=2.0):
     return out
 
 
+@_validated
 def chandelier_exit(high,low,close,period=22,multiplier=3.0):
     h,l,c=map(_x,(high,low,close)); a=_atr(h,l,c,period)
     long=[None]*len(c); short=[None]*len(c)
@@ -226,10 +289,12 @@ def chandelier_exit(high,low,close,period=22,multiplier=3.0):
     return {"long_exit":long,"short_exit":short}
 
 
+@_validated
 def atr_trailing_stop(high,low,close,period=14,multiplier=3.0):
     return chandelier_exit(high,low,close,period,multiplier)
 
 
+@_validated
 def range_filter(high,low,close,period=14,multiplier=1.0):
     h,l,c=map(_x,(high,low,close)); a=_atr(h,l,c,period)
     out=[None]*len(c); prev=None
@@ -243,6 +308,7 @@ def range_filter(high,low,close,period=14,multiplier=1.0):
     return out
 
 
+@_validated
 def adaptive_trend_indicator(close,fast=2,slow=30,period=10):
     c=_x(close); out=[None]*len(c)
     for i in range(period,len(c)):
@@ -255,6 +321,7 @@ def adaptive_trend_indicator(close,fast=2,slow=30,period=10):
     return out
 
 
+@_validated
 def machine_learning_trend_classifier(features,model=None):
     if model is None or not callable(getattr(model,"predict",None)):
         raise ValueError("trained model with predict() is required; no synthetic ML prediction")

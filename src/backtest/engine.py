@@ -16,8 +16,8 @@ def calculate_returns(prices):
 
 def maximum_drawdown(equity):
     values = [_finite(x, "equity") for x in equity]
-    if not values or any(x <= 0 for x in values):
-        raise ValueError("Positive equity values required")
+    if not values or values[0] <= 0 or any(x < 0 for x in values):
+        raise ValueError("Equity must start positive and stay non-negative")
     peak, worst = values[0], 0.0
     for value in values:
         peak = max(peak, value)
@@ -28,7 +28,9 @@ def performance_metrics(returns, periods_per_year=252):
     r = [_finite(x, "return") for x in returns]
     if not r:
         raise ValueError("Returns cannot be empty")
-    if not isinstance(periods_per_year, int) or periods_per_year <= 0:
+    if any(x < -1 for x in r):
+        raise ValueError("Returns cannot be below -100%")
+    if isinstance(periods_per_year, bool) or not isinstance(periods_per_year, int) or periods_per_year <= 0:
         raise ValueError("Invalid periods_per_year")
     equity = [1.0]
     for x in r:
@@ -82,10 +84,10 @@ def run_backtest(prices, signals, fee_bps=0, slippage_bps=0, periods_per_year=25
     return result
 
 def walk_forward_splits(length, train_size, test_size, step=None):
-    if any(not isinstance(x, int) or x < 1 for x in (length, train_size, test_size)):
+    if any(isinstance(x, bool) or not isinstance(x, int) or x < 1 for x in (length, train_size, test_size)):
         raise ValueError("Sizes must be positive integers")
     step = test_size if step is None else step
-    if not isinstance(step, int) or step < 1:
+    if isinstance(step, bool) or not isinstance(step, int) or step < 1:
         raise ValueError("step must be positive")
     result, start = [], 0
     while start + train_size + test_size <= length:

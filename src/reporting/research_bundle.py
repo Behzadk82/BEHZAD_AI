@@ -85,16 +85,19 @@ def build_integrated_research_report(
                 explanation["status"] = "limited_interpretation"
                 explanation["issues"].append("feature_importance_must_be_labeled_non_causal")
 
-    issues = [
-        issue
-        for section in sections.values()
-        for issue in section["issues"]
-    ]
     available = sum(section["status"] == "available" for section in sections.values())
     sources = []
     if sections["market_indicators"]["status"] == "available":
         snapshot = sections["market_indicators"]["payload"]
-        for source_id in snapshot.get("source_ids", []):
+        source_ids = snapshot.get("source_ids", [])
+        if source_ids is None:
+            source_ids = []
+        if isinstance(source_ids, str) or not isinstance(source_ids, (list, tuple)):
+            sections["market_indicators"]["issues"].append(
+                "market_indicators_source_ids_must_be_a_list"
+            )
+            source_ids = []
+        for source_id in source_ids:
             if isinstance(source_id, str) and source_id.strip():
                 sources.append({
                     "source_id": source_id,
@@ -103,14 +106,40 @@ def build_integrated_research_report(
                 })
     if sections["fundamental_features"]["status"] == "available":
         fundamental = sections["fundamental_features"]["payload"]
-        for details in fundamental.get("feature_metadata", {}).values():
-            if isinstance(details, dict):
-                sources.append({
-                    "source_id": details.get("source_id"),
-                    "reference": details.get("source_document_id"),
-                    "source_row_id": details.get("source_row_id"),
-                    "source_status": "provided_by_point_in_time_fundamental_feature",
-                })
+        feature_metadata = fundamental.get("feature_metadata", {})
+        if not isinstance(feature_metadata, dict):
+            sections["fundamental_features"]["issues"].append(
+                "fundamental_features_feature_metadata_must_be_an_object"
+            )
+            feature_metadata = {}
+        skipped_source = False
+        for details in feature_metadata.values():
+            if not isinstance(details, dict):
+                continue
+            source_id = details.get("source_id")
+            if not isinstance(source_id, str) or not source_id.strip():
+                skipped_source = True
+                continue
+            sources.append({
+                "source_id": source_id,
+                "reference": details.get("source_document_id"),
+                "source_row_id": details.get("source_row_id"),
+                "source_status": "provided_by_point_in_time_fundamental_feature",
+            })
+        if skipped_source:
+            sections["fundamental_features"]["issues"].append(
+                "fundamental_features_source_id_missing"
+            )
+    deduplicated = []
+    for source in sources:
+        if source not in deduplicated:
+            deduplicated.append(source)
+    sources = deduplicated
+    issues = [
+        issue
+        for section in sections.values()
+        for issue in section["issues"]
+    ]
 
     report = build_report(
         "19.2.7",

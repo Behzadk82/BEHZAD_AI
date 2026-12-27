@@ -9,6 +9,7 @@ class ReportingRepository:
  def save_version(self,reference_id,title,report,provenance):
   if reference_id not in REPORT_TYPES: raise ValueError('unknown report reference')
   if not isinstance(title, str) or not title.strip(): raise ValueError('report title is required')
+  if not isinstance(report, dict): raise TypeError('report must be an object')
   check=validate_provenance(provenance)
   if not check['valid']: raise ValueError('invalid report provenance: '+','.join(check['issues']))
   payload=json.dumps(report,ensure_ascii=False,sort_keys=True,allow_nan=False)

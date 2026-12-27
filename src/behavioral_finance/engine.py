@@ -15,7 +15,9 @@ def assess_biases(evidence):
   score=raw.get('score') if isinstance(raw,dict) else raw
   detail=raw.get('evidence') if isinstance(raw,dict) else raw
   if score is not None:
-   score=float(score)
+   if isinstance(score,bool): raise ValueError(f'Invalid score for {ref}')
+   try: score=float(score)
+   except (TypeError,ValueError,OverflowError) as exc: raise ValueError(f'Invalid score for {ref}') from exc
    if not math.isfinite(score) or not 0<=score<=1: raise ValueError(f'Invalid score for {ref}')
   out[ref]={'name':name,'status':'ASSESSED' if score is not None else 'INSUFFICIENT_EVIDENCE','score':score,'evidence':detail}
  return out

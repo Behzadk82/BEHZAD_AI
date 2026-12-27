@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "tool": "tools/stage_acceptance.py",
+  "project": "BEHZAD_AI",
+  "stage": "8",
+  "generated_at_utc": "2026-12-27T10:14:43.522067+00:00",
+  "registry_path": "PROJECT_CONTROL/CAPABILITY_REGISTRY.json",
+  "tests_executed": true,
+  "capabilities": [
+    {
+      "id": "STAGE08-SOURCE-READINESS-PROFILER",
+      "name": "Read-only source readiness profiling",
+      "registry_status": "IN_PROGRESS",
+      "declared_files": [
+        "scripts/stage08_market_data_preflight.py",
+        "src/ai_ecosystem/source_readiness.py",
+        "src/core/database.py",
+        "tests/test_stage08_source_readiness.py"
+      ],
+      "missing_files": [],
+      "test_files": [
+        "tests/test_stage08_source_readiness.py"
+      ],
+      "code_present": true,
+      "unit_test": {
+        "command": "/usr/local/bin/python3 -m pytest -q tests/test_stage08_source_readiness.py",
+        "result": "PASS",
+        "returncode": 0,
+        "summary": "9 passed in 0.11s"
+      },
+      "ci": "NOT_VERIFIED_BY_THIS_TOOL",
+      "termux": "NOT_RUN_BY_THIS_TOOL",
+      "real_source": "AWAITING_SOURCE",
+      "verdict": "UNIT_VERIFIED"
+    },
+    {
+      "id": "STAGE08-MARKET-HISTORY-FIELD-COVERAGE",
+      "name": "Whole-table OHLCV, unit, currency, quality and adjustment coverage",
+      "registry_status": "IN_PROGRESS",
+      "declared_files": [
+        "src/ai_ecosystem/source_readiness.py",
+        "tests/test_stage08_source_readiness.py"
+      ],
+      "missing_files": [],
+      "test_files": [
+        "tests/test_stage08_source_readiness.py"
+      ],
+      "code_present": true,
+      "unit_test": {
+        "command": "/usr/local/bin/python3 -m pytest -q tests/test_stage08_source_readiness.py",
+        "result": "PASS",
+        "returncode": 0,
+        "summary": "9 passed in 0.09s"
+      },
+      "ci": "NOT_VERIFIED_BY_THIS_TOOL",
+      "termux": "NOT_RUN_BY_THIS_TOOL",
+      "real_source": "AWAITING_SOURCE",
+      "verdict": "UNIT_VERIFIED"
+    },
+    {
+      "id": "STAGE08-CAPABILITY-MAP",
+      "name": "Roadmap capability map and per-item lookup for the AI/ML ecosystem",
+      "registry_status": "IN_PROGRESS",
+      "declared_files": [
+        "src/ai_ecosystem/capabilities.py",
+        "src/ai_ecosystem/catalog.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "missing_files": [],
+      "test_files": [
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "code_present": true,
+      "unit_test": {
+        "command": "/usr/local/bin/python3 -m pytest -q tests/test_stage08_ecosystem_gaps.py",
+        "result": "PASS",
+        "returncode": 0,
+        "summary": "19 passed, 1 skipped in 0.06s"
+      },
+      "ci": "NOT_VERIFIED_BY_THIS_TOOL",
+      "termux": "NOT_RUN_BY_THIS_TOOL",
+      "real_source": "AWAITING_SOURCE",
+      "verdict": "UNIT_VERIFIED"
+    },
+    {
+      "id": "STAGE08-RUNTIME-REPORT",
+      "name": "Runtime environment report without accelerator claims",
+      "registry_status": "IN_PROGRESS",
+      "declared_files": [
+        "src/ai_ecosystem/catalog.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "missing_files": [],
+      "test_files": [
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "code_present": true,
+      "unit_test": {
+        "command": "/usr/local/bin/python3 -m pytest -q tests/test_stage08_ecosystem_gaps.py",
+        "result": "PASS",
+        "returncode": 0,
+        "summary": "19 passed, 1 skipped in 0.06s"
+      },
+      "ci": "NOT_VERIFIED_BY_THIS_TOOL",
+      "termux": "NOT_RUN_BY_THIS_TOOL",
+      "real_source": "AWAITING_SOURCE",
+      "verdict": "UNIT_VERIFIED"
+    },
+    {
+      "id": "STAGE08-INSTALL-PLANNING",
+      "name": "Read-only component inventory and install planning",
+      "registry_status": "IN_PROGRESS",
+      "declared_files": [
+        "src/ai_ecosystem/installation.py",
+        "src/ai_ecosystem/catalog.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "missing_files": [],
+      "test_files": [
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "code_present": true,
+      "unit_test": {
+        "command": "/usr/local/bin/python3 -m pytest -q tests/test_stage08_ecosystem_gaps.py",
+        "result": "PASS",
+        "returncode": 0,
+        "summary": "19 passed, 1 skipped in 0.06s"
+      },
+      "ci": "NOT_VERIFIED_BY_THIS_TOOL",
+      "termux": "NOT_RUN_BY_THIS_TOOL",
+      "real_source": "AWAITING_SOURCE",
+      "verdict": "UNIT_VERIFIED"
+    },
+    {
+      "id": "STAGE08-FEATURE-SELECTION-VARIANCE",
+      "name": "Per-column variance scoring and variance filtering",
+      "registry_status": "IN_PROGRESS",
+      "declared_files": [
+        "src/ai_ecosystem/features/selection.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "missing_files": [],
+      "test_files": [
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "code_present": true,
+      "unit_test": {
+        "command": "/usr/local/bin/python3 -m pytest -q tests/test_stage08_ecosystem_gaps.py",
+        "result": "PASS",
+        "returncode": 0,
+        "summary": "19 passed, 1 skipped in 0.05s"
+      },
+      "ci": "NOT_VERIFIED_BY_THIS_TOOL",
+      "termux": "NOT_RUN_BY_THIS_TOOL",
+      "real_source": "AWAITING_SOURCE",
+      "verdict": "UNIT_VERIFIED"
+    },
+    {
+      "id": "STAGE08-WALK-FORWARD-EVALUATION",
+      "name": "Expanding walk-forward evaluation with per-fold metrics",
+      "registry_status": "IN_PROGRESS",
+      "declared_files": [
+        "src/ai_ecosystem/workflows.py",
+        "src/ai_ecosystem/modeling.py",
+        "src/ai_ecosystem/evaluation/splits.py",
+        "src/ai_ecosystem/evaluation/metrics.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "missing_files": [],
+      "test_files": [
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "code_present": true,
+      "unit_test": {
+        "command": "/usr/local/bin/python3 -m pytest -q tests/test_stage08_ecosystem_gaps.py",
+        "result": "PASS",
+        "returncode": 0,
+        "summary": "19 passed, 1 skipped in 0.06s"
+      },
+      "ci": "NOT_VERIFIED_BY_THIS_TOOL",
+      "termux": "NOT_RUN_BY_THIS_TOOL",
+      "real_source": "AWAITING_SOURCE",
+      "verdict": "UNIT_VERIFIED"
+    },
+    {
+      "id": "STAGE08-CLASSICAL-ESTIMATORS",
+      "name": "Optional classical estimator probes and lazy construction",
+      "registry_status": "IN_PROGRESS",
+      "declared_files": [
+        "src/ai_ecosystem/models/classical.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "missing_files": [],
+      "test_files": [
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "code_present": true,
+      "unit_test": {
+        "command": "/usr/local/bin/python3 -m pytest -q tests/test_stage08_ecosystem_gaps.py",
+        "result": "PASS",
+        "returncode": 0,
+        "summary": "19 passed, 1 skipped in 0.06s"
+      },
+      "ci": "NOT_VERIFIED_BY_THIS_TOOL",
+      "termux": "NOT_RUN_BY_THIS_TOOL",
+      "real_source": "AWAITING_SOURCE",
+      "verdict": "UNIT_VERIFIED"
+    },
+    {
+      "id": "STAGE08-DEEP-LEARNING-ARCHITECTURES",
+      "name": "Optional PyTorch architecture builders with fail-closed imports",
+      "registry_status": "IN_PROGRESS",
+      "declared_files": [
+        "src/ai_ecosystem/models/deep_learning.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "missing_files": [],
+      "test_files": [
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "code_present": true,
+      "unit_test": {
+        "command": "/usr/local/bin/python3 -m pytest -q tests/test_stage08_ecosystem_gaps.py",
+        "result": "PASS",
+        "returncode": 0,
+        "summary": "19 passed, 1 skipped in 0.05s"
+      },
+      "ci": "NOT_VERIFIED_BY_THIS_TOOL",
+      "termux": "NOT_RUN_BY_THIS_TOOL",
+      "real_source": "AWAITING_SOURCE",
+      "verdict": "UNIT_VERIFIED"
+    },
+    {
+      "id": "STAGE08-REINFORCEMENT-BRIDGE",
+      "name": "Optional Gymnasium and Stable-Baselines3 bridge",
+      "registry_status": "IN_PROGRESS",
+      "declared_files": [
+        "src/ai_ecosystem/models/reinforcement.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "missing_files": [],
+      "test_files": [
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "code_present": true,
+      "unit_test": {
+        "command": "/usr/local/bin/python3 -m pytest -q tests/test_stage08_ecosystem_gaps.py",
+        "result": "PASS",
+        "returncode": 0,
+        "summary": "19 passed, 1 skipped in 0.06s"
+      },
+      "ci": "NOT_VERIFIED_BY_THIS_TOOL",
+      "termux": "NOT_RUN_BY_THIS_TOOL",
+      "real_source": "AWAITING_SOURCE",
+      "verdict": "UNIT_VERIFIED"
+    },
+    {
+      "id": "STAGE08-AUTOML-INTEGRATIONS",
+      "name": "Lazy FLAML and AutoGluon entry points with explicit budgets",
+      "registry_status": "IN_PROGRESS",
+      "declared_files": [
+        "src/ai_ecosystem/integrations/automl.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "missing_files": [],
+      "test_files": [
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "code_present": true,
+      "unit_test": {
+        "command": "/usr/local/bin/python3 -m pytest -q tests/test_stage08_ecosystem_gaps.py",
+        "result": "PASS",
+        "returncode": 0,
+        "summary": "19 passed, 1 skipped in 0.06s"
+      },
+      "ci": "NOT_VERIFIED_BY_THIS_TOOL",
+      "termux": "NOT_RUN_BY_THIS_TOOL",
+      "real_source": "AWAITING_SOURCE",
+      "verdict": "UNIT_VERIFIED"
+    },
+    {
+      "id": "STAGE08-EXPLAINABILITY-INTEGRATIONS",
+      "name": "Optional SHAP and LIME explanations without fake substitutes",
+      "registry_status": "IN_PROGRESS",
+      "declared_files": [
+        "src/ai_ecosystem/integrations/explainability.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "missing_files": [],
+      "test_files": [
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "code_present": true,
+      "unit_test": {
+        "command": "/usr/local/bin/python3 -m pytest -q tests/test_stage08_ecosystem_gaps.py",
+        "result": "PASS",
+        "returncode": 0,
+        "summary": "19 passed, 1 skipped in 0.06s"
+      },
+      "ci": "NOT_VERIFIED_BY_THIS_TOOL",
+      "termux": "NOT_RUN_BY_THIS_TOOL",
+      "real_source": "AWAITING_SOURCE",
+      "verdict": "UNIT_VERIFIED"
+    },
+    {
+      "id": "STAGE08-ACCEPTANCE-ERROR-CONTRACTS",
+      "name": "Dataset acceptance and model monitoring error contracts",
+      "registry_status": "IN_PROGRESS",
+      "declared_files": [
+        "src/ai_ecosystem/data_acceptance.py",
+        "src/ai_ecosystem/model_monitoring.py",
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "missing_files": [],
+      "test_files": [
+        "tests/test_stage08_ecosystem_gaps.py"
+      ],
+      "code_present": true,
+      "unit_test": {
+        "command": "/usr/local/bin/python3 -m pytest -q tests/test_stage08_ecosystem_gaps.py",
+        "result": "PASS",
+        "returncode": 0,
+        "summary": "19 passed, 1 skipped in 0.05s"
+      },
+      "ci": "NOT_VERIFIED_BY_THIS_TOOL",
+      "termux": "NOT_RUN_BY_THIS_TOOL",
+      "real_source": "AWAITING_SOURCE",
+      "verdict": "UNIT_VERIFIED"
+    }
+  ],
+  "excluded_capabilities": [
+    {
+      "id": "BATCH12-RESEARCH-MODEL-LIFECYCLE",
+      "declared_stage": "08",
+      "reason": "identifier does not use the STAGE08- family, so its stage number refers to a different numbering scheme"
+    },
+    {
+      "id": "BATCH12-WALK-FORWARD-AGGREGATION",
+      "declared_stage": "08",
+      "reason": "identifier does not use the STAGE08- family, so its stage number refers to a different numbering scheme"
+    },
+    {
+      "id": "BATCH12-PROBABILITY-CALIBRATION",
+      "declared_stage": "08",
+      "reason": "identifier does not use the STAGE08- family, so its stage number refers to a different numbering scheme"
+    },
+    {
+      "id": "BATCH12-FEATURE-DRIFT-MONITORING",
+      "declared_stage": "08",
+      "reason": "identifier does not use the STAGE08- family, so its stage number refers to a different numbering scheme"
+    },
+    {
+      "id": "BATCH12-API-DASHBOARD-LIFECYCLE",
+      "declared_stage": "08",
+      "reason": "identifier does not use the STAGE08- family, so its stage number refers to a different numbering scheme"
+    },
+    {
+      "id": "BATCH13-DATASET-ACCEPTANCE",
+      "declared_stage": "08",
+      "reason": "identifier does not use the STAGE08- family, so its stage number refers to a different numbering scheme"
+    },
+    {
+      "id": "BATCH13-SOURCE-SEMANTICS-EVIDENCE",
+      "declared_stage": "08",
+      "reason": "identifier does not use the STAGE08- family, so its stage number refers to a different numbering scheme"
+    },
+    {
+      "id": "BATCH13-DATASET-MANIFEST",
+      "declared_stage": "08",
+      "reason": "identifier does not use the STAGE08- family, so its stage number refers to a different numbering scheme"
+    },
+    {
+      "id": "BATCH13-HORIZON-PURGED-TEMPORAL-EVALUATION",
+      "declared_stage": "08",
+      "reason": "identifier does not use the STAGE08- family, so its stage number refers to a different numbering scheme"
+    },
+    {
+      "id": "BATCH13-DATASET-ACCEPTANCE-API-DASHBOARD",
+      "declared_stage": "08",
+      "reason": "identifier does not use the STAGE08- family, so its stage number refers to a different numbering scheme"
+    }
+  ],
+  "summary": {
+    "capability_count": 13,
+    "verdict_counts": {
+      "UNIT_VERIFIED": 13
+    },
+    "capabilities_without_unit_evidence": [],
+    "stage_verdict": "ALL_REGISTERED_CAPABILITIES_UNIT_VERIFIED",
+    "stage_completion_claimed": false,
+    "open_gates": [
+      "CI on the pushed branch has not been observed by this tool",
+      "Termux execution against the operational SQLite is not performed here",
+      "real-source acceptance is not performed here"
+    ],
+    "database": {
+      "path": "database/behzad_ai.sqlite3",
+      "exists": false,
+      "sqlite_mode": "read-only (mode=ro)",
+      "hash_before": null,
+      "hash_after": null,
+      "hash_unchanged": null,
+      "integrity_check": null,
+      "foreign_key_violations": null,
+      "table_count": null,
+      "writes_performed": false,
+      "error": "database file not found"
+    }
+  }
+}

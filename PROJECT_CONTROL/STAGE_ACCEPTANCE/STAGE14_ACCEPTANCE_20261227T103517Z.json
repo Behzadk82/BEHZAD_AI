@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "tool": "tools/stage_acceptance.py",
+  "project": "BEHZAD_AI",
+  "stage": "14",
+  "generated_at_utc": "2026-12-27T10:35:17.616271+00:00",
+  "registry_path": "PROJECT_CONTROL/CAPABILITY_REGISTRY.json",
+  "tests_executed": true,
+  "capabilities": [
+    {
+      "id": "STAGE14-PORTFOLIO-ENGINE",
+      "name": "Portfolio construction and analytics engine with existing coverage",
+      "registry_status": "IN_PROGRESS",
+      "declared_files": [
+        "src/portfolio/engine.py",
+        "src/portfolio/analytics.py",
+        "tests/test_stage14_portfolio.py",
+        "tests/test_stage14_portfolio_deep.py"
+      ],
+      "missing_files": [],
+      "test_files": [
+        "tests/test_stage14_portfolio.py",
+        "tests/test_stage14_portfolio_deep.py"
+      ],
+      "code_present": true,
+      "unit_test": {
+        "command": "/usr/local/bin/python3 -m pytest -q tests/test_stage14_portfolio.py tests/test_stage14_portfolio_deep.py",
+        "result": "PASS",
+        "returncode": 0,
+        "summary": "80 passed in 0.14s"
+      },
+      "ci": "NOT_VERIFIED_BY_THIS_TOOL",
+      "termux": "NOT_RUN_BY_THIS_TOOL",
+      "real_source": "AWAITING_SOURCE",
+      "verdict": "UNIT_VERIFIED"
+    },
+    {
+      "id": "STAGE14-PORTFOLIO-OPTIMIZATION",
+      "name": "Portfolio optimization and research risk helpers with existing coverage",
+      "registry_status": "IN_PROGRESS",
+      "declared_files": [
+        "src/portfolio/optimization.py",
+        "src/portfolio/research_risk.py",
+        "tests/test_stage14_portfolio.py",
+        "tests/test_stage14_portfolio_deep.py"
+      ],
+      "missing_files": [],
+      "test_files": [
+        "tests/test_stage14_portfolio.py",
+        "tests/test_stage14_portfolio_deep.py"
+      ],
+      "code_present": true,
+      "unit_test": {
+        "command": "/usr/local/bin/python3 -m pytest -q tests/test_stage14_portfolio.py tests/test_stage14_portfolio_deep.py",
+        "result": "PASS",
+        "returncode": 0,
+        "summary": "80 passed in 0.15s"
+      },
+      "ci": "NOT_VERIFIED_BY_THIS_TOOL",
+      "termux": "NOT_RUN_BY_THIS_TOOL",
+      "real_source": "AWAITING_SOURCE",
+      "verdict": "UNIT_VERIFIED"
+    }
+  ],
+  "excluded_capabilities": [
+    {
+      "id": "BATCH22-STRUCTURED-REDACTED-EVENTS",
+      "declared_stage": "14",
+      "reason": "identifier does not use the STAGE14- family, so its stage number refers to a different numbering scheme"
+    },
+    {
+      "id": "BATCH22-INMEMORY-METRICS",
+      "declared_stage": "14",
+      "reason": "identifier does not use the STAGE14- family, so its stage number refers to a different numbering scheme"
+    },
+    {
+      "id": "BATCH22-COMPONENT-READINESS",
+      "declared_stage": "14",
+      "reason": "identifier does not use the STAGE14- family, so its stage number refers to a different numbering scheme"
+    },
+    {
+      "id": "BATCH22-THRESHOLD-ALERTS",
+      "declared_stage": "14",
+      "reason": "identifier does not use the STAGE14- family, so its stage number refers to a different numbering scheme"
+    },
+    {
+      "id": "BATCH22-OBSERVABILITY-API-DASHBOARD",
+      "declared_stage": "14",
+      "reason": "identifier does not use the STAGE14- family, so its stage number refers to a different numbering scheme"
+    }
+  ],
+  "summary": {
+    "capability_count": 2,
+    "verdict_counts": {
+      "UNIT_VERIFIED": 2
+    },
+    "capabilities_without_unit_evidence": [],
+    "stage_verdict": "ALL_REGISTERED_CAPABILITIES_UNIT_VERIFIED",
+    "stage_completion_claimed": false,
+    "open_gates": [
+      "CI on the pushed branch has not been observed by this tool",
+      "Termux execution against the operational SQLite is not performed here",
+      "real-source acceptance is not performed here"
+    ],
+    "database": {
+      "path": "database/behzad_ai.sqlite3",
+      "exists": false,
+      "sqlite_mode": "read-only (mode=ro)",
+      "hash_before": null,
+      "hash_after": null,
+      "hash_unchanged": null,
+      "integrity_check": null,
+      "foreign_key_violations": null,
+      "table_count": null,
+      "writes_performed": false,
+      "error": "database file not found"
+    }
+  }
+}

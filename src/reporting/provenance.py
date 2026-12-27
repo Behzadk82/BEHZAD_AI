@@ -27,11 +27,12 @@ def validate_provenance(sources):
                 issues.append(f"{index}:MISSING_{key}")
         for key in ("retrieved_at", "data_timestamp"):
             value = source.get(key)
-            if value not in (None, ""):
-                try:
-                    _parse_aware_timestamp(value)
-                except (TypeError, ValueError):
-                    issues.append(f"{index}:INVALID_{key}")
+            if not isinstance(value, str) or not value.strip():
+                continue
+            try:
+                _parse_aware_timestamp(value)
+            except (TypeError, ValueError):
+                issues.append(f"{index}:INVALID_{key}")
     return {"valid": not issues, "issues": issues, "source_count": len(sources)}
 
 

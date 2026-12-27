@@ -5,6 +5,7 @@ def validate_market_history(rows):
  if not isinstance(rows,list) or len(rows)<2: raise ValueError('at least two sourced observations required')
  prev=None; issues=[]
  for i,row in enumerate(rows):
+  if not isinstance(row,dict): issues.append(f'{i}:INVALID_ROW'); continue
   for k in ('timestamp','close','source_id','adjustment_policy'):
    if row.get(k) in (None,''): issues.append(f'{i}:MISSING_{k.upper()}')
   if row.get('source_id') in (None,''): continue
@@ -37,7 +38,7 @@ def validate_historical_universe(snapshot):
  """Require point-in-time universe evidence to control survivorship bias."""
  if not isinstance(snapshot,list) or not snapshot: raise ValueError('historical universe snapshot required')
  for row in snapshot:
-  if not all(row.get(k) for k in ('instrument_id','valid_from','source_id')):
+  if not isinstance(row,dict) or not all(row.get(k) for k in ('instrument_id','valid_from','source_id')):
    raise ValueError('each universe row needs instrument_id, valid_from and source_id')
  return {'valid':True,'instrument_count':len({x['instrument_id'] for x in snapshot}),'source_count':len({x['source_id'] for x in snapshot})}
 

@@ -1368,19 +1368,20 @@ def phase_048_earnings_quality_analysis(
                 return value
         return {}
 
-    def read(source, *names):
-        for name in names:
-            if name in source and source[name] is not None:
-                value = source[name]
-                if isinstance(value, bool):
-                    raise ValueError(f"{name} cannot be boolean")
-                try:
-                    value = float(value)
-                except (TypeError, ValueError):
-                    raise ValueError(f"{name} must be numeric or null")
-                if not math.isfinite(value):
-                    raise ValueError(f"{name} must be finite")
-                return value
+    def read(source, *names, fallback=None):
+        for container in ((source,) if fallback is None else (source, fallback)):
+            for name in names:
+                if name in container and container[name] is not None:
+                    value = container[name]
+                    if isinstance(value, bool):
+                        raise ValueError(f"{name} cannot be boolean")
+                    try:
+                        value = float(value)
+                    except (TypeError, ValueError):
+                        raise ValueError(f"{name} must be numeric or null")
+                    if not math.isfinite(value):
+                        raise ValueError(f"{name} must be finite")
+                    return value
         return None
 
     def divide(a, b):
@@ -1416,25 +1417,25 @@ def phase_048_earnings_quality_analysis(
         )
 
         revenue = read(
-            income, "revenue", "sales", "total_revenue", "operating_revenue"
+            income, "revenue", "sales", "total_revenue", "operating_revenue", fallback=record
         )
         net_income = read(
-            income, "net_income", "profit_for_period", "net_profit"
+            income, "net_income", "profit_for_period", "net_profit", fallback=record
         )
         operating_profit = read(
-            income, "operating_profit", "operating_income", "ebit"
+            income, "operating_profit", "operating_income", "ebit", fallback=record
         )
         operating_cash_flow = read(
-            cash, "operating_cash_flow", "cash_from_operations", "net_cash_operating"
+            cash, "operating_cash_flow", "cash_from_operations", "net_cash_operating", fallback=record
         )
-        total_assets = read(balance, "total_assets", "assets")
-        average_assets = read(balance, "average_assets")
+        total_assets = read(balance, "total_assets", "assets", fallback=record)
+        average_assets = read(balance, "average_assets", fallback=record)
         receivables = read(
-            balance, "accounts_receivable", "trade_receivables", "receivables"
+            balance, "accounts_receivable", "trade_receivables", "receivables", fallback=record
         )
-        inventory = read(balance, "inventory", "inventories")
-        current_assets = read(balance, "current_assets")
-        current_liabilities = read(balance, "current_liabilities")
+        inventory = read(balance, "inventory", "inventories", fallback=record)
+        current_assets = read(balance, "current_assets", fallback=record)
+        current_liabilities = read(balance, "current_liabilities", fallback=record)
 
         accruals = (
             None if net_income is None or operating_cash_flow is None
@@ -1561,6 +1562,14 @@ def phase_048_earnings_quality_analysis(
                 "threshold": 0.10,
             })
 
+    observed_fields = (
+        "revenue", "net_income", "operating_profit", "operating_cash_flow",
+        "total_assets", "receivables", "inventory", "working_capital",
+    )
+    any_observed_values = any(
+        item[field] is not None for item in results for field in observed_fields
+    )
+
     metadata = source_metadata if isinstance(source_metadata, dict) else {}
     payload = {
         "instrument_id": str(instrument_id),
@@ -1589,7 +1598,7 @@ def phase_048_earnings_quality_analysis(
             "comparison_count": len(comparisons),
             "warning_count": len(warnings),
             "status": "review_required" if warnings else (
-                "analyzed" if results else "insufficient_data"
+                "analyzed" if any_observed_values else "insufficient_data"
             ),
         },
         "provenance": {
