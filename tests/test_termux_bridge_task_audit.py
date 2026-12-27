@@ -32,8 +32,12 @@ class TaskListAuditTests(unittest.TestCase):
             [(x["task_number"], x["task_title"]) for x in source_tasks],
         )
         self.assertEqual(ledger["invariants"]["source_file_modified"], False)
+        self.assertEqual(ledger["summary"]["in_progress_tasks"], 1)
+        self.assertEqual(ledger["summary"]["partial_tasks"], 9)
+        self.assertEqual(ledger["summary"]["not_assessed_tasks"], 230)
         self.assertEqual(ledger["summary"]["verified_tasks"], 0)
-        self.assertTrue(all(x["status"] == "PARTIAL" for x in ledger_tasks[:10]))
+        self.assertEqual(ledger_tasks[0]["status"], "IN_PROGRESS")
+        self.assertTrue(all(x["status"] == "PARTIAL" for x in ledger_tasks[1:10]))
         self.assertTrue(all(x["status"] == "NOT_ASSESSED" for x in ledger_tasks[10:]))
 
     def test_supplemental_ledger_matches_protected_source(self):
