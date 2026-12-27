@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Bounded read-only Stage01 source probe; no DB access and no project writes."""
 from __future__ import annotations
-import hashlib, json, os, time
+import hashlib, json, time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
-from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener
+from urllib.request import Request, HTTPRedirectHandler, build_opener
 
 ALLOWED_HOSTS={"cdn.tsetmc.com","search.codal.ir"}
 MAX_BYTES=1024*1024
@@ -18,8 +18,52 @@ class RestrictedRedirect(HTTPRedirectHandler):
             raise RuntimeError("redirect_host_not_allowlisted")
         return super().redirect_request(req,fp,code,msg,headers,newurl)
 
+def _url(base, params):
+    return base+"?"+urlencode(params,doseq=True)
+
+def probe_status(name, base, params):
+    """Check TSETMC reachability while reading at most one response byte."""
+    url=_url(base,params)
+    host=(urlsplit(url).hostname or "").lower()
+    if host not in ALLOWED_HOSTS:
+        return {"name":name,"status":"BLOCKED","error":"host_not_allowlisted"}
+    req=Request(url,headers={
+        "User-Agent":"BEHZAD_AI-Stage01-ReadOnly/1.0",
+        "Accept":"application/json",
+        "Range":"bytes=0-0"
+    },method="GET")
+    started=time.monotonic()
+    try:
+        opener=build_opener(RestrictedRedirect())
+        with opener.open(req,timeout=TIMEOUT) as response:
+            sample=response.read(1)
+            code=getattr(response,"status",200)
+            headers=response.headers
+            content_type=headers.get("Content-Type","")
+            content_length=headers.get("Content-Length")
+            content_range=headers.get("Content-Range")
+            final_host=(urlsplit(response.geturl()).hostname or "").lower()
+        if final_host not in ALLOWED_HOSTS:
+            raise RuntimeError("final_host_not_allowlisted")
+        return {
+            "name":name,
+            "status":"PASS" if 200<=code<300 else "FAIL",
+            "http_status":code,
+            "content_type":content_type,
+            "content_length":content_length,
+            "content_range":content_range,
+            "sample_bytes_read":len(sample),
+            "body_validated":False,
+            "inspection":"HTTP_STATUS_ONLY",
+            "elapsed_ms":round((time.monotonic()-started)*1000,1)
+        }
+    except Exception as exc:
+        return {"name":name,"status":"FAIL","error":type(exc).__name__+": "+str(exc)[:500],
+                "elapsed_ms":round((time.monotonic()-started)*1000,1)}
+
 def probe(name, base, params):
-    url=base+"?"+urlencode(params,doseq=True)
+    """Read and validate a small JSON response, bounded to MAX_BYTES."""
+    url=_url(base,params)
     host=(urlsplit(url).hostname or "").lower()
     if host not in ALLOWED_HOSTS:
         return {"name":name,"status":"BLOCKED","error":"host_not_allowlisted"}
@@ -61,7 +105,7 @@ def probe(name, base, params):
 
 def main():
     checks=[
-        probe("tsetmc_market_watch","https://cdn.tsetmc.com/api/ClosingPrice/GetMarketWatch",
+        probe_status("tsetmc_market_watch","https://cdn.tsetmc.com/api/ClosingPrice/GetMarketWatch",
               {"market":0,"paperTypes[]":[1,2,3,4,5,6,7,8,9],"withBestLimits":"false","hEven":0,"RefID":0}),
         probe("codal_search","https://search.codal.ir/api/search/v2/q",
               {"PageNumber":1,"PageSize":1,"LetterType":-1,"Category":0})
