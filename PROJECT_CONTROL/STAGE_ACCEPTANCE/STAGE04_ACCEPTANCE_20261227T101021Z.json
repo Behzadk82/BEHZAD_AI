@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "tool": "tools/stage_acceptance.py",
+  "project": "BEHZAD_AI",
+  "stage": "4",
+  "generated_at_utc": "2026-12-27T10:10:21.425806+00:00",
+  "registry_path": "PROJECT_CONTROL/CAPABILITY_REGISTRY.json",
+  "tests_executed": true,
+  "capabilities": [
+    {
+      "id": "STAGE04-FUNDAMENTAL-ENGINE",
+      "name": "Fundamental analysis engine over explicitly supplied statement data",
+      "registry_status": "IN_PROGRESS",
+      "declared_files": [
+        "src/fundamentals/engine.py",
+        "tests/test_finance_bundle.py",
+        "tests/test_stage04_fundamentals_gaps.py"
+      ],
+      "missing_files": [],
+      "test_files": [
+        "tests/test_finance_bundle.py",
+        "tests/test_stage04_fundamentals_gaps.py"
+      ],
+      "code_present": true,
+      "unit_test": {
+        "command": "/usr/local/bin/python3 -m pytest -q tests/test_finance_bundle.py tests/test_stage04_fundamentals_gaps.py",
+        "result": "PASS",
+        "returncode": 0,
+        "summary": "85 passed in 0.10s"
+      },
+      "ci": "NOT_VERIFIED_BY_THIS_TOOL",
+      "termux": "NOT_RUN_BY_THIS_TOOL",
+      "real_source": "AWAITING_SOURCE",
+      "verdict": "UNIT_VERIFIED"
+    },
+    {
+      "id": "STAGE04-FUNDAMENTAL-CATALOG",
+      "name": "Fundamental analysis capability catalog",
+      "registry_status": "IN_PROGRESS",
+      "declared_files": [
+        "src/fundamentals/catalog.py",
+        "tests/test_package04_fundamentals.py"
+      ],
+      "missing_files": [],
+      "test_files": [
+        "tests/test_package04_fundamentals.py"
+      ],
+      "code_present": true,
+      "unit_test": {
+        "command": "/usr/local/bin/python3 -m pytest -q tests/test_package04_fundamentals.py",
+        "result": "PASS",
+        "returncode": 0,
+        "summary": "15 passed in 0.05s"
+      },
+      "ci": "NOT_VERIFIED_BY_THIS_TOOL",
+      "termux": "NOT_RUN_BY_THIS_TOOL",
+      "real_source": "AWAITING_SOURCE",
+      "verdict": "UNIT_VERIFIED"
+    },
+    {
+      "id": "STAGE04-STATEMENT-NORMALIZATION",
+      "name": "Statement normalization and fiscal period validation",
+      "registry_status": "IN_PROGRESS",
+      "declared_files": [
+        "src/fundamentals/normalization.py",
+        "src/fundamentals/periods.py",
+        "tests/test_package04_fundamentals.py"
+      ],
+      "missing_files": [],
+      "test_files": [
+        "tests/test_package04_fundamentals.py"
+      ],
+      "code_present": true,
+      "unit_test": {
+        "command": "/usr/local/bin/python3 -m pytest -q tests/test_package04_fundamentals.py",
+        "result": "PASS",
+        "returncode": 0,
+        "summary": "15 passed in 0.05s"
+      },
+      "ci": "NOT_VERIFIED_BY_THIS_TOOL",
+      "termux": "NOT_RUN_BY_THIS_TOOL",
+      "real_source": "AWAITING_SOURCE",
+      "verdict": "UNIT_VERIFIED"
+    },
+    {
+      "id": "STAGE04-STATEMENT-MAPPING",
+      "name": "Statement row mapping and bounded file extraction",
+      "registry_status": "IN_PROGRESS",
+      "declared_files": [
+        "src/fundamentals/mapping.py",
+        "src/fundamentals/statement_pipeline.py",
+        "tests/test_package04_fundamentals.py"
+      ],
+      "missing_files": [],
+      "test_files": [
+        "tests/test_package04_fundamentals.py"
+      ],
+      "code_present": true,
+      "unit_test": {
+        "command": "/usr/local/bin/python3 -m pytest -q tests/test_package04_fundamentals.py",
+        "result": "PASS",
+        "returncode": 0,
+        "summary": "15 passed in 0.05s"
+      },
+      "ci": "NOT_VERIFIED_BY_THIS_TOOL",
+      "termux": "NOT_RUN_BY_THIS_TOOL",
+      "real_source": "AWAITING_SOURCE",
+      "verdict": "UNIT_VERIFIED"
+    },
+    {
+      "id": "STAGE04-FUNDAMENTAL-ANALYSIS",
+      "name": "Fundamental analysis aggregation with provenance",
+      "registry_status": "IN_PROGRESS",
+      "declared_files": [
+        "src/fundamentals/analysis.py",
+        "src/fundamentals/provenance.py",
+        "tests/test_package04_fundamentals.py"
+      ],
+      "missing_files": [],
+      "test_files": [
+        "tests/test_package04_fundamentals.py"
+      ],
+      "code_present": true,
+      "unit_test": {
+        "command": "/usr/local/bin/python3 -m pytest -q tests/test_package04_fundamentals.py",
+        "result": "PASS",
+        "returncode": 0,
+        "summary": "15 passed in 0.05s"
+      },
+      "ci": "NOT_VERIFIED_BY_THIS_TOOL",
+      "termux": "NOT_RUN_BY_THIS_TOOL",
+      "real_source": "AWAITING_SOURCE",
+      "verdict": "UNIT_VERIFIED"
+    },
+    {
+      "id": "STAGE04-POINT-IN-TIME-FUNDAMENTALS",
+      "name": "Point-in-time fundamental snapshots for research use",
+      "registry_status": "IN_PROGRESS",
+      "declared_files": [
+        "src/fundamentals/point_in_time.py",
+        "tests/test_stage08_pit_research_reporting.py"
+      ],
+      "missing_files": [],
+      "test_files": [
+        "tests/test_stage08_pit_research_reporting.py"
+      ],
+      "code_present": true,
+      "unit_test": {
+        "command": "/usr/local/bin/python3 -m pytest -q tests/test_stage08_pit_research_reporting.py",
+        "result": "PASS",
+        "returncode": 0,
+        "summary": "7 passed in 0.03s"
+      },
+      "ci": "NOT_VERIFIED_BY_THIS_TOOL",
+      "termux": "NOT_RUN_BY_THIS_TOOL",
+      "real_source": "AWAITING_SOURCE",
+      "verdict": "UNIT_VERIFIED"
+    }
+  ],
+  "excluded_capabilities": [
+    {
+      "id": "BATCH14-RAW-SOURCE-CAPTURE",
+      "declared_stage": "04",
+      "reason": "identifier does not use the STAGE04- family, so its stage number refers to a different numbering scheme"
+    },
+    {
+      "id": "BATCH14-EXPLICIT-STAGING-MAPPER",
+      "declared_stage": "04",
+      "reason": "identifier does not use the STAGE04- family, so its stage number refers to a different numbering scheme"
+    },
+    {
+      "id": "BATCH14-QUARANTINE-QUALITY",
+      "declared_stage": "04",
+      "reason": "identifier does not use the STAGE04- family, so its stage number refers to a different numbering scheme"
+    },
+    {
+      "id": "BATCH14-DETERMINISTIC-REPLAY",
+      "declared_stage": "04",
+      "reason": "identifier does not use the STAGE04- family, so its stage number refers to a different numbering scheme"
+    },
+    {
+      "id": "BATCH14-STAGING-API-DASHBOARD",
+      "declared_stage": "04",
+      "reason": "identifier does not use the STAGE04- family, so its stage number refers to a different numbering scheme"
+    },
+    {
+      "id": "BATCH15-CONSERVATIVE-SOURCE-CATALOG",
+      "declared_stage": "04",
+      "reason": "identifier does not use the STAGE04- family, so its stage number refers to a different numbering scheme"
+    },
+    {
+      "id": "BATCH15-SOURCE-PERMISSION-POLICY",
+      "declared_stage": "04",
+      "reason": "identifier does not use the STAGE04- family, so its stage number refers to a different numbering scheme"
+    },
+    {
+      "id": "BATCH15-SOURCE-HEALTH-FRESHNESS",
+      "declared_stage": "04",
+      "reason": "identifier does not use the STAGE04- family, so its stage number refers to a different numbering scheme"
+    },
+    {
+      "id": "BATCH15-ACQUISITION-BUDGET",
+      "declared_stage": "04",
+      "reason": "identifier does not use the STAGE04- family, so its stage number refers to a different numbering scheme"
+    },
+    {
+      "id": "BATCH15-SOURCE-READINESS-API-DASHBOARD",
+      "declared_stage": "04",
+      "reason": "identifier does not use the STAGE04- family, so its stage number refers to a different numbering scheme"
+    },
+    {
+      "id": "BATCH16-VERSIONED-CHECKPOINTS",
+      "declared_stage": "04",
+      "reason": "identifier does not use the STAGE04- family, so its stage number refers to a different numbering scheme"
+    },
+    {
+      "id": "BATCH16-BOUNDED-RETRY-POLICY",
+      "declared_stage": "04",
+      "reason": "identifier does not use the STAGE04- family, so its stage number refers to a different numbering scheme"
+    },
+    {
+      "id": "BATCH16-DETERMINISTIC-SCHEDULING",
+      "declared_stage": "04",
+      "reason": "identifier does not use the STAGE04- family, so its stage number refers to a different numbering scheme"
+    },
+    {
+      "id": "BATCH16-INGESTION-RECONCILIATION",
+      "declared_stage": "04",
+      "reason": "identifier does not use the STAGE04- family, so its stage number refers to a different numbering scheme"
+    },
+    {
+      "id": "BATCH16-ACQUISITION-CONTROL-API",
+      "declared_stage": "04",
+      "reason": "identifier does not use the STAGE04- family, so its stage number refers to a different numbering scheme"
+    }
+  ],
+  "summary": {
+    "capability_count": 6,
+    "verdict_counts": {
+      "UNIT_VERIFIED": 6
+    },
+    "capabilities_without_unit_evidence": [],
+    "stage_verdict": "ALL_REGISTERED_CAPABILITIES_UNIT_VERIFIED",
+    "stage_completion_claimed": false,
+    "open_gates": [
+      "CI on the pushed branch has not been observed by this tool",
+      "Termux execution against the operational SQLite is not performed here",
+      "real-source acceptance is not performed here"
+    ],
+    "database": {
+      "path": "database/behzad_ai.sqlite3",
+      "exists": false,
+      "sqlite_mode": "read-only (mode=ro)",
+      "hash_before": null,
+      "hash_after": null,
+      "hash_unchanged": null,
+      "integrity_check": null,
+      "foreign_key_violations": null,
+      "table_count": null,
+      "writes_performed": false,
+      "error": "database file not found"
+    }
+  }
+}

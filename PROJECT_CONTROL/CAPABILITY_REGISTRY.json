@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "BEHZAD_AI",
-  "updated_at_utc": "2026-12-27T10:07:56.556544+00:00",
+  "updated_at_utc": "2026-12-27T10:10:12.898173+00:00",
   "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_24",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
@@ -3283,6 +3283,165 @@
         "termux": "NOT_RUN",
         "real_source": "AWAITING_SOURCE"
       }
+    },
+    {
+      "id": "STAGE04-FUNDAMENTAL-ENGINE",
+      "name": "Fundamental analysis engine over explicitly supplied statement data",
+      "status": "IN_PROGRESS",
+      "stage": "04",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE04_STATUS.md",
+      "files": [
+        "src/fundamentals/engine.py",
+        "tests/test_finance_bundle.py",
+        "tests/test_stage04_fundamentals_gaps.py"
+      ],
+      "inputs": [
+        "supplied financial statements",
+        "industry, peer and ownership observations",
+        "explicit scenario assumptions"
+      ],
+      "outputs": [
+        "financial ratios",
+        "reconciliation checks",
+        "earnings-quality diagnostics",
+        "operating scenarios"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE04-FUNDAMENTAL-CATALOG",
+      "name": "Fundamental analysis capability catalog",
+      "status": "IN_PROGRESS",
+      "stage": "04",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE04_STATUS.md",
+      "files": [
+        "src/fundamentals/catalog.py",
+        "tests/test_package04_fundamentals.py"
+      ],
+      "inputs": [
+        "fundamental capability identifiers"
+      ],
+      "outputs": [
+        "catalog metadata"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE04-STATEMENT-NORMALIZATION",
+      "name": "Statement normalization and fiscal period validation",
+      "status": "IN_PROGRESS",
+      "stage": "04",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE04_STATUS.md",
+      "files": [
+        "src/fundamentals/normalization.py",
+        "src/fundamentals/periods.py",
+        "tests/test_package04_fundamentals.py"
+      ],
+      "inputs": [
+        "raw statement values",
+        "period labels"
+      ],
+      "outputs": [
+        "normalized values",
+        "validated periods"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE04-STATEMENT-MAPPING",
+      "name": "Statement row mapping and bounded file extraction",
+      "status": "IN_PROGRESS",
+      "stage": "04",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE04_STATUS.md",
+      "files": [
+        "src/fundamentals/mapping.py",
+        "src/fundamentals/statement_pipeline.py",
+        "tests/test_package04_fundamentals.py"
+      ],
+      "inputs": [
+        "statement rows",
+        "statement files within resource limits"
+      ],
+      "outputs": [
+        "canonical mapped rows",
+        "bounded extraction output"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE04-FUNDAMENTAL-ANALYSIS",
+      "name": "Fundamental analysis aggregation with provenance",
+      "status": "IN_PROGRESS",
+      "stage": "04",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE04_STATUS.md",
+      "files": [
+        "src/fundamentals/analysis.py",
+        "src/fundamentals/provenance.py",
+        "tests/test_package04_fundamentals.py"
+      ],
+      "inputs": [
+        "normalized fundamentals",
+        "provenance metadata"
+      ],
+      "outputs": [
+        "aggregated analysis",
+        "provenance lineage"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE04-POINT-IN-TIME-FUNDAMENTALS",
+      "name": "Point-in-time fundamental snapshots for research use",
+      "status": "IN_PROGRESS",
+      "stage": "04",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE04_STATUS.md",
+      "files": [
+        "src/fundamentals/point_in_time.py",
+        "tests/test_stage08_pit_research_reporting.py"
+      ],
+      "inputs": [
+        "dated fundamental observations"
+      ],
+      "outputs": [
+        "point-in-time snapshot without look-ahead"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
     }
   ],
   "global_gates": {
@@ -3348,6 +3507,7 @@
     "2026-12-27: added 20 STAGE01 capability records backed by declared implementation and test files; acceptance is measured by tools/stage_acceptance.py, not asserted here.",
     "2026-12-27: added 10 STAGE02 capability records; composite family input validation aligned with the other indicator families and covered by tests/test_indicator_family_contracts.py.",
     "Batch 03 records descriptive technical-analysis coverage only; every record keeps trading_signal false and no order path is declared.",
-    "Stage 03 closes three untested engine functions and fixes a look-ahead defect: swing levels are now compared against a close only after right-side confirmation."
+    "Stage 03 closes three untested engine functions and fixes a look-ahead defect: swing levels are now compared against a close only after right-side confirmation.",
+    "Batch 04 registers the fundamental-analysis layer against the 19-stage numbering; batch-named records that carried a colliding stage number are reported as excluded by the acceptance tool instead of being mixed in."
   ]
 }

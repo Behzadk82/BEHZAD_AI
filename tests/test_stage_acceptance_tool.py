@@ -41,12 +41,65 @@ def test_normalize_stage(value, expected):
 
 
 def test_stage_selection_matches_registry_entries():
-    capabilities, registry = MODULE.load_stage_capabilities("01")
+    capabilities, registry, excluded = MODULE.load_stage_capabilities("01")
 
     assert capabilities, "expected registered stage 01 capabilities"
     assert all(MODULE.normalize_stage(c.get("stage")) == "1" for c in capabilities)
     assert all(c["id"].startswith("STAGE01-") for c in capabilities)
     assert registry["project"] == "BEHZAD_AI"
+    assert excluded == []
+
+
+@pytest.mark.parametrize(
+    "stage, expected",
+    [("1", "STAGE01-"), ("01", "STAGE01-"), ("4", "STAGE04-"), ("19", "STAGE19-")],
+)
+def test_stage_id_prefix_is_canonical(stage, expected):
+    assert MODULE.stage_id_prefix(stage) == expected
+
+
+def test_batch_named_records_are_excluded_from_a_stage_run(tmp_path, monkeypatch):
+    registry = {
+        "project": "BEHZAD_AI",
+        "capabilities": [
+            {"id": "STAGE04-CANONICAL", "stage": "04"},
+            {"id": "BATCH14-RAW-SOURCE-CAPTURE", "stage": "04"},
+        ],
+    }
+    path = tmp_path / "registry.json"
+    path.write_text(json.dumps(registry), encoding="utf-8")
+    monkeypatch.setattr(MODULE, "REGISTRY", path)
+
+    capabilities, _registry, excluded = MODULE.load_stage_capabilities("4")
+
+    assert [c["id"] for c in capabilities] == ["STAGE04-CANONICAL"]
+    assert [c["id"] for c in excluded] == ["BATCH14-RAW-SOURCE-CAPTURE"]
+    assert "STAGE04-" in excluded[0]["reason"]
+
+
+def test_excluded_records_are_reported_in_the_markdown():
+    report = {
+        "stage": "4",
+        "generated_at_utc": "2026-12-27T00:00:00+00:00",
+        "capabilities": [],
+        "excluded_capabilities": [
+            {"id": "BATCH14-X", "declared_stage": "04", "reason": "identifier does not use the STAGE04- family"}
+        ],
+        "summary": {
+            "capability_count": 0,
+            "verdict_counts": {},
+            "capabilities_without_unit_evidence": [],
+            "stage_verdict": "NO_CAPABILITIES_REGISTERED",
+            "stage_completion_claimed": False,
+            "open_gates": [],
+            "database": None,
+        },
+    }
+
+    text = MODULE.render_markdown(report)
+
+    assert "BATCH14-X" in text
+    assert "رکوردهای خارج‌شده از این مرحله" in text
 
 
 def test_sha256_file_is_stable_and_absent_safe(tmp_path):
