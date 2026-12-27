@@ -54,3 +54,29 @@ python scripts/stage01_live_source_diagnostic.py
 این تشخیص، اتصال TSETMC و Codal و فیدهای RSS از قبل ثبت‌شده را بررسی می‌کند، پاسخ خام را در پوشه گزارش ذخیره می‌کند و طبق قرارداد اسکریپت هیچ تغییری در SQLite نمی‌دهد. خروجی کامل JSON باید مبنای تعیین گام بعدی همین مرحله باشد. اگر RSS تأییدشده‌ای وجود نداشته باشد، نتیجه آن صریحاً باز می‌ماند؛ فید ساختگی اضافه نمی‌شود.
 
 **قاعده ادامه:** تا بررسی گزارش همین اجرا و بستن شکاف‌های Stage 01، هیچ تغییر وضعیت یا فعالیتی برای Stage 02 تا Stage 19 ثبت نمی‌شود.
+
+
+## شواهد زنده تکمیلی — 2026-12-27
+
+- PR #53 merged: تشخیص read-only منابع با محدودیت میزبان و گزارش خارج از پروژه.
+- PR #54 merged: TSETMC با درخواست Range و خواندن حداکثر یک بایت؛ Termux پاسخ HTTP 200 را ثبت کرد. این فقط دسترسی شبکه است و بدنه داده را اعتبارسنجی نمی‌کند.
+- PR #55 merged: تشخیص RSS/Atom فقط از تنظیمات پروژه و فقط برای feedهایی که هم `enabled=true` و هم `operator_verified=true` دارند؛ آزمون CI در Python 3.11/3.12/3.13 و buildهای API/dashboard موفق.
+- PR #56 merged: اصلاح پارامترهای جستجوی عمومی Codal. اجرای زنده Termux پاسخ JSON با 20 رکورد و فیلدهای شناسه نامه، نماد، شرکت، عنوان، تاریخ انتشار و پیوند سند را برگرداند.
+- گزارش‌های زنده در Termux:
+  - `stage01_readonly_20261227T050356Z.json`: TSETMC HTTP 200 (status-only)، Codal HTTP 200 ولی نتیجه خالی.
+  - `stage01_readonly_20261227T051637Z.json`: TSETMC HTTP 200، Codal HTTP 200، RSS/Atom بدون feed پیکربندی‌شده.
+  - `stage01_readonly_20261227T052101Z.json`: TSETMC HTTP 200، Codal HTTP 200 و 20 نتیجه با ساختار رکورد قابل مشاهده؛ RSS/Atom همچنان بدون feed.
+- آخرین sync گوشی: HEAD برابر `41c10569865fa3b7456367f5a7355807c0d80fd1`؛ 179 مسیر Untracked محفوظ؛ tracked_changes=0؛ دیتابیس باز یا تغییر داده نشد.
+- هیچ payload خامی در پروژه یا DB ذخیره نشده است. هیچ migration یا ingestion عملیاتی اجرا نشده است.
+
+### وضعیت پذیرش پس از این شواهد
+
+`IN_PROGRESS — LIVE_TRANSPORT_AND_CODAL_RESPONSE_SHAPE_VERIFIED; OPERATIONAL_INGESTION_AND_DB_ACCEPTANCE_PENDING`
+
+موارد باز:
+1. TSETMC: پاسخ زنده فقط status-only است؛ دریافت و اعتبارسنجی payload و تطبیق رکوردها با قرارداد هنوز انجام نشده است.
+2. Codal: ساختار 20 رکورد زنده دیده شده؛ ذخیره‌سازی منبع‌محور و پیوند هویت روی دیتابیس عملیاتی هنوز اثبات نشده است.
+3. RSS/Atom: تنظیمات `config/stage01_rss_feeds.json` خالی است؛ هیچ feedی بدون تأیید اپراتور فعال نمی‌شود.
+4. SQLite عملیاتی: read-only audit جدید لازم است؛ migration یا نوشتن بدون backup، dry-run، گزارش اختلاف و مجوز صریح ممنوع است.
+
+Stage 02 تا پذیرش Stage 01 آغاز نمی‌شود. فهرست مادر 240 وظیفه دست‌نخورده باقی می‌ماند.
