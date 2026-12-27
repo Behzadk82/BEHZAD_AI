@@ -1135,3 +1135,13 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - نتیجه اجرای واقعی: قابلیت مرحله ۱۹ `UNIT_VERIFIED`؛ کل مجموعه آزمون ۱۶۲۰ passed، ۱ skipped و ۱۷ subtests passed.
 - گزارش‌ها: `PROJECT_CONTROL/STAGE_ACCEPTANCE/STAGE19_ACCEPTANCE_20261227T104210Z.json` و `.md`.
 - CI شاخه: در انتظار نتیجه. Termux: `NOT_RUN`. منبع واقعی: `AWAITING_SOURCE`. تکمیل مرحله ۱۹ اعلام نمی‌شود.
+
+## بازبینی مجدد مرحله ۱۹ با هدف کمترین ایراد — 2026-12-27
+
+- دامنه: بازخوانی دوباره هر پنج ماژول `src/reporting/` و آزمون ورودی‌های دشوار روی `validate_report`، `validate_provenance`، `canonical_hash`، ساخت گزارش یکپارچه و مخزن گزارش.
+- نقص باقی‌مانده اول پیدا و رفع شد: در `validate_report` اگر `reference_id` مقداری غیرقابل‌هش مانند فهرست بود، عضویت در دیکشنری با خطای خام `TypeError: cannot use 'list' as a dict key` شکست می‌خورد. اکنون نوع رشته پیش از بررسی احراز می‌شود و پیام صریح `Unknown report reference` برمی‌گردد.
+- نقص باقی‌مانده دوم پیدا و رفع شد: در `validate_provenance` یک مهر زمانی با نوع نادرست (مثلاً عدد) هم‌زمان دو ایراد `MISSING` و `INVALID` تولید می‌کرد؛ اکنون فقط یک ایراد `MISSING` ثبت می‌شود و `INVALID` مخصوص رشته‌های غیرقابل‌تجزیه است.
+- آزمون جامع: `tests/test_stage19_reporting_deep.py` به ۸۰ آزمون رسید؛ پنج آزمون تازه شامل چهار حالت مرجع غیررشته‌ای و یک آزمون ثبت یک‌باره ایراد نوع نادرست مهر زمانی.
+- نتیجه اجرای واقعی: قابلیت مرحله ۱۹ `UNIT_VERIFIED` با ۸۴ آزمون موفق در اجرای ابزار پذیرش؛ کل مجموعه آزمون ۱۶۲۵ passed، ۱ skipped و ۱۷ subtests passed.
+- گزارش‌ها: `PROJECT_CONTROL/STAGE_ACCEPTANCE/STAGE19_ACCEPTANCE_20261227T104604Z.json` و `.md`.
+- CI شاخه: در انتظار نتیجه. Termux: `NOT_RUN`. منبع واقعی: `AWAITING_SOURCE`. تکمیل مرحله ۱۹ اعلام نمی‌شود.

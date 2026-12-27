@@ -4703,17 +4703,22 @@
           "date": "2026-12-27"
         },
         {
+          "kind": "re_review",
+          "detail": "Second pass rejected non-string report references with an explicit ValueError instead of a dict-key TypeError and stopped double-flagging non-string provenance timestamps as both missing and invalid.",
+          "date": "2026-12-27"
+        },
+        {
           "kind": "test_coverage",
-          "detail": "tests/test_stage19_reporting_deep.py adds 75 tests covering report catalog and tampered-report rejection, provenance issues and canonical hash vector, read-only response contract, integrated report gating, versioned storage and schedule execution with timezone normalisation.",
+          "detail": "tests/test_stage19_reporting_deep.py now holds 80 tests covering report catalog and tampered-report rejection, provenance issues and canonical hash vector, read-only response contract, integrated report gating, versioned storage and schedule execution with timezone normalisation.",
           "date": "2026-12-27"
         },
         {
           "kind": "full_suite",
-          "detail": "1620 passed, 1 skipped, 17 subtests passed (Python 3.14.8).",
+          "detail": "1625 passed, 1 skipped, 17 subtests passed (Python 3.14.8).",
           "date": "2026-12-27"
         }
       ],
-      "updated_at_utc": "2026-12-27T10:42:07Z"
+      "updated_at_utc": "2026-12-27T10:46:00Z"
     }
   ],
   "global_gates": {

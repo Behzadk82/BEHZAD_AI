@@ -112,6 +112,14 @@ def test_validate_report_rejects_tampered_reports(overrides, error, message):
         validate_report(report)
 
 
+@pytest.mark.parametrize("reference_id", [["19.1.1"], 5, None, {"ref": "19.1.1"}])
+def test_validate_report_rejects_non_string_reference(reference_id):
+    """Regression: an unhashable reference leaked a dict-key TypeError."""
+    report = dict(build_report(DAILY, "Daily", {}), reference_id=reference_id)
+    with pytest.raises(ValueError, match="Unknown report reference"):
+        validate_report(report)
+
+
 def test_validate_report_counts_sections_only_after_validation():
     report = build_report(DAILY, "Daily", {"a": {}, "b": {}, "c": {}})
     assert validate_report(report)["section_count"] == 3
@@ -161,6 +169,12 @@ def test_validate_provenance_requires_aware_timestamps(overrides, expected):
     result = validate_provenance([_source(**overrides)])
     assert result["valid"] is False
     assert expected in result["issues"]
+
+
+def test_validate_provenance_flags_wrong_type_once():
+    """Regression: a non-string timestamp was both missing and invalid."""
+    result = validate_provenance([_source(retrieved_at=0)])
+    assert result["issues"] == ["0:MISSING_retrieved_at"]
 
 
 def test_validate_provenance_indexes_each_bad_record():
