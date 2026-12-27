@@ -2882,6 +2882,274 @@
         "termux": "NOT_RUN",
         "real_source": "AWAITING_SOURCE"
       }
+    },
+    {
+      "id": "STAGE02-INDICATOR-ENGINE",
+      "name": "Base indicator engine and calculation service",
+      "status": "IN_PROGRESS",
+      "stage": "02",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE02_ZIP01_STATUS.md",
+      "files": [
+        "src/indicators/engine.py",
+        "src/indicators/service.py",
+        "tests/test_indicators.py"
+      ],
+      "inputs": [
+        "price series",
+        "indicator name and parameters"
+      ],
+      "outputs": [
+        "indicator series",
+        "persisted indicator values"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE02-ADVANCED-INDICATOR-LAYER",
+      "name": "Advanced indicator layer and its service",
+      "status": "IN_PROGRESS",
+      "stage": "02",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE02_ZIP01_STATUS.md",
+      "files": [
+        "src/indicators/advanced.py",
+        "src/indicators/advanced_service.py",
+        "tests/test_indicators_advanced.py"
+      ],
+      "inputs": [
+        "price series"
+      ],
+      "outputs": [
+        "advanced indicator series",
+        "indicator definitions"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE02-INDICATOR-REGISTRY",
+      "name": "Unified indicator registry and catalog",
+      "status": "IN_PROGRESS",
+      "stage": "02",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE02_ZIP01_STATUS.md",
+      "files": [
+        "src/indicators/registry.py",
+        "tests/test_indicators.py"
+      ],
+      "inputs": [
+        "engine and advanced indicator maps"
+      ],
+      "outputs": [
+        "CATALOG",
+        "FUNCTIONS mapping"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE02-FAMILY-INDICATOR-CONTRACTS",
+      "name": "Trend, momentum, volume, volatility, statistical, composite, cycle, order-flow and price-structure families",
+      "status": "IN_PROGRESS",
+      "stage": "02",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE02_ZIP01_STATUS.md",
+      "files": [
+        "src/indicators/trend.py",
+        "src/indicators/momentum.py",
+        "src/indicators/volume.py",
+        "src/indicators/volatility.py",
+        "src/indicators/statistical.py",
+        "src/indicators/composite.py",
+        "src/indicators/cycles.py",
+        "src/indicators/orderflow.py",
+        "src/indicators/price_structure.py",
+        "tests/test_indicator_family_contracts.py"
+      ],
+      "inputs": [
+        "numeric series"
+      ],
+      "outputs": [
+        "indicator outputs with validated input contracts"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE02-MOTHER-CATALOG-MAPPING",
+      "name": "Mother catalog to independent indicator function mapping",
+      "status": "IN_PROGRESS",
+      "stage": "02",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE02_ZIP01_STATUS.md",
+      "files": [
+        "src/indicators/mother_catalog.py",
+        "tests/test_code97_stage02_first_five.py",
+        "tests/test_code100_stage02_batch3.py"
+      ],
+      "inputs": [
+        "registry catalog rows"
+      ],
+      "outputs": [
+        "mapped catalog with unmapped reasons"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE02-MOTHER-EXECUTION",
+      "name": "Mother execution engine for catalog indicator names",
+      "status": "IN_PROGRESS",
+      "stage": "02",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE02_ZIP01_STATUS.md",
+      "files": [
+        "src/indicators/mother_execution.py",
+        "tests/test_mother_execution.py"
+      ],
+      "inputs": [
+        "ohlcv mapping",
+        "indicator name"
+      ],
+      "outputs": [
+        "indicator series or components"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE02-BATCH-INDICATOR-MODULES",
+      "name": "Stage 02 batch indicator modules",
+      "status": "IN_PROGRESS",
+      "stage": "02",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE02_ZIP01_STATUS.md",
+      "files": [
+        "src/indicators/stage02_batch1.py",
+        "tests/test_code98_stage02_batch1.py",
+        "tests/test_code99_stage02_batch2.py"
+      ],
+      "inputs": [
+        "price series"
+      ],
+      "outputs": [
+        "batch indicator outputs"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE02-IRAN-MARKET-INDICATORS",
+      "name": "Iran-market specific indicators (real/legal, queue, per-capita)",
+      "status": "IN_PROGRESS",
+      "stage": "02",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE02_ZIP01_STATUS.md",
+      "files": [
+        "src/indicators/iran_market.py",
+        "src/indicators/stage02_iran_batch1.py",
+        "src/indicators/stage02_iran_batch2.py",
+        "src/indicators/stage02_iran_batch3.py",
+        "src/indicators/stage02_iran_batch4.py",
+        "src/indicators/stage02_iran_batch5.py",
+        "tests/test_code101_stage02_iran_batch1.py",
+        "tests/test_code102_stage02_iran_batch2.py",
+        "tests/test_code103_stage02_iran_batch3.py",
+        "tests/test_code104_stage02_iran_batch4.py",
+        "tests/test_code105_stage02_iran_batch5.py"
+      ],
+      "inputs": [
+        "Iran market observations"
+      ],
+      "outputs": [
+        "Iran market indicator outputs"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE02-MARKET-CALCULATION",
+      "name": "Market-level calculation helpers",
+      "status": "IN_PROGRESS",
+      "stage": "02",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE02_ZIP01_STATUS.md",
+      "files": [
+        "src/indicators/market_calculation.py",
+        "tests/test_market_calculation.py"
+      ],
+      "inputs": [
+        "market observations"
+      ],
+      "outputs": [
+        "market aggregates"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE02-INDICATOR-CLI",
+      "name": "Operator command line interfaces for indicator calculation",
+      "status": "IN_PROGRESS",
+      "stage": "02",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE02_ZIP01_STATUS.md",
+      "files": [
+        "src/indicators/cli.py",
+        "src/indicators/advanced_cli.py",
+        "tests/test_indicators_cli.py"
+      ],
+      "inputs": [
+        "CLI arguments and JSON input"
+      ],
+      "outputs": [
+        "JSON output",
+        "exit status"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
     }
   ],
   "global_gates": {
@@ -2944,6 +3212,7 @@
     "Batch 22 full CI PASS on dee77544a577527060628ce0db66fe11102ddbd1; run 51730752880. Batch 23 run 51731031411 pending. Batch 24 pending.",
     "An accidental direct-to-main creation of tools/release/safe_installer.py (commit 7eb76a8e58ce92ad57f33814a4cc6cd00bdf1379) was immediately reverted by deleting the file (commit 958e62efcb40305201ccaf68791c7ed85523f510); verified absent from main. Canonical 240-task file SHA remains unchanged.",
     "Batch 23 full CI PASS on 94794207c821ff256a9d95344220d18456c91329; run 51731031411. Batch 24 pending.",
-    "2026-12-27: added 20 STAGE01 capability records backed by declared implementation and test files; acceptance is measured by tools/stage_acceptance.py, not asserted here."
+    "2026-12-27: added 20 STAGE01 capability records backed by declared implementation and test files; acceptance is measured by tools/stage_acceptance.py, not asserted here.",
+    "2026-12-27: added 10 STAGE02 capability records; composite family input validation aligned with the other indicator families and covered by tests/test_indicator_family_contracts.py."
   ]
 }
