@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "BEHZAD_AI",
-  "updated_at_utc": "2026-12-27T10:35:14Z",
+  "updated_at_utc": "2026-12-27T10:36:43Z",
   "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_24",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
@@ -4454,7 +4454,8 @@
         "src/derivatives/pricing.py",
         "src/derivatives/market_data.py",
         "src/derivatives/engine.py",
-        "tests/test_stage15_derivatives.py"
+        "tests/test_stage15_derivatives.py",
+        "tests/test_stage15_derivatives_deep.py"
       ],
       "inputs": [
         "option parameters",
@@ -4470,7 +4471,11 @@
         "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
         "termux": "NOT_RUN",
         "real_source": "AWAITING_SOURCE"
-      }
+      },
+      "evidence": [
+        "tests/test_stage15_derivatives.py",
+        "tests/test_stage15_derivatives_deep.py"
+      ]
     },
     {
       "id": "STAGE16-BEHAVIORAL-REPOSITORY",

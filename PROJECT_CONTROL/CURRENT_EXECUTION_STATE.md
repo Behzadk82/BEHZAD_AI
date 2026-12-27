@@ -1082,3 +1082,13 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - نتیجه اجرای واقعی: هر ۲ قابلیت مرحله ۱۴ `UNIT_VERIFIED`؛ کل مجموعه آزمون ۱۳۳۰ passed، ۱ skipped و ۱۷ subtests passed.
 - گزارش‌ها: `PROJECT_CONTROL/STAGE_ACCEPTANCE/STAGE14_ACCEPTANCE_20261227T103517Z.json` و `.md`.
 - CI شاخه: در انتظار نتیجه. Termux: `NOT_RUN`. منبع واقعی: `AWAITING_SOURCE`. تکمیل مرحله ۱۴ اعلام نمی‌شود.
+
+## بازبینی عمیق مرحله ۱۵ (مشتقات) — 2026-12-27
+
+- دامنه: هر سه ماژول `src/derivatives/pricing.py`، `market_data.py` و `engine.py` خط‌به‌خط بازخوانی و همه توابع عمومی آزمون شدند.
+- نقص واقعی پیدا و رفع شد: در `pricing.py` تابع‌های `forward_price`، `swap_fixed_rate` و `black_scholes` مقادیر غیرمتناهی را بی‌صدا می‌پذیرفتند؛ مثلاً `forward_price(100, float('nan'), 1)` قیمت `nan` برمی‌گرداند و `rate='x'` خطای خام `TypeError` می‌داد. اکنون اعتبارسنجی عددی سختگیرانه (`_finite`/`_positive` با رد `bool` و مقادیر غیرمتناهی) روی نرخ، بازده سود، سررسید، برنامه‌های تنزیل و کنترل‌های حل عددی اعمال می‌شود.
+- نقص دوم رفع شد: در `market_data.py` مقدار `NaN` برای `strike`، `multiplier` و `implied_volatility` به‌دلیل رفتار مقایسه‌های `NaN` معتبر شمرده می‌شد و `validate_option_quote` نیز برای `bid=NaN` پاسخ `valid: True` با میانه `NaN` می‌داد. اکنون کدهای `INVALID_STRIKE_OR_MULTIPLIER`، `INVALID_IV`، `INVALID_POINT`، `INVALID_RECORD` و `NON_FINITE_OR_NON_NUMERIC_INPUT` صریح برگردانده می‌شوند و `term_structure` نقاط غیرقابل‌استفاده را به‌جای تولید میانه `NaN` نادیده می‌گیرد.
+- آزمون جامع: `tests/test_stage15_derivatives_deep.py` با ۵۷ آزمون شامل بنچمارک کتابی بلک-شولز (`10.450583…` و `5.573526…`)، تطابق کامل گریک‌ها بین دو ماژول، اتحاد پوت-کال، حدهای سررسید صفر و نوسان صفر، سقف/کف قیمت در حل نوسان ضمنی، طبقه‌بندی ساختار زمانی و رگرسیون صریح نقص‌های بالا.
+- نتیجه اجرای واقعی: قابلیت مرحله ۱۵ `UNIT_VERIFIED`؛ کل مجموعه آزمون ۱۳۸۷ passed، ۱ skipped و ۱۷ subtests passed.
+- گزارش‌ها: `PROJECT_CONTROL/STAGE_ACCEPTANCE/STAGE15_ACCEPTANCE_20261227T103644Z.json` و `.md`.
+- CI شاخه: در انتظار نتیجه. Termux: `NOT_RUN`. منبع واقعی: `AWAITING_SOURCE`. تکمیل مرحله ۱۵ اعلام نمی‌شود.
