@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "BEHZAD_AI",
-  "updated_at_utc": "2026-12-27T10:12:11.001749+00:00",
+  "updated_at_utc": "2026-12-27T10:13:09.228799+00:00",
   "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_24",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
@@ -3601,6 +3601,58 @@
         "termux": "NOT_RUN",
         "real_source": "AWAITING_SOURCE"
       }
+    },
+    {
+      "id": "STAGE07-QUANTITATIVE-ENGINE",
+      "name": "Quantitative model engine for time series, risk and panel methods",
+      "status": "IN_PROGRESS",
+      "stage": "07",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE07_STATUS.md",
+      "files": [
+        "src/quantitative/engine.py",
+        "tests/test_stage07_quantitative.py"
+      ],
+      "inputs": [
+        "supplied numeric series",
+        "supplied matrices and panel rows"
+      ],
+      "outputs": [
+        "model estimates",
+        "forecasts",
+        "diagnostics"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE07-QUANTITATIVE-REPOSITORY",
+      "name": "Persistence gateway for quantitative model runs",
+      "status": "IN_PROGRESS",
+      "stage": "07",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE07_STATUS.md",
+      "files": [
+        "src/quantitative/repository.py",
+        "tests/test_stage07_quantitative_repository.py"
+      ],
+      "inputs": [
+        "model identifier, name and result payload"
+      ],
+      "outputs": [
+        "persisted run identifier",
+        "retrieved and listed runs"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
     }
   ],
   "global_gates": {
@@ -3669,6 +3721,7 @@
     "Stage 03 closes three untested engine functions and fixes a look-ahead defect: swing levels are now compared against a close only after right-side confirmation.",
     "Batch 04 registers the fundamental-analysis layer against the 19-stage numbering; batch-named records that carried a colliding stage number are reported as excluded by the acceptance tool instead of being mixed in.",
     "Batch 05 covers valuation: model arithmetic, provenance audit and reconciliation; no valuation output is presented as market data or a trading signal.",
-    "Batch 06 covers macro contracts and derived metrics; the catalog declares definitions only and no indicator value is stored as observed data."
+    "Batch 06 covers macro contracts and derived metrics; the catalog declares definitions only and no indicator value is stored as observed data.",
+    "Batch 07 covers the quantitative engine and its SQLite model-run gateway; repository tests use a disposable database and never the operational file."
   ]
 }
