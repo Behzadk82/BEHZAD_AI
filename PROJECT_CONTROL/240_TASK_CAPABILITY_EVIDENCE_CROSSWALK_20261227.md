@@ -1,5 +1,4 @@
-# 240-task to capability evidence crosswalk — 2026-12-27
-
+# 240-task to capability eviden| 1 | مدیریت وظایف | — | DIRECT_EVIDENCE_LINKED_PARTIAL_ACCEPTANCE_PENDING | scripts/termux_bridge/behzad_bridge.py#audit_task_list<br> tests/test_termux_bridge_task_audit.py<br>فهرست ۲۴۰تایی و آزمون parser وجود دارد؛ منشأ canon| 3 | کنترل نسخه‌ها | — | DIRECT_EVIDENCE_LINKED_PARTIAL_ACCEPTANCE_PENDING | .github/workflows/ci.yml<br> scripts/termux_bridge/behzad_bridge.py<br> docs/AUTOMATIC_SYNC.md<br>Git و CI و قواعد syn| 4 | ثبت تغییرات | — | DIRECT_EVIDENCE_LINKED_PARTIAL_ACCEPTANCE_PENDING | docs/CHANGELOG.md<br> PROJECT_CONTROL/EXECUTION_UPDATES/<br> GitHub PR/commit history<br>تاریخچه و chan| 5 | گزارش‌گیری | — | DIRECT_EVIDENCE_LINKED_PARTIAL_ACCEPTANCE_PENDING | PROJECT_CONTROL/DB_AUDITS/<br> PROJECT_CONTROL/EXECUTION_UPDATES/<br> PROJECT_CONTROL/PACKAGE_01_INSTALL_REPORT.json| 6 | مدیریت وابستگی‌ها | — | DIRECT_EVIDENCE_LINKED_PARTIAL_ACCEPTANCE_PENDING | requirements*.txt<br> requirements/<br> .github/workflows/ci.yml<br>چند man| 7 | کنترل کیفیت | — | DIRECT_EVIDENCE_LINKED_PARTIAL_ACCEPTANCE_PENDING | .github/workflows/ci.yml<br> tests/<br> PR #61 an| 9 | مدیریت خطاها | — | DIRECT_EVIDENCE_LINKED_PARTIAL_ACCEPTANCE_PENDING | src/core/cli.py<br> src/core/orchestrator.py<br> src/observability/alerts.py<br> events.py<br> health.py<br> metrics.py<br>مسیرهای health/alerts/events و مدیریت برخی استثناها وجود دارند؛ مدیریت مرکزی و correlation| 10 | برنامه‌ریزی توسعه | — | DIRECT_EVIDENCE_LINKED_PARTIAL_ACCEPTANCE_PENDING | docs/ROADMAP.md<br> PROJECT_CONTROL/PHASE_STATUS*.md<br> PROJECT_CONTROL/CURRENT_EXECUTION_STATE.md<br>نقشه راه و وضعیت مراحل وجود دارند؛ یکپارچه‌سازی آن‌ها در برنامه اجرایی واحد و جاری ناقص است. |
 ## Scope and safeguards
 
 - Source: `PROJECT_CONTROL/RECOVERY_CANDIDATES/MASTER_TASK_LIST_240_CANDIDATE.md` (SHA-256 `7408e4456f5c0ee2679a4d28695962e495aa5f3820b5591f46411e3e7e91ef9c`).
@@ -265,3 +264,27 @@
 ## Interpretation
 
 The current capability registry is partial and carries CI/device/source acceptance states independently. A provisional link does not upgrade the task or phase status. Device acceptance, authorized live-source semantics, database acceptance, and runtime deployment remain separate gates. The 240-task list remains unchanged; no new task IDs were created.
+
+
+## تکمیل نگاشت شواهد وظایف ۱ تا ۱۰ — 2026-12-27
+
+این بازبینی از وظیفه ۱ آغاز شده است. شماره، عنوان، ترتیب و شرح وظایف مرجع تغییر نکرده‌اند. چون رجیستری قابلیت‌ها هنوز capabilityهای مستقل کنترل پروژه را تعریف نکرده، برای وظایف ۱ تا ۱۰ شناسه capability ساختگی تخصیص داده نشده است؛ به‌جای آن شواهد مستقیم فایل/آزمون و شکاف پذیرش به هر ردیف پیوند خورده است.
+
+| # | عنوان مرجع | ارزیابی | شواهد مستقیم | شکاف باقی‌مانده |
+|---:|---|---|---|---|
+| 1 | مدیریت وظایف | PARTIAL | scripts/termux_bridge/behzad_bridge.py#audit_task_list<br> tests/test_termux_bridge_task_audit.py | فهرست ۲۴۰تایی و آزمون parser وجود دارد؛ منشأ canonical و دفتر کامل مالک/معیار/شاهد هر وظیفه هنوز تأیید نشده است. |
+| 2 | پیگیری پیشرفت | PARTIAL | PROJECT_CONTROL/CURRENT_EXECUTION_STATE.md<br> PROJECT_CONTROL/EXECUTION_UPDATES/ | گزارش‌های وضعیت و به‌روزرسانی وجود دارند؛ یک منبع واحد زنده و همگام با گوشی هنوز برقرار نیست. |
+| 3 | کنترل نسخه‌ها | PARTIAL | .github/workflows/ci.yml<br> scripts/termux_bridge/behzad_bridge.py<br> docs/AUTOMATIC_SYNC.md | Git و CI و قواعد sync موجودند؛ اصلاح صفحه‌بندی پل هنوز پذیرش دستگاهی نشده است. |
+| 4 | ثبت تغییرات | PARTIAL | docs/CHANGELOG.md<br> PROJECT_CONTROL/EXECUTION_UPDATES/<br> GitHub PR/commit history | تاریخچه و changelog موجود است؛ اتصال یکنواخت هر تغییر به وظیفه، تست و پذیرش هنوز ناقص است. |
+| 5 | گزارش‌گیری | PARTIAL | PROJECT_CONTROL/DB_AUDITS/<br> PROJECT_CONTROL/EXECUTION_UPDATES/<br> PROJECT_CONTROL/PACKAGE_01_INSTALL_REPORT.json | گزارش‌های فنی و اجرایی موجودند؛ نمای تجمیعی و قابل فیلتر برای همه ۲۴۰ وظیفه وجود ندارد. |
+| 6 | مدیریت وابستگی‌ها | PARTIAL | requirements*.txt<br> requirements/<br> .github/workflows/ci.yml | چند manifest و تفکیک نیازمندی‌ها وجود دارد؛ قفل نسخه و شواهد کامل سازگاری ARM64/Termux نیازمند تکمیل است. |
+| 7 | کنترل کیفیت | PARTIAL | .github/workflows/ci.yml<br> tests/<br> PR #61 and PR #62 CI | CI چندنسخه‌ای و تست‌ها موجودند؛ CI جایگزین پذیرش گوشی، SQLite عملیاتی و منبع واقعی نیست. |
+| 8 | مستندسازی | PARTIAL | docs/<br> PROJECT_CONTROL/<br> scripts/termux_bridge/README.md | مستندات معماری/اجرا/کنترل وجود دارند؛ پراکندگی نسخه‌ها و همگامی همه راهنماها با کد نیازمند ممیزی است. |
+| 9 | مدیریت خطاها | PARTIAL | src/core/cli.py<br> src/core/orchestrator.py<br> src/observability/alerts.py<br> events.py<br> health.py<br> metrics.py | مسیرهای health/alerts/events و مدیریت برخی استثناها وجود دارند؛ مدیریت مرکزی و correlation سراسری با آزمون کامل اثبات نشده است. |
+| 10 | برنامه‌ریزی توسعه | PARTIAL | docs/ROADMAP.md<br> PROJECT_CONTROL/PHASE_STATUS*.md<br> PROJECT_CONTROL/CURRENT_EXECUTION_STATE.md | نقشه راه و وضعیت مراحل وجود دارند؛ یکپارچه‌سازی آن‌ها در برنامه اجرایی واحد و جاری ناقص است. |
+
+### معیارهای بستن وظایف ۱ تا ۱۰
+- هر وظیفه باید مالک/مسئول، وابستگی، معیار پذیرش، مسیر شاهد، آزمون و تاریخ آخرین تأیید داشته باشد.
+- وضعیت‌های CI، fixture، دستگاه و منبع واقعی از هم جدا ثبت شوند.
+- تغییر وضعیت به VERIFIED فقط پس از تحقق معیار همان وظیفه مجاز است.
+- این به‌روزرسانی صرفاً نگاشت شواهد است و به معنی تکمیل نهایی هیچ‌یک از وظایف ۱ تا ۱۰ نیست.
