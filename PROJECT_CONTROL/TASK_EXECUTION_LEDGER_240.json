@@ -28,24 +28,28 @@
       "task_number": 1,
       "task_title": "مدیریت وظایف",
       "section": "۱. کنترل پروژه",
-      "status": "PARTIAL",
+      "status": "IN_PROGRESS",
       "owner": null,
       "dependencies": [],
       "acceptance_criteria": [
-        "240 task IDs are unique and contiguous",
-        "each task has an owner, dependency, acceptance criteria, evidence and status",
-        "canonical source provenance is independently verified"
+        "The protected 240-task source contains exactly 240 main-task entries with unique contiguous IDs 1 through 240.",
+        "Every task number, title and ordering in the supplemental execution ledger exactly matches the protected source.",
+        "The protected source is not overwritten, renamed, merged, shortened or renumbered by task-management automation.",
+        "Every task has a traceable status field; VERIFIED is allowed only with task-specific acceptance evidence.",
+        "Any additional task is recorded only with a separate ID of 241 or higher after a documented coverage check and explicit approval."
       ],
       "evidence_refs": [
-        "scripts/termux_bridge/behzad_bridge.py#audit_task_list",
-        "tests/test_termux_bridge_task_audit.py",
-        "PROJECT_CONTROL/RECOVERY_CANDIDATES/MASTER_TASK_LIST_240_CANDIDATE.md"
+        "PROJECT_CONTROL/RECOVERY_CANDIDATES/MASTER_TASK_LIST_240_CANDIDATE.md#sha256=7408e4456f5c0ee2679a4d28695962e495aa5f3820b5591f46411e3e7e91ef9c",
+        "PROJECT_CONTROL/TASK_EXECUTION_LEDGER_240.json",
+        "tests/test_termux_bridge_task_audit.py::test_supplemental_ledger_preserves_all_240_task_ids_and_titles",
+        "tests/test_termux_bridge_task_audit.py::test_supplemental_ledger_matches_protected_source"
       ],
       "blockers": [
-        "canonical provenance remains unresolved",
-        "no assigned owner or task-level acceptance ledger exists for all tasks"
+        "The recovered 240-task source is preserved and hash-identified, but its canonical provenance has not been independently corroborated against an earlier authoritative GitHub source.",
+        "Task-owner assignments and task-specific acceptance/evidence records for tasks 2-240 are not yet complete."
       ],
-      "last_reviewed_utc": "2026-12-27"
+      "last_reviewed_utc": "2026-12-27",
+      "owner_assignment_status": "UNASSIGNED_PENDING_PROJECT_OWNER_ASSIGNMENT"
     },
     {
       "task_number": 2,
@@ -3472,6 +3476,16 @@
     "partial_tasks": 10,
     "not_assessed_tasks": 230,
     "verified_tasks": 0,
-    "note": "Task 1-10 are only partially evidence-mapped; tasks 11-240 remain NOT_ASSESSED in this first controlled pass."
+    "note": "Task 01 is IN_PROGRESS with explicit acceptance gates; tasks 02-10 remain PARTIAL and tasks 11-240 remain NOT_ASSESSED. No task is marked VERIFIED."
+  },
+  "task_01_control": {
+    "status": "IN_PROGRESS",
+    "source_protection": "HASH_PINNED_READ_ONLY",
+    "source_sha256": "7408e4456f5c0ee2679a4d28695962e495aa5f3820b5591f46411e3e7e91ef9c",
+    "source_git_blob_sha": "42cbe320ba0962c38b1dc53235ad0e78d284c6c6",
+    "source_provenance": "RECOVERED_CANDIDATE_NOT_YET_INDEPENDENTLY_CORROBORATED",
+    "owner_assignment": "PENDING",
+    "scope": "Task 01 only; no task renumbering or title changes.",
+    "updated_at_utc": "2026-12-27"
   }
 }
