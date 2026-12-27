@@ -1,5 +1,7 @@
-"""Tests for the bounded Stage01 diagnostic; all tests are offline."""
+"""Offline tests for the bounded Stage01 diagnostic and configured RSS checks."""
 import importlib.util
+import json
+import tempfile
 from pathlib import Path
 import unittest
 from unittest.mock import patch
@@ -14,8 +16,7 @@ SPEC.loader.exec_module(MODULE)
 class FakeResponse:
     status=200
     headers={"Content-Type":"application/json","Content-Length":"9000000"}
-    def __init__(self):
-        self.read_sizes=[]
+    def __init__(self): self.read_sizes=[]
     def __enter__(self): return self
     def __exit__(self,*args): return False
     def read(self,size=-1):
@@ -28,6 +29,11 @@ class FakeOpener:
     def open(self,request,timeout):
         self.request=request
         return self.response
+
+class FakeRssProvider:
+    def fetch(self,url,max_bytes,max_items):
+        self.args=(url,max_bytes,max_items)
+        return [{"title":"sample"}]
 
 class Stage01ReadOnlyDiagnosticTests(unittest.TestCase):
     def test_unapproved_host_is_blocked_without_network(self):
@@ -48,6 +54,37 @@ class Stage01ReadOnlyDiagnosticTests(unittest.TestCase):
         self.assertEqual(opener.request.get_header("Range"),"bytes=0-0")
         self.assertFalse(result["body_validated"])
         self.assertEqual(result["inspection"],"HTTP_STATUS_ONLY")
+
+    def test_empty_rss_config_remains_awaiting_operator_configuration(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/"feeds.json"
+            path.write_text(json.dumps({"feeds":[]}),encoding="utf-8")
+            result=MODULE.probe_configured_rss(path)
+        self.assertEqual(result["status"],"AWAITING_OPERATOR_CONFIG")
+        self.assertEqual(result["configured_feed_count"],0)
+
+    def test_unverified_feed_is_not_requested(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/"feeds.json"
+            path.write_text(json.dumps({"feeds":[{
+                "publisher":"Example","category":"economic_news",
+                "url":"https://example.org/feed.xml","enabled":True,
+                "operator_verified":False
+            }]}),encoding="utf-8")
+            result=MODULE.probe_configured_rss(path,lambda: self.fail("unverified feed must not be fetched"))
+        self.assertEqual(result["feeds"][0]["status"],"AWAITING_OPERATOR_VERIFICATION")
+
+    def test_operator_verified_enabled_feed_is_fetched_with_bounds(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/"feeds.json"
+            path.write_text(json.dumps({"feeds":[{
+                "publisher":"Example","category":"economic_news",
+                "url":"https://example.org/feed.xml","enabled":True,
+                "operator_verified":True
+            }]}),encoding="utf-8")
+            result=MODULE.probe_configured_rss(path,FakeRssProvider)
+        self.assertEqual(result["status"],"PASS")
+        self.assertEqual(result["feeds"][0]["items_sampled"],1)
 
     def test_report_contract_marks_database_untouched(self):
         source=SCRIPT.read_text(encoding="utf-8")
