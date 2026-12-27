@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "BEHZAD_AI",
-  "updated_at_utc": "2026-12-27T10:15:23.579593+00:00",
+  "updated_at_utc": "2026-12-27T10:16:27.529515+00:00",
   "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_24",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
@@ -4104,6 +4104,142 @@
         "trend summary",
         "keyword counts",
         "volatility regime labels"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE10-ORDER-BOOK-TOP",
+      "name": "Validated best bid/ask and weighted depth measurement",
+      "status": "IN_PROGRESS",
+      "stage": "10",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/market_intelligence/microstructure.py",
+        "tests/test_stage10_microstructure_gaps.py"
+      ],
+      "inputs": [
+        "bid levels",
+        "ask levels",
+        "reference price"
+      ],
+      "outputs": [
+        "best bid and ask",
+        "distance-weighted depth",
+        "validation errors for invalid books"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE10-LIQUIDITY-QUALITY",
+      "name": "Order book quality and pressure profile by level group",
+      "status": "IN_PROGRESS",
+      "stage": "10",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/market_intelligence/microstructure.py",
+        "tests/test_stage10_microstructure_gaps.py"
+      ],
+      "inputs": [
+        "bid levels",
+        "ask levels",
+        "level groups"
+      ],
+      "outputs": [
+        "spread and relative spread",
+        "depth per side",
+        "depth imbalance",
+        "per-group pressure"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE10-EXECUTION-QUALITY",
+      "name": "Participation, market impact and execution quality reporting",
+      "status": "IN_PROGRESS",
+      "stage": "10",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/market_intelligence/microstructure.py",
+        "tests/test_stage10_microstructure_gaps.py"
+      ],
+      "inputs": [
+        "order quantity",
+        "market volume",
+        "reference and execution prices",
+        "execution quantities"
+      ],
+      "outputs": [
+        "participation rate",
+        "market impact in absolute and bps",
+        "execution quality report"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE10-AUCTION-IMBALANCE",
+      "name": "Normalized auction and volume imbalance",
+      "status": "IN_PROGRESS",
+      "stage": "10",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/market_intelligence/microstructure.py",
+        "tests/test_stage10_microstructure_gaps.py"
+      ],
+      "inputs": [
+        "buy quantity",
+        "sell quantity"
+      ],
+      "outputs": [
+        "normalized imbalance or None for empty books"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE10-FEATURE-AVAILABILITY",
+      "name": "Explicit microstructure feature availability without fabricated values",
+      "status": "IN_PROGRESS",
+      "stage": "10",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/market_intelligence/microstructure.py",
+        "tests/test_stage10_microstructure_gaps.py"
+      ],
+      "inputs": [
+        "feed capability flags"
+      ],
+      "outputs": [
+        "order book/trade flow/order level availability",
+        "hidden liquidity and iceberg status with reasons"
       ],
       "acceptance": {
         "code_present": "DECLARED_FILES_MUST_EXIST",
