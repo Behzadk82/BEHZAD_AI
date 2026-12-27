@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "tool": "tools/stage_acceptance.py",
+  "project": "BEHZAD_AI",
+  "stage": "9",
+  "generated_at_utc": "2026-12-27T10:15:32.180015+00:00",
+  "registry_path": "PROJECT_CONTROL/CAPABILITY_REGISTRY.json",
+  "tests_executed": true,
+  "capabilities": [
+    {
+      "id": "STAGE09-TEXT-NORMALIZATION",
+      "name": "Unicode text normalization and tokenization for Persian/English sentiment",
+      "registry_status": "IN_PROGRESS",
+      "declared_files": [
+        "src/market_sentiment/engine.py",
+        "tests/test_stage09_sentiment_gaps.py"
+      ],
+      "missing_files": [],
+      "test_files": [
+        "tests/test_stage09_sentiment_gaps.py"
+      ],
+      "code_present": true,
+      "unit_test": {
+        "command": "/usr/local/bin/python3 -m pytest -q tests/test_stage09_sentiment_gaps.py",
+        "result": "PASS",
+        "returncode": 0,
+        "summary": "31 passed in 0.06s"
+      },
+      "ci": "NOT_VERIFIED_BY_THIS_TOOL",
+      "termux": "NOT_RUN_BY_THIS_TOOL",
+      "real_source": "AWAITING_SOURCE",
+      "verdict": "UNIT_VERIFIED"
+    },
+    {
+      "id": "STAGE09-SOURCE-ADAPTERS",
+      "name": "HTTP, RSS/Atom, JSON feed and local CSV/JSON source adapters",
+      "registry_status": "IN_PROGRESS",
+      "declared_files": [
+        "src/market_sentiment/connectors.py",
+        "tests/test_stage09_sentiment_gaps.py"
+      ],
+      "missing_files": [],
+      "test_files": [
+        "tests/test_stage09_sentiment_gaps.py"
+      ],
+      "code_present": true,
+      "unit_test": {
+        "command": "/usr/local/bin/python3 -m pytest -q tests/test_stage09_sentiment_gaps.py",
+        "result": "PASS",
+        "returncode": 0,
+        "summary": "31 passed in 0.06s"
+      },
+      "ci": "NOT_VERIFIED_BY_THIS_TOOL",
+      "termux": "NOT_RUN_BY_THIS_TOOL",
+      "real_source": "AWAITING_SOURCE",
+      "verdict": "UNIT_VERIFIED"
+    },
+    {
+      "id": "STAGE09-SOURCE-GOVERNANCE",
+      "name": "Immutable source readiness and rights assessment records",
+      "registry_status": "IN_PROGRESS",
+      "declared_files": [
+        "src/market_sentiment/source_governance.py",
+        "tests/test_stage09_sentiment_gaps.py"
+      ],
+      "missing_files": [],
+      "test_files": [
+        "tests/test_stage09_sentiment_gaps.py"
+      ],
+      "code_present": true,
+      "unit_test": {
+        "command": "/usr/local/bin/python3 -m pytest -q tests/test_stage09_sentiment_gaps.py",
+        "result": "PASS",
+        "returncode": 0,
+        "summary": "31 passed in 0.06s"
+      },
+      "ci": "NOT_VERIFIED_BY_THIS_TOOL",
+      "termux": "NOT_RUN_BY_THIS_TOOL",
+      "real_source": "AWAITING_SOURCE",
+      "verdict": "UNIT_VERIFIED"
+    },
+    {
+      "id": "STAGE09-SERVICE-PAYLOAD",
+      "name": "Local payload helper for the sentiment service layer",
+      "registry_status": "IN_PROGRESS",
+      "declared_files": [
+        "src/market_sentiment/service.py",
+        "tests/test_stage09_sentiment_gaps.py"
+      ],
+      "missing_files": [],
+      "test_files": [
+        "tests/test_stage09_sentiment_gaps.py"
+      ],
+      "code_present": true,
+      "unit_test": {
+        "command": "/usr/local/bin/python3 -m pytest -q tests/test_stage09_sentiment_gaps.py",
+        "result": "PASS",
+        "returncode": 0,
+        "summary": "31 passed in 0.06s"
+      },
+      "ci": "NOT_VERIFIED_BY_THIS_TOOL",
+      "termux": "NOT_RUN_BY_THIS_TOOL",
+      "real_source": "AWAITING_SOURCE",
+      "verdict": "UNIT_VERIFIED"
+    },
+    {
+      "id": "STAGE09-SENTIMENT-STATISTICS",
+      "name": "Descriptive, risk and evaluation statistics for sentiment models",
+      "registry_status": "IN_PROGRESS",
+      "declared_files": [
+        "src/quant_ai_sentiment/engine.py",
+        "tests/test_stage09_sentiment_gaps.py"
+      ],
+      "missing_files": [],
+      "test_files": [
+        "tests/test_stage09_sentiment_gaps.py"
+      ],
+      "code_present": true,
+      "unit_test": {
+        "command": "/usr/local/bin/python3 -m pytest -q tests/test_stage09_sentiment_gaps.py",
+        "result": "PASS",
+        "returncode": 0,
+        "summary": "31 passed in 0.06s"
+      },
+      "ci": "NOT_VERIFIED_BY_THIS_TOOL",
+      "termux": "NOT_RUN_BY_THIS_TOOL",
+      "real_source": "AWAITING_SOURCE",
+      "verdict": "UNIT_VERIFIED"
+    },
+    {
+      "id": "STAGE09-SENTIMENT-AGGREGATES",
+      "name": "Batch scoring, trend aggregation and volatility regimes",
+      "registry_status": "IN_PROGRESS",
+      "declared_files": [
+        "src/quant_ai_sentiment/engine.py",
+        "tests/test_stage09_sentiment_gaps.py"
+      ],
+      "missing_files": [],
+      "test_files": [
+        "tests/test_stage09_sentiment_gaps.py"
+      ],
+      "code_present": true,
+      "unit_test": {
+        "command": "/usr/local/bin/python3 -m pytest -q tests/test_stage09_sentiment_gaps.py",
+        "result": "PASS",
+        "returncode": 0,
+        "summary": "31 passed in 0.12s"
+      },
+      "ci": "NOT_VERIFIED_BY_THIS_TOOL",
+      "termux": "NOT_RUN_BY_THIS_TOOL",
+      "real_source": "AWAITING_SOURCE",
+      "verdict": "UNIT_VERIFIED"
+    }
+  ],
+  "excluded_capabilities": [],
+  "summary": {
+    "capability_count": 6,
+    "verdict_counts": {
+      "UNIT_VERIFIED": 6
+    },
+    "capabilities_without_unit_evidence": [],
+    "stage_verdict": "ALL_REGISTERED_CAPABILITIES_UNIT_VERIFIED",
+    "stage_completion_claimed": false,
+    "open_gates": [
+      "CI on the pushed branch has not been observed by this tool",
+      "Termux execution against the operational SQLite is not performed here",
+      "real-source acceptance is not performed here"
+    ],
+    "database": {
+      "path": "database/behzad_ai.sqlite3",
+      "exists": false,
+      "sqlite_mode": "read-only (mode=ro)",
+      "hash_before": null,
+      "hash_after": null,
+      "hash_unchanged": null,
+      "integrity_check": null,
+      "foreign_key_violations": null,
+      "table_count": null,
+      "writes_performed": false,
+      "error": "database file not found"
+    }
+  }
+}

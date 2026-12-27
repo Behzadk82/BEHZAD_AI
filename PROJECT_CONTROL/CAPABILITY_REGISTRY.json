@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "BEHZAD_AI",
-  "updated_at_utc": "2026-12-27T10:14:24.075025+00:00",
+  "updated_at_utc": "2026-12-27T10:15:23.579593+00:00",
   "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_24",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
@@ -3939,6 +3939,171 @@
       ],
       "outputs": [
         "ValueError-compatible typed rejection"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE09-TEXT-NORMALIZATION",
+      "name": "Unicode text normalization and tokenization for Persian/English sentiment",
+      "status": "IN_PROGRESS",
+      "stage": "09",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/market_sentiment/engine.py",
+        "tests/test_stage09_sentiment_gaps.py"
+      ],
+      "inputs": [
+        "raw headline or body text"
+      ],
+      "outputs": [
+        "normalized text",
+        "unicode word tokens"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE09-SOURCE-ADAPTERS",
+      "name": "HTTP, RSS/Atom, JSON feed and local CSV/JSON source adapters",
+      "status": "IN_PROGRESS",
+      "stage": "09",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/market_sentiment/connectors.py",
+        "tests/test_stage09_sentiment_gaps.py"
+      ],
+      "inputs": [
+        "HTTP(S) URL",
+        "RSS/Atom XML",
+        "JSON feed payload",
+        "local CSV or JSON file",
+        "credential environment variable"
+      ],
+      "outputs": [
+        "fetched bytes with content type",
+        "normalized news items",
+        "SourceError on invalid or oversized sources"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE09-SOURCE-GOVERNANCE",
+      "name": "Immutable source readiness and rights assessment records",
+      "status": "IN_PROGRESS",
+      "stage": "09",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/market_sentiment/source_governance.py",
+        "tests/test_stage09_sentiment_gaps.py"
+      ],
+      "inputs": [
+        "source register entries"
+      ],
+      "outputs": [
+        "frozen assessment records",
+        "no READY claim without verified evidence"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE09-SERVICE-PAYLOAD",
+      "name": "Local payload helper for the sentiment service layer",
+      "status": "IN_PROGRESS",
+      "stage": "09",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/market_sentiment/service.py",
+        "tests/test_stage09_sentiment_gaps.py"
+      ],
+      "inputs": [
+        "keyword arguments"
+      ],
+      "outputs": [
+        "payload dictionary"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE09-SENTIMENT-STATISTICS",
+      "name": "Descriptive, risk and evaluation statistics for sentiment models",
+      "status": "IN_PROGRESS",
+      "stage": "09",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/quant_ai_sentiment/engine.py",
+        "tests/test_stage09_sentiment_gaps.py"
+      ],
+      "inputs": [
+        "numeric series",
+        "return series",
+        "label arrays"
+      ],
+      "outputs": [
+        "variance and standard deviation",
+        "z-scores and percentiles",
+        "rolling statistics",
+        "risk ratios",
+        "confusion matrix",
+        "regression evaluation",
+        "model validation summary"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE09-SENTIMENT-AGGREGATES",
+      "name": "Batch scoring, trend aggregation and volatility regimes",
+      "status": "IN_PROGRESS",
+      "stage": "09",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/quant_ai_sentiment/engine.py",
+        "tests/test_stage09_sentiment_gaps.py"
+      ],
+      "inputs": [
+        "text list",
+        "sentiment score series",
+        "numeric series"
+      ],
+      "outputs": [
+        "per-text lexicon scores",
+        "trend summary",
+        "keyword counts",
+        "volatility regime labels"
       ],
       "acceptance": {
         "code_present": "DECLARED_FILES_MUST_EXIST",

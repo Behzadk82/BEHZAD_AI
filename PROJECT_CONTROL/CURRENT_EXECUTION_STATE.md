@@ -975,3 +975,12 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - نتیجه اجرای واقعی: هر ۱۳ قابلیت مرحله ۸ `UNIT_VERIFIED`؛ کل مجموعه آزمون ۱۱۷۶ passed، ۱ skipped و ۱۷ subtests passed.
 - گزارش‌ها: `PROJECT_CONTROL/STAGE_ACCEPTANCE/STAGE08_ACCEPTANCE_20261227T101443Z.json` و `.md`.
 - CI شاخه: در انتظار نتیجه. Termux: `NOT_RUN`. منبع واقعی: `AWAITING_SOURCE`. تکمیل مرحله ۸ اعلام نمی‌شود.
+
+## دروازه پذیرش مرحله ۹ — 2026-12-27
+
+- رجیستری: ۶ رکورد `STAGE09-*` برای عادی‌سازی متن، آداپتورهای منبع، حاکمیت منبع، payload سرویس، آمار توصیفی/ریسک و تجمیع‌های احساسات ثبت شد.
+- شکاف تست بسته‌شده: `tests/test_stage09_sentiment_gaps.py` با ۳۱ آزمون افزوده شد: عادی‌سازی یونیکد و توکن‌بندی فارسی/انگلیسی، اعتبارسنجی طرح URL و نگاشت خطای شبکه به `SourceError` با شبیه‌سازی کامل (بدون سوکت واقعی)، محدودیت اندازه پاسخ، استخراج RSS/Atom و رد XML نامعتبر، الزام متغیر محیطی اعتبارنامه در feed JSON، خواندن CSV/JSON محلی، تغییرناپذیری `SourceAssessment`، و آمارهای `variance`/`stddev`/`z_scores`/`percentile`/`rolling_mean`/`rolling_volatility`/`cumulative_returns`/`sortino_ratio`/`exponential_smoothing`/`confusion_matrix`/`regime_by_volatility`/`downside_deviation`/`calmar_ratio`/`information_ratio`/`lag_autocorrelation`/`regression_evaluation`/`model_validation_summary` به‌همراه `sentiment_batch`، `sentiment_trend` و `keyword_counts`.
+- قرارداد تثبیت‌شده: هیچ آزمونی به شبکه دسترسی ندارد و آداپتورها با شبیه‌سازی پاسخ یا خطا سنجیده می‌شوند؛ نبود اعتبارنامه با `SourceError` صریح گزارش می‌شود و هیچ منبعی وضعیت `READY` نمی‌گیرد. `regression_evaluation` صریحاً `out_of_sample_verified: false` برمی‌گرداند و `model_validation_summary` شمارش‌های غیرمثبت را رد می‌کند.
+- نتیجه اجرای واقعی: هر ۶ قابلیت مرحله ۹ `UNIT_VERIFIED`؛ کل مجموعه آزمون ۱۲۰۷ passed، ۱ skipped و ۱۷ subtests passed.
+- گزارش‌ها: `PROJECT_CONTROL/STAGE_ACCEPTANCE/STAGE09_ACCEPTANCE_20261227T101532Z.json` و `.md`.
+- CI شاخه: در انتظار نتیجه. Termux: `NOT_RUN`. منبع واقعی: `AWAITING_SOURCE`. تکمیل مرحله ۹ اعلام نمی‌شود.
