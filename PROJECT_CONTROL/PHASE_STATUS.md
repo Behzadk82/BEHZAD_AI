@@ -165,3 +165,83 @@ CI نهایی commit `a5cc72e1`: هر سه نسخه Python، 549 passed و 3 ski
 
 ### 6. حفاظت
 هیچ‌یک از 240 وظیفه تغییر، حذف، ادغام، خلاصه یا بازشماری نشده است. هیچ شناسه 241+ اضافه نشده است. SQLite، داده محلی، migrationها و 179 مسیر untracked دست‌نخورده‌اند.
+
+
+## ممیزی Termux پس از جایگزینی پل — 2026-12-27
+
+- نسخه فعال پل در Termux با نسخه مخزن تطبیق داده شد؛ SHA-256 هر دو فایل: `b3fcfd630f9780105e6347d9eb8c1d63e178c5b0a43919cf9f9de037572a7c3e`.
+- پل با وضعیت `READY_V2` و allowlist شامل `status, git_snapshot, python_env, audit_task_list, sync_main` بالا آمد؛ `DATABASE_ACCESS=DISABLED` و `ARBITRARY_SHELL=DISABLED`.
+- پاسخ واقعی `audit_task_list` با شناسه `audit-after-bridge-refresh-20261227-02`: مسیر کاندیدا همان `PROJECT_CONTROL/RECOVERY_CANDIDATES/MASTER_TASK_LIST_240_CANDIDATE.md`، bytes=10048، SHA-256=`7408e4456f5c0ee2679a4d28695962e495aa5f3820b5591f46411e3e7e91ef9c`، expected hash match=TRUE، numbered_items=240، unique_ids=240، ids_1_to_240_complete=TRUE.
+- این نتیجه، اصلاح parser را در پل فعال Termux تأیید می‌کند. با این حال `canonical_promotion=NOT_PERFORMED` باقی می‌ماند؛ فایل همچنان Recovery Candidate است و منشأ canonical آن هنوز مستقلاً تثبیت نشده است.
+- هیچ فهرست وظیفه‌ای تغییر، بازنویسی یا ارتقا به canonical نشده است. دیتابیس باز یا تغییر داده نشد.
+- وضعیت گوشی و sync بعد از راه‌اندازی مجدد پل جداگانه ثبت می‌شوند؛ تا دریافت پاسخ آن‌ها، وضعیت HEAD/worktree پس از restart را حدس نمی‌زنیم.
+
+
+## نگاشت شواهد ۲۴۰ وظیفه به رجیستری قابلیت‌ها — 2026-12-27
+
+- فایل نگاشت تکمیلی: `PROJECT_CONTROL/240_TASK_CAPABILITY_EVIDENCE_CROSSWALK_20261227.md` و نسخه ماشینی JSON.
+- منبع وظایف: Recovery Candidate با SHA-256 تأییدشده؛ 240 شماره یکتا از 1 تا 240 استخراج شد. منشأ canonical همچنان حل‌نشده است.
+- رجیستری بررسی‌شده: 123 قابلیت.
+- نگاشت‌های این مرحله صرفاً `PROVISIONAL_DOMAIN_MATCH_REQUIRES_TASK_LEVEL_ACCEPTANCE` هستند؛ به معنی تکمیل وظیفه نیستند. وظایف فاقد پیوند صریح `UNMAPPED_PENDING_EXPLICIT_EVIDENCE` باقی مانده‌اند.
+- هیچ عنوان، شماره، ترتیب یا شرح وظیفه تغییر نکرده و وظیفه جدیدی ایجاد نشده است.
+- وضعیت مراحل فقط با معیارهای مستقل دستگاه، منبع واقعی، DB و CI ارتقا می‌یابد؛ صرف وجود قابلیت یا CI موفق به‌تنهایی تکمیل محصول نیست.
+
+
+## ماتریس اجرایی مراحل بر اساس رجیستری جاری — 2026-12-27
+
+مبنای شمارش: `PROJECT_CONTROL/CAPABILITY_REGISTRY.json`، SHA=`f99a6e44f5a8dafa0819503ee4c32fb012114be2`، تعداد رکوردها=123. این ماتریس وضعیت کد/CI را از پذیرش دستگاه، منبع واقعی و عملیات جدا می‌کند.
+
+### توزیع وضعیت قابلیت‌ها
+
+- CI_PASSED_AWAITING_DEVICE_ACCEPTANCE: 80
+- CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE: 15
+- FIXED_AWAITING_BATCH06_CI: 5
+- FIXED_AWAITING_BATCH07_CI: 5
+- IMPLEMENTED_AWAITING_CI: 10
+- IMPLEMENTED_CI_PENDING: 6
+- IN_PROGRESS: 2
+
+### توزیع stage در رجیستری
+
+- Stage 04: 15
+- Stage 05: 5
+- Stage 08: 12
+- Stage 10: 5
+- Stage 11: 5
+- Stage 12: 5
+- Stage 13: 5
+- Stage 14: 5
+- Stage 15: 5
+- Stage 16: 6
+- Stage UNSPECIFIED: 55
+
+### وضعیت اجرایی مرحله‌ای
+
+| مرحله | وضعیت فعلی | گیت/توضیح |
+|---|---|---|
+| 01–03 | NOT_REASSESSED_IN_THIS_PASS | Need canonical task-level evidence and current operational tests; no completion inferred. |
+| 04 | CI_PASSED_AWAITING_DEVICE_ACCEPTANCE | 15 explicit capability records; Termux and authorized-source acceptance remain open. |
+| 05 | CI_PASSED_AWAITING_DEVICE_ACCEPTANCE | 5 explicit capability records; device acceptance remains open. |
+| 06–07 | NO_EXPLICIT_STAGE_ASSIGNMENT_IN_REGISTRY | Registry absence is not evidence of absence or completion; inspect source documents and tests. |
+| 08 | IN_PROGRESS | 12 explicit stage records; dataset/source acceptance, real-source semantics, valid target/horizon, temporal OOS validation and device runtime remain gates. |
+| 09 | DEPENDENT_ON_STAGE08_AND_REAL_SOURCE | Sentiment/source evidence and event alignment require authorized live-source acceptance. |
+| 10 | CI_PASSED_AWAITING_DEVICE_ACCEPTANCE | 5 explicit records; real runtime/data acceptance remains open. |
+| 11 | CI_PASSED_AWAITING_DEVICE_ACCEPTANCE | 5 explicit records; portfolio/industry source and device acceptance remain open. |
+| 12 | CI_PASSED_AWAITING_DEVICE_ACCEPTANCE | 5 explicit records; strategy execution is research-only and device acceptance remains open. |
+| 13 | RESERVED_FOR_FINAL_PHASE_CONFLICT_RECORDED | 5 virtual portfolio/paper simulation records exist; older directive reserves risk Stage 13 for final phase. Do not mark active or complete. |
+| 14 | CI_PASSED_AWAITING_DEVICE_ACCEPTANCE | 5 observability records; API/dashboard deployment and Termux acceptance remain open. |
+| 15 | CI_PASSED_AWAITING_DEVICE_ACCEPTANCE | 5 API security records; Termux deployment/security acceptance remains open. |
+| 16 | IMPLEMENTED_CI_PENDING | 6 release/package records; latest CI and Termux dry-run/install evidence remain open. |
+| 17–19 | NOT_REASSESSED_IN_THIS_PASS | Reporting and release records are partial; final documentation and operational acceptance are not proven. |
+
+### ترتیب ادامه کار
+
+1. Stage 04: پذیرش read-only روی Termux و منبع مجاز، بدون تغییر SQLite.
+2. Stage 05: پذیرش کیفیت داده، canonicalization و feature snapshots روی داده معتبر.
+3. Stage 08: تکمیل dataset/source acceptance و ارزیابی زمانی OOS؛ آموزش مدل تا رفع گیت‌ها مسدود می‌ماند.
+4. Stage 09–12: پذیرش منابع sentiment/event، بک‌تست، تحلیل پرتفوی و استراتژی پژوهشی.
+5. Stage 13: حفظ رزرو قبلی تا رفع تعارض دستور مرحله‌ای؛ قابلیت‌های virtual paper ثبت‌شده به‌تنهایی مجوز تغییر اولویت نیستند.
+6. Stage 14–16: پذیرش observability، امنیت API و ابزار انتشار در Termux.
+7. Stage 17–19: تکمیل مستندات، گزارش و پذیرش نهایی با شواهد عملیاتی.
+
+هیچ مرحله‌ای صرفاً با تعداد قابلیت یا CI موفق، COMPLETED اعلام نمی‌شود. هیچ‌یک از 240 وظیفه تغییر نکرده است.
