@@ -15,7 +15,8 @@
 - Unique task numbers: 240
 - Registry capabilities: 123
 - Provisional domain-linked tasks: 198
-- Unmapped tasks: 42
+- Direct evidence-linked control tasks (1–10): 10; acceptance remains PARTIAL
+- Unmapped tasks: 32
 
 ## Task register
 
