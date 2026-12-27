@@ -44,14 +44,14 @@ class Stage01DatabaseReadOnlyAuditTests(unittest.TestCase):
             self.assertTrue(Path(result["report_path"]).is_file())
             self.assertNotIn("DO_NOT_EXPORT",Path(result["report_path"]).read_text(encoding="utf-8"))
 
-    def test_incomplete_wal_shm_pair_stops_before_open(self):
+    def test_any_sqlite_sidecar_stops_before_open(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp)
             db=root/"operational.sqlite3"
             self.make_db(db)
             Path(str(db)+"-wal").write_bytes(b"")
             result=MODULE.audit_database(db,root/"reports")
-            self.assertEqual(result["status"],"BLOCKED_INCOMPLETE_WAL_SHM_PAIR")
+            self.assertEqual(result["status"],"BLOCKED_SQLITE_SIDECAR_PRESENT")
             self.assertEqual(result["database_access"],"NOT_OPENED")
             self.assertEqual(result["database_modified"],"NO")
 
