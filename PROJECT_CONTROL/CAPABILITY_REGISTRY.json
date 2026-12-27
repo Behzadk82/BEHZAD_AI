@@ -4617,7 +4617,9 @@
       "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
       "files": [
         "src/analyst_knowledge/evidence.py",
-        "tests/test_stage18_competency_repository.py"
+        "tests/test_stage18_competency_repository.py",
+        "src/analyst_knowledge/engine.py",
+        "tests/test_stage18_competency_deep.py"
       ],
       "inputs": [
         "competency reference and name",
@@ -4634,7 +4636,30 @@
         "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
         "termux": "NOT_RUN",
         "real_source": "AWAITING_SOURCE"
-      }
+      },
+      "evidence": [
+        {
+          "kind": "deep_review",
+          "detail": "Reviewed engine.py and evidence.py line by line; confirmed boolean scores were coerced to a perfect 1.0 in assess_knowledge/assess_competency_evidence and validate_assessment, and list scores raised a raw TypeError.",
+          "date": "2026-12-27"
+        },
+        {
+          "kind": "defect_fix",
+          "detail": "Reject boolean, non-numeric and non-finite score/confidence in all three paths with explicit ValueError; normalise confidence to float before persisting competency evidence.",
+          "date": "2026-12-27"
+        },
+        {
+          "kind": "test_coverage",
+          "detail": "tests/test_stage18_competency_deep.py adds 56 tests covering catalog counts (20 competencies, 7/7/6), status contracts, provenance requirements, validator bounds, repository persistence and summary counts.",
+          "date": "2026-12-27"
+        },
+        {
+          "kind": "full_suite",
+          "detail": "1545 passed, 1 skipped, 17 subtests passed (Python 3.14.8).",
+          "date": "2026-12-27"
+        }
+      ],
+      "updated_at_utc": "2026-12-27T10:40:28Z"
     },
     {
       "id": "STAGE19-REPORTING-SCHEDULE",

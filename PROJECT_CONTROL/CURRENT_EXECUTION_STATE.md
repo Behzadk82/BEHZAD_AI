@@ -1112,3 +1112,14 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - نتیجه اجرای واقعی: هر ۳ قابلیت مرحله ۱۷ `UNIT_VERIFIED`؛ کل مجموعه آزمون ۱۴۸۹ passed، ۱ skipped و ۱۷ subtests passed.
 - گزارش‌ها: `PROJECT_CONTROL/STAGE_ACCEPTANCE/STAGE17_ACCEPTANCE_20261227T103920Z.json` و `.md`.
 - CI شاخه: در انتظار نتیجه. Termux: `NOT_RUN`. منبع واقعی: `AWAITING_SOURCE`. تکمیل مرحله ۱۷ اعلام نمی‌شود.
+
+## بازبینی عمیق مرحله ۱۸ (شایستگی تحلیل‌گر) — 2026-12-27
+
+- دامنه: هر دو ماژول ثبت‌شده `src/analyst_knowledge/evidence.py` و `src/analyst_knowledge/engine.py` خط‌به‌خط بازخوانی شدند؛ `engine.py` (کاتالوگ ۲۰ شایستگی، ارزیابی دانش و ارزیابی شواهد شایستگی) پیش از این در فهرست فایل‌های رکورد مرحله ۱۸ نبود و اکنون افزوده شد.
+- نقص واقعی اول پیدا و رفع شد: در `assess_knowledge` مقدار بولی `True` با `float(True)=1.0` به‌عنوان نمره کامل پذیرفته می‌شد و وضعیت `ASSESSED` با نمره ۱.۰ می‌ساخت؛ در آزمایش واقعی `assess_knowledge({'شناخت تحلیل تکنیکال': True})` دقیقاً `{'status': 'ASSESSED', 'score': 1.0}` برگرداند. اکنون `bool` با `ValueError('Invalid score …')` رد می‌شود.
+- نقص واقعی دوم پیدا و رفع شد: `assess_competency_evidence` و `validate_assessment` همان مشکل را داشتند و علاوه بر آن نمره‌های غیرقابل‌تبدیل مانند لیست، خطای خام `TypeError: float() argument must be …` می‌دادند و `confidence` بولی نیز به ۱.۰ تبدیل می‌شد. اکنون هر سه مسیر، `bool` و مقادیر غیرعددی، غیرمتناهی و خارج از بازه `[0,1]` را برای `score` و `confidence` با `ValueError` صریح رد می‌کنند.
+- نقص واقعی سوم پیدا و رفع شد: `CompetencyRepository.save` نمره را با `float()` تبدیل می‌کرد اما `confidence` را خام ذخیره می‌کرد؛ در نتیجه رشته عددی معتبر مانند `"0.25"` که اعتبارسنجی آن را می‌پذیرفت، به‌صورت متن در پایگاه داده می‌نشست. اکنون `confidence` پیش از درج به عدد اعشاری نرمال می‌شود.
+- آزمون جامع: `tests/test_stage18_competency_deep.py` با ۵۶ آزمون شامل کاتالوگ دقیق ۲۰ شایستگی در سه بخش ۷/۷/۶، قالب مرجع‌های `18.1.1` تا `18.3.6`، قرارداد وضعیت‌های `UNASSESSED`/`INSUFFICIENT_EVIDENCE`/`EVIDENCE_ASSESSED`، الزام کامل شواهد و منبع و مهر زمانی، بازه‌های اعتبارسنجی `score`/`confidence`، ذخیره‌سازی واقعی در SQLite با شمارش `summary` بر پایه نوع ارزیابی، و رگرسیون صریح سه نقص بالا.
+- نتیجه اجرای واقعی: قابلیت مرحله ۱۸ `UNIT_VERIFIED`؛ کل مجموعه آزمون ۱۵۴۵ passed، ۱ skipped و ۱۷ subtests passed.
+- گزارش‌ها: `PROJECT_CONTROL/STAGE_ACCEPTANCE/STAGE18_ACCEPTANCE_20261227T104030Z.json` و `.md`.
+- CI شاخه: در انتظار نتیجه. Termux: `NOT_RUN`. منبع واقعی: `AWAITING_SOURCE`. تکمیل مرحله ۱۸ اعلام نمی‌شود.

@@ -1,4 +1,4 @@
-import json, uuid
+import json, math, uuid
 from datetime import datetime, timezone
 from contextlib import closing
 from .engine import KNOWLEDGE_ITEMS
@@ -11,9 +11,15 @@ def validate_assessment(item):
  for k in ('score','evidence','source','assessed_at','assessor','assessment_type'):
   if item.get(k) in (None,''): raise ValueError('missing '+k)
  if item['assessment_type'] not in ('KNOWLEDGE','VERIFIED_COMPETENCY'): raise ValueError('invalid assessment_type')
- score=float(item['score'])
- if not 0<=score<=1: raise ValueError('score outside [0,1]')
- if item.get('confidence') is not None and not 0<=float(item['confidence'])<=1: raise ValueError('confidence outside [0,1]')
+ if isinstance(item['score'],bool): raise ValueError('score outside [0,1]')
+ try: score=float(item['score'])
+ except (TypeError,ValueError,OverflowError) as exc: raise ValueError('score outside [0,1]') from exc
+ if not math.isfinite(score) or not 0<=score<=1: raise ValueError('score outside [0,1]')
+ if item.get('confidence') is not None:
+  if isinstance(item['confidence'],bool): raise ValueError('confidence outside [0,1]')
+  try: confidence=float(item['confidence'])
+  except (TypeError,ValueError,OverflowError) as exc: raise ValueError('confidence outside [0,1]') from exc
+  if not math.isfinite(confidence) or not 0<=confidence<=1: raise ValueError('confidence outside [0,1]')
  datetime.fromisoformat(str(item['assessed_at']).replace('Z','+00:00'))
  return True
 
@@ -24,7 +30,8 @@ class CompetencyRepository:
   if (ref,name) not in valid: raise ValueError('unknown competency reference/name pair')
   validate_assessment(item)
   with closing(self.db.connect()) as c:
-   c.execute('INSERT INTO analyst_competency_evidence VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',(str(uuid.uuid4()),ref,name,item['assessment_type'],float(item['score']),item.get('confidence'),item['evidence'],item['source'],item['assessed_at'],item['assessor'],json.dumps(item.get('metadata',{}),ensure_ascii=False,allow_nan=False),datetime.now(timezone.utc).isoformat())); c.commit()
+   confidence=None if item.get('confidence') is None else float(item['confidence'])
+   c.execute('INSERT INTO analyst_competency_evidence VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',(str(uuid.uuid4()),ref,name,item['assessment_type'],float(item['score']),confidence,item['evidence'],item['source'],item['assessed_at'],item['assessor'],json.dumps(item.get('metadata',{}),ensure_ascii=False,allow_nan=False),datetime.now(timezone.utc).isoformat())); c.commit()
   return {'saved':True,'reference':ref}
  def summary(self):
   rows=self.db.execute('SELECT assessment_type,COUNT(*) AS n FROM analyst_competency_evidence GROUP BY assessment_type')

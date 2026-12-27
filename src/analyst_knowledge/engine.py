@@ -38,8 +38,13 @@ def assess_knowledge(evidence):
             if value is None:
                 result[section][item] = {"status": "UNASSESSED", "score": None}
             else:
-                score = float(value)
-                if not 0 <= score <= 1:
+                if isinstance(value, bool):
+                    raise ValueError(f"Invalid score: {item}")
+                try:
+                    score = float(value)
+                except (TypeError, ValueError, OverflowError) as exc:
+                    raise ValueError(f"Invalid score: {item}") from exc
+                if not math.isfinite(score) or not 0 <= score <= 1:
                     raise ValueError(f"Invalid score: {item}")
                 result[section][item] = {"status": "ASSESSED", "score": score}
     return result
@@ -78,11 +83,21 @@ def assess_competency_evidence(evidence):
                     "assessed_at": assessed_at, "confidence": confidence,
                 }
                 continue
-            score = float(score)
+            if isinstance(score, bool):
+                raise ValueError(f"Invalid score: {item}")
+            try:
+                score = float(score)
+            except (TypeError, ValueError, OverflowError) as exc:
+                raise ValueError(f"Invalid score: {item}") from exc
             if not math.isfinite(score) or not 0 <= score <= 1:
                 raise ValueError(f"Invalid score: {item}")
             if confidence is not None:
-                confidence = float(confidence)
+                if isinstance(confidence, bool):
+                    raise ValueError(f"Invalid confidence: {item}")
+                try:
+                    confidence = float(confidence)
+                except (TypeError, ValueError, OverflowError) as exc:
+                    raise ValueError(f"Invalid confidence: {item}") from exc
                 if not math.isfinite(confidence) or not 0 <= confidence <= 1:
                     raise ValueError(f"Invalid confidence: {item}")
             output[section][item] = {
