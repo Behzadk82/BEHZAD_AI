@@ -274,7 +274,7 @@ The current capability registry is partial and carries CI/device/source acceptan
 
 | # | عنوان مرجع | ارزیابی | شواهد مستقیم | شکاف باقی‌مانده |
 |---:|---|---|---|---|
-| 1 | مدیریت وظایف | PARTIAL | scripts/termux_bridge/behzad_bridge.py#audit_task_list<br>tests/test_termux_bridge_task_audit.py | فهرست ۲۴۰تایی و آزمون parser وجود دارد؛ منشأ canonical و دفتر کامل مالک/معیار/شاهد هر وظیفه هنوز تأیید نشده است. |
+| 1 | مدیریت وظایف | IN_PROGRESS | scripts/termux_bridge/behzad_bridge.py#audit_task_list<br>tests/test_termux_bridge_task_audit.py | فهرست ۲۴۰تایی و آزمون parser وجود دارد؛ منشأ canonical و دفتر کامل مالک/معیار/شاهد هر وظیفه هنوز تأیید نشده است. |
 | 2 | پیگیری پیشرفت | PARTIAL | PROJECT_CONTROL/CURRENT_EXECUTION_STATE.md<br>PROJECT_CONTROL/EXECUTION_UPDATES/ | گزارش‌های وضعیت و به‌روزرسانی وجود دارند؛ یک منبع واحد زنده و همگام با گوشی هنوز برقرار نیست. |
 | 3 | کنترل نسخه‌ها | PARTIAL | .github/workflows/ci.yml<br>scripts/termux_bridge/behzad_bridge.py<br>docs/AUTOMATIC_SYNC.md | Git و CI و قواعد sync موجودند؛ اصلاح صفحه‌بندی پل هنوز پذیرش دستگاهی نشده است. |
 | 4 | ثبت تغییرات | PARTIAL | docs/CHANGELOG.md<br>PROJECT_CONTROL/EXECUTION_UPDATES/<br>GitHub PR/commit history | تاریخچه و changelog موجود است؛ اتصال یکنواخت هر تغییر به وظیفه، تست و پذیرش هنوز ناقص است. |
