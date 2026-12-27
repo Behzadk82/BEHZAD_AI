@@ -3,6 +3,7 @@
 import importlib.util
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,6 +15,19 @@ SPEC.loader.exec_module(BRIDGE)
 
 
 class TaskListAuditTests(unittest.TestCase):
+    def test_issue_comment_reader_fetches_all_pages(self):
+        first_page = [{"id": i} for i in range(100)]
+        second_page = [{"id": 100}, {"id": 101}]
+        with patch.object(BRIDGE, "api", side_effect=[first_page, second_page]) as mocked_api:
+            comments = BRIDGE.fetch_issue_comments("test-token")
+
+        self.assertEqual(len(comments), 102)
+        self.assertEqual(comments[0]["id"], 0)
+        self.assertEqual(comments[-1]["id"], 101)
+        self.assertEqual(mocked_api.call_count, 2)
+        self.assertIn("per_page=100&page=1", mocked_api.call_args_list[0].args[1])
+        self.assertIn("per_page=100&page=2", mocked_api.call_args_list[1].args[1])
+
     def test_readonly_database_audit_rejects_user_supplied_arguments(self):
         command = {"id": "test", "op": "stage01_db_readonly_audit", "database_path": "/tmp/other.db"}
         with self.assertRaises(RuntimeError):
