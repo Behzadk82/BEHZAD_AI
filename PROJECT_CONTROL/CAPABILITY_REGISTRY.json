@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "BEHZAD_AI",
-  "updated_at_utc": "2026-12-27T10:10:12.898173+00:00",
+  "updated_at_utc": "2026-12-27T10:11:19.021107+00:00",
   "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_24",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
@@ -3442,6 +3442,86 @@
         "termux": "NOT_RUN",
         "real_source": "AWAITING_SOURCE"
       }
+    },
+    {
+      "id": "STAGE05-VALUATION-ENGINE",
+      "name": "Valuation models over explicitly supplied assumptions",
+      "status": "IN_PROGRESS",
+      "stage": "05",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE05_STATUS.md",
+      "files": [
+        "src/valuation/engine.py",
+        "tests/test_phase05_completion.py",
+        "tests/test_stage05_valuation_gaps.py"
+      ],
+      "inputs": [
+        "supplied dividends, discount rates and growth assumptions",
+        "supplied financial inputs"
+      ],
+      "outputs": [
+        "intrinsic value per share",
+        "equity value",
+        "model limitations"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE05-VALUATION-INTEGRATION",
+      "name": "Valuation integration with service and persistence layers",
+      "status": "IN_PROGRESS",
+      "stage": "05",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE05_STATUS.md",
+      "files": [
+        "src/valuation/integration.py",
+        "tests/test_package05_valuation_integration.py"
+      ],
+      "inputs": [
+        "valuation request",
+        "analysis context"
+      ],
+      "outputs": [
+        "integrated valuation output",
+        "provenance"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE05-VALUATION-PROVENANCE-AUDIT",
+      "name": "Input provenance audit and model-output reconciliation for valuation",
+      "status": "IN_PROGRESS",
+      "stage": "05",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE05_STATUS.md",
+      "files": [
+        "src/valuation/engine.py",
+        "tests/test_stage05_valuation_gaps.py"
+      ],
+      "inputs": [
+        "explicit input records",
+        "expected and actual model values"
+      ],
+      "outputs": [
+        "provenance verification report",
+        "reconciliation status"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
     }
   ],
   "global_gates": {
@@ -3508,6 +3588,7 @@
     "2026-12-27: added 10 STAGE02 capability records; composite family input validation aligned with the other indicator families and covered by tests/test_indicator_family_contracts.py.",
     "Batch 03 records descriptive technical-analysis coverage only; every record keeps trading_signal false and no order path is declared.",
     "Stage 03 closes three untested engine functions and fixes a look-ahead defect: swing levels are now compared against a close only after right-side confirmation.",
-    "Batch 04 registers the fundamental-analysis layer against the 19-stage numbering; batch-named records that carried a colliding stage number are reported as excluded by the acceptance tool instead of being mixed in."
+    "Batch 04 registers the fundamental-analysis layer against the 19-stage numbering; batch-named records that carried a colliding stage number are reported as excluded by the acceptance tool instead of being mixed in.",
+    "Batch 05 covers valuation: model arithmetic, provenance audit and reconciliation; no valuation output is presented as market data or a trading signal."
   ]
 }
