@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "BEHZAD_AI",
-  "updated_at_utc": "2026-12-27",
+  "updated_at_utc": "2026-12-27T10:07:56.556544+00:00",
   "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_24",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
@@ -3150,6 +3150,139 @@
         "termux": "NOT_RUN",
         "real_source": "AWAITING_SOURCE"
       }
+    },
+    {
+      "id": "STAGE03-TECHNICAL-ANALYSIS-ENGINE",
+      "name": "Deterministic price-action and structure analysis engine",
+      "status": "IN_PROGRESS",
+      "stage": "03",
+      "roadmap_reference": "PROJECT_CONTROL/CURRENT_EXECUTION_STATE.md",
+      "files": [
+        "src/technical_analysis/engine.py",
+        "tests/test_technical_analysis.py",
+        "tests/test_stage03_structure_gaps.py"
+      ],
+      "inputs": [
+        "OHLCV series",
+        "analysis parameters"
+      ],
+      "outputs": [
+        "descriptive price-action outputs",
+        "swing points",
+        "break-of-structure events",
+        "supply and demand zones"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE03-TECHNICAL-ANALYSIS-CATALOG",
+      "name": "Analysis output capability catalog for technical analysis",
+      "status": "IN_PROGRESS",
+      "stage": "03",
+      "roadmap_reference": "PROJECT_CONTROL/CURRENT_EXECUTION_STATE.md",
+      "files": [
+        "src/technical_analysis/catalog.py",
+        "tests/test_stage03_provenance.py"
+      ],
+      "inputs": [
+        "analysis output identifiers"
+      ],
+      "outputs": [
+        "capability ids",
+        "output metadata"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE03-TECHNICAL-ANALYSIS-PROVENANCE",
+      "name": "Provenance validation and output lineage for technical analysis",
+      "status": "IN_PROGRESS",
+      "stage": "03",
+      "roadmap_reference": "PROJECT_CONTROL/CURRENT_EXECUTION_STATE.md",
+      "files": [
+        "src/technical_analysis/provenance.py",
+        "tests/test_stage03_provenance.py"
+      ],
+      "inputs": [
+        "provenance block",
+        "analysis outputs"
+      ],
+      "outputs": [
+        "validated provenance",
+        "data hash",
+        "per-output lineage"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE03-TECHNICAL-ANALYSIS-SERVICE",
+      "name": "Technical analysis service with persisted runs and embedded provenance",
+      "status": "IN_PROGRESS",
+      "stage": "03",
+      "roadmap_reference": "PROJECT_CONTROL/CURRENT_EXECUTION_STATE.md",
+      "files": [
+        "src/technical_analysis/service.py",
+        "tests/test_stage03_provenance.py"
+      ],
+      "inputs": [
+        "OHLCV series",
+        "provenance",
+        "persistence flag"
+      ],
+      "outputs": [
+        "persisted analysis run",
+        "structured analysis result"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE03-TECHNICAL-ANALYSIS-CLI",
+      "name": "Operator command line interface for technical analysis",
+      "status": "IN_PROGRESS",
+      "stage": "03",
+      "roadmap_reference": "PROJECT_CONTROL/CURRENT_EXECUTION_STATE.md",
+      "files": [
+        "src/technical_analysis/cli.py",
+        "tests/test_technical_analysis_cli.py"
+      ],
+      "inputs": [
+        "CLI command"
+      ],
+      "outputs": [
+        "JSON status output",
+        "exit status"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
     }
   ],
   "global_gates": {
@@ -3213,6 +3346,8 @@
     "An accidental direct-to-main creation of tools/release/safe_installer.py (commit 7eb76a8e58ce92ad57f33814a4cc6cd00bdf1379) was immediately reverted by deleting the file (commit 958e62efcb40305201ccaf68791c7ed85523f510); verified absent from main. Canonical 240-task file SHA remains unchanged.",
     "Batch 23 full CI PASS on 94794207c821ff256a9d95344220d18456c91329; run 51731031411. Batch 24 pending.",
     "2026-12-27: added 20 STAGE01 capability records backed by declared implementation and test files; acceptance is measured by tools/stage_acceptance.py, not asserted here.",
-    "2026-12-27: added 10 STAGE02 capability records; composite family input validation aligned with the other indicator families and covered by tests/test_indicator_family_contracts.py."
+    "2026-12-27: added 10 STAGE02 capability records; composite family input validation aligned with the other indicator families and covered by tests/test_indicator_family_contracts.py.",
+    "Batch 03 records descriptive technical-analysis coverage only; every record keeps trading_signal false and no order path is declared.",
+    "Stage 03 closes three untested engine functions and fixes a look-ahead defect: swing levels are now compared against a close only after right-side confirmation."
   ]
 }

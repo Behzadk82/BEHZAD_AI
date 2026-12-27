@@ -95,8 +95,12 @@ def break_of_structure(close, high, low, left=2, right=2):
     hi_by={p["index"]:p["price"] for p in piv["swing_highs"]}
     lo_by={p["index"]:p["price"] for p in piv["swing_lows"]}
     for i,x in enumerate(c):
-        if i in hi_by: last_high=hi_by[i]
-        if i in lo_by: last_low=lo_by[i]
+        # A swing level only becomes usable once `right` later candles have
+        # confirmed it. Activating it at its own index would let the detector
+        # compare a close against a level that was not yet knowable (look-ahead).
+        confirm_index=i-right
+        if confirm_index in hi_by: last_high=hi_by[confirm_index]
+        if confirm_index in lo_by: last_low=lo_by[confirm_index]
         if last_high is not None and x>last_high:
             events.append({"index":i,"event":"upward_level_break","reference":last_high})
             last_high=None
