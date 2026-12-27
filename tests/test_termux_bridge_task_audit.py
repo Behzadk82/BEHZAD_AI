@@ -3,6 +3,7 @@
 import importlib.util
 import json
 from pathlib import Path
+import re
 import unittest
 from unittest.mock import patch
 
@@ -44,7 +45,7 @@ class TaskListAuditTests(unittest.TestCase):
         task_section = source_text.split("## ۱۹. قوانین اجرای پروژه", 1)[0]
         source_tasks = [
             (int(match.group(1)), match.group(2).strip())
-            for match in __import__("re").finditer(r"(?m)^([0-9]{1,3})[.)]\\s+(.+?)\\s*$", task_section)
+            for match in re.finditer(r"(?m)^([0-9]{1,3})[.)]\s+(.+?)\s*$", task_section)
         ]
         ledger_tasks = [(item["task_number"], item["task_title"]) for item in ledger["tasks"]]
 
@@ -52,6 +53,7 @@ class TaskListAuditTests(unittest.TestCase):
         self.assertEqual([number for number, _ in source_tasks], list(range(1, 241)))
         self.assertEqual(ledger_tasks, source_tasks)
         self.assertEqual(ledger["source"]["sha256"], "7408e4456f5c0ee2679a4d28695962e495aa5f3820b5591f46411e3e7e91ef9c")
+        self.assertTrue(BRIDGE.audit_task_list(ROOT)["expected_sha256_match"])
         task_01 = ledger["tasks"][0]
         self.assertEqual(task_01["task_title"], "مدیریت وظایف")
         self.assertEqual(task_01["status"], "IN_PROGRESS")
