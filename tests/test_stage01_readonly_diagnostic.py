@@ -55,6 +55,9 @@ class Stage01ReadOnlyDiagnosticTests(unittest.TestCase):
         self.assertFalse(result["body_validated"])
         self.assertEqual(result["inspection"],"HTTP_STATUS_ONLY")
 
+    def test_empty_query_url_has_no_trailing_question_mark(self):
+        self.assertEqual(MODULE._url("https://cdn.tsetmc.com/api/test",{}),"https://cdn.tsetmc.com/api/test")
+
     def test_empty_rss_config_remains_awaiting_operator_configuration(self):
         with tempfile.TemporaryDirectory() as temp:
             path=Path(temp)/"feeds.json"

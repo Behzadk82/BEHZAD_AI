@@ -4,7 +4,7 @@ from __future__ import annotations
 import hashlib, json, time
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import Request, HTTPRedirectHandler, build_opener
 
 ALLOWED_HOSTS={"cdn.tsetmc.com","search.codal.ir"}
@@ -19,7 +19,8 @@ class RestrictedRedirect(HTTPRedirectHandler):
         return super().redirect_request(req,fp,code,msg,headers,newurl)
 
 def _url(base, params):
-    return base+"?"+urlencode(params,doseq=True)
+    query=urlencode(params,doseq=True)
+    return base+("?"+query if query else "")
 
 def probe_status(name, base, params):
     """Check TSETMC reachability while reading at most one response byte."""
@@ -149,6 +150,7 @@ def main():
     checks=[
         probe_status("tsetmc_market_watch","https://cdn.tsetmc.com/api/ClosingPrice/GetMarketWatch",
               {"market":0,"paperTypes[]":[1,2,3,4,5,6,7,8,9],"withBestLimits":"false","hEven":0,"RefID":0}),
+        probe("tsetmc_instrument_search","https://cdn.tsetmc.com/api/Instrument/GetInstrumentSearch/"+quote("فولاد",safe=""),{}),
         probe("codal_search","https://search.codal.ir/api/search/v2/q",
               {"Audited":True,"AuditorRef":-1,"Category":-1,"Childs":True,
                "CompanyState":-1,"CompanyType":-1,"Consolidatable":True,
