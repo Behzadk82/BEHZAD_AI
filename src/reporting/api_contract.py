@@ -13,6 +13,8 @@ def research_snapshot_response(snapshot: dict[str, Any]) -> dict[str, Any]:
     missing = [key for key in required if key not in snapshot]
     if missing:
         raise ResearchResponseContractError(f"snapshot is missing required fields: {missing}")
+    if snapshot["schema_version"] != "1.0":
+        raise ResearchResponseContractError("unsupported snapshot schema_version")
     if snapshot.get("order_execution") is not False:
         raise ResearchResponseContractError("research response must explicitly disable order execution")
     if snapshot.get("scope") != "research_analysis_backtesting_and_paper_simulation_only":

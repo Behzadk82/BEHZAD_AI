@@ -4714,16 +4714,21 @@
         },
         {
           "kind": "test_coverage",
-          "detail": "tests/test_stage19_reporting_deep.py now holds 80 tests covering report catalog and tampered-report rejection, provenance issues and canonical hash vector, read-only response contract, integrated report gating, versioned storage and schedule execution with timezone normalisation.",
+          "detail": "tests/test_stage19_reporting_deep.py now holds 83 tests covering report catalog and tampered-report rejection, provenance issues and canonical hash vector, read-only response contract, integrated report gating and source traceability, versioned storage and schedule execution with timezone normalisation.",
           "date": "2026-12-27"
         },
         {
           "kind": "full_suite",
-          "detail": "1625 passed, 1 skipped, 17 subtests passed (Python 3.14.8).",
+          "detail": "1640 passed, 1 skipped, 17 subtests passed (Python 3.14.8).",
+          "date": "2026-12-27"
+        },
+        {
+          "kind": "re_review",
+          "detail": "Third pass stopped features without a usable source identifier from producing empty source records, deduplicated repeated source entries, and rejected snapshots whose declared schema version differs from the 1.0 response envelope.",
           "date": "2026-12-27"
         }
       ],
-      "updated_at_utc": "2026-12-27T10:46:00Z"
+      "updated_at_utc": "2026-12-27T10:58:32Z"
     }
   ],
   "global_gates": {

@@ -112,14 +112,29 @@ def build_integrated_research_report(
                 "fundamental_features_feature_metadata_must_be_an_object"
             )
             feature_metadata = {}
+        skipped_source = False
         for details in feature_metadata.values():
-            if isinstance(details, dict):
-                sources.append({
-                    "source_id": details.get("source_id"),
-                    "reference": details.get("source_document_id"),
-                    "source_row_id": details.get("source_row_id"),
-                    "source_status": "provided_by_point_in_time_fundamental_feature",
-                })
+            if not isinstance(details, dict):
+                continue
+            source_id = details.get("source_id")
+            if not isinstance(source_id, str) or not source_id.strip():
+                skipped_source = True
+                continue
+            sources.append({
+                "source_id": source_id,
+                "reference": details.get("source_document_id"),
+                "source_row_id": details.get("source_row_id"),
+                "source_status": "provided_by_point_in_time_fundamental_feature",
+            })
+        if skipped_source:
+            sections["fundamental_features"]["issues"].append(
+                "fundamental_features_source_id_missing"
+            )
+    deduplicated = []
+    for source in sources:
+        if source not in deduplicated:
+            deduplicated.append(source)
+    sources = deduplicated
     issues = [
         issue
         for section in sections.values()

@@ -424,6 +424,59 @@ def test_bundle_survives_malformed_feature_metadata():
     assert validate_report(result["report"])["valid"] is True
 
 
+def test_bundle_skips_untraceable_fundamental_sources():
+    """Regression: features without a source identifier produced empty source records."""
+    result = _bundle(
+        fundamental_snapshot={
+            "instrument_id": "IRO1FOLD0001",
+            "feature_metadata": {
+                "eps": {"source_document_id": "doc-1"},
+                "rev": {"source_id": "   ", "source_document_id": "doc-2"},
+                "margin": {"source_id": "codal", "source_document_id": "doc-3"},
+            },
+        }
+    )
+    assert result["report"]["sources"] == [
+        {
+            "source_id": "codal",
+            "reference": "doc-3",
+            "source_row_id": None,
+            "source_status": "provided_by_point_in_time_fundamental_feature",
+        }
+    ]
+    assert "fundamental_features_source_id_missing" in result["report"]["metadata"]["consistency_issues"]
+
+
+def test_bundle_deduplicates_repeated_sources():
+    result = _bundle(
+        market_snapshot={"instrument_id": "IRO1FOLD0001", "source_ids": ["dup", "dup"]},
+        fundamental_snapshot={
+            "instrument_id": "IRO1FOLD0001",
+            "feature_metadata": {
+                "eps": {"source_id": "codal", "source_document_id": "doc-1"},
+                "rev": {"source_id": "codal", "source_document_id": "doc-1"},
+            },
+        },
+    )
+    assert result["report"]["sources"] == [
+        {"source_id": "dup", "reference": None, "source_status": "provided_by_market_snapshot"},
+        {
+            "source_id": "codal",
+            "reference": "doc-1",
+            "source_row_id": None,
+            "source_status": "provided_by_point_in_time_fundamental_feature",
+        },
+    ]
+
+
+def test_research_snapshot_response_rejects_unknown_schema_version():
+    """Regression: the envelope claimed 1.0 while the payload declared another version."""
+    with pytest.raises(ResearchResponseContractError, match="unsupported snapshot schema_version"):
+        research_snapshot_response(_snapshot(schema_version="2.0"))
+    with pytest.raises(ResearchResponseContractError, match="unsupported snapshot schema_version"):
+        research_snapshot_response(_snapshot(schema_version=None))
+
+
 @pytest.mark.parametrize(
     "overrides,error,message",
     [
