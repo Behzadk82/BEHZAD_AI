@@ -1,6 +1,7 @@
 """Regression tests for the restricted Termux bridge task-list audit."""
 
 import importlib.util
+import json
 from pathlib import Path
 import unittest
 from unittest.mock import patch
@@ -15,6 +16,25 @@ SPEC.loader.exec_module(BRIDGE)
 
 
 class TaskListAuditTests(unittest.TestCase):
+    def test_supplemental_ledger_preserves_all_240_task_ids_and_titles(self):
+        ledger_path = ROOT / "PROJECT_CONTROL" / "TASK_EXECUTION_LEDGER_240.json"
+        crosswalk_path = ROOT / "PROJECT_CONTROL" / "240_TASK_CAPABILITY_EVIDENCE_CROSSWALK_20261227.json"
+        ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+        crosswalk = json.loads(crosswalk_path.read_text(encoding="utf-8"))
+
+        ledger_tasks = ledger["tasks"]
+        source_tasks = crosswalk["tasks"]
+        self.assertEqual(len(ledger_tasks), 240)
+        self.assertEqual([x["task_number"] for x in ledger_tasks], list(range(1, 241)))
+        self.assertEqual(
+            [(x["task_number"], x["task_title"]) for x in ledger_tasks],
+            [(x["task_number"], x["task_title"]) for x in source_tasks],
+        )
+        self.assertEqual(ledger["invariants"]["source_file_modified"], False)
+        self.assertEqual(ledger["summary"]["verified_tasks"], 0)
+        self.assertTrue(all(x["status"] == "PARTIAL" for x in ledger_tasks[:10]))
+        self.assertTrue(all(x["status"] == "NOT_ASSESSED" for x in ledger_tasks[10:]))
+
     def test_issue_comment_reader_fetches_all_pages(self):
         first_page = [{"id": i} for i in range(100)]
         second_page = [{"id": 100}, {"id": 101}]
