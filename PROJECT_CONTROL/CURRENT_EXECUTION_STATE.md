@@ -852,3 +852,33 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - Stage 13 طبق دستور قبلی RESERVED_FOR_FINAL_PHASE باقی می‌ماند؛ رکوردهای Stage 13 در رجیستری به‌تنهایی این رزرو را تغییر نمی‌دهند.
 - Crosswalk مکمل شامل 240 ردیف است: 198 پیوند دامنه‌ای موقت و 42 مورد بدون پیوند صریح؛ هیچ‌کدام completion claim نیستند.
 - هیچ وظیفه اصلی تغییر نکرده؛ canonical provenance همچنان حل‌نشده است.
+
+
+## آخرین وضعیت قابل اجرا — 2026-12-27 05:22 UTC
+
+### وضعیت مخزن و گوشی
+- آخرین main و گوشی پس از همگام‌سازی کنترل‌شده: `41c10569865fa3b7456367f5a7355807c0d80fd1`.
+- Branch گوشی: `integration/phone-main-sync-20261226`، upstream=`origin/main`.
+- 179 مسیر untracked حفظ شده؛ tracked_changes=0؛ هیچ مسیر محافظت‌شده‌ای در diff ریموت وجود نداشت.
+- SQLite باز یا تغییر داده نشد؛ migration، commit و push روی گوشی اجرا نشد.
+
+### اصلاحات Stage 01 ادغام‌شده
+- PR #53: تشخیص read-only منابع و کنترل allowlist.
+- PR #54: probe محدود TSETMC با خواندن یک بایت.
+- PR #55: probe RSS/Atom فقط برای فیدهای فعال و تأییدشده توسط اپراتور.
+- PR #56: اصلاح پارامترهای جستجوی عمومی Codal.
+- CI مربوط به PR #55: Python 3.11/3.12/3.13 و buildهای API/dashboard همگی success.
+- CI مربوط به PR #56: workflow شماره 412 با نتیجه success.
+
+### شواهد زنده Termux
+- TSETMC: HTTP 200؛ فقط status-only، یک بایت نمونه؛ بدنه payload اعتبارسنجی نشده است.
+- Codal: HTTP 200؛ پاسخ JSON با 20 رکورد در `Letters` و فیلدهای TracingNo، Symbol، CompanyName، Title، LetterCode، PublishDateTime، Url و metadata پیوست‌ها.
+- RSS/Atom: `config/stage01_rss_feeds.json` دارای صفر feed است؛ وضعیت `AWAITING_OPERATOR_CONFIG`.
+- آخرین گزارش: `$HOME/behzad_bridge/reports/stage01_readonly_20261227T052101Z.json`.
+- این اجرا فقط transport و شکل پاسخ Codal را اثبات می‌کند؛ هیچ payloadی ذخیره نشده و ingestion/کیفیت/هویت عملیاتی اثبات نشده است.
+
+### تصمیم اجرایی
+`STAGE_01 = IN_PROGRESS`.
+گام بعدی مجاز، آماده‌سازی ممیزی read-only SQLite عملیاتی با مسیر و URI فقط‌خواندنی، استخراج schema/migration/source counts و گزارش بیرون از پروژه است. هیچ migration یا نوشتن داده اجرا نشود. پس از گزارش read-only، طرح ingestion فقط به‌صورت dry-run و بدون apply بررسی شود. Stage 02 تا پذیرش Stage 01 شروع نشود.
+
+فهرست مادر 240 وظیفه، نام‌ها، شماره‌ها و ترتیب آن‌ها تغییر نکرده است. شناسه جدیدی افزوده نشده است.
