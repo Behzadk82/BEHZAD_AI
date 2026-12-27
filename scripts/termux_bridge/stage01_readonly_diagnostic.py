@@ -56,7 +56,7 @@ def probe_status(name, base, params):
         return {"name":name,"status":"FAIL","error":type(exc).__name__+": "+str(exc)[:500],
                 "elapsed_ms":round((time.monotonic()-started)*1000,1)}
 
-def probe(name, base, params):
+def probe(name, base, params, timeout=TIMEOUT):
     """Read and validate a small JSON response, bounded to MAX_BYTES."""
     url=_url(base,params)
     host=(urlsplit(url).hostname or "").lower()
@@ -66,7 +66,7 @@ def probe(name, base, params):
     started=time.monotonic()
     try:
         opener=build_opener(RestrictedRedirect())
-        with opener.open(req,timeout=TIMEOUT) as response:
+        with opener.open(req,timeout=timeout) as response:
             body=response.read(MAX_BYTES+1)
             code=getattr(response,"status",200)
             content_type=response.headers.get("Content-Type","")
@@ -156,7 +156,7 @@ def main():
                "CompanyState":-1,"CompanyType":-1,"Consolidatable":True,
                "IsNotAudited":False,"Length":-1,"LetterType":-1,
                "Mains":True,"NotAudited":True,"NotConsolidatable":True,
-               "PageNumber":1,"Publisher":False,"TracingNo":-1,"search":True})
+               "PageNumber":1,"Publisher":False,"TracingNo":-1,"search":True},timeout=45)
     ]
     rss=probe_configured_rss(project_root/"config"/"stage01_rss_feeds.json")
     http_pass=all(x["status"]=="PASS" for x in checks)
