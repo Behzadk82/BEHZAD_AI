@@ -14,6 +14,11 @@ SPEC.loader.exec_module(BRIDGE)
 
 
 class TaskListAuditTests(unittest.TestCase):
+    def test_readonly_database_audit_rejects_user_supplied_arguments(self):
+        command = {"id": "test", "op": "stage01_db_readonly_audit", "database_path": "/tmp/other.db"}
+        with self.assertRaises(RuntimeError):
+            BRIDGE.stage01_db_readonly_audit(ROOT, command)
+
     def test_section_19_rules_are_not_counted_as_main_tasks(self):
         result = BRIDGE.audit_task_list(ROOT)
 
