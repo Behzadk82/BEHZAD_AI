@@ -4650,16 +4650,21 @@
         },
         {
           "kind": "test_coverage",
-          "detail": "tests/test_stage18_competency_deep.py adds 56 tests covering catalog counts (20 competencies, 7/7/6), status contracts, provenance requirements, validator bounds, repository persistence and summary counts.",
+          "detail": "tests/test_stage18_competency_deep.py now holds 68 tests covering catalog counts (20 competencies, 7/7/6), status contracts, provenance requirements, validator bounds, repository persistence and summary counts.",
           "date": "2026-12-27"
         },
         {
           "kind": "full_suite",
-          "detail": "1545 passed, 1 skipped, 17 subtests passed (Python 3.14.8).",
+          "detail": "1637 passed, 1 skipped, 17 subtests passed (Python 3.14.8).",
+          "date": "2026-12-27"
+        },
+        {
+          "kind": "re_review",
+          "detail": "Second pass rejected non-text or blank evidence/source/assessor and non-string assessed_at with an explicit ValueError instead of a SQLite binding ProgrammingError, and treated such values as insufficient evidence rather than a recorded assessment.",
           "date": "2026-12-27"
         }
       ],
-      "updated_at_utc": "2026-12-27T10:40:28Z"
+      "updated_at_utc": "2026-12-27T10:53:14Z"
     },
     {
       "id": "STAGE19-REPORTING-SCHEDULE",

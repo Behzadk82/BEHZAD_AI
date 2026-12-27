@@ -128,6 +128,21 @@ def test_assess_competency_evidence_requires_full_provenance(payload):
     assert report["assessed_count"] == 0
 
 
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"score": 0.9, "evidence": ["list-evidence"], "source": "s", "assessed_at": "t"},
+        {"score": 0.9, "evidence": "e", "source": "   ", "assessed_at": "t"},
+        {"score": 0.9, "evidence": "e", "source": "s", "assessed_at": 20260101},
+    ],
+)
+def test_assess_competency_evidence_requires_textual_provenance(payload):
+    """Regression: non-text evidence was reported as EVIDENCE_ASSESSED."""
+    report = engine.assess_competency_evidence({TECHNICAL: payload})
+    assert report["items"]["18.2"][TECHNICAL]["status"] == "INSUFFICIENT_EVIDENCE"
+    assert report["assessed_count"] == 0
+
+
 def test_assess_competency_evidence_requires_evidence_object():
     with pytest.raises(TypeError, match="requires an evidence object"):
         engine.assess_competency_evidence({TECHNICAL: 0.5})
@@ -216,6 +231,24 @@ def test_validate_assessment_bounds_confidence(confidence):
         evidence_module.validate_assessment(_assessment(confidence=confidence))
 
 
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("evidence", "   "),
+        ("evidence", ["list-evidence"]),
+        ("source", 7),
+        ("assessor", 5),
+        ("assessor", "  "),
+        ("assessed_at", 20260101),
+        ("assessed_at", "not-a-date"),
+    ],
+)
+def test_validate_assessment_requires_textual_provenance(field, value):
+    """Regression: non-text provenance passed validation then broke SQLite binding."""
+    with pytest.raises(ValueError):
+        evidence_module.validate_assessment(_assessment(**{field: value}))
+
+
 def test_validate_assessment_requires_object_and_iso_timestamp():
     with pytest.raises(TypeError, match="assessment must be object"):
         evidence_module.validate_assessment(["score"])
@@ -261,6 +294,29 @@ def test_repository_normalises_string_confidence(repository):
     row = database.execute_readonly("SELECT confidence FROM analyst_competency_evidence")[0]
     assert row["confidence"] == pytest.approx(0.25)
     assert isinstance(row["confidence"], float)
+
+
+def test_repository_rejects_untraceable_provenance(repository):
+    """Regression: a list evidence value reached SQLite and raised ProgrammingError."""
+    repo, database = repository
+    with pytest.raises(ValueError, match="invalid evidence"):
+        repo.save("18.2.1", TECHNICAL, _assessment(evidence=["list-evidence"]))
+    with pytest.raises(ValueError, match="invalid evidence"):
+        repo.save("18.2.1", TECHNICAL, _assessment(evidence="   "))
+    with pytest.raises(ValueError, match="invalid assessor"):
+        repo.save("18.2.1", TECHNICAL, _assessment(assessor=5))
+    with pytest.raises(ValueError, match="invalid assessed_at"):
+        repo.save("18.2.1", TECHNICAL, _assessment(assessed_at="not-a-date"))
+    assert database.execute_readonly("SELECT * FROM analyst_competency_evidence") == []
+
+
+def test_repository_rejects_non_string_reference(repository):
+    repo, database = repository
+    with pytest.raises(ValueError, match="unknown competency reference/name pair"):
+        repo.save(["18.2.1"], TECHNICAL, _assessment())
+    with pytest.raises(ValueError, match="unknown competency reference/name pair"):
+        repo.save("18.2.1", ["name"], _assessment())
+    assert database.execute_readonly("SELECT * FROM analyst_competency_evidence") == []
 
 
 def test_repository_rejects_unknown_pair_and_invalid_payload(repository):

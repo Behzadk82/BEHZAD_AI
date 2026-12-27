@@ -76,7 +76,11 @@ def assess_competency_evidence(evidence):
             source = raw.get("source")
             assessed_at = raw.get("assessed_at")
             confidence = raw.get("confidence")
-            if score is None or detail in (None, "") or source in (None, "") or assessed_at in (None, ""):
+            missing_text = any(
+                not isinstance(value, str) or not value.strip()
+                for value in (detail, source, assessed_at)
+            )
+            if score is None or missing_text:
                 output[section][item] = {
                     "status": "INSUFFICIENT_EVIDENCE", "score": None,
                     "evidence": detail, "source": source,
