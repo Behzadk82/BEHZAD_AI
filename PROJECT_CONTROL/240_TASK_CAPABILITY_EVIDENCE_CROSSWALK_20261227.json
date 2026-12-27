@@ -13,8 +13,9 @@
   "canonical_provenance": "UNRESOLVED_RECOVERY_CANDIDATE_ONLY",
   "mapping_policy": "Conservative domain-level candidate links from task range and explicit capability identifiers/files. These are not task-level acceptance or completion claims. No task title/number/order/description is changed.",
   "counts": {
-    "UNMAPPED_PENDING_EXPLICIT_EVIDENCE": 42,
-    "PROVISIONAL_DOMAIN_MATCH_REQUIRES_TASK_LEVEL_ACCEPTANCE": 198
+    "DIRECT_EVIDENCE_LINKED_PARTIAL_ACCEPTANCE_PENDING": 10,
+    "PROVISIONAL_DOMAIN_MATCH_REQUIRES_TASK_LEVEL_ACCEPTANCE": 198,
+    "UNMAPPED_PENDING_EXPLICIT_EVIDENCE": 32
   },
   "tasks": [
     {
