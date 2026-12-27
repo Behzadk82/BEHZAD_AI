@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "BEHZAD_AI",
-  "updated_at_utc": "2026-12-27T10:17:45.271221+00:00",
+  "updated_at_utc": "2026-12-27T10:18:29.963294+00:00",
   "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_24",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
@@ -4292,6 +4292,88 @@
         "bundle with company and industry",
         "peer comparison or explicit None",
         "validation errors for invalid peer values"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE12-EVENT-WINDOW",
+      "name": "Event window extraction with boundary clipping",
+      "status": "IN_PROGRESS",
+      "stage": "12",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/market_intelligence/events.py",
+        "tests/test_stage12_event_gaps.py"
+      ],
+      "inputs": [
+        "observation series",
+        "event index",
+        "window lengths"
+      ],
+      "outputs": [
+        "window start and end indices",
+        "window observations",
+        "validation errors"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE12-ABNORMAL-RETURNS",
+      "name": "Abnormal and cumulative abnormal return computation",
+      "status": "IN_PROGRESS",
+      "stage": "12",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/market_intelligence/events.py",
+        "tests/test_stage12_event_gaps.py"
+      ],
+      "inputs": [
+        "asset return series",
+        "benchmark return series"
+      ],
+      "outputs": [
+        "element-wise abnormal returns",
+        "cumulative abnormal return",
+        "validation errors"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE12-EVENT-EFFECT-SUMMARY",
+      "name": "Aggregate event effect summary across study results",
+      "status": "IN_PROGRESS",
+      "stage": "12",
+      "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
+      "files": [
+        "src/market_intelligence/events.py",
+        "tests/test_stage12_event_gaps.py"
+      ],
+      "inputs": [
+        "event study results with CAR values"
+      ],
+      "outputs": [
+        "event count",
+        "mean CAR",
+        "positive ratio",
+        "explicit empty-study None values"
       ],
       "acceptance": {
         "code_present": "DECLARED_FILES_MUST_EXIST",
