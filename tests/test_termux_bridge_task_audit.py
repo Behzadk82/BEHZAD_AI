@@ -35,6 +35,29 @@ class TaskListAuditTests(unittest.TestCase):
         self.assertTrue(all(x["status"] == "PARTIAL" for x in ledger_tasks[:10]))
         self.assertTrue(all(x["status"] == "NOT_ASSESSED" for x in ledger_tasks[10:]))
 
+    def test_supplemental_ledger_matches_protected_source(self):
+        source_path = ROOT / "PROJECT_CONTROL" / "RECOVERY_CANDIDATES" / "MASTER_TASK_LIST_240_CANDIDATE.md"
+        ledger_path = ROOT / "PROJECT_CONTROL" / "TASK_EXECUTION_LEDGER_240.json"
+        source_text = source_path.read_text(encoding="utf-8-sig")
+        ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+
+        task_section = source_text.split("## ۱۹. قوانین اجرای پروژه", 1)[0]
+        source_tasks = [
+            (int(match.group(1)), match.group(2).strip())
+            for match in __import__("re").finditer(r"(?m)^([0-9]{1,3})[.)]\\s+(.+?)\\s*$", task_section)
+        ]
+        ledger_tasks = [(item["task_number"], item["task_title"]) for item in ledger["tasks"]]
+
+        self.assertEqual(len(source_tasks), 240)
+        self.assertEqual([number for number, _ in source_tasks], list(range(1, 241)))
+        self.assertEqual(ledger_tasks, source_tasks)
+        self.assertEqual(ledger["source"]["sha256"], "7408e4456f5c0ee2679a4d28695962e495aa5f3820b5591f46411e3e7e91ef9c")
+        task_01 = ledger["tasks"][0]
+        self.assertEqual(task_01["task_title"], "مدیریت وظایف")
+        self.assertEqual(task_01["status"], "IN_PROGRESS")
+        self.assertGreaterEqual(len(task_01["acceptance_criteria"]), 5)
+        self.assertTrue(task_01["evidence_refs"])
+
     def test_issue_comment_reader_fetches_all_pages(self):
         first_page = [{"id": 8113000000 + i} for i in range(100)]
         second_page = [{"id": 8113000100}, {"id": 8113000101}]
