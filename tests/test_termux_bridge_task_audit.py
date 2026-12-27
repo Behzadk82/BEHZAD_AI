@@ -36,14 +36,14 @@ class TaskListAuditTests(unittest.TestCase):
         self.assertTrue(all(x["status"] == "NOT_ASSESSED" for x in ledger_tasks[10:]))
 
     def test_issue_comment_reader_fetches_all_pages(self):
-        first_page = [{"id": i} for i in range(100)]
-        second_page = [{"id": 100}, {"id": 101}]
+        first_page = [{"id": 8113000000 + i} for i in range(100)]
+        second_page = [{"id": 8113000100}, {"id": 8113000101}]
         with patch.object(BRIDGE, "api", side_effect=[first_page, second_page]) as mocked_api:
             comments = BRIDGE.fetch_issue_comments("test-token")
 
         self.assertEqual(len(comments), 102)
-        self.assertEqual(comments[0]["id"], 0)
-        self.assertEqual(comments[-1]["id"], 101)
+        self.assertEqual(comments[0]["id"], 8113000000)
+        self.assertEqual(comments[-1]["id"], 8113000101)
         self.assertEqual(mocked_api.call_count, 2)
         self.assertIn("per_page=100&page=1", mocked_api.call_args_list[0].args[1])
         self.assertIn("per_page=100&page=2", mocked_api.call_args_list[1].args[1])
