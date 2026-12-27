@@ -60,6 +60,28 @@ class TaskListAuditTests(unittest.TestCase):
         self.assertGreaterEqual(len(task_01["acceptance_criteria"]), 5)
         self.assertTrue(task_01["evidence_refs"])
 
+    def test_all_240_task_records_have_control_fields(self):
+        ledger_path = ROOT / "PROJECT_CONTROL" / "TASK_EXECUTION_LEDGER_240.json"
+        ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+        allowed_statuses = {"NOT_ASSESSED", "IN_PROGRESS", "PARTIAL", "AWAITING_SOURCE", "VERIFIED"}
+        required_fields = {
+            "task_number", "task_title", "section", "status", "owner",
+            "dependencies", "acceptance_criteria", "evidence_refs",
+            "blockers", "last_reviewed_utc",
+        }
+
+        self.assertEqual(len(ledger["tasks"]), 240)
+        for task in ledger["tasks"]:
+            self.assertTrue(required_fields.issubset(task))
+            self.assertIn(task["status"], allowed_statuses)
+            self.assertIsInstance(task["dependencies"], list)
+            self.assertIsInstance(task["acceptance_criteria"], list)
+            self.assertIsInstance(task["evidence_refs"], list)
+            self.assertIsInstance(task["blockers"], list)
+            if task["status"] == "VERIFIED":
+                self.assertTrue(task["acceptance_criteria"])
+                self.assertTrue(task["evidence_refs"])
+
     def test_issue_comment_reader_fetches_all_pages(self):
         first_page = [{"id": 8113000000 + i} for i in range(100)]
         second_page = [{"id": 8113000100}, {"id": 8113000101}]
