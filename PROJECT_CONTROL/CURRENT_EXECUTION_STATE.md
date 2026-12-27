@@ -882,3 +882,11 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 گام بعدی مجاز، آماده‌سازی ممیزی read-only SQLite عملیاتی با مسیر و URI فقط‌خواندنی، استخراج schema/migration/source counts و گزارش بیرون از پروژه است. هیچ migration یا نوشتن داده اجرا نشود. پس از گزارش read-only، طرح ingestion فقط به‌صورت dry-run و بدون apply بررسی شود. Stage 02 تا پذیرش Stage 01 شروع نشود.
 
 فهرست مادر 240 وظیفه، نام‌ها، شماره‌ها و ترتیب آن‌ها تغییر نکرده است. شناسه جدیدی افزوده نشده است.
+
+
+## مسیر کاندید SQLite برای ممیزی فقط‌خواندنی — 2026-12-27
+
+- مسیر ثبت‌شده در `PROJECT_CONTROL/PACKAGE_01_INSTALL_REPORT.json`: `/storage/emulated/0/Download/BEHZAD_AI/database/behzad_ai.sqlite3`.
+- این مسیر صرفاً candidate تاریخی است و تا اجرای `stage01_db_readonly_audit` روی گوشی، مسیر عملیاتی فعلی تأییدشده محسوب نمی‌شود.
+- ممیزی جدید فقط در صورت نبودن هرگونه فایل `-wal`، `-shm` یا `-journal` باز می‌کند؛ در غیر این صورت پیش از بازکردن DB متوقف می‌شود.
+- اتصال SQLite فقط با `mode=ro` و `PRAGMA query_only=ON` است؛ هیچ migration، ingest، DDL، DML یا خواندن محتوای خام انجام نمی‌شود.

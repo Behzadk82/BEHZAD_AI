@@ -3,8 +3,8 @@
 
 Issue #39 commands:
 BEHZAD_BRIDGE {"id":"unique-id","op":"status"}
-Allowed: status, git_snapshot, python_env, audit_task_list, sync_main.
-No arbitrary shell, database access, migrations, staging, commit, push, or merge to main.
+Allowed: status, git_snapshot, python_env, audit_task_list, sync_main, stage01_diagnostic, stage01_db_readonly_audit.
+No arbitrary shell, database writes, migrations, staging, commit, push, or merge to main. One fixed read-only SQLite audit is allowlisted.
 sync_main is a guarded fast-forward of the phone integration branch only.
 """
 from __future__ import annotations
@@ -212,10 +212,32 @@ def stage01_diagnostic(repo: Path, command: dict):
         result["stderr"] = p.stderr[-1000:]
     return result
 
+def stage01_db_readonly_audit(repo: Path, command: dict):
+    if set(command) != {"id", "op"}:
+        stop("STAGE01_DB_READONLY_AUDIT_ACCEPTS_NO_ARGUMENTS")
+    script = repo / "scripts" / "termux_bridge" / "stage01_db_readonly_audit.py"
+    if not script.is_file():
+        stop("STAGE01_DB_READONLY_AUDIT_SCRIPT_NOT_FOUND")
+    p = subprocess.run([sys.executable, str(script)], cwd=str(repo),
+                       capture_output=True, text=True, timeout=300)
+    output = (p.stdout or "").strip()
+    if not output:
+        stop("STAGE01_DB_READONLY_AUDIT_EMPTY_OUTPUT: " + (p.stderr or "")[:1000])
+    try:
+        result = json.loads(output.splitlines()[-1])
+    except Exception:
+        stop("STAGE01_DB_READONLY_AUDIT_INVALID_OUTPUT: " + output[:1000])
+    result["exit_code"] = p.returncode
+    if p.stderr:
+        result["stderr"] = p.stderr[-1000:]
+    return result
+
 def execute(repo: Path, command: dict):
     op = command.get("op")
     if op == "stage01_diagnostic":
         return stage01_diagnostic(repo, command)
+    if op == "stage01_db_readonly_audit":
+        return stage01_db_readonly_audit(repo, command)
     if op == "status":
         return {"op": op, "cwd": str(Path.cwd()), "device": platform.node(),
                 "system": platform.platform(), "python": sys.version.split()[0],
@@ -231,7 +253,7 @@ def execute(repo: Path, command: dict):
     if op == "sync_main":
         return sync_main(repo)
     return {"error": "OPERATION_NOT_ALLOWED",
-            "allowed": ["status", "git_snapshot", "python_env", "audit_task_list", "sync_main", "stage01_diagnostic"]}
+            "allowed": ["status", "git_snapshot", "python_env", "audit_task_list", "sync_main", "stage01_diagnostic", "stage01_db_readonly_audit"]}
 
 def post_result(token: str, request_id: str, result: dict):
     body = "BEHZAD_BRIDGE_RESULT " + request_id + "\n"
@@ -254,8 +276,8 @@ def run(repo: Path, once: bool):
     token = gh_token()
     state = load_state()
     print(f"BRIDGE=READY_V2 ISSUE={ISSUE} PROJECT={repo}")
-    print("ALLOWED=status,git_snapshot,python_env,audit_task_list,sync_main,stage01_diagnostic")
-    print("DATABASE_ACCESS=DISABLED")
+    print("ALLOWED=status,git_snapshot,python_env,audit_task_list,sync_main,stage01_diagnostic,stage01_db_readonly_audit")
+    print("DATABASE_ACCESS=READ_ONLY_AUDIT_ONLY")
     print("ARBITRARY_SHELL=DISABLED")
     while True:
         try:

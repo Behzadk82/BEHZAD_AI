@@ -24,6 +24,7 @@ Post one exact command per Issue #39 comment, with a unique request ID:
 - `BEHZAD_BRIDGE {"id":"audit-001","op":"audit_task_list"}`
 - `BEHZAD_BRIDGE {"id":"sync-001","op":"sync_main"}`
 - `BEHZAD_BRIDGE {"id":"stage01-001","op":"stage01_diagnostic"}`
+- `BEHZAD_BRIDGE {"id":"stage01-db-001","op":"stage01_db_readonly_audit"}`
 
 The bridge posts `BEHZAD_BRIDGE_RESULT <id>` with the result.
 
@@ -35,7 +36,10 @@ The bridge posts `BEHZAD_BRIDGE_RESULT <id>` with the result.
 - Redirects are accepted only when the destination host remains on the allowlist.
 - Reports response metadata, hashes and JSON shape; raw response bodies are not saved.
 - Reports are written under `$HOME/behzad_bridge/reports`, outside the project tree.
-- SQLite is not opened, read, or modified. No migration or ingestion is performed.
+- The network diagnostic does not open SQLite.
+- `stage01_db_readonly_audit` is a separate fixed operation: it opens only `/storage/emulated/0/Download/BEHZAD_AI/database/behzad_ai.sqlite3` with SQLite URI `mode=ro`, sets `query_only`, and reads integrity, foreign-key, schema, and allowlisted table counts only.
+- It stops before opening if any SQLite WAL, SHM, or rollback-journal sidecar exists. It never reads raw payload contents, applies migrations, or writes to the database.
+- Its report is written under `$HOME/behzad_bridge/reports`, outside the project tree.
 - RSS/Atom remains pending until permitted feed URLs are evidenced in the source registry; the diagnostic does not invent or enable feeds.
 
 A successful HTTP probe is connectivity/schema evidence only. It does not establish ingestion completeness, instrument identity correctness, data quality, or Stage01 acceptance.
@@ -43,6 +47,7 @@ A successful HTTP probe is connectivity/schema evidence only. It does not establ
 ## Security boundary
 
 - Only commands authored by the repository owner are considered.
-- Arbitrary shell, arbitrary URLs, database access, migrations, staging, commit, push, and merge are disabled.
+- Arbitrary shell, arbitrary URLs, database writes, migrations, staging, commit, push, and merge are disabled.
+- The only database operation is the fixed read-only Stage01 audit; it accepts no user-supplied path, SQL, or arguments.
 - `sync_main` is a guarded fast-forward of the allowlisted phone integration branch and preserves untracked paths.
 - Processed request IDs are stored in the Termux home directory.
