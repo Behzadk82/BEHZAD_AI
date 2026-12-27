@@ -38,7 +38,7 @@ The bridge posts `BEHZAD_BRIDGE_RESULT <id>` with the result.
 - Reports are written under `$HOME/behzad_bridge/reports`, outside the project tree.
 - The network diagnostic does not open SQLite.
 - `stage01_db_readonly_audit` is a separate fixed operation: it opens only `/storage/emulated/0/Download/BEHZAD_AI/database/behzad_ai.sqlite3` with SQLite URI `mode=ro`, sets `query_only`, and reads integrity, foreign-key, schema, and allowlisted table counts only.
-- It stops before opening when the WAL/SHM sidecar pair is incomplete. It never reads raw payload contents, applies migrations, or writes to the database.
+- It stops before opening if any SQLite WAL, SHM, or rollback-journal sidecar exists. It never reads raw payload contents, applies migrations, or writes to the database.
 - Its report is written under `$HOME/behzad_bridge/reports`, outside the project tree.
 - RSS/Atom remains pending until permitted feed URLs are evidenced in the source registry; the diagnostic does not invent or enable feeds.
 
