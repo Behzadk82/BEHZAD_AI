@@ -1123,3 +1123,15 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - نتیجه اجرای واقعی: قابلیت مرحله ۱۸ `UNIT_VERIFIED`؛ کل مجموعه آزمون ۱۵۴۵ passed، ۱ skipped و ۱۷ subtests passed.
 - گزارش‌ها: `PROJECT_CONTROL/STAGE_ACCEPTANCE/STAGE18_ACCEPTANCE_20261227T104030Z.json` و `.md`.
 - CI شاخه: در انتظار نتیجه. Termux: `NOT_RUN`. منبع واقعی: `AWAITING_SOURCE`. تکمیل مرحله ۱۸ اعلام نمی‌شود.
+
+## بازبینی عمیق مرحله ۱۹ (گزارش‌دهی) — 2026-12-27
+
+- دامنه: همه ماژول‌های `src/reporting/` بازخوانی شدند: `engine.py`، `provenance.py`، `api_contract.py`، `research_bundle.py` و `repository.py`. دو ماژول `engine.py` و `research_bundle.py` پیش از این در فهرست فایل‌های رکورد مرحله ۱۹ نبودند و اکنون افزوده شدند.
+- نقص واقعی اول پیدا و رفع شد: در `build_integrated_research_report` اگر `feature_metadata` در داده بنیادی فهرست بود (نه دیکشنری)، فراخوانی `.values()` خطای خام `AttributeError: 'list' object has no attribute 'values'` می‌داد و کل ساخت گزارش را متوقف می‌کرد. اکنون به‌جای آن، ایراد سازگاری `fundamental_features_feature_metadata_must_be_an_object` در گزارش ثبت می‌شود.
+- نقص واقعی دوم پیدا و رفع شد: اگر `source_ids` در داده بازار یک رشته بود، کد آن را کاراکتر‌به‌کاراکتر پیمایش می‌کرد و برای `"TSE"` سه منبع جعلی با شناسه‌های `T`، `S` و `E` می‌ساخت؛ این نقض مستقیم سیاست «هیچ داده ساختگی» است. اکنون فقط فهرست واقعی شناسه‌ها پذیرفته می‌شود و رشته با ایراد `market_indicators_source_ids_must_be_a_list` رد می‌شود.
+- نقص واقعی سوم پیدا و رفع شد: `validate_report` گزارش دستکاری‌شده را معتبر اعلام می‌کرد؛ عنوان خالی، `sources` غیرفهرستی، `metadata` غیردیکشنری و `report_type` ناهماهنگ با `reference_id` همگی `{'valid': True}` می‌گرفتند. اکنون هر چهار حالت با `ValueError`/`TypeError` مشخص رد می‌شود.
+- نقص واقعی چهارم پیدا و رفع شد: `ReportingRepository.save_version` بدنه گزارش را نوع‌سنجی نمی‌کرد و یک رشته یا عدد خام را به‌عنوان JSON معتبر در جدول `analytical_reports` ذخیره می‌کرد. اکنون با `TypeError('report must be an object')` رد می‌شود و هیچ سطری نوشته نمی‌شود.
+- آزمون جامع: `tests/test_stage19_reporting_deep.py` با ۷۵ آزمون شامل کاتالوگ ۱۲ نوع گزارش، قرارداد ساخت گزارش، رد گزارش‌های دستکاری‌شده، اعتبارسنجی منبع با مهر زمانی آگاه از منطقه زمانی، بردار شناخته‌شده SHA-256 برای هش کانونیک، قرارداد پاسخ فقط‌خواندنی و الزام غیرفعال بودن اجرای سفارش، دروازه‌های ارزیابی مدل (خارج از نمونه زمانی و محافظ نشت) و برچسب غیرعلی، استخراج منابع قابل ردیابی، نسخه‌بندی گزارش، و اجرای زمان‌بندی با نرمال‌سازی منطقه زمانی، همراه با رگرسیون صریح چهار نقص بالا.
+- نتیجه اجرای واقعی: قابلیت مرحله ۱۹ `UNIT_VERIFIED`؛ کل مجموعه آزمون ۱۶۲۰ passed، ۱ skipped و ۱۷ subtests passed.
+- گزارش‌ها: `PROJECT_CONTROL/STAGE_ACCEPTANCE/STAGE19_ACCEPTANCE_20261227T104210Z.json` و `.md`.
+- CI شاخه: در انتظار نتیجه. Termux: `NOT_RUN`. منبع واقعی: `AWAITING_SOURCE`. تکمیل مرحله ۱۹ اعلام نمی‌شود.

@@ -4669,7 +4669,10 @@
       "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
       "files": [
         "src/reporting/repository.py",
-        "tests/test_stage19_reporting_schedule.py"
+        "tests/test_stage19_reporting_schedule.py",
+        "src/reporting/engine.py",
+        "src/reporting/research_bundle.py",
+        "tests/test_stage19_reporting_deep.py"
       ],
       "inputs": [
         "schedule identifier",
@@ -4687,7 +4690,30 @@
         "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
         "termux": "NOT_RUN",
         "real_source": "AWAITING_SOURCE"
-      }
+      },
+      "evidence": [
+        {
+          "kind": "deep_review",
+          "detail": "Reviewed engine.py, provenance.py, api_contract.py, research_bundle.py and repository.py; confirmed malformed component metadata crashed and string source ids fabricated provenance.",
+          "date": "2026-12-27"
+        },
+        {
+          "kind": "defect_fix",
+          "detail": "research_bundle no longer iterates a string source_ids into per-character source records and reports malformed feature_metadata as a consistency issue instead of raising AttributeError; validate_report now enforces non-empty title, list sources, dict metadata and report_type matching the reference; save_version rejects non-object report bodies.",
+          "date": "2026-12-27"
+        },
+        {
+          "kind": "test_coverage",
+          "detail": "tests/test_stage19_reporting_deep.py adds 75 tests covering report catalog and tampered-report rejection, provenance issues and canonical hash vector, read-only response contract, integrated report gating, versioned storage and schedule execution with timezone normalisation.",
+          "date": "2026-12-27"
+        },
+        {
+          "kind": "full_suite",
+          "detail": "1620 passed, 1 skipped, 17 subtests passed (Python 3.14.8).",
+          "date": "2026-12-27"
+        }
+      ],
+      "updated_at_utc": "2026-12-27T10:42:07Z"
     }
   ],
   "global_gates": {

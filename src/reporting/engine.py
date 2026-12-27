@@ -47,6 +47,14 @@ def validate_report(report):
         raise ValueError(f"Missing fields: {missing}")
     if report["reference_id"] not in REPORT_TYPES:
         raise ValueError("Unknown report reference")
+    if not isinstance(report["title"], str) or not report["title"].strip():
+        raise ValueError("report title is required")
     if not isinstance(report["sections"], dict):
         raise TypeError("sections must be dict")
+    if not isinstance(report["sources"], list):
+        raise TypeError("sources must be list")
+    if not isinstance(report["metadata"], dict):
+        raise TypeError("metadata must be dict")
+    if report["report_type"] != REPORT_TYPES[report["reference_id"]]:
+        raise ValueError("report_type does not match report reference")
     return {"valid": True, "section_count": len(report["sections"])}
