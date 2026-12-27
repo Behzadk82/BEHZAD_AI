@@ -165,3 +165,13 @@ CI نهایی commit `a5cc72e1`: هر سه نسخه Python، 549 passed و 3 ski
 
 ### 6. حفاظت
 هیچ‌یک از 240 وظیفه تغییر، حذف، ادغام، خلاصه یا بازشماری نشده است. هیچ شناسه 241+ اضافه نشده است. SQLite، داده محلی، migrationها و 179 مسیر untracked دست‌نخورده‌اند.
+
+
+## ممیزی Termux پس از جایگزینی پل — 2026-12-27
+
+- نسخه فعال پل در Termux با نسخه مخزن تطبیق داده شد؛ SHA-256 هر دو فایل: `b3fcfd630f9780105e6347d9eb8c1d63e178c5b0a43919cf9f9de037572a7c3e`.
+- پل با وضعیت `READY_V2` و allowlist شامل `status, git_snapshot, python_env, audit_task_list, sync_main` بالا آمد؛ `DATABASE_ACCESS=DISABLED` و `ARBITRARY_SHELL=DISABLED`.
+- پاسخ واقعی `audit_task_list` با شناسه `audit-after-bridge-refresh-20261227-02`: مسیر کاندیدا همان `PROJECT_CONTROL/RECOVERY_CANDIDATES/MASTER_TASK_LIST_240_CANDIDATE.md`، bytes=10048، SHA-256=`7408e4456f5c0ee2679a4d28695962e495aa5f3820b5591f46411e3e7e91ef9c`، expected hash match=TRUE، numbered_items=240، unique_ids=240، ids_1_to_240_complete=TRUE.
+- این نتیجه، اصلاح parser را در پل فعال Termux تأیید می‌کند. با این حال `canonical_promotion=NOT_PERFORMED` باقی می‌ماند؛ فایل همچنان Recovery Candidate است و منشأ canonical آن هنوز مستقلاً تثبیت نشده است.
+- هیچ فهرست وظیفه‌ای تغییر، بازنویسی یا ارتقا به canonical نشده است. دیتابیس باز یا تغییر داده نشد.
+- وضعیت گوشی و sync بعد از راه‌اندازی مجدد پل جداگانه ثبت می‌شوند؛ تا دریافت پاسخ آن‌ها، وضعیت HEAD/worktree پس از restart را حدس نمی‌زنیم.
