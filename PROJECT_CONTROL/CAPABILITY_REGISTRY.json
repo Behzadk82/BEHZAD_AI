@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "BEHZAD_AI",
-  "updated_at_utc": "2026-12-27T10:36:43Z",
+  "updated_at_utc": "2026-12-27T10:37:47Z",
   "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_24",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
@@ -4487,7 +4487,9 @@
         "src/behavioral_finance/repository.py",
         "src/behavioral_finance/master_catalog.py",
         "tests/test_stage16_behavioral_repository.py",
-        "tests/test_stage16_behavioral.py"
+        "tests/test_stage16_behavioral.py",
+        "src/behavioral_finance/engine.py",
+        "tests/test_stage16_behavioral_deep.py"
       ],
       "inputs": [
         "bias reference identifier",
@@ -4504,7 +4506,12 @@
         "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
         "termux": "NOT_RUN",
         "real_source": "AWAITING_SOURCE"
-      }
+      },
+      "evidence": [
+        "tests/test_stage16_behavioral.py",
+        "tests/test_stage16_behavioral_repository.py",
+        "tests/test_stage16_behavioral_deep.py"
+      ]
     },
     {
       "id": "STAGE17-BACKTEST-ENGINE",

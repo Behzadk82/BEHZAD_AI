@@ -1092,3 +1092,12 @@ CI این بسته پس از ایجاد PR اجرا می‌شود. هیچ داد
 - نتیجه اجرای واقعی: قابلیت مرحله ۱۵ `UNIT_VERIFIED`؛ کل مجموعه آزمون ۱۳۸۷ passed، ۱ skipped و ۱۷ subtests passed.
 - گزارش‌ها: `PROJECT_CONTROL/STAGE_ACCEPTANCE/STAGE15_ACCEPTANCE_20261227T103644Z.json` و `.md`.
 - CI شاخه: در انتظار نتیجه. Termux: `NOT_RUN`. منبع واقعی: `AWAITING_SOURCE`. تکمیل مرحله ۱۵ اعلام نمی‌شود.
+
+## بازبینی عمیق مرحله ۱۶ (مالی رفتاری) — 2026-12-27
+
+- دامنه: هر سه ماژول `src/behavioral_finance/master_catalog.py`، `engine.py` و `repository.py` بازخوانی و همه توابع عمومی آزمون شدند؛ ماژول `engine.py` پیش از این حتی در فهرست فایل‌های رکورد مرحله ۱۶ ثبت نشده بود و اکنون افزوده شد.
+- نقص واقعی پیدا و رفع شد: در `assess_biases` مقدار بولی `True` با `float(True)=1.0` به‌عنوان نمره پذیرفته می‌شد و وضعیت `ASSESSED` با نمره کامل ۱.۰ می‌ساخت؛ یعنی از یک داده غیرعددی، ارزیابی جعلی تولید می‌شد. هم‌چنین نمره‌های غیرقابل‌تبدیل مانند لیست، خطای خام `TypeError` می‌دادند. اکنون `bool` و هر مقدار غیرعددی/غیرمتناهی با `ValueError('Invalid score for …')` رد می‌شود.
+- آزمون جامع: `tests/test_stage16_behavioral_deep.py` با ۴۲ آزمون شامل کاتالوگ ۹ سوگیری تأییدشده، مرجع حل‌نشده ۱۶.۱۰، اعتبارسنجی کامل شواهد (فیلدهای الزامی، مهر زمانی ISO-8601، بازه `[0,1]`، رد `bool`/`NaN`/`inf`)، وضعیت‌های `AWAITING_EVIDENCE`/`EVIDENCE_RECORDED_NOT_DIAGNOSIS`/`UNAVAILABLE`/`INSUFFICIENT_EVIDENCE`، میانگین گزارش، عدم تغییر ورودی و ذخیره‌سازی اختیاری به‌صورت NULL، همراه با رگرسیون صریح نقص بالا.
+- نتیجه اجرای واقعی: قابلیت مرحله ۱۶ `UNIT_VERIFIED`؛ کل مجموعه آزمون ۱۴۲۹ passed، ۱ skipped و ۱۷ subtests passed.
+- گزارش‌ها: `PROJECT_CONTROL/STAGE_ACCEPTANCE/STAGE16_ACCEPTANCE_20261227T103748Z.json` و `.md`.
+- CI شاخه: در انتظار نتیجه. Termux: `NOT_RUN`. منبع واقعی: `AWAITING_SOURCE`. تکمیل مرحله ۱۶ اعلام نمی‌شود.
