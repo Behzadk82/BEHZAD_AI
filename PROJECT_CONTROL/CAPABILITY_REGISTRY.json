@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "BEHZAD_AI",
-  "updated_at_utc": "2026-12-27T10:37:47Z",
+  "updated_at_utc": "2026-12-27T10:39:14Z",
   "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_24",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
@@ -4521,7 +4521,8 @@
       "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
       "files": [
         "src/backtest/engine.py",
-        "tests/test_stage17_backtest_gaps.py"
+        "tests/test_stage17_backtest_gaps.py",
+        "tests/test_stage17_backtest_deep.py"
       ],
       "inputs": [
         "price series"
@@ -4536,7 +4537,11 @@
         "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
         "termux": "NOT_RUN",
         "real_source": "AWAITING_SOURCE"
-      }
+      },
+      "evidence": [
+        "tests/test_stage17_backtest_gaps.py",
+        "tests/test_stage17_backtest_deep.py"
+      ]
     },
     {
       "id": "STAGE17-BACKTEST-VALIDATION",
@@ -4546,7 +4551,8 @@
       "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
       "files": [
         "src/backtest/validation.py",
-        "tests/test_stage17_backtest_gaps.py"
+        "tests/test_stage17_backtest_gaps.py",
+        "tests/test_stage17_backtest_deep.py"
       ],
       "inputs": [
         "price and signal series",
@@ -4565,7 +4571,11 @@
         "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
         "termux": "NOT_RUN",
         "real_source": "AWAITING_SOURCE"
-      }
+      },
+      "evidence": [
+        "tests/test_stage17_backtest_gaps.py",
+        "tests/test_stage17_backtest_deep.py"
+      ]
     },
     {
       "id": "STAGE17-BACKTEST-REPOSITORY",
@@ -4575,7 +4585,8 @@
       "roadmap_reference": "PROJECT_CONTROL/FULL_19_STAGE_AUDIT/FULL_19_STAGE_AUDIT_20261214T131748Z.md",
       "files": [
         "src/backtest/repository.py",
-        "tests/test_stage17_backtest_gaps.py"
+        "tests/test_stage17_backtest_gaps.py",
+        "tests/test_stage17_backtest_deep.py"
       ],
       "inputs": [
         "backtest run metadata and metrics",
@@ -4592,7 +4603,11 @@
         "ci": "NOT_VERIFIED_BY_ACCEPTANCE_TOOL",
         "termux": "NOT_RUN",
         "real_source": "AWAITING_SOURCE"
-      }
+      },
+      "evidence": [
+        "tests/test_stage17_backtest_gaps.py",
+        "tests/test_stage17_backtest_deep.py"
+      ]
     },
     {
       "id": "STAGE18-COMPETENCY-REPOSITORY",
