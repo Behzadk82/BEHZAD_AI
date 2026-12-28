@@ -11,11 +11,59 @@ NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
       "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
       "p": "http://schemas.openxmlformats.org/package/2006/relationships"}
 
+def _validate_xlsx_archive(zf, *, max_members=2000,
+                            max_member_bytes=64 * 1024 * 1024,
+                            max_total_bytes=128 * 1024 * 1024,
+                            max_compression_ratio=1000):
+    infos = zf.infolist()
+    if len(infos) > max_members:
+        raise ValueError("XLSX archive member limit exceeded")
+    names = set()
+    folded = set()
+    total = 0
+    for info in infos:
+        name = info.filename
+        if (
+            not isinstance(name, str) or not name or "\\" in name
+            or "\x00" in name or name.startswith("/")
+            or any(part == ".." for part in name.split("/"))
+        ):
+            raise ValueError("XLSX archive contains an unsafe member path")
+        normalized = name.rstrip("/")
+        if not normalized:
+            raise ValueError("XLSX archive contains an invalid root member")
+        if normalized.casefold() in folded:
+            raise ValueError("XLSX archive contains colliding member paths")
+        folded.add(normalized.casefold())
+        if info.is_dir():
+            continue
+        if info.flag_bits & 0x1:
+            raise ValueError("Encrypted XLSX members are not supported")
+        mode = (info.external_attr >> 16) & 0xFFFF
+        if mode and (mode & 0o170000) == 0o120000:
+            raise ValueError("XLSX symlink members are not supported")
+        if info.file_size < 0 or info.file_size > max_member_bytes:
+            raise ValueError("XLSX member size limit exceeded")
+        total += info.file_size
+        if total > max_total_bytes:
+            raise ValueError("XLSX total uncompressed size limit exceeded")
+        if info.file_size:
+            if info.compress_size <= 0 or info.file_size / info.compress_size > max_compression_ratio:
+                raise ValueError("XLSX compression ratio limit exceeded")
+        names.add(normalized)
+    return names
+
+
 def extract_xlsx(content: bytes, max_sheets: int = 100, max_rows: int = 200000):
     if not isinstance(content, (bytes, bytearray)) or not bytes(content).startswith(b"PK\x03\x04"):
         raise ValueError("Input is not an XLSX ZIP package")
+    if (
+        isinstance(max_sheets, bool) or not isinstance(max_sheets, int) or max_sheets < 1
+        or isinstance(max_rows, bool) or not isinstance(max_rows, int) or max_rows < 1
+    ):
+        raise ValueError("XLSX extraction limits must be positive integers")
     with zipfile.ZipFile(io.BytesIO(content)) as zf:
-        names = set(zf.namelist())
+        names = _validate_xlsx_archive(zf)
         if "xl/workbook.xml" not in names:
             raise ValueError("XLSX workbook.xml is missing")
         shared = []
