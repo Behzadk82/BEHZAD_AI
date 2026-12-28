@@ -198,6 +198,26 @@ def test_instrument_identity_accepts_alias_keys_and_strips_whitespace():
     assert result == {"valid": True, "instrument_id": "555", "symbol": "خساپا"}
 
 
+def test_instrument_identity_accepts_full_provider_alias_set():
+    result = validate_instrument_identity({
+        "instrumentID": "IR0001234567",
+        "lva": "نماد",
+    })
+    assert result == {
+        "valid": True,
+        "instrument_id": "IR0001234567",
+        "symbol": "نماد",
+    }
+
+
+def test_instrument_identity_rejects_boolean_stable_identifier():
+    result = validate_instrument_identity({"insCode": True, "symbol": "نماد"})
+    assert result == {
+        "valid": False,
+        "reason": "invalid_stable_instrument_id",
+    }
+
+
 def test_data_contract_error_is_a_value_error():
     assert issubclass(DataContractError, ValueError)
 
