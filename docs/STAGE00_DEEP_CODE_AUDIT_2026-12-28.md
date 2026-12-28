@@ -255,3 +255,17 @@ CI این اصلاح جدید هنوز منتظر نتیجه اجرای شاخه
 - دو آزمون قرارداد و یک آزمون persistence اضافه شدند تا رکوردی با شناسه boolean در جدول instruments ساخته نشود.
 
 این تغییر فقط ورودی نامعتبر را رد می‌کند؛ هویت یا alias جدیدی حدس نمی‌زند.
+
+
+## 16) Codal XLSX attachment extraction — archive safety
+
+بررسی `src/data/codal_attachments.py` نشان داد فایل XLSX فقط با signature و وجود `xl/workbook.xml` بررسی می‌شد؛ پیش از `zf.read()` هیچ محدودیت تعداد عضو، اندازه بازشده یا نسبت فشرده‌سازی وجود نداشت. محدودیت دانلود 20MB به‌تنهایی مانع ZIP bomb نیست.
+
+اصلاح شد:
+- حداکثر 2,000 عضو؛
+- حداکثر 64MB برای هر عضو و 128MB مجموع داده بازشده؛
+- حداکثر نسبت فشرده‌سازی 1000؛
+- رد مسیر absolute/traversal، backslash/NUL، collision حروف بزرگ/کوچک، symlink و عضو رمزگذاری‌شده؛
+- اعتبارسنجی عدد صحیح مثبت برای `max_sheets` و `max_rows`.
+
+سه regression test برای traversal، compression ratio و extraction limit اضافه شد. نتیجه CI این HEAD هنوز در انتظار است.
