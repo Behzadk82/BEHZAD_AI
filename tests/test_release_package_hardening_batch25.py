@@ -154,3 +154,19 @@ def test_verifier_rejects_directory_entries_and_missing_manifest(tmp_path):
         archive.writestr("src/module.py", b"VALUE = 1")
     with pytest.raises(ValueError, match="manifest is missing"):
         verify_source_package(no_manifest)
+
+
+def test_builder_rejects_symlink_output_path(tmp_path):
+    root = tmp_path / "project"
+    root.mkdir()
+    write(root, "src/module.py", "VALUE = 1\\n")
+    real_output = tmp_path / "real.zip"
+    real_output.write_bytes(b"existing")
+    alias = tmp_path / "alias.zip"
+    try:
+        alias.symlink_to(real_output)
+    except (OSError, NotImplementedError):
+        pytest.skip("symlink creation is unavailable")
+    with pytest.raises(ValueError, match="non-symlink"):
+        build_source_package(root, alias)
+    assert real_output.read_bytes() == b"existing"
