@@ -25,6 +25,25 @@ class Stage01CodalAttachmentTests(unittest.TestCase):
         self.assertFalse(result['unit_conversion'])
         self.assertFalse(result['canonical_mapping'])
 
+    def test_xlsx_rejects_unsafe_member_path(self):
+        out = io.BytesIO()
+        with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as archive:
+            archive.writestr("xl/workbook.xml", "<workbook/>")
+            archive.writestr("../outside.xml", "unsafe")
+        with self.assertRaisesRegex(ValueError, "unsafe member path"):
+            extract_xlsx(out.getvalue())
+
+    def test_xlsx_rejects_excessive_compression_ratio(self):
+        out = io.BytesIO()
+        with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as archive:
+            archive.writestr("xl/workbook.xml", "A" * (8 * 1024 * 1024))
+        with self.assertRaisesRegex(ValueError, "compression ratio limit"):
+            extract_xlsx(out.getvalue())
+
+    def test_xlsx_requires_positive_integer_limits(self):
+        with self.assertRaisesRegex(ValueError, "positive integers"):
+            extract_xlsx(make_xlsx(), max_sheets=0)
+
     def test_invalid_xlsx_rejected(self):
         with self.assertRaises(ValueError):
             extract_xlsx(b'not an xlsx')
