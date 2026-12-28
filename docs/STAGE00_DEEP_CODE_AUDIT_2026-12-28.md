@@ -136,3 +136,19 @@ HEAD هنگام ممیزی: `3cc2bf09ad607874bcd15003f7a860afab9c84b4`
 
 **وضعیت مرحله صفر: IN_PROGRESS — ممیزی کامل سطر‌به‌سطر 617 فایل Python هنوز انجام نشده است.**
 **وضعیت مرحله 01: NOT_ACCEPTED — وجود کد و تست به‌تنهایی تکمیل مرحله را ثابت نمی‌کند.**
+
+
+## 10) یافته اجرایی جدید از ممیزی تابعی Stage 01
+
+### 10.1 اشکال اثبات‌شده
+تابع `DataService.database_quality_snapshot()` در نسخه اولیه با وجود docstring و خروجی `read_only=True`، از `Database.connect()` استفاده می‌کرد؛ این اتصال SQLite را در حالت read-write باز می‌کند. در انتها نیز `health_check()` از همان مسیر writable استفاده می‌کرد. آزمون قبلی فقط تعداد ردیف‌های `data_quality_issues` را قبل و بعد مقایسه می‌کرد؛ بنابراین عدم تغییر آن جدول، read-only بودن واقعی اتصال را اثبات نمی‌کرد.
+
+### 10.2 اصلاح ثبت‌شده
+- `Database.read_only_health_check()` اکنون از اتصال `mode=ro` و `PRAGMA query_only=ON` استفاده می‌کند و `PRAGMA quick_check` را در همان اتصال read-only اجرا می‌کند.
+- `DataService.database_quality_snapshot()` اکنون از `connect_readonly()` و `read_only_health_check()` استفاده می‌کند.
+- آزمون `test_database_quality_snapshot_is_read_only_and_reports_real_coverage` تقویت شد: استفاده از `Database.connect()` در snapshot با patch ممنوع می‌شود و SHA-256 فایل DB قبل و بعد باید یکسان باشد.
+
+### 10.3 وضعیت شواهد
+- کد و آزمون در شاخه ممیزی ثبت شده‌اند.
+- اجرای CI برای آخرین HEAD پس از این اصلاحات هنوز باید نتیجه دهد.
+- این آزمون، حفاظت اتصال در محیط CI را می‌سنجد؛ جایگزین بازرسی read-only روی SQLite واقعی Termux نیست.
