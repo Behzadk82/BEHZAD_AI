@@ -447,3 +447,45 @@ CI این اصلاح جدید هنوز منتظر نتیجه اجرای شاخه
 - `tests/test_stage16_behavioral.py` شامل **4 test** برای unresolved master reference، الزام source/timestamp، score bounds و عدم ادعای diagnosis است.
 - **شکاف:** `engine.assess_biases()` مسیر مستقیمی است که فقط evidence dict و score را می‌خواند و validator سخت‌گیر `master_catalog.validate_evidence()` را در خود صدا نمی‌زند؛ بنابراین دو مسیر ورودی با سطح کنترل متفاوت وجود دارد. همچنین 16.10 تا دریافت متن canonical مادر نباید نام‌گذاری یا تفسیر شود. این خروجی توصیفی است و نباید تشخیص روان‌شناختی یا سیگنال معاملاتی تلقی شود.
 
+
+
+## 21) ممیزی AI/ML و Stage 08 — کد موجود در برابر پذیرش واقعی
+
+### 21.1 موجودی زیرسامانه‌ها
+درخت `src/ai_ecosystem` شامل 39 فایل Python در زیرحوزه‌های زیر است:
+- inventory/capabilities/runtime profile: `catalog`, `capabilities`, `installation`;
+- dataset construction and acceptance: `datasets`, `data_acceptance`, `source_readiness`;
+- feature engineering/selection: `features/engineering`, `features/selection`;
+- temporal evaluation: chronological holdout, walk-forward, purged splits, horizon-purged splits;
+- metrics/calibration/drift/regimes/monitoring;
+- model wrappers: classical, deep learning, reinforcement learning و optional AutoML/SHAP/LIME/Optuna;
+- workflows, research pipeline, explainability, model cards/fingerprints;
+- persistent model lifecycle, promotion/rollback;
+- central SQLite integration, serving registry/API و project dashboard.
+
+### 21.2 داده و ساخت dataset
+- `Stage08ProjectIntegration.source_inventory()` و `load_market_dataset()` فقط از Database Gateway و queryهای read-only برای خواندن observationها استفاده می‌کنند؛ منبع، instrument، observation_type و field mapping باید صریح باشد.
+- timestampهای timezone-naive رد می‌شوند؛ داده ناقص در حالت پیش‌فرض باعث توقف می‌شود و فقط با policy صریح `drop_rows` حذف می‌شود.
+- `datasets.py` مسیر forward-return و hybrid market/fundamental دارد؛ بخش بنیادی به Point-in-Time selector وابسته است.
+- `data_acceptance.py` یک gate سخت‌گیر جداگانه دارد: source authorization، calendar، price basis، feature schema، target definition/horizon، timestamp alignment، target alignment و hash را کنترل می‌کند.
+- **شکاف مهم:** مسیر `train_from_market_observations()` در `project_integration.py`، پیش از `train_chronological()`، `assess_research_dataset()` را فراخوانی نمی‌کند. بنابراین وجود dataset acceptance gate در کد، به معنی اجباری بودن آن در همه مسیرهای training نیست. در این مسیر target horizon اختیاری است؛ در صورت ارائه، purge gap کنترل می‌شود، اما source authorization/calendar/price basis از این تابع به‌صورت اجباری اخذ نمی‌شود.
+
+### 21.3 مدل، ارزیابی و lifecycle
+- `modeling.py` fingerprint، model card و optional estimator fitting را فراهم می‌کند.
+- `evaluation/splits.py` chronological holdout، walk-forward و purged split را دارد؛ `temporal_validation.py` horizon-purged split اضافه می‌کند.
+- metrics شامل regression/classification؛ calibration شامل Brier/ECE و threshold diagnostics؛ drift شامل PSI/mean shift؛ monitoring وضعیت health را جدا می‌کند.
+- `model_lifecycle.py` candidate را در برابر baseline با dataset hash و test window یکسان، purge gap، target horizon، test sample count، source authorization و metric direction بررسی می‌کند؛ promote/rollback نیازمند approved=True است و order execution را false نگه می‌دارد.
+- `project_integration.py` مدل را در مسیر محلی `models/stage08` به‌صورت pickle ذخیره می‌کند؛ loader مسیر را به این پوشه محدود و SHA-256 را قبل از `pickle.load` بررسی می‌کند. قرارداد صریح آن trusted-local-only است؛ hash به‌تنهایی امن‌بودن pickle غیرقابل‌اعتماد را ثابت نمی‌کند.
+
+### 21.4 API و dashboard
+`serving/project_app.py` اپ پایدار بزرگ با endpointهای health/models/monitor/research snapshot/lifecycle/source readiness/data quality/feature snapshot/backtest preview/portfolio risk/strategy/paper simulation/observability را دارد. این endpointها باید جداگانه از نظر authentication، authorization، input schema و عدم دسترسی به real-order route ممیزی شوند. `serving/app.py` یک اپ ساده‌تر مستقل است؛ مسیر deploy واقعی باید با Docker/entrypoint تطبیق داده شود و دو اپ نباید با یکدیگر اشتباه شوند.
+
+### 21.5 آزمون و وضعیت شواهد
+- در 15 فایل آزمون Stage 08 که بررسی شدند، مجموعاً **93 تابع test** وجود دارد؛ به‌علاوه `tests/test_temporal_splits.py` سه تست دارد؛ جمع مشاهده‌شده **96 test function** است.
+- تست‌ها قراردادهای dataset، source readiness، PIT، temporal split، lifecycle، calibration، drift، API و dashboard را پوشش می‌دهند.
+- `CURRENT_EXECUTION_STATE.md` در مخزن، آخرین گزارش دستگاهی ثبت‌شده را مربوط به 2026-12-14 می‌داند و برای آن observation_count=0 / SOURCE_ACCEPTANCE=AWAITING_SOURCE / INFRASTRUCTURE_ACCEPTANCE=AWAITING_INFRASTRUCTURE ثبت کرده است. گزارش جدید پس از تغییر profiler در 2026-12-22 در آن سند وجود ندارد؛ بنابراین مقدار صفر را نباید به‌عنوان وضعیت امروز تلقی کرد، اما پذیرش جدید نیز بدون اجرای read-only profiler روی SQLite واقعی اثبات نشده است.
+- CI جدیدترین HEAD شاخه ممیزی در این بررسی هنوز pending بود؛ Termux و SQLite عملیاتی NOT_RUN.
+
+### 21.6 نتیجه
+Stage 08 از نظر کد، اجزای متعددی برای dataset, feature, temporal validation, metrics, lifecycle و API دارد؛ اما مسیرهای آموزش یکسان gate نمی‌شوند و داده واقعی/پذیرفته‌شده، اجرای دستگاهی و OOS مستقل هنوز شواهد لازم را ندارند. Stage 08 همچنان IN_PROGRESS است و Stage 00 نیز باز می‌ماند.
+
