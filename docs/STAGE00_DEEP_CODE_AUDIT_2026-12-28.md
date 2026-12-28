@@ -420,3 +420,30 @@ CI این اصلاح جدید هنوز منتظر نتیجه اجرای شاخه
 - service provenance را از caller می‌گیرد؛ اتصال end-to-end به Source Registry و پذیرش feed واقعی باید اثبات شود.
 - Stage 03 در Stage 00 هنوز پذیرفته نشده است.
 
+
+
+## 20) ممیزی تحلیل‌های کلان، احساسات و مالی رفتاری
+
+### 20.1 تحلیل کلان — Stage 06
+- `src/macro/catalog.py` دارای **28 شاخص** در حوزه تورم/CPI/PPI، نرخ‌ها، منحنی بازده، GDP، نقدینگی، FX، بودجه/بدهی، تجارت، PMI/اشتغال و کالا/اوراق است. این کاتالوگ قرارداد تعریف می‌کند، نه داده مشاهده‌شده.
+- `src/macro/engine.py` (309 خط) شامل نرخ بهره واقعی، YoY change، correlation/rolling correlation، beta، yield-curve slope، rate differential، inflation-adjusted return، intermarket correlation matrix، exact-period alignment، lagged correlation، shock-transmission association و derived macro metrics است. موتور صریحاً ادعای causality نمی‌کند.
+- `src/macro/repository.py` (359 خط) از Database Gateway استفاده می‌کند و ثبت سری/مشاهده/release، coverage، awaiting sources، transmission persistence و health check دارد.
+- `tests/test_stage06_macro.py` شامل **22 test** است و source provenance، زمان timezone-aware، idempotency، alignment بدون interpolation، فرکانس، lag direction، عدم ساخت داده و health/coverage را می‌سنجد.
+- **شکاف:** وجود 28 شاخص به معنی اتصال feed نیست. source registration تا زمانی که هویت/مجوز/کیفیت/تاریخچه واقعی اثبات نشود، awaiting_source است. helper عمومی `_s` و چند تابع ساده نرخ، boolean را قبل از float conversion رد نمی‌کنند؛ ورودی bool ممکن است عدد تلقی شود. این قرارداد با `_macro_scalar` ناسازگار است. بررسی همه فرمول‌ها و واحدهای ورودی/خروجی هنوز لازم است.
+
+### 20.2 تحلیل احساسات — Stage 09
+- `market_sentiment/engine.py` یک baseline واژه‌نامه‌ای فارسی/انگلیسی دارد؛ normalize/tokenize، score/label/confidence heuristic، استخراج regex برای ticker/currency/financial metrics/events/organizations/persons، fingerprint/dedup، source credibility heuristic، transcript segmentation و calibration metrics.
+- `connectors.py` از RSS/Atom، JSON feed و CSV/JSON فایل استفاده می‌کند و پاسخ HTTP را محدود می‌کند؛ fetch از `urllib.request` انجام می‌شود.
+- `nlp.py` یک provider اختیاری مبتنی بر تنظیمات محیطی دارد؛ این مسیر با baseline لغت‌نامه‌ای یکی نیست و باید provider/مدل/نسخه/هزینه/داده ارسالی و نتیجه calibration جداگانه ثبت شود.
+- `service.py` با Database Gateway کار می‌کند و typed observations، survey/fund-flow/positioning/earnings-call، LLM runs، calibration و history را مدیریت می‌کند.
+- `source_governance.py` و `source_runtime.py` کنترل حقوق/terms/consent و runtime source check دارند؛ برای شبکه‌های اجتماعی در صورت نبود مجوز scoped، fail-closed عمل می‌کنند.
+- `tests/test_stage09_market_sentiment.py` شامل **22 test** است؛ RSS، dedup، NER، consent، terms، runtime source verification و typed JSON را پوشش می‌دهد.
+- **شکاف:** واژه‌نامه baseline مدل زبانی معتبر یا calibrated تلقی نمی‌شود؛ confidence آن heuristic است. entity extraction با regex محدود است و entity resolution قطعی نیست. source credibility امتیاز heuristic است، نه حقیقت‌سنجی. نیازمند داده برچسب‌خورده، آزمون فارسی/انگلیسی، نسخه واژه‌نامه/model registry، drift/calibration و feed واقعی پذیرفته‌شده است.
+
+### 20.3 مالی رفتاری — Stage 16
+- `behavioral_finance/engine.py` نه موضوع رفتاری را تعریف می‌کند: loss aversion، confirmation، anchoring، overconfidence، herd behavior، recency، availability، disposition و mental accounting؛ شناسه 16.10 را unresolved نگه می‌دارد.
+- `master_catalog.py` همان 9 مورد تأییدشده و یک مرجع ناقص 16.10 را نگه می‌دارد؛ evidence نیازمند source و observed_at است و score/confidence باید در بازه [0,1] باشند.
+- `repository.py` ذخیره/فهرست evidence را فراهم می‌کند.
+- `tests/test_stage16_behavioral.py` شامل **4 test** برای unresolved master reference، الزام source/timestamp، score bounds و عدم ادعای diagnosis است.
+- **شکاف:** `engine.assess_biases()` مسیر مستقیمی است که فقط evidence dict و score را می‌خواند و validator سخت‌گیر `master_catalog.validate_evidence()` را در خود صدا نمی‌زند؛ بنابراین دو مسیر ورودی با سطح کنترل متفاوت وجود دارد. همچنین 16.10 تا دریافت متن canonical مادر نباید نام‌گذاری یا تفسیر شود. این خروجی توصیفی است و نباید تشخیص روان‌شناختی یا سیگنال معاملاتی تلقی شود.
+
