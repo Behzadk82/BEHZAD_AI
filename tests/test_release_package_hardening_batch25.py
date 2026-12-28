@@ -111,3 +111,31 @@ def test_builder_rejects_unsafe_package_version_and_oversized_source(tmp_path):
         handle.truncate(MAX_SINGLE_FILE_BYTES + 1)
     with pytest.raises(ValueError, match="size limit"):
         build_source_package(root, tmp_path / "oversized.zip")
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("manifest_schema_version", True),
+        ("file_count", True),
+    ],
+)
+def test_manifest_rejects_boolean_values_for_integer_fields(tmp_path, field, value):
+    root = tmp_path / "project"
+    root.mkdir()
+    write(root, "src/module.py", "VALUE = 1\\n")
+    package = tmp_path / "source.zip"
+    build_source_package(root, package)
+
+    invalid = tmp_path / "invalid-integer-manifest.zip"
+    with ZipFile(package) as source, ZipFile(invalid, "w", ZIP_DEFLATED) as target:
+        for name in source.namelist():
+            data = source.read(name)
+            if name == MANIFEST_NAME:
+                manifest = json.loads(data)
+                manifest[field] = value
+                data = json.dumps(manifest).encode("utf-8")
+            target.writestr(name, data)
+
+    with pytest.raises(ValueError):
+        verify_source_package(invalid)
