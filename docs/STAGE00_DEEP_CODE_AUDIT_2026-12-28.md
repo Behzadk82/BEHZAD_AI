@@ -332,3 +332,57 @@ CI این اصلاح جدید هنوز منتظر نتیجه اجرای شاخه
 - صحت ریاضی همه 229 اندیکاتور، تمام نگاشت‌های 222 مرجع، تمام مسیرهای API/UI و اجرای واقعی با داده پذیرفته‌شده هنوز اثبات نشده است.
 - این حوزه در Stage 00 همچنان باز است؛ اصلاح معماری و فرمول‌ها به بعد از تکمیل نقشه مصرف‌کننده‌ها و شواهد آزمون موکول می‌شود.
 
+
+
+## 18) ممیزی حوزه تحلیل بنیادی — موجودی فعلی و شکاف‌ها
+
+### 18.1 ساختار فایل‌ها و مسئولیت‌ها
+10 فایل اصلی `src/fundamentals` بررسی شدند:
+- `analysis.py` (99 خط): نسبت‌های مالی، کیفیت سود، مقایسه هم‌گروه و ثبت وضعیت ناقص داده شرکت.
+- `catalog.py` (29 خط): کاتالوگ 22 قابلیت Stage 04.
+- `engine.py` (1,836 خط): موتور قدیمی/تجمیعی با فازهای 04.1 تا 04.9 و چند نسخه تابع هم‌نام.
+- `mapping.py` (50 خط): نرمال‌سازی برچسب و نگاشت ردیف‌های صورت مالی.
+- `normalization.py` (105 خط): الزام هویت/منبع/سند/ردیف، واحد/ارز/scale/frequency/period، زمان انتشار و دریافت و adjustment status؛ تبدیل scale انجام می‌شود و currency conversion انجام نمی‌شود.
+- `periods.py` (93 خط): اعتبارسنجی دوره، reporting date، unit، currency، frequency، adjustment و timestamp دارای timezone.
+- `point_in_time.py` (149 خط): انتخاب آخرین نسخه قابل‌دسترسی در زمان as_of، حذف رکوردهای آینده، conflict detection و ساخت ویژگی‌های PIT.
+- `provenance.py` (91 خط): lineage envelope، شناسه اسناد/ردیف‌ها، formula/version و SHA-256.
+- `statement_pipeline.py` (224 خط): استخراج CSV/JSON/XLSX، مسیر اختیاری XLS و PDF متنی؛ scanned PDF نیازمند OCR است و PDF متنی فعلاً فقط text extraction می‌دهد، نه ساختاردهی قطعی جدول.
+- `__init__.py` (12 خط): export برخی از این توابع؛ همه قابلیت‌های engine در facade عمومی export نشده‌اند.
+
+### 18.2 تحلیل‌های موجود در کد مستقل
+`analysis.py` نسبت‌های زیر را محاسبه می‌کند: gross/operating/EBIT/net margin، ROA، ROE، debt-to-equity، debt-to-assets، current/quick/cash ratio، interest coverage، asset/inventory/receivables turnover، free cash flow، operating cash-flow margin، EPS، DPS و working capital. در ورودی ناکافی، مقدار null و وضعیت partial ثبت می‌شود. همچنین earnings-quality diagnostics محدود و peer comparability با کنترل currency/period/frequency و در صورت وجود unit/scale/adjustment دارد. شرکت/صنعت/مدیریت/مالکیت صرفاً داده supplied را نگه می‌دارد و خودش واقعیت شرکت را تولید نمی‌کند.
+
+### 18.3 Stage 04 catalog
+کاتالوگ 22 شناسه P04-01 تا P04-22 دارد:
+- با وضعیت `implemented`: 14 مورد.
+- با وضعیت `awaiting_source` یا `awaiting_dependency`: 8 مورد.
+- موارد باز شامل PDF extraction، legacy XLS dependency، source document/row lineage با داده واقعی، peer comparison، ownership، management/governance، competitive/business evidence و industry/market-share evidence هستند.
+- این وضعیت‌ها برچسب کاتالوگ‌اند؛ پذیرش مستقل با داده واقعی هنوز لازم است.
+
+### 18.4 موتور بزرگ و خطر نسخه‌های هم‌نام
+`engine.py` شامل فازهای اصلی زیر است:
+- خطوط 68–153: صورت‌های مالی و EPS/DPS/margins.
+- 154–208: وضعیت مالی، نقدینگی، بدهی و پوشش.
+- 209–238: مدیریت، مالکیت و رویدادها؛ در عمل ورودی‌های supplied را طبقه‌بندی می‌کند و خود داده بیرونی نمی‌گیرد.
+- 239–272: مدل کسب‌وکار، صنعت و رقابت؛ ورودی supplied را به available/partial تبدیل می‌کند.
+- 273–475: نسخه نخست `phase_045_fundamental_tasks` و ثبت 12 زیرکار.
+- 500–674: concentration، peer comparison و ownership concentration.
+- 675–717: تحلیل تاریخی کیفیت.
+- 788 به بعد: نسخه دوم `phase_045_fundamental_tasks`؛ تعریف دوم با همان نام، تعریف قبلی را در زمان import جایگزین می‌کند.
+- 850–1072: `phase_046_integrated_financial_analysis`.
+- 1073–1326: `phase_047_financial_statement_reconciliation`.
+- 1327–1607: `phase_048_earnings_quality_analysis`.
+- 1608–1836: `phase_049_operating_scenario_analysis`.
+
+وجود دو تعریف هم‌نام `phase_045_fundamental_tasks` و توابع محلی هم‌نام مانند `ratio` و `section` خطر shadowing و دشواری ردیابی دارد. لازم است تمام callerها و قرارداد خروجی هر نسخه ثبت شود؛ فعلاً refactor انجام نشده است.
+
+### 18.5 نقص‌های قابل پیگیری در موتور بنیادی
+- `_num` و `_p04_number` در `engine.py`، در بخش‌های بررسی‌شده، boolean را پیش از `float()` رد نمی‌کنند؛ بنابراین True/False می‌تواند به 1.0/0.0 تبدیل شود. در مقابل `analysis.py` و `normalization.py` این ورودی را رد می‌کنند. قرارداد ورودی بین دو موتور ناسازگار است.
+- نسبت‌های `_ratio` و `_p04_ratio` در موتور بزرگ، finite بودن خروجی را به‌صورت صریح کنترل نمی‌کنند؛ helper مستقل `analysis.py` کنترل بیشتری دارد.
+- `phase_043` و `phase_044` منبع یا داده مستقل واکشی نمی‌کنند؛ فقط داده ورودی را می‌گیرند و وضعیت missing را گزارش می‌کنند.
+- کاتالوگ 22 قابلیت با وجود تابع/مرحله‌های بیشتر در موتور، هنوز ماتریس کامل task ↔ function ↔ test ↔ source ↔ output ندارد.
+- آزمون‌های اصلی `tests/test_package04_fundamentals.py` شامل 15 test هستند؛ `tests/test_stage08_fundamental_indicator_integration.py` شامل 6 test و نسخه `PACKAGE_04_PAYLOAD/tests/test_package04_fundamentals.py` شامل 12 نام test تکراری از بسته است. این تعداد پوشش سطر‌به‌سطر 1,836 خط موتور یا تمام فازهای 04.1–04.9 را اثبات نمی‌کند.
+
+### 18.6 مرز پذیرش
+کدهای normalization، PIT و provenance وجود دارند و بخشی از قراردادهای حفاظتی را اجرا می‌کنند؛ اما تا زمانی که داده‌های واقعی کدال/صورت‌های مالی با شناسه سند و ردیف، زمان انتشار/دریافت، ارز/واحد/scale و وضعیت تعدیل پذیرفته و خروجی هر فاز با آزمون مستقل تطبیق نشود، تحلیل بنیادی end-to-end پذیرفته نیست. Stage 00 این حوزه همچنان باز است.
+
