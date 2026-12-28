@@ -149,8 +149,11 @@ def build_source_package(project_root, output_path, *, package_version="0.1.0"):
     if not isinstance(package_version, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._+-]{0,63}", package_version):
         raise ValueError("package_version must be a non-empty safe version token")
     root = Path(project_root).resolve()
-    output = Path(output_path).expanduser().resolve()
-    if output.suffix.lower() != ".zip" or output.is_symlink():
+    output_candidate = Path(output_path).expanduser()
+    if output_candidate.is_symlink():
+        raise ValueError("output must be a non-symlink .zip path")
+    output = output_candidate.resolve()
+    if output.suffix.lower() != ".zip":
         raise ValueError("output must be a non-symlink .zip path")
     if root == output or root in output.parents and any(
         part in EXCLUDED_PARTS for part in output.relative_to(root).parts
