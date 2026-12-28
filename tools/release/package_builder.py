@@ -196,7 +196,8 @@ def _validate_archive_metadata(infos):
             raise ValueError(f"case-insensitive archive path collision: {info.filename}")
         folded.add(folded_name)
         mode = (info.external_attr >> 16) & 0xFFFF
-        if stat.S_ISLNK(mode) or (mode and not (stat.S_ISREG(mode) or stat.S_ISDIR(mode))):
+        kind = stat.S_IFMT(mode)
+        if kind == stat.S_IFLNK or kind not in {0, stat.S_IFREG, stat.S_IFDIR}:
             raise ValueError(f"non-regular archive member is forbidden: {info.filename}")
         if info.is_dir():
             raise ValueError(f"directory entries are not permitted: {info.filename}")
