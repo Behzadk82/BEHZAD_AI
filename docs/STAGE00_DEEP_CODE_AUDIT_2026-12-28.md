@@ -152,3 +152,34 @@ HEAD هنگام ممیزی: `3cc2bf09ad607874bcd15003f7a860afab9c84b4`
 - کد و آزمون در شاخه ممیزی ثبت شده‌اند.
 - اجرای CI برای آخرین HEAD پس از این اصلاحات هنوز باید نتیجه دهد.
 - این آزمون، حفاظت اتصال در محیط CI را می‌سنجد؛ جایگزین بازرسی read-only روی SQLite واقعی Termux نیست.
+
+
+## 11) بررسی تابع‌به‌تابع DataService و اصلاح درگاه دیتابیس
+
+### 11.1 نقشه مسئولیت‌های `src/data/service.py`
+- خطوط 349–384: ساخت سرویس، migration initialization، ثبت providerها و ثبت ingestion run.
+- خطوط 385–575: upsert هویت ابزار، نگهداری market-watch خام و ذخیره quote/market-watch استانداردشده.
+- خطوط 576–800: نگهداری تاریخچه روزانه، کنترل تاریخ منبع، OHLCV، dedup و issueهای کیفیت.
+- خطوط 801–937: خواندن تاریخچه، دریافت market-watch و جستجوی نماد.
+- خطوط 938–1030: نرمال‌سازی client-type و ذخیره participant/shareholder payload.
+- خطوط 1031–1170: دریافت quote/history/client-type/shareholder برای یک ابزار و ثبت outcome مستقل هر feed.
+- خطوط 1171–1432: حل هویت Codal با شناسه‌های دقیق، ذخیره سند، backfill هویت و ذخیره رویداد شرکتی.
+- خطوط 1433–1620: جستجوی Codal، دریافت جزئیات سند، استخراج صورت مالی و RSS.
+- خطوط 1621–1771: گزارش کیفیت عملیاتی؛ این متد داده کیفیت را به‌روزرسانی می‌کند و read-only نیست.
+- خطوط 1772–2041: snapshot پوشش دیتابیس؛ پس از اصلاح جدید، اتصال read-only واقعی دارد.
+- خطوط 2042–2081: audit قرارداد مشاهده؛ این متد عمداً رکورد audit درج می‌کند.
+- خطوط 2082–2178: واکشی و استخراج جزئیات Codal و پیوست‌ها.
+- خطوط 2179–2851: استخراج ساختار HTML، جدول، طبقه‌بندی صورت مالی، واحد/دوره/تاریخ صریح و line itemهای خام.
+
+### 11.2 نقاطی که هنوز نیازمند اصلاح/تصمیم‌اند
+1. `collect_symbol_history` برای history هم در `market_history_records` و هم در `market_observations` رکورد ذخیره می‌کند؛ لازم است روشن شود این دو نسخه برای چه مصرف‌کننده‌های مستقلی لازم‌اند و سیاست retention/dedup آن‌ها چیست.
+2. quote نیز در مسیر `market_data_records` و سپس در حلقه عمومی `market_observations` ذخیره می‌شود؛ دوگانگی باید با query consumerها و schema بررسی شود.
+3. `_persist_participant_observation` exceptionهای ردیف را می‌گیرد اما جزئیات خطا را فقط به شمارنده rejected تبدیل می‌کند؛ علت رد برای diagnostics کافی ثبت نمی‌شود.
+4. `database_quality_snapshot` اکنون read-only است، اما `quality_report` عمداً issueها را درج/resolve می‌کند؛ نام و مستندات این دو رفتار باید واضح بمانند تا ابزارهای audit اشتباهاً مسیر write را صدا نزنند.
+5. فایل `src/data/service.py` 2,851 خط و چند حوزه (TSETMC، Codal، RSS، کیفیت، persistence و استخراج) را در یک کلاس/فایل گرد آورده است. قبل از هر refactor باید call graph و مصرف‌کننده‌های public API ثبت شوند؛ فعلاً جابه‌جایی ممنوع است.
+
+### 11.3 دور زدن Database Gateway در استخراج Codal
+در `src/core/codal_financial_extractor.py`، تابع `persist_extraction` مستقیماً `sqlite3.connect(db_path)` را فراخوانی می‌کرد؛ این مسیر برخلاف قانون یک Database Gateway بود. اصلاح شد تا از `Database(db_path).connect()` استفاده کند. آزمون جدید `test_financial_extractor_uses_central_database_gateway` فراخوانی Gateway مرکزی را با spy ثبت و بررسی می‌کند.
+
+### 11.4 وضعیت پذیرش پس از این اصلاح
+این اصلاحات روی branch ممیزی ثبت شده‌اند؛ نتیجه CI روی آخرین HEAD هنوز در انتظار است. هیچ migration یا SQLite عملیاتی اجرا/تغییر داده نشده است.
