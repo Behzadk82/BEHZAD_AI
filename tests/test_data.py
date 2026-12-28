@@ -484,8 +484,15 @@ class DataTests(unittest.TestCase):
             records_inserted=1, source_dates=["14050101"]
         )
         before = self.db.execute("SELECT COUNT(*) AS n FROM data_quality_issues")[0]["n"]
-        snapshot = self.svc.database_quality_snapshot()
+        database_hash_before = hashlib.sha256(self.db.path.read_bytes()).hexdigest()
+        with patch.object(
+            self.db, "connect",
+            side_effect=AssertionError("read-only snapshot used writable Database.connect"),
+        ):
+            snapshot = self.svc.database_quality_snapshot()
+        database_hash_after = hashlib.sha256(self.db.path.read_bytes()).hexdigest()
         after = self.db.execute("SELECT COUNT(*) AS n FROM data_quality_issues")[0]["n"]
+        self.assertEqual(database_hash_before, database_hash_after)
         self.assertTrue(snapshot["read_only"])
         self.assertFalse(snapshot["synthetic_data_used"])
         self.assertEqual(before, after)
