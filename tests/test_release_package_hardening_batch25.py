@@ -6,6 +6,7 @@ import pytest
 
 from tools.release.package_builder import (
     MANIFEST_NAME,
+    MAX_SINGLE_FILE_BYTES,
     build_source_package,
     verify_source_package,
 )
@@ -104,3 +105,9 @@ def test_builder_rejects_unsafe_package_version_and_oversized_source(tmp_path):
     write(root, "src/module.py", "ok")
     with pytest.raises(ValueError, match="package_version"):
         build_source_package(root, tmp_path / "bad.zip", package_version="../unsafe")
+
+    oversized = root / "src" / "oversized.bin"
+    with oversized.open("wb") as handle:
+        handle.truncate(MAX_SINGLE_FILE_BYTES + 1)
+    with pytest.raises(ValueError, match="size limit"):
+        build_source_package(root, tmp_path / "oversized.zip")
