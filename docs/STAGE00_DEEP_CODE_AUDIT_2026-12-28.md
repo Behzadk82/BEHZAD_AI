@@ -291,3 +291,44 @@ CI این اصلاح جدید هنوز منتظر نتیجه اجرای شاخه
 - اعتبارسنجی عدد صحیح مثبت برای `max_sheets` و `max_rows`.
 
 سه regression test برای traversal، compression ratio و extraction limit اضافه شد. نتیجه CI این HEAD هنوز در انتظار است.
+
+
+## 17) مسیرهای اجرا و سرویس اندیکاتورها — بررسی اتصال به مصرف‌کننده
+
+### 17.1 facadeها و تفاوت دامنه
+- `src/indicators/__init__.py` (17 خط): `IndicatorEngine.calculate()` فقط `engine.INDICATORS` را می‌بیند؛ بنابراین facade عمومی ساده، کل 229 شناسه رجیستری یکپارچه را ارائه نمی‌کند و عملاً دامنه پایه را پوشش می‌دهد.
+- `src/indicators/service.py` (18 خط): `IndicatorService` facade سازگاری روی `AdvancedIndicatorService` است؛ متد `catalog()` فقط ردیف‌های دیتابیس `indicator_definitions` را می‌خواند، پس قبل از `initialize/register_catalog` ممکن است کاتالوگ خالی یا قدیمی باشد.
+- `src/indicators/advanced_service.py` (247 خط): محاسبه را از `registry.FUNCTIONS` dispatch می‌کند، خروجی را به سری‌های عددی finite/null نرمال می‌کند و در صورت `persist=True`، وجود instrument را کنترل و خروجی را در `indicator_value_outputs` ذخیره می‌کند؛ برای single-output سازگاری با `indicator_values` را نیز حفظ می‌کند.
+- `advanced_cli.py` و `cli.py` هر دو مسیر init/catalog/calculate دارند؛ CLI پیشرفته از رجیستری یکپارچه استفاده می‌کند، ولی facade ساده `IndicatorEngine` فقط engine پایه را dispatch می‌کند. این تفاوت باید در مستندات API و انتخاب نقطه ورود روشن شود.
+
+### 17.2 adapter داده بازار
+`src/indicators/market_data_adapter.py` (88 خط) یک snapshot read-only می‌سازد و برای canonical OHLCV، منبع/شناسه/price basis/timeframe/observed_at و input hash را نگه می‌دارد. اما خروجی آن فقط 19 سری ثابت را محاسبه می‌کند (SMA/EMA/RSI/MACD/ATR/Bollinger/OBV/ADL/Stochastic/ROC/Support-Resistance)، نه تمام 229 شناسه رجیستری. بنابراین «اندیکاتور در registry وجود دارد» با «در snapshot بازار جاری نمایش داده می‌شود» برابر نیست. داده order book و microstructure نیز از OHLCV حدس زده نمی‌شود؛ این محدودیت در خروجی ذکر شده است.
+
+### 17.3 مسیر محاسبه مستقل با پشتیبانی محدود
+`src/indicators/market_calculation.py` (320 خط):
+- `calculate_indicator()` فقط SMA، EMA، RSI، ATR، MACD، Bollinger و OBV را dispatch می‌کند.
+- `load_instrument_ohlcv()` در خط 239 مستقیماً `sqlite3.connect(database_path)` را صدا می‌زند؛ این مسیر از Database Gateway عبور نمی‌کند و اتصال read-only هم صریح نیست.
+- loader فقط `market_observations` با `observation_type='daily_history'` را می‌خواند؛ فقط payloadهایی که open/high/low/close/volume کامل دارند نگه می‌دارد و بقیه را بی‌گزارش رد می‌کند. علت/تعداد حذف‌ها در خروجی ثبت نمی‌شود.
+- مرتب‌سازی بر اساس `observed_at DESC` و سپس reverse انجام می‌شود؛ لازم است صحت تقدم زمان بازار در برابر تاریخ داخل payload و ترتیب اصلاح/بازنشر بررسی شود.
+- این ماژول مسیر موازی با `AdvancedIndicatorService` و adapter canonical است؛ مصرف‌کنندگان و endpointهای آن هنوز باید ردیابی شوند.
+
+### 17.4 مسیرهای قدیمی mother engine / mother execution
+- `mother_engine.py` (159 خط): پیاده‌سازی مجدد SMA/EMA/WMA/RSI/ATR/MACD/Bollinger/OBV/ROC دارد. `save_result()` در خط 149 مستقیماً `sqlite3.connect` می‌زند.
+- `mother_execution.py` (808 خط): یک dispatcher مجزا با مجموعه‌ای از فرمول‌های تکراری دارد؛ `IMPLEMENTED` در خط 771 تنها 33 نام را اعلام می‌کند و با موجودی 229 کلید رجیستری یکسان نیست. `persist_result()` در خط 787 مستقیماً SQLite را باز می‌کند و در خطوط 789 به بعد `CREATE TABLE IF NOT EXISTS` اجرا می‌کند؛ این schema ad hoc با قانون migration مرکزی تعارض دارد.
+- در `mother_execution.py` شرط `if name == "ORDER_BOOK_IMBALANCE"` دوبار (خطوط 468 و 596) آمده است. شرط دوم به‌دلیل return/dispatch شرط اول در همان نام، مسیر قابل‌دسترسی مستقل ندارد؛ دو پیاده‌سازی با خروجی متفاوت در یک dispatcher نگهداری شده‌اند.
+- این دو مسیر قدیمی از نظر اتصال به Database Gateway، versioning، قرارداد خروجی، provenance و migration باید پیش از پذیرش حذف/ادغام/فعال‌سازی بررسی شوند. فعلاً حذف یا refactor انجام نشده است تا call graph و داده‌های ذخیره‌شده مشخص شوند.
+
+### 17.5 کاتالوگ مرجع مادر
+`mother_catalog.py` شامل 10 زیربخش 2.1 تا 2.10 و **222 مرجع نام‌گذاری‌شده** است:
+2.1=30، 2.2=25، 2.3=20، 2.4=25، 2.5=20، 2.6=20، 2.7=25، 2.8=12، 2.9=20، 2.10=25.
+`build_mapped_catalog()` هر مرجع را به کلید رجیستری نگاشت می‌کند و status implemented/not_implemented می‌سازد. وجود 222 ردیف مرجع، به معنی 222 پیاده‌سازی پذیرفته‌شده نیست. تطبیق دقیق تمام 222 مرجع با 229 کلید، ثبت unmapped/ambiguous، و آزمون نگاشت یک‌به‌یک هنوز کامل نشده است.
+
+### 17.6 پوشش آزمون مشاهده‌شده
+فایل‌های `tests/test_indicators.py` و `tests/test_indicators_advanced.py` به‌ترتیب 19 و 10 تابع test دارند. فایل‌های Stage 02 از code97 تا code105 آزمون‌های جداگانه دارند، اما تعداد آزمون‌های کم در هر batch، پوشش کامل همه فرمول‌ها/پارامترها/مرزها/داده ناقص را اثبات نمی‌کند. ماتریس test-to-indicator کامل هنوز ساخته نشده است.
+
+### 17.7 وضعیت این حوزه
+- موجودی منبع و مسیرهای اصلی import/dispatch بررسی شده‌اند.
+- وجود چند موتور موازی و دو مسیر مستقیم SQLite در ماژول‌های قدیمی، نقص معماری قابل پیگیری است.
+- صحت ریاضی همه 229 اندیکاتور، تمام نگاشت‌های 222 مرجع، تمام مسیرهای API/UI و اجرای واقعی با داده پذیرفته‌شده هنوز اثبات نشده است.
+- این حوزه در Stage 00 همچنان باز است؛ اصلاح معماری و فرمول‌ها به بعد از تکمیل نقشه مصرف‌کننده‌ها و شواهد آزمون موکول می‌شود.
+
