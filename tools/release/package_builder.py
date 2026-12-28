@@ -193,6 +193,8 @@ def _validate_archive_metadata(infos):
     folded = set()
     total = 0
     for info in infos:
+        if info.is_dir():
+            raise ValueError(f"directory entries are not permitted: {info.filename}")
         _safe_relative(info.filename)
         folded_name = info.filename.casefold()
         if folded_name in folded:
@@ -202,8 +204,6 @@ def _validate_archive_metadata(infos):
         kind = stat.S_IFMT(mode)
         if kind == stat.S_IFLNK or kind not in {0, stat.S_IFREG, stat.S_IFDIR}:
             raise ValueError(f"non-regular archive member is forbidden: {info.filename}")
-        if info.is_dir():
-            raise ValueError(f"directory entries are not permitted: {info.filename}")
         if info.flag_bits & 0x1:
             raise ValueError("encrypted archive members are not supported")
         limit = MAX_MANIFEST_BYTES if info.filename == MANIFEST_NAME else MAX_SINGLE_FILE_BYTES
