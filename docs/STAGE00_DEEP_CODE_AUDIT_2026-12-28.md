@@ -1,0 +1,138 @@
+# ممیزی عمیق مرحله صفر — BEHZAD_AI
+تاریخ ممیزی: 2026-12-28
+شاخه مبنا: `agent/master-spec-alignment-20261228`
+HEAD هنگام ممیزی: `3cc2bf09ad607874bcd15003f7a860afab9c84b4`
+مرجع کد: مخزن GitHub؛ SQLite عملیاتی و فایل محلی Termux در این ممیزی باز نشده‌اند.
+
+## 1) دامنه و روش
+
+درخت recursive شاخه مبنا به‌طور کامل دریافت شد: 1,968 ورودی، شامل 1,599 فایل و 369 پوشه؛ پاسخ GitHub مقدار `truncated=false` داشت. این عدد فقط فایل‌های track‌شده در Git است و شامل محتوای SQLite یا فایل‌های محلی گوشی نیست.
+
+شمارش فایل‌ها:
+- Python: 617
+- bytecode ثبت‌شده: 289 فایل `.pyc`
+- Markdown: 227
+- JSON: 149
+- SQL: 66
+- ZIP: 7
+
+فایل‌های کلیدی Stage 01 و Stage 02 به‌صورت مستقیم از GitHub خوانده شدند. این گزارش فقط یافته‌های اثبات‌شده در فایل‌های خوانده‌شده را ثبت می‌کند؛ بررسی سطر‌به‌سطر تمام 617 فایل Python هنوز ادامه دارد و در این مرحله ادعای اتمام آن نمی‌شود.
+
+## 2) موجودی و انحراف ساختاری
+
+### 2.1 ریشه مخزن
+در ریشه، علاوه بر اجزای استاندارد پروژه، موارد زیر وجود دارد:
+- installerهای متعدد `INSTALL_PACKAGE_*.py` و `INSTALL_PHASE*.py`
+- ZIPهای بسته و نسخه‌های استخراج‌شده PACKAGE_*
+- فایل‌های diagnostic و baseline مربوط به تاریخ‌های مختلف
+- چند فایل تنظیمات/requirements و اسکریپت‌های اجرایی منفرد
+- مسیرهای `config/` و فایل ریشه‌ای `config.py` در کنار تنظیمات مرکزی
+
+نتیجه: مرز بین source اصلی، installer، snapshot، evidence و payloadهای قدیمی روشن نیست. هیچ موردی در این ممیزی حذف یا جابه‌جا نشده است.
+
+### 2.2 پوشه src
+مسیرهای اصلی موجود شامل:
+`core`, `data`, `indicators`, `technical_analysis`, `fundamentals`, `valuation`, `macro`, `quantitative`, `ai_ecosystem`, `market_sentiment`, `market_intelligence`, `risk`, `portfolio`, `derivatives`, `behavioral_finance`, `paper_trading`, `strategy`, `reporting`, `observability`, `security`, `analyst_knowledge`.
+
+انحراف‌های قطعی:
+- هر دو مسیر `src/backtest/` و `src/backtesting/` موجودند؛ مالکیت کد و مصرف‌کننده‌های هر دو باید پیش از ادغام مشخص شود.
+- `src/api/` در درخت فعلی وجود ندارد، درحالی‌که سند مادر آن را در معماری هدف قرار داده است. وجود `server/` یا dashboard به‌تنهایی جای قرارداد API پایدار را اثبات نمی‌کند.
+- `src/indicators/` چندین ماژول batch و خانواده‌ای دارد؛ رجیستری مرکزی همه آن‌ها را import می‌کند، بنابراین حذف/ادغام بدون بررسی import و تست ممنوع است.
+- نسخه‌های متعدد PACKAGE_08 و PACKAGE_12/13 هم‌زمان در مخزن نگهداری شده‌اند؛ نسخه مرجع هرکدام باید با hash، manifest و مصرف‌کننده‌ها تعیین شود.
+
+### 2.3 آلودگی Git
+289 فایل `.pyc` در Git track شده‌اند، با وجود اینکه ignore rule فعلی این نوع فایل را نادیده می‌گیرد. اضافه‌کردن ignore به‌تنهایی فایل‌های از قبل track‌شده را خارج نمی‌کند. پاکسازی باید در یک تغییر جداگانه با فهرست دقیق فایل‌ها، بدون حذف شواهد تاریخی و بدون دست‌زدن به داده عملیاتی انجام شود.
+
+## 3) بررسی مستقیم فایل‌های هسته و Stage 01
+
+| فایل | اندازه خوانده‌شده | یافته |
+|---|---:|---|
+| `src/core/config.py` | 39 خط | مسیر پیش‌فرض DB برابر `database/behzad_ai.sqlite3` است؛ env override دارد. این مسیر پیش‌فرض، مسیر عملیاتی گوشی را اثبات نمی‌کند. |
+| `src/core/database.py` | 180 خط | Gateway مرکزی وجود دارد؛ read-only URI و query_only پیاده شده‌اند. متد `connect()` پوشه والد را می‌سازد، پس هر بررسی عملیاتی باید صریحاً از مسیر read-only استفاده کند. |
+| `src/data/http.py` | 51 خط | HTTP JSON client با timeout، retry، rate interval و سقف اندازه پاسخ وجود دارد؛ محدودیت host در سطح این کلاس عمومی تعریف نشده و باید در adapter/provider کنترل شود. |
+| `src/data/providers.py` | 318 خط | TSETMC و Codal adapters وجود دارند؛ خود docstring، endpointهای TSETMC/Codal را غیرمستند/غیررسمی معرفی می‌کند. |
+| `src/data/contracts.py` | 200 خط | قراردادهای ورودی وجود دارند؛ boolean و non-finite numeric رد می‌شوند و تاریخ مبهم به‌عنوان warning گزارش می‌شود. |
+| `src/data/service.py` | 2,851 خط | سرویس ingestion/persistence/quality و پردازش Codal بسیار بزرگ و چندمسئولیتی است؛ نیازمند نقشه تابع‌به‌تابع، وابستگی‌ها و مرزبندی تراکنش‌هاست. |
+| `src/core/market_data_contracts.py` | 345 خط | سرویس قرارداد و persistence داده بازار از Gateway مرکزی استفاده می‌کند؛ مسیر ساخت schema را در constructor انجام نمی‌دهد. |
+| `src/core/market_data_service.py` | 173 خط | سرویس دیگری با مسئولیت مشابه ingestion/persistence بازار وجود دارد. هم‌پوشانی با `MarketDataContractService` و `DataService` باید دقیقاً با call graph تعیین تکلیف شود. |
+| `scripts/termux_bridge/stage01_db_readonly_audit.py` | درخت تأیید شد | ابزار بازرسی read-only در مخزن موجود است؛ اجرای آن روی گوشی در این نشست انجام نشده است. |
+
+### نتیجه Stage 01 در این نقطه
+کدهای دریافت داده، adapter، قرارداد، هویت ابزار، persistence، کیفیت و Codal در مخزن وجود دارند؛ اما «وجود فایل» مساوی پذیرش عملیاتی نیست. موارد زیر همچنان باید جداگانه اثبات شوند:
+1. منبع واقعی و دسترس‌پذیری پایدار TSETMC/Codal؛
+2. نگاشت معنای فیلدها، واحد و ارز؛
+3. جداسازی `published_at`, `observed_at`, `received_at`, `processed_at`؛
+4. پوشش واقعی نمادها و هویت پایدار؛
+5. replay/checkpoint و رفتار retry در قطع شبکه؛
+6. اجرای read-only روی SQLite واقعی گوشی و hash قبل/بعد؛
+7. اجرای کامل آزمون‌های Stage 01 در Termux.
+
+## 4) اندیکاتورها — آنچه در کد هست در برابر آنچه مرجع می‌خواهد
+
+### 4.1 موجودی کد
+در `src/indicators/` حدود 30 فایل Python منبعی دیده شد، از جمله:
+`engine.py`, `advanced.py`, `trend.py`, `momentum.py`, `volatility.py`, `volume.py`, `statistical.py`, `cycles.py`, `composite.py`, `price_structure.py`, `orderflow.py`, `iran_market.py`, `registry.py`, `mother_catalog.py`, `mother_engine.py`, `mother_execution.py`, `advanced_service.py` و CLIها.
+
+گزارش موجود `reports/stage01_02_audit.json` مقدار `CATALOG count=204` را برای رجیستری ثبت کرده است. کاتالوگ مرجع مادر در `mother_catalog.py` ده گروه 2.1 تا 2.10 و مجموع 222 ردیف مرجع دارد. این دو عدد هم‌معنی نیستند: 204 مورد در رجیستری اجراشدنی/ثبت‌شده و 222 مورد در فهرست مرجع. پوشش دقیق هر ردیف باید با نگاشت تک‌به‌تک و اجرای واقعی تابع تعیین شود؛ صرف ساخت کاتالوگ 222 ردیفی اثبات پیاده‌سازی نیست.
+
+### 4.2 دسته‌های مرجع
+- 2.1 روند: SMA, EMA, WMA, VWMA, SMMA, DEMA, TEMA, HMA, ZLEMA, KAMA, ALMA, Supertrend, Ichimoku, Parabolic SAR, ADX, Aroon, Vortex, DMI و سایر موارد.
+- 2.2 مومنتوم: RSI, Stochastic RSI/Oscillator, Williams %R, CCI, ROC, Momentum, MACD Histogram, TSI, Ultimate Oscillator, Fisher, RVI, CMO و سایر موارد.
+- 2.3 نوسان: Bollinger, ATR/NATR, Keltner, Donchian, Historical/Parkinson/Garman-Klass/Rogers-Satchell/Yang-Zhang volatility, Ulcer, Choppiness و سایر موارد.
+- 2.4 حجم: OBV, MFI, CMF, ADL, VWAP/Anchored VWAP, Volume Profile, PVT, Force Index, Klinger, NVI/PVI, Relative Volume, Volume Delta و سایر موارد.
+- 2.5 ساختار قیمت: Pivotها، Fibonacci، ZigZag، Fractals، Breakout، Support/Resistance، Trendlines، Gann، Andrews Pitchfork و سایر موارد.
+- 2.6 جریان سفارش/نقدشوندگی: Footprint، Delta/Cumulative Delta، Bid/Ask Imbalance، DOM، Time & Sales، Heatmap، Open Interest، Absorption و سایر موارد.
+- 2.7 آماری/ریاضی: Z-score، Regression، R²، Correlation، Covariance، Beta/Alpha، Sharpe/Sortino، Drawdown، Hurst، Entropy، Skew/Kurtosis، Monte Carlo و سایر موارد.
+- 2.8 چرخه/زمان: Ehlers MESA، Hilbert، Dominant Cycle، Fourier/Wavelet، Seasonality و سایر موارد.
+- 2.9 ترکیبی/پیشرفته: TTM Squeeze، QQE، WaveTrend، VFI، Chandelier Exit، ATR Trailing Stop، Range Filter و سایر موارد.
+- 2.10 ایران: قدرت خرید حقیقی/حقوقی، سرانه خرید/فروش، ورود/خروج پول حقیقی، ارزش خرد، حجم مشکوک، صف‌ها، تغییر مالکیت، شناوری، بازده تعدیل‌شده سود نقدی و همبستگی شاخص.
+
+### 4.3 مرزهای مهم پیاده‌سازی
+- `orderflow.py` ورودی معامله و order-book snapshot می‌خواهد؛ بدون فید معتبر واقعی نمی‌توان خروجی آن را به‌عنوان تحلیل بازار واقعی پذیرفت.
+- `iran_market.py` محاسبات pure دارد؛ خودش منبع زنده نمی‌خواند.
+- `advanced.py` و `composite.py` باید از نظر همسانی قرارداد ورودی، warm-up، null و تعریف فرمول جداگانه بررسی شوند.
+- مستندات Stage 02 صریحاً می‌گویند engine داده را fetch/resample/adjust/align نمی‌کند.
+- آزمون خانواده‌ها باید برای تمام توابع public و هر فرمول، fixture عددی مرجع، ورودی نامعتبر، null، warm-up و لبه‌های عددی داشته باشد.
+
+## 5) تحلیل‌های برنامه‌ریزی‌شده و وضعیت کد
+
+کاتالوگ‌های موجود نشان می‌دهند دامنه هدف فقط اندیکاتور نیست:
+- تکنیکال/رفتار قیمت: trend horizons، swing pivots، HH/HL/LH/LL، BOS/CHoCH، multi-timeframe، candle geometry، chart patterns، breakout/false breakout، pullback، Fibonacci/Gann/Pitchfork، Elliott/Harmonic، supply-demand/FVG/liquidity pools، VPA/divergence/cycles.
+- بنیادی: استخراج صورت مالی، mapping مفاهیم، دوره‌ها، نسبت‌ها و provenance.
+- ارزش‌گذاری: DCF، نسبی، NAV/SOTP و حساسیت مفروضات.
+- کلان و کمی: متغیرهای اقتصاد کلان، رگرسیون/همبستگی/ریسک و ثبت اجرای مدل.
+- AI/ML: dataset/feature registry، split زمانی، baseline، leakage controls، مدل و آزمایش نسخه‌دار، calibration، drift، explainability، abstain و rollback.
+- احساسات، صنعت، رویدادمحور، ریزساختار، ریسک عمومی، پرتفوی مجازی، مشتقات، مالی رفتاری، بک‌تست و گزارش‌دهی.
+وجود catalog یا package به‌تنهایی اتصال end-to-end و پذیرش داده واقعی را اثبات نمی‌کند.
+
+## 6) شواهد و خطاهای قبلی قابل اتکا
+
+- `reports/stage01_02_audit.json` یک گزارش قدیمی است: 39 PASS و 4 FAIL. از جمله migration 0009 در دیتابیس آن گزارش اعمال نشده بود و تعداد migrationها 8 در برابر 9 گزارش شده بود. چون این گزارش مربوط به اجرای قبلی است، وضعیت فعلی SQLite را نشان نمی‌دهد.
+- همان گزارش SQL migration را با parser پایتون بررسی کرده و خطای SyntaxError ثبت کرده است؛ این کنترل، آزمون معتبر SQL نیست و باید با SQLite migration test جایگزین/تکمیل شود.
+- PR #63 دارای دروازه پذیرش Stage 01/02 و آزمون‌های تکمیلی است؛ PR باز است و مستقل از PR #64 می‌باشد. CI برای commit ثبت‌شده PR #63 موفق گزارش شده، اما این به معنای پذیرش Termux یا منبع واقعی نیست.
+- CI روی PR #64 در SHA قبلی شکست خورد: 818 passed، 5 skipped، 17 subtests passed و یک تست fail. علت دقیق، ترتیب بررسی directory ZIP entry در `package_builder.py` بود؛ اصلاح در commit `3cc2bf09ad607874bcd15003f7a860afab9c84b4` ثبت شد. اجرای CI برای این SHA جدید در حال انجام است؛ هنوز PASS اعلام نمی‌شود.
+
+## 7) وضعیت وظایف 240گانه
+
+فایل‌های crosswalk 240 ردیفی در مخزن وجود دارند، اما `PROJECT_CONTROL/MASTER_TASK_LIST.md` در وضعیت فعلی، متن canonical نام‌گذاری‌شده 240 وظیفه را به‌صورت یک فهرست کامل و قابل‌تطبیق ارائه نمی‌کند. فایل candidate و فایل‌های تکمیلی نیز موجودند. تا تطبیق منبع canonical از تاریخچه/منبع مادر:
+- هیچ نام، شماره یا ترتیب وظیفه تغییر نمی‌کند؛
+- crosswalk جایگزین فهرست مادر تلقی نمی‌شود؛
+- هیچ شناسه جدیدی به‌عنوان وظیفه اصلی 1–240 ثبت نمی‌شود.
+
+## 8) محدودیت ورودی ALL_SOURCE
+
+جست‌وجوی فایل‌های قابل‌دسترسی این نشست، فایل مستقلی با نام `ALL_SOURCE.txt` را برنگرداند؛ فایل کتابخانه‌ای مرتبط با نام «اسناد 19.txt» سند/نقشه پروژه است، نه dump کامل source. بنابراین ممیزی فعلی بر مبنای GitHub tree و فایل‌های GitHub خوانده‌شده است. هر بخش از کد محلی گوشی که هنوز به GitHub منتقل نشده باشد، در این گزارش پوشش داده نشده است.
+
+## 9) گام اجرایی بعدی — Stage 01
+
+مرحله 01 فقط پس از تکمیل baseline مرحله صفر، با ترتیب زیر اجرا می‌شود:
+1. تطبیق همه قابلیت‌های Stage 01 با فایل اجرایی، تابع/کلاس، test، migration و منبع؛ بدون تغییر DB.
+2. خواندن کامل `src/data/service.py` به بخش‌های تابعی و ترسیم call graph؛ تعیین هم‌پوشانی با `MarketDataService` و `MarketDataContractService`.
+3. بررسی کامل contracts، provider، HTTP، instrument identity، Codal extractor/attachments و market data service.
+4. بررسی هر migration مرتبط با Stage 01 روی دیتابیس آزمایشی، نه SQLite عملیاتی.
+5. اجرای تست‌های Stage 01 در CI و ساخت گزارش capability-by-capability.
+6. اجرای فقط‌خواندنی روی Termux و ثبت hash قبل/بعد؛ تا دریافت خروجی واقعی، این دروازه NOT_RUN باقی می‌ماند.
+7. رفع نقص‌ها در همان ماژول موجود؛ بدون ساخت ماژول هم‌نقش یا جابه‌جایی فایل‌ها.
+
+**وضعیت مرحله صفر: IN_PROGRESS — ممیزی کامل سطر‌به‌سطر 617 فایل Python هنوز انجام نشده است.**
+**وضعیت مرحله 01: NOT_ACCEPTED — وجود کد و تست به‌تنهایی تکمیل مرحله را ثابت نمی‌کند.**
