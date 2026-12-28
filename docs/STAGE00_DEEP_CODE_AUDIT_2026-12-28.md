@@ -386,3 +386,37 @@ CI این اصلاح جدید هنوز منتظر نتیجه اجرای شاخه
 ### 18.6 مرز پذیرش
 کدهای normalization، PIT و provenance وجود دارند و بخشی از قراردادهای حفاظتی را اجرا می‌کنند؛ اما تا زمانی که داده‌های واقعی کدال/صورت‌های مالی با شناسه سند و ردیف، زمان انتشار/دریافت، ارز/واحد/scale و وضعیت تعدیل پذیرفته و خروجی هر فاز با آزمون مستقل تطبیق نشود، تحلیل بنیادی end-to-end پذیرفته نیست. Stage 00 این حوزه همچنان باز است.
 
+
+
+## 19) ممیزی تحلیل تکنیکال — Stage 03
+
+### 19.1 فایل‌ها و دامنه کد
+- `src/technical_analysis/engine.py`: 2,323 خط، 42 تابع/تعریف سطح‌بالا و یک کلاس ورودی؛ شامل اعتبارسنجی OHLCV، swing/pivot، ساختار بازار، کندل، BOS، Fibonacci، gaps، trend، price action، multi-timeframe، relative strength، chart patterns، Elliott، harmonic، support/resistance، breakout/false breakout/pullback، Gann، Andrews pitchfork، channels، supply/demand، FVG، liquidity، order blocks، volume-price، divergence/convergence و cycles.
+- `catalog.py`: 30 شناسه مستقل P03-CAP-001 تا P03-CAP-030 و 7 الزام پذیرش اضافی P03-034 تا P03-040.
+- `service.py`: سرویس مرکزی با `Database`، اعتبارسنجی provenance، hash ورودی/خروجی و persistence در `technical_analysis_runs`.
+- `provenance.py`: منبع/شناسه داده/زمان منبع/دوره ورودی، hash و lineage برای هر output key.
+- `cli.py`: مسیر CLI برای سرویس.
+- `__init__.py`: export موتور، کاتالوگ و provenance.
+
+### 19.2 تحلیل‌های پیاده‌سازی‌شده در engine
+1. ساختار روند و قیمت: trend descriptors، price action context، swing highs/lows، HH/HL/LH/LL/EH/EL، BOS/CHoCH، کندل‌ها و gaps.
+2. الگوها: chart patterns، candlestick analysis، Elliott wave candidate، harmonic candidate.
+3. سطوح: support/resistance zones، breakout، false breakout، pullback/retest، Fibonacci، Gann، Andrews pitchfork و price channels.
+4. ساختار نقدینگی: supply/demand zones، fair value gaps، liquidity pools و order-block candidates.
+5. حجم/چرخه/مقایسه: volume-price analysis، divergence، convergence، price cycles، multi-timeframe و relative chart strength.
+
+این موارد عمدتاً محاسبات توصیفی و heuristic هستند؛ catalog محدودیت‌ها را ذکر می‌کند و engine برای این خروجی‌ها trading signal نمی‌سازد. نتایج Elliott/harmonic/order blocks و liquidity candidate نباید بدون برچسب heuristic به‌عنوان تشخیص قطعی بازار عرضه شوند.
+
+### 19.3 اتصال داده و persistence
+`TechnicalAnalysisService.analyze()` ورودی OHLCV و provenance را از caller می‌گیرد؛ خودش منبع بازار را fetch نمی‌کند. provenance می‌تواند `provided_unverified` یا `test_fixture` یا `awaiting_source` باشد؛ پس وجود lineage فنی به‌تنهایی پذیرش منبع واقعی نیست. در حالت persistence، شناسه ابزار در جدول مرکزی بررسی می‌شود و نتیجه از Database Gateway ذخیره می‌شود. `history()` خروجی و lineage را بازمی‌خواند.
+
+### 19.4 آزمون و پوشش
+`tests/test_technical_analysis.py` شامل **47 test function** است. آزمون‌ها قراردادهای اصلی، برخی موارد insufficient-data، خروجی‌های integrated، محدودیت پارامتر، عدم تولید signal و نیاز VPA به volume را بررسی می‌کنند. با این حال 47 تست، تمام حالات مرزی و صحت علمی/آماری 2,323 خط موتور را اثبات نمی‌کند؛ هیچ شواهدی از ارزیابی روی مجموعه داده واقعی پذیرفته‌شده در این بررسی به دست نیامد.
+
+### 19.5 شکاف‌های باز
+- تطبیق دقیق تمام 30 capability و 7 acceptance item با تابع، output، تست و مصرف‌کننده UI/API باید کامل شود.
+- multi-timeframe و benchmark comparison به ورودی هم‌تراز caller متکی‌اند؛ تقویم و alignment از این engine به‌تنهایی تضمین نمی‌شود.
+- Elliott/harmonic/Gann/Andrews و chart-pattern خروجی‌های candidate/heuristic هستند؛ برای پذیرش واقعی به fixtureهای برچسب‌خورده مستقل و آزمون false-positive/false-negative نیاز دارند.
+- service provenance را از caller می‌گیرد؛ اتصال end-to-end به Source Registry و پذیرش feed واقعی باید اثبات شود.
+- Stage 03 در Stage 00 هنوز پذیرفته نشده است.
+
