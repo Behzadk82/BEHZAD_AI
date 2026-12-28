@@ -209,39 +209,61 @@ HEAD هنگام ممیزی: `3cc2bf09ad607874bcd15003f7a860afab9c84b4`
 CI این اصلاح جدید هنوز منتظر نتیجه اجرای شاخه است.
 
 
-## 14) ممیزی رجیستری یکپارچه اندیکاتورها
+## 14) ممیزی رجیستری یکپارچه اندیکاتورها — اصلاح نتیجه قبلی
 
-خواندن مستقیم `src/indicators/registry.py` نشان داد رجیستری مرکزی فقط این خانواده‌ها را import و merge می‌کند:
-- `engine`
-- `advanced`
-- `stage02_batch1`
-- `volume`
-- `price_structure`
-- `stage02_iran_batch1` تا `stage02_iran_batch5` و `stage02_iran_batch5_code105`
+**اصلاح مهم:** نتیجه ثبت‌شده در نسخه قبلی این گزارش درباره خارج‌بودن هشت ماژول از رجیستری مرکزی نادرست بود. بررسی کامل انتهای `src/indicators/advanced.py` نشان داد این ماژول‌ها در آن فایل import و merge می‌شوند؛ `registry.py` نیز `advanced` را وارد می‌کند. بنابراین وجود آن‌ها در مسیر رجیستری مرکزی برقرار است و نباید آن‌ها را قابلیت‌های جداافتاده معرفی کرد.
 
-اما این فایل‌های منبعِ مستقل در رجیستری مرکزی import نشده‌اند:
-- `trend.py`
-- `momentum.py`
-- `volatility.py`
-- `statistical.py`
-- `cycles.py`
-- `composite.py`
-- `orderflow.py`
-- `iran_market.py`
+### 14.1 فایل‌های منبع بررسی‌شده
+در شاخه `agent/master-spec-alignment-20261228`، محتوای کامل 19 فایل زیر دریافت و فهرست تعریف‌ها و کلیدهای `INDICATORS` استخراج شد:
+- `engine.py` (12 کلید)
+- `advanced.py` (20)
+- `trend.py` (23)
+- `momentum.py` (22)
+- `volatility.py` (15)
+- `volume.py` (19)
+- `price_structure.py` (20)
+- `orderflow.py` (20)
+- `statistical.py` (22)
+- `cycles.py` (11)
+- `composite.py` (20)
+- `iran_market.py` (4)
+- `stage02_batch1.py` (5)
+- `stage02_iran_batch1.py` (5)
+- `stage02_iran_batch2.py` (5)
+- `stage02_iran_batch3.py` (5)
+- `stage02_iran_batch4.py` (5)
+- `stage02_iran_batch5.py` (5)
+- `stage02_iran_batch5_code105.py` (5)
 
-این فایل‌ها دارای دیکشنری `INDICATORS` و `FUNCTIONS` مستقل و توابع public هستند. بنابراین «کد اندیکاتور در فایل موجود است» الزاماً به معنی «از رجیستری مرکزی، engine یا API قابل فراخوانی است» نیست. این شکاف به‌عنوان کار Stage 02 ثبت می‌شود و در Stage 01 تغییری در اندیکاتورها داده نمی‌شود.
+### 14.2 شمارش استاتیک کلیدها
+- تعداد کل تعریف‌های کلید در فایل‌ها: **243**
+- تعداد شناسه‌های یکتای کلید: **229**
+- تعداد گروه‌های دارای نام تکراری: **13**
+- تعداد تعریف‌های تکراری مازاد: **14**
+- این شمارش از کلیدهای دیکشنری منبع استخراج شده است؛ هنوز به‌تنهایی اثبات نمی‌کند تمام فرمول‌ها از نظر ریاضی، warm-up، missing-data، timezone، ورودی‌ها و کاربرد بازار صحیح‌اند.
 
-### موجودی خانواده‌های مستقل خوانده‌شده
-- Trend: 23 تعریف در `FUNCTIONS`
-- Momentum: 22
-- Volatility: 15
-- Statistical: 22
-- Cycles: 12 (شامل `DOMINANT_CYCLE_ESTIMATE` افزوده‌شده)
-- Composite: 20
-- Orderflow: 20
-- Iran market: 4
+### 14.3 مسیر ادغام واقعی
+- `registry.py`، `engine` و `advanced` را وارد می‌کند.
+- `advanced.py` خانواده‌های trend، momentum، volatility، volume، price_structure، orderflow، statistical، cycles، composite و iran_market را وارد و merge می‌کند.
+- `registry.py` علاوه بر آن `stage02_batch1` و بسته‌های `stage02_iran_batch1` تا `stage02_iran_batch5_code105` را merge می‌کند.
+- در پایان، `MISSING_FUNCTIONS` و `EXTRA_FUNCTIONS` کنترل می‌شوند و اختلاف نام کلیدهای `INDICATORS` و `FUNCTIONS` باعث RuntimeError می‌شود.
+- همین کنترل نام‌ها، صحت فرمول، نبود shadowing، هم‌معنایی پیاده‌سازی‌های تکراری یا اتصال API را اثبات نمی‌کند.
 
-نکته: این اعداد شمار ورودی‌های `FUNCTIONS` هر ماژول‌اند، نه تعداد جدید یکتا در کل پروژه؛ نام‌های تکراری/هم‌پوشان بین خانواده‌ها باید در مرحله ادغام با collision report بررسی شوند. اندیکاتورهای Orderflow به معاملات و order book واقعی نیاز دارند؛ تا پذیرش منبع واقعی، نتایج آن‌ها داده واقعی محسوب نمی‌شوند.
+### 14.4 برخورد نام‌های تکراری
+گروه‌های دارای تعریف تکراری عبارت‌اند از:
+`STOCHASTIC`, `PRICE_LIMIT_POSITION`, `ORDER_BOOK_IMBALANCE`, `RETAIL_FLOW_IMBALANCE`, `ADVANCE_DECLINE_LINE`, `VORTEX`, `LINEAR_REGRESSION_INDICATOR`, `RVI`, `CMO`, `IRAN_FREE_FLOAT_CHANGE`, `IRAN_VOLUME_TO_FREE_FLOAT_RATIO`, `IRAN_DIVIDEND_ADJUSTED_RETURN`, `IRAN_EQUAL_WEIGHT_INDEX_RETURN`.
+
+چون ادغام با `dict.update()` انجام می‌شود، تعریف واردشده در مرحله بعدی، تعریف قبلی با همان نام را جایگزین می‌کند. این رفتار فعلاً به‌عنوان ریسک shadowing ثبت می‌شود. قبل از تغییر باید ورودی/خروجی و بدنه هر دو نسخه، آزمون‌ها و مصرف‌کننده‌ها مقایسه شوند؛ حذف یا ادغام هیچ تعریف بدون این بررسی مجاز نیست.
+
+### 14.5 وضعیت واقعی قابلیت اندیکاتورها
+- **کد منبع موجود:** 229 شناسه یکتا در دیکشنری‌های ماژول‌ها.
+- **ادغام استاتیک در رجیستری:** مسیر import/merge برای خانواده‌های بالا مشاهده شد.
+- **قابل‌فراخوانی از Engine/API/UI:** هنوز برای تمام 229 مورد به‌صورت انتها‌به‌انتها اثبات نشده است.
+- **صحت محاسبات:** هنوز ممیزی ریاضی سطر‌به‌سطر همه بدنه‌ها و مقایسه با مراجع مستقل کامل نشده است.
+- **داده موردنیاز:** orderflow، depth، footprint، liquidation و موارد مشابه تا زمانی که feed واقعی و معتبر پذیرفته نشود، از نظر داده عملیاتی `AWAITING_SOURCE` هستند.
+- **آزمون پوشش:** هنوز ماتریس یک‌به‌یک 229 شناسه ↔ تابع ↔ تست مرجع ↔ endpoint/مصرف‌کننده ↔ داده لازم تکمیل نشده است.
+
+بنابراین 229 عدد، موجودی استاتیک تعریف‌هاست؛ نه تعداد اندیکاتورهای پذیرفته‌شده یا آماده تولید. این بخش همچنان در Stage 00 باز است و پیش از پذیرش Stage 02 باید ممیزی فرمول‌ها و مسیرهای فراخوانی تکمیل شود.
 
 
 ## 15) هویت نماد — جلوگیری از شناسه ساختگی
