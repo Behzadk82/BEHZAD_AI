@@ -139,3 +139,18 @@ def test_manifest_rejects_boolean_values_for_integer_fields(tmp_path, field, val
 
     with pytest.raises(ValueError):
         verify_source_package(invalid)
+
+
+def test_verifier_rejects_directory_entries_and_missing_manifest(tmp_path):
+    directory_package = tmp_path / "directory-entry.zip"
+    with ZipFile(directory_package, "w", ZIP_DEFLATED) as archive:
+        archive.writestr("src/", b"")
+        archive.writestr(MANIFEST_NAME, b"{}")
+    with pytest.raises(ValueError, match="directory entries"):
+        verify_source_package(directory_package)
+
+    no_manifest = tmp_path / "no-manifest.zip"
+    with ZipFile(no_manifest, "w", ZIP_DEFLATED) as archive:
+        archive.writestr("src/module.py", b"VALUE = 1")
+    with pytest.raises(ValueError, match="manifest is missing"):
+        verify_source_package(no_manifest)
