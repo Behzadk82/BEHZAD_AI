@@ -47,6 +47,21 @@ class DataTests(unittest.TestCase):
         self.svc=DataService(self.db,FakeTsetmc(),FakeCodal())
         self.svc.initialize(); self.svc.register_default_sources()
     def tearDown(self): self.tmp.cleanup()
+    def test_upsert_rejects_boolean_instrument_identity(self):
+        before = self.db.execute(
+            "SELECT COUNT(*) AS n FROM instruments"
+        )[0]["n"]
+        accepted, reason = self.svc._upsert_instrument(
+            {"insCode": True, "lVal18AFC": "نماد نامعتبر"},
+            FakeTsetmc.SOURCE_ID,
+        )
+        after = self.db.execute(
+            "SELECT COUNT(*) AS n FROM instruments"
+        )[0]["n"]
+        self.assertFalse(accepted)
+        self.assertEqual(reason, "invalid_identity_type")
+        self.assertEqual(before, after)
+
     def test_migration_adds_tables_to_same_database(self):
         names={r["name"] for r in self.db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         self.assertTrue({"data_sources","instruments","market_observations","company_documents","ingestion_runs","data_quality_issues","market_history_records"}.issubset(names))
