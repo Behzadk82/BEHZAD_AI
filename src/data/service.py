@@ -2024,7 +2024,7 @@ class DataService:
                 "PRAGMA foreign_key_check"
             ).fetchall())
 
-        health = self.db.read_only_health_check()
+        health = self.db.read_only_integrity_check()
         snapshot["physical_integrity"] = {
             "ok": bool(health.get("ok")),
             "integrity": health.get("integrity"),
