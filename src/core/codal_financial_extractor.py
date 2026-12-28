@@ -6,7 +6,7 @@ import hashlib
 import html
 import json
 import re
-import sqlite3
+from src.core.database import Database
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
@@ -349,7 +349,7 @@ def extract_document(
 def persist_extraction(db_path, result):
     """Persist extracted tables and rows in the central SQLite database."""
     db_path = str(db_path)
-    con = sqlite3.connect(db_path)
+    con = Database(db_path).connect()
     try:
         con.execute("PRAGMA foreign_keys=ON")
         with con:
