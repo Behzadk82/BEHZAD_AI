@@ -489,3 +489,56 @@ CI این اصلاح جدید هنوز منتظر نتیجه اجرای شاخه
 ### 21.6 نتیجه
 Stage 08 از نظر کد، اجزای متعددی برای dataset, feature, temporal validation, metrics, lifecycle و API دارد؛ اما مسیرهای آموزش یکسان gate نمی‌شوند و داده واقعی/پذیرفته‌شده، اجرای دستگاهی و OOS مستقل هنوز شواهد لازم را ندارند. Stage 08 همچنان IN_PROGRESS است و Stage 00 نیز باز می‌ماند.
 
+
+
+## 22) ممیزی کمی، ارزش‌گذاری، ریسک، پرتفوی، مشتقات و شبیه‌سازی
+
+### 22.1 تحلیل کمی — Stage 07
+`src/quantitative/engine.py` (224 خط) شامل AR/MA/ARMA/ARIMA، GARCH، VAR/VECM، Engle-Granger، PCA، factor analysis/PCR، Markov transition، Gaussian HMM، Kalman filter، EVT tail، Gaussian copula، Bayesian normal mean، panel fixed effects و cross-sectional regression است. `repository.py` (23 خط) اجرای تحلیل‌ها را از Database Gateway ذخیره/بازیابی می‌کند. آزمون `tests/test_stage07_quantitative.py` شامل 8 test است.
+- **وضعیت:** کد مدل‌های آماری/اقتصادسنجی وجود دارد؛ صحت تخمین، انتخاب order، stationarity، residual diagnostics، uncertainty و رفتار نمونه کوچک باید جداگانه بررسی شود. وجود تابع به معنی مدل fit‌شده روی داده واقعی نیست.
+
+### 22.2 ارزش‌گذاری — Stage 05
+`src/valuation/engine.py` (1,342 خط) روش‌های DCF-FCFF/FCFE، DDM/Gordon، residual income، multiples، comparable companies، precedent transactions، SOTP، asset-based، liquidation، enterprise value، EVA، sensitivity/scenario و multi-stage DDM را شامل می‌شود. `integration.py` (217 خط) input lineage، peer-set filtering، context controls و cross-method dispersion دارد. آزمون‌های اصلی ارزش‌گذاری و ادغام 13 test در `test_package05_valuation_integration.py` دارند.
+- دو تابع `valuation_sensitivity` در خطوط 527 و 772 و دو تابع `valuation_scenarios` در خطوط 544 و 963 تعریف شده‌اند؛ تعریف دوم هر نام، نسخه اول را shadow می‌کند.
+- موتور پایه `_f()` در خط 4 مقدار bool را قبل از float conversion رد نمی‌کند، درحالی‌که extension helper `_v_number()` آن را رد می‌کند؛ قرارداد validation یکسان نیست.
+- مدل‌های valuation فقط با ورودی‌های صریح محاسبه می‌شوند؛ قیمت/peer/forecast واقعی از وجود این توابع حاصل نمی‌شود. تطبیق currency/unit/period و source lineage برای پذیرش خروجی ضروری است.
+
+### 22.3 بازار هوشمند، رویداد و صنعت
+- `market_intelligence/events.py` شامل event normalization/classification، surprise، event window، abnormal/CAR، overlap، source reliability، reaction و calendar است.
+- `event_study.py` پنجره رویداد را بر اساس timestamp واقعی و اولین مشاهده پس از event می‌سازد.
+- `industry.py` شامل lifecycle، Porter five forces، value chain، SWOT/PESTEL، market share، pricing power، capacity utilization، export/input-cost ratios، HHI، peer comparison، stakeholder map و development pipeline است.
+- `microstructure.py` شامل order book validation، spread/midpoint/microprice، depth، imbalance، trade/volume imbalance، VWAP/TWAP، shortfall/slippage/participation/market impact، volume/market profile، auction imbalance، liquidity و quality diagnostics است.
+- `service.py` و `event_repository.py` persistence را با Database Gateway انجام می‌دهند.
+- `tests/test_market_intelligence.py` شامل 14 test است.
+- **شکاف:** محاسبات orderbook/trade/microstructure فقط با داده واقعی سطح سفارش/معامله معتبرند؛ OHLCV جایگزین آن‌ها نیست. تشخیص iceberg/hidden liquidity در کد به‌صورت وضعیت availability/diagnostic است و بدون order-level feed نباید به‌عنوان مشاهده قطعی ارائه شود. industry/peer/event outputs به source evidence نیاز دارند.
+
+### 22.4 Backtest — دو موتور موازی
+- `src/backtest/engine.py` موتور ساده‌تر قیمت/سیگنال/fee/slippage، metrics، drawdown، walk-forward و benchmark comparison دارد. signal timing آن می‌گوید signal[i] روی بازده price[i] تا price[i+1] اعمال می‌شود؛ در صورت تولید signal با اطلاعات close همان bar باید زمان دسترسی و زمان اجرا مستقل کنترل شود. profit_factor در نبود loss می‌تواند `inf` برگرداند و این با JSON finite سازگار نیست.
+- `src/backtesting/engine.py` مسیر تحقیقاتی جداگانه است: timestamp timezone-aware، stable instrument identity/source_id، هم‌ترازی کامل universe، raw/adjusted price basis، adjustment provenance، سیگنال روی bar t و شبیه‌سازی اجرا در next-bar open، fee/slippage/impact و manifest hash. خروجی صریحاً order_submission و brokerage_connection را false می‌کند.
+- `corporate_actions.py` فقط با پوشش و reference صریح، factor convention و زمان‌های معتبر اقدام شرکتی، تعدیل قیمت را اعمال می‌کند.
+- `validation.py` در موتور قدیمی validation تاریخچه/زمان سیگنال/perturbation/universe/sensitivity را دارد.
+- **شکاف:** وجود دو موتور با قرارداد زمان‌بندی و provenance متفاوت، خطر انتخاب مسیر اشتباه دارد. باید تمام callerها، APIها، گزارش‌ها و persistenceها ردیابی و یک مسیر canonical انتخاب شود؛ حذف یا ادغام هنوز انجام نشده است. آزمون‌های مرتبط در دو فایل backtest شامل 4 و 6 test و بسته جدید تحقیقاتی 6 test هستند.
+
+### 22.5 ریسک و پرتفوی
+- `risk/engine.py`: volatility، drawdown، historical VaR/ES، stress test، concentration و risk report.
+- `risk/operational.py`: credit/liquidity/operational/counterparty exposure، risk limits، monitoring، integrated report و repository. Stage 13 طبق دستور مالک برای انتهای برنامه محفوظ است؛ وجود کد/5 test به معنی شروع پذیرش مرحله نیست.
+- `portfolio/engine.py`: normalize weights، weighted return، variance/volatility، diversification، rebalance trades، attribution و stress.
+- `portfolio/analytics.py`: CAPM beta، active share، tracking error، Fama-French 3-factor و factor style allocation.
+- `portfolio/optimization.py`: equal weight، min variance، max Sharpe، risk parity و Black-Litterman posterior.
+- `portfolio/research_risk.py`: covariance، risk contribution، bounded-simplex risk budgeting، constraints و stress scenarios.
+- آزمون‌های Stage 14 و batch19 به‌ترتیب 16 و 5 test دارند.
+- **شکاف:** optimizerها نیازمند بازده/benchmark/constraint واقعی و کنترل look-ahead هستند؛ خروجی به‌تنهایی تخصیص پذیرفته‌شده یا مدیریت ریسک عملیاتی نیست. Stage 13 همچنان طبق برنامه رزرو است.
+
+### 22.6 Strategy و Virtual Paper Trading
+- `strategy/contracts.py` زمان/داده/سیگنال را اعتبارسنجی می‌کند؛ `rules.py` snapshot وزن‌ها را می‌سازد؛ `adapter.py` سیگنال را به ورودی backtest تبدیل می‌کند؛ `attribution.py` بازده را با snapshot قبلی و lineage تحلیل می‌کند.
+- `paper_trading/fill_simulator.py` rebalance مجازی و هزینه/ریسک را شبیه‌سازی می‌کند؛ `ledger.py` زنجیره hash، idempotency، cash/position و reconciliation را نگه می‌دارد؛ `risk_limits.py` حدود virtual portfolio را بررسی می‌کند.
+- آزمون‌های strategy شامل 5 test و virtual paper trading شامل 7 test هستند.
+- **مرز قطعی:** این مسیر virtual/paper simulation است؛ نباید به broker/exchange سفارش واقعی متصل شود.
+
+### 22.7 مشتقات
+`derivatives/engine.py` و `pricing.py` شامل Black-Scholes، put-call parity، Greeks، implied volatility، futures basis/curve، volatility skew، forward و swap rate و hedge units هستند. `market_data.py` قرارداد option/volatility surface/term structure را validate می‌کند. آزمون Stage 15 شامل 10 test است.
+- **شکاف:** این‌ها مدل‌های قیمت‌گذاری روی ورودی supplied هستند؛ chain/contract/volatility surface واقعی و منبع‌دار در این ممیزی اثبات نشده است. واحد نرخ، expiry/time-to-maturity، dividend/carry، settlement و market convention باید با قرارداد بازار مشخص شوند.
+
+### 22.8 جمع‌بندی این حوزه‌ها
+کدهای محاسباتی در کمی، valuation، market intelligence، backtesting، portfolio، risk، strategy، paper simulation و derivatives وجود دارند. اما دوگانگی موتورهای backtest/valuation و وابستگی عمده به داده ورودی/منبع پذیرفته‌شده، مانع اعلام تکمیل end-to-end است. تمام این حوزه‌ها همچنان در ممیزی Stage 00 هستند؛ هیچ مرحله‌ای صرفاً با وجود فایل یا test function تکمیل اعلام نمی‌شود.
+
