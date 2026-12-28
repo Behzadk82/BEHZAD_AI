@@ -176,15 +176,27 @@ def validate_instrument_identity(row):
         return {"valid": False, "reason": "invalid_record"}
 
     code = None
-    for key in ("insCode", "inscode", "instrumentId", "insID", "id"):
-        if row.get(key) is not None:
-            code = str(row[key]).strip()
+    for key in (
+        "insCode", "inscode", "instrumentId", "instrumentID",
+        "instrument_id", "insID", "insId", "id",
+    ):
+        value = row.get(key)
+        if value is not None:
+            if isinstance(value, bool):
+                return {"valid": False, "reason": "invalid_stable_instrument_id"}
+            code = str(value).strip()
             break
 
     symbol = None
-    for key in ("lVal18AFC", "symbol", "ticker", "Symbol", "shortName"):
-        if row.get(key) is not None:
-            symbol = str(row[key]).strip()
+    for key in (
+        "lva", "lVa", "LVA", "lVal18AFC", "symbol", "ticker",
+        "Symbol", "shortName", "shortname", "instrumentName",
+    ):
+        value = row.get(key)
+        if value is not None:
+            if isinstance(value, bool):
+                return {"valid": False, "reason": "invalid_symbol"}
+            symbol = str(value).strip()
             break
 
     if not code:
