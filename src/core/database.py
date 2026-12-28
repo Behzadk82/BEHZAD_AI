@@ -48,20 +48,21 @@ class Database:
             return [dict(row) for row in cursor.fetchall()]
 
     def read_only_health_check(self) -> dict[str, Any]:
-        """Check read-only connectivity and schema metadata without PRAGMA quick_check."""
+        """Check SQLite integrity and schema metadata through a read-only connection."""
         if not self.path.is_file():
             return {"ok": False, "database_exists": False, "path": str(self.path)}
         try:
             with closing(self.connect_readonly()) as conn:
+                integrity = conn.execute("PRAGMA quick_check").fetchone()[0]
                 version_count = conn.execute(
                     "SELECT COUNT(*) FROM schema_migrations"
                 ).fetchone()[0] if self._table_exists(conn, "schema_migrations") else 0
                 schema_version = conn.execute("PRAGMA schema_version").fetchone()[0]
             return {
-                "ok": True,
+                "ok": integrity == "ok",
                 "database_exists": True,
-                "integrity": "NOT_CHECKED_READ_ONLY_PROFILE",
-                "integrity_check_performed": False,
+                "integrity": integrity,
+                "integrity_check_performed": True,
                 "migration_count": version_count,
                 "schema_version": schema_version,
                 "path": str(self.path),
