@@ -1777,7 +1777,7 @@ class DataService:
             "codal_extraction": {},
             "identity": {}, "observations": {}, "ingestion": {},
         }
-        with closing(self.db.connect()) as conn:
+        with closing(self.db.connect_readonly()) as conn:
             names = {r["name"] for r in conn.execute(
                 "SELECT name FROM sqlite_master WHERE type='table'"
             ).fetchall()}
@@ -2024,7 +2024,7 @@ class DataService:
                 "PRAGMA foreign_key_check"
             ).fetchall())
 
-        health = self.db.health_check()
+        health = self.db.read_only_health_check()
         snapshot["physical_integrity"] = {
             "ok": bool(health.get("ok")),
             "integrity": health.get("integrity"),
