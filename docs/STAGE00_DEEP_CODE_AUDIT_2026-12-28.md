@@ -207,3 +207,38 @@ HEAD هنگام ممیزی: `3cc2bf09ad607874bcd15003f7a860afab9c84b4`
 - آزمون `test_constructor_does_not_create_missing_database` نبود فایل و پوشه جدید را assert می‌کند.
 
 CI این اصلاح جدید هنوز منتظر نتیجه اجرای شاخه است.
+
+
+## 14) ممیزی رجیستری یکپارچه اندیکاتورها
+
+خواندن مستقیم `src/indicators/registry.py` نشان داد رجیستری مرکزی فقط این خانواده‌ها را import و merge می‌کند:
+- `engine`
+- `advanced`
+- `stage02_batch1`
+- `volume`
+- `price_structure`
+- `stage02_iran_batch1` تا `stage02_iran_batch5` و `stage02_iran_batch5_code105`
+
+اما این فایل‌های منبعِ مستقل در رجیستری مرکزی import نشده‌اند:
+- `trend.py`
+- `momentum.py`
+- `volatility.py`
+- `statistical.py`
+- `cycles.py`
+- `composite.py`
+- `orderflow.py`
+- `iran_market.py`
+
+این فایل‌ها دارای دیکشنری `INDICATORS` و `FUNCTIONS` مستقل و توابع public هستند. بنابراین «کد اندیکاتور در فایل موجود است» الزاماً به معنی «از رجیستری مرکزی، engine یا API قابل فراخوانی است» نیست. این شکاف به‌عنوان کار Stage 02 ثبت می‌شود و در Stage 01 تغییری در اندیکاتورها داده نمی‌شود.
+
+### موجودی خانواده‌های مستقل خوانده‌شده
+- Trend: 23 تعریف در `FUNCTIONS`
+- Momentum: 22
+- Volatility: 15
+- Statistical: 22
+- Cycles: 12 (شامل `DOMINANT_CYCLE_ESTIMATE` افزوده‌شده)
+- Composite: 20
+- Orderflow: 20
+- Iran market: 4
+
+نکته: این اعداد شمار ورودی‌های `FUNCTIONS` هر ماژول‌اند، نه تعداد جدید یکتا در کل پروژه؛ نام‌های تکراری/هم‌پوشان بین خانواده‌ها باید در مرحله ادغام با collision report بررسی شوند. اندیکاتورهای Orderflow به معاملات و order book واقعی نیاز دارند؛ تا پذیرش منبع واقعی، نتایج آن‌ها داده واقعی محسوب نمی‌شوند.
