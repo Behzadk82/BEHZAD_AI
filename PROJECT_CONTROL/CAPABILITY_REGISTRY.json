@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project": "BEHZAD_AI",
-  "updated_at_utc": "2026-12-25",
-  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_24",
+  "updated_at_utc": "2026-12-28",
+  "scope": "PARTIAL_CAPABILITY_REGISTRY_WITH_BATCH25_RELEASE_HARDENING",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
     {
@@ -2360,6 +2360,107 @@
       },
       "acceptance": {
         "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH25-BOUNDED-ARCHIVE-INSPECTION",
+      "name": "Pre-decompression ZIP entry count, per-file, total-size and compression-ratio limits",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "16",
+      "files": [
+        "tools/release/package_builder.py",
+        "tests/test_release_package_hardening_batch25.py"
+      ],
+      "safety": {
+        "archive_metadata_checked_before_decompression": true,
+        "per_file_and_total_limits": true,
+        "compression_ratio_limit": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD",
+        "termux": "NOT_RUN",
+        "device_package_installation": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH25-STRICT-MANIFEST-VALIDATION",
+      "name": "Versioned strict release manifest schema and exact archive file-set verification",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "16",
+      "files": [
+        "tools/release/package_builder.py",
+        "tests/test_release_package_hardening_batch25.py"
+      ],
+      "safety": {
+        "schema_version_required": true,
+        "file_count_checked": true,
+        "sha256_format_checked": true,
+        "master_task_hash_checked": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD",
+        "termux": "NOT_RUN",
+        "device_package_installation": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH25-PORTABLE-PATH-COLLISION-GUARD",
+      "name": "Canonical path, case-insensitive collision and special archive member rejection",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "16",
+      "files": [
+        "tools/release/package_builder.py",
+        "tests/test_release_package_hardening_batch25.py"
+      ],
+      "safety": {
+        "path_traversal_rejected": true,
+        "casefold_collisions_rejected": true,
+        "symlink_and_special_files_rejected": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD",
+        "termux": "NOT_RUN",
+        "device_package_installation": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH25-REPRODUCIBLE-SOURCE-PACKAGE",
+      "name": "Deterministic source-only ZIP output for identical source inputs",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "16",
+      "files": [
+        "tools/release/package_builder.py",
+        "tests/test_release_package_hardening_batch25.py"
+      ],
+      "safety": {
+        "fixed_member_timestamps": true,
+        "stable_member_metadata": true,
+        "identical_input_hash_stable": true
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD",
+        "termux": "NOT_RUN",
+        "device_package_installation": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH25-RELEASE-INTEGRITY-REGRESSION",
+      "name": "Regression coverage for manifest tampering, ZIP bombs, path collisions and package bounds",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "stage": "16",
+      "files": [
+        "tests/test_release_package_hardening_batch25.py"
+      ],
+      "safety": {
+        "tamper_detection": true,
+        "zip_bomb_metadata_gate": true,
+        "source_size_bound": true,
+        "real_order_execution": false
+      },
+      "acceptance": {
+        "ci": "PENDING_LATEST_HEAD",
+        "termux": "NOT_RUN",
+        "device_package_installation": "NOT_RUN"
       }
     }
   ],
