@@ -221,7 +221,7 @@ def _validate_archive_metadata(infos):
 def _validate_manifest(manifest, archive_names):
     if not isinstance(manifest, dict):
         raise ValueError("package manifest must be an object")
-    if manifest.get("manifest_schema_version") != 1:
+    if type(manifest.get("manifest_schema_version")) is not int or manifest["manifest_schema_version"] != 1:
         raise ValueError("unsupported package manifest schema")
     if manifest.get("package_name") != "BEHZAD_AI":
         raise ValueError("unexpected package name")
@@ -233,7 +233,7 @@ def _validate_manifest(manifest, archive_names):
     entries = manifest.get("files")
     if not isinstance(entries, list) or len(entries) > MAX_PACKAGE_FILES:
         raise ValueError("manifest files must be a bounded list")
-    if manifest.get("file_count") != len(entries):
+    if type(manifest.get("file_count")) is not int or manifest["file_count"] != len(entries):
         raise ValueError("manifest file_count does not match files list")
     listed = {}
     folded = set()
