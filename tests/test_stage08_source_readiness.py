@@ -178,6 +178,22 @@ def test_database_readonly_connection_blocks_mutations_and_does_not_create_missi
         Database(missing).connect_readonly()
     assert not missing.parent.exists()
 
+
+def test_database_execute_preserves_write_support_and_readonly_is_explicit(tmp_path):
+    path = tmp_path / "central.sqlite3"
+    _database(path, [])
+    db = Database(path)
+
+    db.execute("CREATE TABLE gateway_write_probe (value TEXT NOT NULL)")
+    db.execute("INSERT INTO gateway_write_probe(value) VALUES (?)", ("persisted",))
+    assert db.execute("SELECT value FROM gateway_write_probe") == [{"value": "persisted"}]
+
+    with pytest.raises(sqlite3.OperationalError, match="readonly"):
+        db.execute_readonly("DELETE FROM gateway_write_probe")
+
+    assert db.execute_readonly("SELECT value FROM gateway_write_probe") == [{"value": "persisted"}]
+
+
 def test_daily_history_reports_full_table_field_and_quality_coverage(tmp_path):
     path = tmp_path / "central.sqlite3"
     _database(path, [])

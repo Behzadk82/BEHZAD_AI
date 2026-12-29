@@ -69,6 +69,29 @@ class Database:
         except sqlite3.Error as exc:
             return {"ok": False, "database_exists": True, "error": str(exc), "path": str(self.path)}
 
+    def read_only_integrity_check(self) -> dict[str, Any]:
+        """Run PRAGMA quick_check through a strictly read-only SQLite connection."""
+        if not self.path.is_file():
+            return {"ok": False, "database_exists": False, "path": str(self.path)}
+        try:
+            with closing(self.connect_readonly()) as conn:
+                integrity = conn.execute("PRAGMA quick_check").fetchone()[0]
+                version_count = conn.execute(
+                    "SELECT COUNT(*) FROM schema_migrations"
+                ).fetchone()[0] if self._table_exists(conn, "schema_migrations") else 0
+                schema_version = conn.execute("PRAGMA schema_version").fetchone()[0]
+            return {
+                "ok": integrity == "ok",
+                "database_exists": True,
+                "integrity": integrity,
+                "integrity_check_performed": True,
+                "migration_count": version_count,
+                "schema_version": schema_version,
+                "path": str(self.path),
+            }
+        except sqlite3.Error as exc:
+            return {"ok": False, "database_exists": True, "error": str(exc), "path": str(self.path)}
+
     def initialize(self, migrations_dir: str | Path) -> list[str]:
         migration_dir = Path(migrations_dir).resolve()
         if not migration_dir.is_dir():
@@ -171,8 +194,11 @@ class Database:
         return destination
 
     def execute(self, sql: str, parameters: tuple = ()) -> list[dict[str, Any]]:
-        """Execute a parameterized read query; writes should use a controlled service."""
-        with closing(self.connect()) as conn, conn:
+        """Execute parameterized SQL through the central writable gateway.
+
+        Use execute_readonly() for queries that must never open a writable connection.
+        """
+        with self.connect() as conn:
             cursor = conn.execute(sql, parameters)
             if cursor.description is None:
                 return []

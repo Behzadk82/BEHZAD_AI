@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from contextlib import closing
 import hashlib
 import json
 from datetime import datetime, timezone
@@ -49,7 +50,11 @@ class InstrumentIdentityService:
             "instrument_company_links",
             "identity_resolution_audit",
         }
-        with self._connect() as conn:
+        if not self.database.path.is_file():
+            raise IdentityError(
+                "Identity schema is not installed; the central database file does not exist."
+            )
+        with closing(self.database.connect_readonly()) as conn:
             existing = {
                 row["name"] for row in conn.execute(
                     "SELECT name FROM sqlite_master WHERE type='table'"

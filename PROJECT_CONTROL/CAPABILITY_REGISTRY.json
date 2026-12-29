@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project": "BEHZAD_AI",
-  "updated_at_utc": "2026-12-25",
-  "scope": "PARTIAL_CAPABILITY_REGISTRY_FOR_COORDINATED_BATCHES_01_TO_24",
+  "updated_at_utc": "2026-12-29",
+  "scope": "PARTIAL_CAPABILITY_REGISTRY_WITH_STAGE01_AND_BATCH25_CI_EVIDENCE",
   "canonical_task_mapping": "NOT_ASSIGNED_PENDING_VERIFIED_CANONICAL_240_LIST",
   "capabilities": [
     {
@@ -2360,6 +2360,628 @@
       },
       "acceptance": {
         "ci": "PENDING_LATEST_HEAD"
+      }
+    },
+    {
+      "id": "BATCH25-BOUNDED-ARCHIVE-INSPECTION",
+      "name": "Pre-decompression ZIP entry count, per-file, total-size and compression-ratio limits",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "16",
+      "files": [
+        "tools/release/package_builder.py",
+        "tests/test_release_package_hardening_batch25.py"
+      ],
+      "safety": {
+        "archive_metadata_checked_before_decompression": true,
+        "per_file_and_total_limits": true,
+        "compression_ratio_limit": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_eed20d5fc6ea5a4af853b4cf4129196fd5579351",
+        "termux": "NOT_RUN",
+        "device_package_installation": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH25-STRICT-MANIFEST-VALIDATION",
+      "name": "Versioned strict release manifest schema and exact archive file-set verification",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "16",
+      "files": [
+        "tools/release/package_builder.py",
+        "tests/test_release_package_hardening_batch25.py"
+      ],
+      "safety": {
+        "schema_version_required": true,
+        "file_count_checked": true,
+        "sha256_format_checked": true,
+        "master_task_hash_checked": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_eed20d5fc6ea5a4af853b4cf4129196fd5579351",
+        "termux": "NOT_RUN",
+        "device_package_installation": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH25-PORTABLE-PATH-COLLISION-GUARD",
+      "name": "Canonical path, case-insensitive collision and special archive member rejection",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "16",
+      "files": [
+        "tools/release/package_builder.py",
+        "tests/test_release_package_hardening_batch25.py"
+      ],
+      "safety": {
+        "path_traversal_rejected": true,
+        "casefold_collisions_rejected": true,
+        "symlink_and_special_files_rejected": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_eed20d5fc6ea5a4af853b4cf4129196fd5579351",
+        "termux": "NOT_RUN",
+        "device_package_installation": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH25-REPRODUCIBLE-SOURCE-PACKAGE",
+      "name": "Deterministic source-only ZIP output for identical source inputs",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "16",
+      "files": [
+        "tools/release/package_builder.py",
+        "tests/test_release_package_hardening_batch25.py"
+      ],
+      "safety": {
+        "fixed_member_timestamps": true,
+        "stable_member_metadata": true,
+        "identical_input_hash_stable": true
+      },
+      "acceptance": {
+        "ci": "PASS_ON_eed20d5fc6ea5a4af853b4cf4129196fd5579351",
+        "termux": "NOT_RUN",
+        "device_package_installation": "NOT_RUN"
+      }
+    },
+    {
+      "id": "BATCH25-RELEASE-INTEGRITY-REGRESSION",
+      "name": "Regression coverage for manifest tampering, ZIP bombs, path collisions and package bounds",
+      "status": "CI_PASSED_AWAITING_DEVICE_ACCEPTANCE",
+      "stage": "16",
+      "files": [
+        "tests/test_release_package_hardening_batch25.py"
+      ],
+      "safety": {
+        "tamper_detection": true,
+        "zip_bomb_metadata_gate": true,
+        "source_size_bound": true,
+        "real_order_execution": false
+      },
+      "acceptance": {
+        "ci": "PASS_ON_eed20d5fc6ea5a4af853b4cf4129196fd5579351",
+        "termux": "NOT_RUN",
+        "device_package_installation": "NOT_RUN"
+      }
+    },
+    {
+      "id": "STAGE01-CENTRAL-CONFIG-AND-DATABASE",
+      "name": "Central configuration and single SQLite database gateway",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE01_ZIP02_STATUS.md",
+      "files": [
+        "src/core/config.py",
+        "src/core/database.py",
+        "tests/test_core.py"
+      ],
+      "inputs": [
+        "project root configuration",
+        "SQLite database path"
+      ],
+      "outputs": [
+        "database connection factory",
+        "migration bookkeeping"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "PASS_ON_eed20d5fc6ea5a4af853b4cf4129196fd5579351",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-SOURCE-HTTP-CLIENT",
+      "name": "Bounded JSON HTTP client with retry and response-size limits",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "stage": "01",
+      "roadmap_reference": "docs/PHASE01_DATA_CATALOG.md",
+      "files": [
+        "src/data/http.py",
+        "tests/test_data_http.py"
+      ],
+      "inputs": [
+        "source endpoint",
+        "timeout and byte budget"
+      ],
+      "outputs": [
+        "parsed JSON response",
+        "SourceError classification"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "PASS_ON_eed20d5fc6ea5a4af853b4cf4129196fd5579351",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-TSETMC-PROVIDER",
+      "name": "TSETMC provider endpoint mapping and market-watch row extraction",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "stage": "01",
+      "roadmap_reference": "docs/PHASE01_DATA_CATALOG.md",
+      "files": [
+        "src/data/providers.py",
+        "tests/test_stage01_market_watch_normalization.py"
+      ],
+      "inputs": [
+        "TSETMC JSON endpoints"
+      ],
+      "outputs": [
+        "raw source rows",
+        "normalized market-watch candidates"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "PASS_ON_eed20d5fc6ea5a4af853b4cf4129196fd5579351",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-RSS-FEED-SECURITY",
+      "name": "RSS/Atom feed fetching restricted to public hosts with size and item caps",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/PHASE01_ZIP02_STATUS.md",
+      "files": [
+        "src/data/providers.py",
+        "tests/test_rss_provider_security.py"
+      ],
+      "inputs": [
+        "operator-provided feed URL"
+      ],
+      "outputs": [
+        "feed items",
+        "rejected-host error"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "PASS_ON_eed20d5fc6ea5a4af853b4cf4129196fd5579351",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-OBSERVATION-CONTRACTS",
+      "name": "Observation, source-result and instrument-identity validation contracts",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "stage": "01",
+      "roadmap_reference": "docs/PHASE01_DATA_CATALOG.md",
+      "files": [
+        "src/data/contracts.py",
+        "tests/test_data_contracts.py"
+      ],
+      "inputs": [
+        "source payload",
+        "observation kind"
+      ],
+      "outputs": [
+        "validity verdict",
+        "issue list with severity"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "PASS_ON_eed20d5fc6ea5a4af853b4cf4129196fd5579351",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-DATA-SERVICE-INGESTION",
+      "name": "Data service ingestion runs, provenance and duplicate handling",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "stage": "01",
+      "roadmap_reference": "docs/PHASE01_DATA_CATALOG.md",
+      "files": [
+        "src/data/service.py",
+        "tests/test_data.py",
+        "tests/test_quality_issue_provenance.py"
+      ],
+      "inputs": [
+        "provider payloads",
+        "central database"
+      ],
+      "outputs": [
+        "ingestion run record",
+        "persisted observations",
+        "quality issues"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "PASS_ON_eed20d5fc6ea5a4af853b4cf4129196fd5579351",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-PARTICIPANT-AND-SHAREHOLDER",
+      "name": "Client-type and shareholder payload projection with unknown units preserved",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "files": [
+        "src/data/service.py",
+        "tests/test_stage01_source_units.py"
+      ],
+      "inputs": [
+        "client_type and shareholder payloads"
+      ],
+      "outputs": [
+        "raw-only projection",
+        "unit and currency unknowns"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "PASS_ON_eed20d5fc6ea5a4af853b4cf4129196fd5579351",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-INSTRUMENT-IDENTITY",
+      "name": "Stable instrument identity registry with alias resolution",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "files": [
+        "src/core/instrument_identity.py",
+        "tests/test_instrument_identity.py",
+        "tests/test_instrument_identity_reconciliation.py"
+      ],
+      "inputs": [
+        "instrument rows from providers"
+      ],
+      "outputs": [
+        "instrument identity registry",
+        "alias records"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "PASS_ON_eed20d5fc6ea5a4af853b4cf4129196fd5579351",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-MARKET-DATA-CONTRACTS",
+      "name": "Market data contract records and canonical ingestion boundary",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "files": [
+        "src/core/market_data_contracts.py",
+        "tests/test_market_data_contracts.py"
+      ],
+      "inputs": [
+        "dataset type and raw records"
+      ],
+      "outputs": [
+        "canonical market data records",
+        "contract audit entries"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "PASS_ON_eed20d5fc6ea5a4af853b4cf4129196fd5579351",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-MARKET-DATA-SERVICE",
+      "name": "Central market data service read/write facade",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "files": [
+        "src/core/market_data_service.py",
+        "tests/test_market_data_service.py",
+        "tests/test_stage01_02_runtime.py"
+      ],
+      "inputs": [
+        "central database connection"
+      ],
+      "outputs": [
+        "stored market observations",
+        "read models"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "PASS_ON_eed20d5fc6ea5a4af853b4cf4129196fd5579351",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-MARKET-WATCH-PERSISTENCE",
+      "name": "Market-watch persistence with price-field semantics and duplicate hash guard",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "files": [
+        "src/data/service.py",
+        "src/data/providers.py",
+        "tests/test_stage01_market_watch_persistence.py",
+        "tests/test_market_watch_persistence.py"
+      ],
+      "inputs": [
+        "market-watch payload"
+      ],
+      "outputs": [
+        "market_data_records rows",
+        "rejection reason for invalid semantics"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "PASS_ON_eed20d5fc6ea5a4af853b4cf4129196fd5579351",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-CODAL-FINANCIAL-EXTRACTION",
+      "name": "Codal financial table extraction and statement classification",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "files": [
+        "src/core/codal_financial_extractor.py",
+        "tests/test_code47_codal_extraction.py"
+      ],
+      "inputs": [
+        "Codal document HTML"
+      ],
+      "outputs": [
+        "financial tables",
+        "statement classification"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "PASS_ON_eed20d5fc6ea5a4af853b4cf4129196fd5579351",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-CODAL-BINARY-EXTRACTION",
+      "name": "Codal PDF and spreadsheet attachment text extraction",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "files": [
+        "src/core/codal_binary_extractor.py",
+        "tests/test_stage01_binary_extraction.py"
+      ],
+      "inputs": [
+        "attachment bytes"
+      ],
+      "outputs": [
+        "extracted text",
+        "extraction failure reason"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "PASS_ON_eed20d5fc6ea5a4af853b4cf4129196fd5579351",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-CODAL-CONCEPT-MAPPING",
+      "name": "Versioned Codal concept mapping and read-only mapping resolution",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "files": [
+        "src/core/codal_concepts.py",
+        "src/core/codal_financial_extractor.py",
+        "tests/test_stage01_codal_concept_mapping.py"
+      ],
+      "inputs": [
+        "extracted line items"
+      ],
+      "outputs": [
+        "concept mapping resolution",
+        "unmapped line item report"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "PASS_ON_eed20d5fc6ea5a4af853b4cf4129196fd5579351",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-CODAL-ATTACHMENTS",
+      "name": "Codal attachment discovery, hashing and fetch integration",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "files": [
+        "src/data/codal_attachments.py",
+        "src/data/providers.py",
+        "tests/test_stage01_codal_attachments.py",
+        "tests/test_codal_attachments.py"
+      ],
+      "inputs": [
+        "Codal document HTML",
+        "attachment links"
+      ],
+      "outputs": [
+        "attachment metadata with hash",
+        "extraction result"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "PASS_ON_eed20d5fc6ea5a4af853b4cf4129196fd5579351",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-CODAL-IDENTITY-LINKAGE",
+      "name": "Codal document to instrument identity linkage with explicit rejection",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "files": [
+        "src/core/instrument_identity.py",
+        "src/data/service.py",
+        "tests/test_stage01_codal_identity_linkage.py"
+      ],
+      "inputs": [
+        "document metadata",
+        "instrument identity registry"
+      ],
+      "outputs": [
+        "linked document identity",
+        "unlinked reason"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "PASS_ON_eed20d5fc6ea5a4af853b4cf4129196fd5579351",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-DB-READONLY-AUDIT",
+      "name": "Read-only Stage 01 SQLite audit with byte-stability proof",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "files": [
+        "scripts/termux_bridge/stage01_db_readonly_audit.py",
+        "tests/test_stage01_db_readonly_audit.py",
+        "scripts/db01_read_only_inventory.py",
+        "tests/test_db01_read_only_inventory.py"
+      ],
+      "inputs": [
+        "operational SQLite path"
+      ],
+      "outputs": [
+        "integrity report",
+        "table inventory",
+        "unchanged file hash"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "PASS_ON_eed20d5fc6ea5a4af853b4cf4129196fd5579351",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-READONLY-DIAGNOSTIC",
+      "name": "Read-only Stage 01 live diagnostic runner",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "files": [
+        "scripts/termux_bridge/stage01_readonly_diagnostic.py",
+        "tests/test_stage01_readonly_diagnostic.py"
+      ],
+      "inputs": [
+        "operational SQLite path",
+        "source availability"
+      ],
+      "outputs": [
+        "diagnostic JSON report",
+        "blocking condition list"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "PASS_ON_eed20d5fc6ea5a4af853b4cf4129196fd5579351",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-INGESTION-PIPELINE",
+      "name": "Bounded ingestion pipeline with staging mapping and quarantine",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "stage": "01",
+      "roadmap_reference": "PROJECT_CONTROL/MASTER_TASK_LIST.md",
+      "files": [
+        "src/data/ingestion_pipeline.py",
+        "tests/test_data_ingestion_pipeline_batch14.py"
+      ],
+      "inputs": [
+        "raw source payloads"
+      ],
+      "outputs": [
+        "staged records",
+        "quarantined rejects"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "PASS_ON_eed20d5fc6ea5a4af853b4cf4129196fd5579351",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
+      }
+    },
+    {
+      "id": "STAGE01-DATA-CLI",
+      "name": "Data acquisition command line interface",
+      "status": "CI_PASSED_AWAITING_DEVICE_AND_REAL_SOURCE_ACCEPTANCE",
+      "stage": "01",
+      "roadmap_reference": "docs/PHASE01_DATA_CATALOG.md",
+      "files": [
+        "src/data/cli.py",
+        "tests/test_data_cli.py"
+      ],
+      "inputs": [
+        "CLI arguments"
+      ],
+      "outputs": [
+        "command output",
+        "exit status"
+      ],
+      "acceptance": {
+        "code_present": "DECLARED_FILES_MUST_EXIST",
+        "unit_test": "VERIFIED_BY_TOOLS_STAGE_ACCEPTANCE",
+        "ci": "PASS_ON_eed20d5fc6ea5a4af853b4cf4129196fd5579351",
+        "termux": "NOT_RUN",
+        "real_source": "AWAITING_SOURCE"
       }
     }
   ],

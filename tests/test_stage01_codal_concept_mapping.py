@@ -1,6 +1,7 @@
 import sqlite3
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from src.core.database import Database
@@ -41,6 +42,21 @@ class CodalConceptMappingTests(unittest.TestCase):
                 conn.execute('SELECT COUNT(*) FROM codal_financial_concept_map').fetchone()[0],
                 1,
             )
+
+    def test_financial_extractor_uses_central_database_gateway(self):
+        calls = []
+        original_connect = Database.connect
+
+        def tracked_connect(database):
+            calls.append(database.path)
+            return original_connect(database)
+
+        html = '<table><tr><th>شرح</th><th>مبلغ</th></tr><tr><td>جمع دارایی‌ها</td><td>1000</td></tr></table>'
+        with patch.object(Database, "connect", tracked_connect):
+            extract_and_persist(html, "doc-gateway-001", self.db, {"title": "صورت وضعیت مالی"})
+
+        self.assertTrue(calls)
+        self.assertTrue(all(path == self.db.resolve() for path in calls))
 
     def test_unmapped_label_stays_unmapped(self):
         result = resolve_label(self.db, 'جمع دارایی‌ها')

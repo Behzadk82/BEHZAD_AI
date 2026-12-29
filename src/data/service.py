@@ -383,8 +383,18 @@ class DataService:
                       (now_iso(),status,seen,saved,duplicates,canonical(errors),rid))
 
     def _upsert_instrument(self, row: dict, source_id: str):
-        code = str(pick(row,"insCode","inscode","instrumentId","instrumentID","instrument_id","insID","insId","id", default="")).strip()
-        symbol = str(pick(row,"lva","lVa","LVA","lVal18AFC","symbol","ticker","Symbol","shortName","shortname","instrumentName", default="")).strip()
+        code_value = pick(
+            row, "insCode", "inscode", "instrumentId", "instrumentID",
+            "instrument_id", "insID", "insId", "id", default="",
+        )
+        symbol_value = pick(
+            row, "lva", "lVa", "LVA", "lVal18AFC", "symbol", "ticker",
+            "Symbol", "shortName", "shortname", "instrumentName", default="",
+        )
+        if isinstance(code_value, bool) or isinstance(symbol_value, bool):
+            return False, "invalid_identity_type"
+        code = str(code_value).strip()
+        symbol = str(symbol_value).strip()
         name_value = pick(row,"lvc","lVc","LVC","lVal30","name","companyName","longName")
         name = str(name_value).strip() if name_value is not None and str(name_value).strip() else None
         if not code or not symbol: return False, "missing_identity"
@@ -1777,7 +1787,7 @@ class DataService:
             "codal_extraction": {},
             "identity": {}, "observations": {}, "ingestion": {},
         }
-        with closing(self.db.connect()) as conn:
+        with closing(self.db.connect_readonly()) as conn:
             names = {r["name"] for r in conn.execute(
                 "SELECT name FROM sqlite_master WHERE type='table'"
             ).fetchall()}
@@ -2024,7 +2034,7 @@ class DataService:
                 "PRAGMA foreign_key_check"
             ).fetchall())
 
-        health = self.db.health_check()
+        health = self.db.read_only_integrity_check()
         snapshot["physical_integrity"] = {
             "ok": bool(health.get("ok")),
             "integrity": health.get("integrity"),

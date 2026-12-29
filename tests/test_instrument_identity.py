@@ -24,6 +24,13 @@ class InstrumentIdentityTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def test_constructor_does_not_create_missing_database(self):
+        missing = Path(self.tmp.name) / "missing" / "identity.sqlite3"
+        with self.assertRaises(IdentityError):
+            InstrumentIdentityService(missing)
+        self.assertFalse(missing.exists())
+        self.assertFalse(missing.parent.exists())
+
     def test_register_instrument(self):
         self.service.register_instrument("INS-001", canonical_symbol="ABC")
         self.assertEqual(
