@@ -56,13 +56,15 @@ class MarketDataServiceQualityLinkTests(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
-    def test_market_data_service_uses_central_database_gateway(self):
+    def test_market_data_service_reads_through_readonly_gateway(self):
         database = Database(self.db_path, busy_timeout_ms=30000)
-        with patch.object(database, "connect", wraps=database.connect) as connect:
+        with patch.object(
+            database, "execute_readonly", wraps=database.execute_readonly
+        ) as execute_readonly:
             service = MarketDataService(database)
             service.quality_report()
             self.assertEqual(service.database_path, str(database.path))
-            connect.assert_called_once()
+            execute_readonly.assert_called_once()
 
     def test_constraint_failure_is_not_misclassified_as_duplicate(self):
         result = self.service.ingest("src", "daily", [{
