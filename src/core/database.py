@@ -194,5 +194,12 @@ class Database:
         return destination
 
     def execute(self, sql: str, parameters: tuple = ()) -> list[dict[str, Any]]:
-        """Execute a parameterized read query through a strictly read-only connection."""
-        return self.execute_readonly(sql, parameters)
+        """Execute parameterized SQL through the central writable gateway.
+
+        Use execute_readonly() for queries that must never open a writable connection.
+        """
+        with self.connect() as conn:
+            cursor = conn.execute(sql, parameters)
+            if cursor.description is None:
+                return []
+            return [dict(row) for row in cursor.fetchall()]
