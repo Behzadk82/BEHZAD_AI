@@ -178,6 +178,20 @@ def test_database_readonly_connection_blocks_mutations_and_does_not_create_missi
         Database(missing).connect_readonly()
     assert not missing.parent.exists()
 
+
+def test_database_execute_uses_read_only_connection(tmp_path):
+    path = tmp_path / "central.sqlite3"
+    _database(path, [])
+    db = Database(path)
+
+    assert db.execute("SELECT COUNT(*) AS n FROM market_observations") == [{"n": 0}]
+
+    with pytest.raises(sqlite3.OperationalError, match="readonly"):
+        db.execute("DELETE FROM market_observations")
+
+    assert db.execute("SELECT COUNT(*) AS n FROM market_observations") == [{"n": 0}]
+
+
 def test_daily_history_reports_full_table_field_and_quality_coverage(tmp_path):
     path = tmp_path / "central.sqlite3"
     _database(path, [])
