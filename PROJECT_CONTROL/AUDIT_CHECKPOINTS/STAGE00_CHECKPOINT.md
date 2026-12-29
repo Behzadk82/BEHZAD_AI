@@ -162,3 +162,13 @@ PR ممیزی: #64
 - commit آزمون: `7e47462c860e74beaeb68c95909c1c5e914de4f5`
 - آزمون محلی/CI این تغییر: `NOT_RUN` تا دریافت نتیجه workflow.
 - این تغییر روی فایل/دیتابیس عملیاتی کاربر اجرا نشده است؛ فقط مسیر کد مخزن اصلاح شده است.
+
+
+## افزوده اجرایی سوم 2026-12-29 — اصلاح قرارداد Database Gateway پس از CI
+
+- CI روی commit قبلی `9c21aee8d8279811399add7c5be39ee5f3399b86` در هر سه نسخه Python 3.11/3.12/3.13 شکست خورد: 891 passed، 1 failed، 5 skipped. علت: آزمون `test_history_coverage_excludes_records_from_other_providers` برای UPDATE از `Database.execute()` استفاده می‌کند و تغییر قبلی آن را ناخواسته read-only کرده بود.
+- اصلاح: `Database.execute()` دوباره قرارداد عمومی اجرای SQL (خواندن/نوشتن) را از طریق اتصال Gateway حفظ می‌کند؛ برای مسیرهای الزاماً خواندنی باید صریحاً `execute_readonly()` فراخوانی شود.
+- آزمون قبلی با آزمونی جایگزین شد که قابلیت CREATE/INSERT/SELECT از `execute()` و رد DELETE از `execute_readonly()` را بررسی می‌کند.
+- `MarketDataService.quality_report()` و `get_records()` به `Database.execute_readonly()` منتقل شدند تا SELECTهای سرویس با اتصال فقط‌خواندنی انجام شوند.
+- commitهای اصلاح: `70111352a62ab5dd6e8eed0a0d9eb1e82d1bfbba`، `368e3894171206c8a6a373f6dd80853a4e6d4a9a`، `888c23942ea2de69d22e6d092decbb02167a2de1`.
+- نتیجه CI برای HEAD اصلاح‌شده هنوز دریافت نشده است؛ PASS اعلام نمی‌شود. دیتابیس عملیاتی و main تغییر نکرده‌اند.
