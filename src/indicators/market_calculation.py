@@ -3,9 +3,10 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 import math
-import sqlite3
 import json
 import hashlib
+
+from src.core.database import Database
 
 
 class MarketCalculationError(ValueError):
@@ -236,22 +237,17 @@ def load_instrument_ohlcv(database_path, instrument_id, limit=500):
     if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1:
         raise MarketCalculationError("limit must be a positive integer")
 
-    conn = sqlite3.connect(str(database_path))
-    conn.row_factory = sqlite3.Row
-    try:
-        rows = conn.execute(
-            """
-            SELECT observed_at, payload_json, payload_hash
-            FROM market_observations
-            WHERE instrument_id = ?
-              AND observation_type = 'daily_history'
-            ORDER BY observed_at DESC
-            LIMIT ?
-            """,
-            (str(instrument_id), limit)
-        ).fetchall()
-    finally:
-        conn.close()
+    rows = Database(database_path).execute_readonly(
+        """
+        SELECT observed_at, payload_json, payload_hash
+        FROM market_observations
+        WHERE instrument_id = ?
+          AND observation_type = 'daily_history'
+        ORDER BY observed_at DESC
+        LIMIT ?
+        """,
+        (str(instrument_id), limit)
+    )
 
     parsed = []
     for row in rows:
