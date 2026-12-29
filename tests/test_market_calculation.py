@@ -1,5 +1,8 @@
 
 import pytest
+import json
+import sqlite3
+from src.indicators.market_calculation import load_instrument_ohlcv
 from src.indicators.market_calculation import (
     sma, ema, rsi, atr, macd, bollinger_bands, obv,
     calculate_indicator, MarketCalculationError
@@ -46,3 +49,28 @@ def test_rejects_nan():
 def test_rejects_negative_volume():
     with pytest.raises(MarketCalculationError):
         obv([1,2], [10,-1])
+
+def test_load_instrument_ohlcv_uses_read_only_gateway(tmp_path):
+    database_path = tmp_path / "market.sqlite3"
+    with sqlite3.connect(database_path) as conn:
+        conn.execute("""
+            CREATE TABLE market_observations (
+                observed_at TEXT,
+                payload_json TEXT,
+                payload_hash TEXT,
+                instrument_id TEXT,
+                observation_type TEXT
+            )
+        """)
+        conn.execute(
+            "INSERT INTO market_observations VALUES(?,?,?,?,?)",
+            ("2026-01-01T00:00:00+00:00",
+             json.dumps({"open": 10, "high": 12, "low": 9, "close": 11, "volume": 100}),
+             "hash-1", "INS-1", "daily_history"),
+        )
+
+    before = database_path.read_bytes()
+    result = load_instrument_ohlcv(database_path, "INS-1")
+    assert result["record_count"] == 1
+    assert result["records"][0]["close"] == 11
+    assert database_path.read_bytes() == before
