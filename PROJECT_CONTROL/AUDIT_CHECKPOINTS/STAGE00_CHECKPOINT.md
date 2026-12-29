@@ -172,3 +172,11 @@ PR ممیزی: #64
 - `MarketDataService.quality_report()` و `get_records()` به `Database.execute_readonly()` منتقل شدند تا SELECTهای سرویس با اتصال فقط‌خواندنی انجام شوند.
 - commitهای اصلاح: `70111352a62ab5dd6e8eed0a0d9eb1e82d1bfbba`، `368e3894171206c8a6a373f6dd80853a4e6d4a9a`، `888c23942ea2de69d22e6d092decbb02167a2de1`.
 - نتیجه CI برای HEAD اصلاح‌شده هنوز دریافت نشده است؛ PASS اعلام نمی‌شود. دیتابیس عملیاتی و main تغییر نکرده‌اند.
+
+
+## افزوده اجرایی چهارم 2026-12-29 — هم‌راستاسازی آزمون سرویس با Gateway فقط‌خواندنی
+
+- CI روی commit `888c23942ea2de69d22e6d092decbb02167a2de1` شکست داد: 891 passed، 1 failed. شکست از آزمونی بود که هنوز انتظار داشت `MarketDataService.quality_report()` از `connect()` استفاده کند؛ پس از انتقال صحیح SELECT به `execute_readonly()`، انتظار تست قدیمی منسوخ شده بود.
+- آزمون `test_market_data_service_uses_central_database_gateway` به `test_market_data_service_reads_through_readonly_gateway` تغییر کرد و اکنون فراخوانی صریح `execute_readonly()` را می‌سنجد.
+- commit اصلاح آزمون: `6d9906773d244a47e80d07a27def8b4b3668fa76`.
+- CI برای commit جدید هنوز گزارش نشده است؛ نتیجه PASS ثبت نمی‌شود.
