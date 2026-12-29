@@ -145,15 +145,12 @@ class MarketDataService:
                 "status":batch_status}
 
     def quality_report(self,batch_id=None):
-        with self._db() as c:
-            if batch_id is None:
-                rows=c.execute("""SELECT issue_code,severity,COUNT(*) count
-                FROM market_data_quality_issues GROUP BY issue_code,severity""")
-            else:
-                rows=c.execute("""SELECT issue_code,severity,COUNT(*) count
-                FROM market_data_quality_issues WHERE batch_id=?
-                GROUP BY issue_code,severity""",(batch_id,))
-            return [dict(r) for r in rows]
+        if batch_id is None:
+            return self.database.execute_readonly("""SELECT issue_code,severity,COUNT(*) count
+            FROM market_data_quality_issues GROUP BY issue_code,severity""")
+        return self.database.execute_readonly("""SELECT issue_code,severity,COUNT(*) count
+        FROM market_data_quality_issues WHERE batch_id=?
+        GROUP BY issue_code,severity""",(batch_id,))
 
     def get_records(self,instrument_id=None,symbol=None,
                     dataset_type=None,limit=1000):
@@ -165,8 +162,8 @@ class MarketDataService:
             if val is not None:
                 where.append(key+"=?");args.append(val)
         clause=(" WHERE "+" AND ".join(where)) if where else ""
-        with self._db() as c:
-            rows=c.execute("SELECT * FROM market_data_records"+clause+
-                " ORDER BY observation_time,record_id LIMIT ?",
-                (*args,limit)).fetchall()
-        return [dict(r) for r in rows]
+        return self.database.execute_readonly(
+            "SELECT * FROM market_data_records"+clause+
+            " ORDER BY observation_time,record_id LIMIT ?",
+            (*args,limit)
+        )
