@@ -1,0 +1,54 @@
+═══ STAGE 00 — PYTEST RUN ═══
+Date: 2026-12-30T12:26:57+03:30
+HEAD: 76ff198
+
+── Environment ──
+Python: Python 3.13.13
+pip:    pip 26.1.2 from /data/data/com.termux/files/usr/lib/python3.13/site-packages/pip (python 3.13)
+pytest: 9.2.0
+
+── Collection ──
+    from fastapi.openapi.models import APIKey, APIKeyIn
+/data/data/com.termux/files/usr/lib/python3.13/site-packages/fastapi/openapi/models.py:107: in <module>
+    class Schema(BaseModel):
+/data/data/com.termux/files/usr/lib/python3.13/site-packages/pydantic/main.py:286: in __new__
+    cls.__try_update_forward_refs__()
+/data/data/com.termux/files/usr/lib/python3.13/site-packages/pydantic/main.py:808: in __try_update_forward_refs__
+    update_model_forward_refs(cls, cls.__fields__.values(), cls.__config__.json_encoders, localns, (NameError,))
+/data/data/com.termux/files/usr/lib/python3.13/site-packages/pydantic/typing.py:554: in update_model_forward_refs
+    update_field_forward_refs(f, globalns=globalns, localns=localns)
+/data/data/com.termux/files/usr/lib/python3.13/site-packages/pydantic/typing.py:520: in update_field_forward_refs
+    field.type_ = evaluate_forwardref(field.type_, globalns, localns or None)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/data/data/com.termux/files/usr/lib/python3.13/site-packages/pydantic/typing.py:66: in evaluate_forwardref
+    return cast(Any, type_)._evaluate(globalns, localns, set())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: ForwardRef._evaluate() missing 1 required keyword-only argument: 'recursive_guard'
+=========================== short test summary info ============================
+ERROR tests/test_stage08_api_dashboard_contract.py - TypeError: ForwardRef._e...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+813 tests collected, 1 error in 15.35s
+
+── Run Summary ──
+============================= test session starts ==============================
+platform android -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0 -- /data/data/com.termux/files/usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /storage/emulated/0/Download/BEHZAD_AI
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 813 items / 1 error
+
+==================================== ERRORS ====================================
+________ ERROR collecting tests/test_stage08_api_dashboard_contract.py _________
+E   TypeError: ForwardRef._evaluate() missing 1 required keyword-only argument: 'recursive_guard'
+=========================== short test summary info ============================
+ERROR tests/test_stage08_api_dashboard_contract.py - TypeError: ForwardRef._e...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 5.51s ===============================
+
+── Counts ──
+passed: 0
+0
+failed: 0
+0
+errors: 2
