@@ -68,3 +68,22 @@ The event loop scope for asynchronous fixtures will default to the fixture scope
 
 **Stage 01 — IN PROGRESS** (initial inventory complete)
 
+
+---
+
+## 01-A — `src/data/service.py` Deep Audit
+
+**Date:** 2026-12-30T19:48:20+03:30
+**Commit:** `850e0e6`
+
+- LOC: 2850  |  Size: 122K
+- Data-layer tests: **91 passed**, 0 failed, 0 skipped
+- Deep audit report: `PROJECT_CONTROL/AUDIT_CHECKPOINTS/STAGE01_01A_SERVICE_AUDIT.md`
+
+- [x] 01-A Deep audit `src/data/service.py`
+- [ ] 01-B Verify DB path contract
+- [ ] 01-C `instrument_identity.py`
+- [ ] 01-D Schema files vs DB tables
+- [ ] 01-E Duplicate persistence paths
+- [ ] 01-F Mapping to 240-task
+- [ ] 01-G Final report
