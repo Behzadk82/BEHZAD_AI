@@ -49,10 +49,10 @@ venv/
 *.tmp
 *.swp
 *~
-_history/
-reports/
-dashboard/
-data/
+/_history/
+/reports/
+/dashboard/
+/data/
 BEHZAD_AI_*ANALYSIS*.txt
 BEHZAD_AI_*AUDIT*.txt
 BEHZAD_AI_*BRIEF*.txt
