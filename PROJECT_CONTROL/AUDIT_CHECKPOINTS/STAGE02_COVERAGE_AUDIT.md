@@ -1,0 +1,225 @@
+# STAGE 02 — Coverage Audit: Wired vs Orphaned
+
+**Date:** 2026-12-30T20:02:00+03:30
+**Commit:** `aaa6bad`
+
+## Total indicators: **291**
+
+- `src/indicators/registry.py` (3KB)
+- `src/indicators/mother_catalog.py` (12KB)
+- `src/indicators/mother_engine.py` (5KB)
+- `src/indicators/engine.py` (9KB)
+- `src/indicators/advanced_service.py` (8KB)
+- `src/indicators/market_calculation.py` (9KB)
+- `src/technical_analysis/catalog.py` (5KB)
+- `src/technical_analysis/engine.py` (74KB)
+- `src/technical_analysis/service.py` (4KB)
+
+## Wiring status
+
+- **Wired**: **86**
+- **Orphaned**: **205**
+
+### Orphaned (complete list, first 200)
+
+- `absorption_detection` — `src/indicators/orderflow.py [func]`
+- `accelerator_oscillator` — `src/indicators/momentum.py [func]`
+- `active_buyer_code_count` — `src/indicators/stage02_iran_batch3.py [func]`
+- `active_seller_code_count` — `src/indicators/stage02_iran_batch3.py [func]`
+- `adaptive_trend_indicator` — `src/indicators/composite.py [func]`
+- `advance_decline_line` — `src/indicators/advanced.py [func]`
+- `adx` — `src/indicators/advanced.py [func]`
+- `alligator` — `src/indicators/trend.py [func]`
+- `alphatrend` — `src/indicators/composite.py [func]`
+- `anchored_vwap` — `src/indicators/volume.py [func]`
+- `aroon` — `src/indicators/advanced.py [func]`
+- `atr_trailing_stop` — `src/indicators/composite.py [func]`
+- `autocorrelation` — `src/indicators/advanced.py [func]`
+- `automatic_trendlines` — `src/indicators/price_structure.py [func]`
+- `average_range` — `src/indicators/volatility.py [func]`
+- `awesome_oscillator` — `src/indicators/momentum.py [func]`
+- `balance_of_power` — `src/indicators/momentum.py [func]`
+- `beta` — `src/indicators/statistical.py [func]`
+- `bid_ask_imbalance` — `src/indicators/orderflow.py [func]`
+- `block_trade_value` — `src/indicators/stage02_iran_batch4.py [func]`
+- `bollinger_bandwidth` — `src/indicators/volatility.py [func]`
+- `buy_sell_order_volume_ratio` — `src/indicators/stage02_iran_batch4.py [func]`
+- `buy_sell_volume` — `src/indicators/volume.py [func]`
+- `buyer_seller_count_ratio` — `src/indicators/stage02_iran_batch1.py [func]`
+- `calculate_market_indicator_snapshot` — `src/indicators/market_data_adapter.py [func]`
+- `calendar_seasonality` — `src/indicators/cycles.py [func]`
+- `calmar_ratio` — `src/indicators/statistical.py [func]`
+- `camarilla_pivot_points` — `src/indicators/price_structure.py [func]`
+- `chaikin_money_flow` — `src/indicators/advanced.py [func]`
+- `chaikin_oscillator` — `src/indicators/volume.py [func]`
+- `chaikin_volatility` — `src/indicators/volatility.py [func]`
+- `chande_kroll_stop` — `src/indicators/trend.py [func]`
+- `chandelier_exit` — `src/indicators/composite.py [func]`
+- `choppiness_index` — `src/indicators/volatility.py [func]`
+- `cmo` — `src/indicators/momentum.py [func]`
+- `connors_rsi` — `src/indicators/momentum.py [func]`
+- `coppock_curve` — `src/indicators/trend.py [func]`
+- `correlation_coefficient` — `src/indicators/statistical.py [func]`
+- `covariance` — `src/indicators/statistical.py [func]`
+- `cumulative_delta` — `src/indicators/orderflow.py [func]`
+- `cumulative_volume_delta` — `src/indicators/volume.py [func]`
+- `cycle_oscillator` — `src/indicators/cycles.py [func]`
+- `demark_pivot_points` — `src/indicators/price_structure.py [func]`
+- `dividend_adjusted_return` — `src/indicators/stage02_iran_batch5.py [func]`
+- `dmi` — `src/indicators/trend.py [func]`
+- `dom` — `src/indicators/orderflow.py [func]`
+- `dominant_cycle` — `src/indicators/advanced.py [func]`
+- `dominant_cycle_estimate` — `src/indicators/cycles.py [func]`
+- `donchian` — `src/indicators/advanced.py [func]`
+- `donchian_breakout` — `src/indicators/price_structure.py [func]`
+- `ease_of_movement` — `src/indicators/volume.py [func]`
+- `ehlers_mesa` — `src/indicators/cycles.py [func]`
+- `elder_impulse_system` — `src/indicators/composite.py [func]`
+- `elder_ray` — `src/indicators/momentum.py [func]`
+- `entropy` — `src/indicators/statistical.py [func]`
+- `equal_weight_index_return` — `src/indicators/stage02_iran_batch5.py [func]`
+- `fibonacci_extension` — `src/indicators/price_structure.py [func]`
+- `fibonacci_pivot_points` — `src/indicators/price_structure.py [func]`
+- `fibonacci_projection` — `src/indicators/price_structure.py [func]`
+- `fibonacci_retracement` — `src/indicators/price_structure.py [func]`
+- `fibonacci_time_zones` — `src/indicators/price_structure.py [func]`
+- `fisher_cycle` — `src/indicators/cycles.py [func]`
+- `fisher_transform` — `src/indicators/momentum.py [func]`
+- `fixed_range_volume_profile` — `src/indicators/volume.py [func]`
+- `footprint_chart` — `src/indicators/orderflow.py [func]`
+- `force_index` — `src/indicators/volume.py [func]`
+- `fourier_transform` — `src/indicators/cycles.py [func]`
+- `fractal_dimension` — `src/indicators/statistical.py [func]`
+- `fractals` — `src/indicators/price_structure.py [func]`
+- `frama` — `src/indicators/trend.py [func]`
+- `free_float_change` — `src/indicators/stage02_iran_batch5.py [func]`
+- `gann_fan` — `src/indicators/price_structure.py [func]`
+- `gann_square` — `src/indicators/price_structure.py [func]`
+- `garman_klass_volatility` — `src/indicators/volatility.py [func]`
+- `halftrend` — `src/indicators/composite.py [func]`
+- `hilbert_transform` — `src/indicators/cycles.py [func]`
+- `historical_volatility` — `src/indicators/volatility.py [func]`
+- `hurst_exponent` — `src/indicators/statistical.py [func]`
+- `iceberg_detection` — `src/indicators/orderflow.py [func]`
+- `ichimoku` — `src/indicators/advanced.py [func]`
+- `impulse_macd` — `src/indicators/composite.py [func]`
+- `information_ratio` — `src/indicators/statistical.py [func]`
+- `kama` — `src/indicators/trend.py [func]`
+- `keltner` — `src/indicators/advanced.py [func]`
+- `klinger_volume_oscillator` — `src/indicators/volume.py [func]`
+- `kst` — `src/indicators/momentum.py [func]`
+- `kurtosis` — `src/indicators/statistical.py [func]`
+- `large_trade_detection` — `src/indicators/orderflow.py [func]`
+- `linear_regression_indicator` — `src/indicators/stage02_batch1.py [func]`
+- `linear_regression_slope` — `src/indicators/statistical.py [func]`
+- `liquidation_data` — `src/indicators/orderflow.py [func]`
+- `liquidity_heatmap` — `src/indicators/orderflow.py [func]`
+- `macd_histogram` — `src/indicators/momentum.py [func]`
+- `machine_learning_trend_classifier` — `src/indicators/composite.py [func]`
+- `main` — `src/indicators/advanced_cli.py [func]`
+- `market_depth` — `src/indicators/orderflow.py [func]`
+- `market_depth_imbalance` — `src/indicators/orderflow.py [func]`
+- `market_facilitation_index` — `src/indicators/volume.py [func]`
+- `market_profile` — `src/indicators/orderflow.py [func]`
+- `mass_index` — `src/indicators/volatility.py [func]`
+- `maximum_drawdown` — `src/indicators/statistical.py [func]`
+- `mcginley_dynamic` — `src/indicators/trend.py [func]`
+- `median_lines` — `src/indicators/price_structure.py [func]`
+- `money_flow_index` — `src/indicators/advanced.py [func]`
+- `monte_carlo_simulation` — `src/indicators/statistical.py [func]`
+- `moving_average_ribbon` — `src/indicators/trend.py [func]`
+- `natr` — `src/indicators/volatility.py [func]`
+- `negative_volume_index` — `src/indicators/volume.py [func]`
+- `open_interest` — `src/indicators/orderflow.py [func]`
+- `order_book_imbalance` — `src/indicators/advanced.py [func]`
+- `order_flow_imbalance` — `src/indicators/orderflow.py [func]`
+- `order_power_ratio` — `src/indicators/stage02_iran_batch4.py [func]`
+- `parabolic_sar` — `src/indicators/trend.py [func]`
+- `parkinson_volatility` — `src/indicators/volatility.py [func]`
+- `percentile_rank` — `src/indicators/statistical.py [func]`
+- `persist_result` — `src/indicators/mother_execution.py [func]`
+- `pivot_points` — `src/indicators/price_structure.py [func]`
+- `point_of_control` — `src/indicators/orderflow.py [func]`
+- `positive_volume_index` — `src/indicators/volume.py [func]`
+- `price_limit_position` — `src/indicators/advanced.py [func]`
+- `price_oscillator` — `src/indicators/momentum.py [func]`
+- `pvt` — `src/indicators/volume.py [func]`
+- `qqe` — `src/indicators/composite.py [func]`
+- `qstick` — `src/indicators/momentum.py [func]`
+- `quantile_regression` — `src/indicators/statistical.py [func]`
+- `queue_buy_sell_state` — `src/indicators/stage02_iran_batch4.py [func]`
+- `r_squared` — `src/indicators/statistical.py [func]`
+- `range_filter` — `src/indicators/composite.py [func]`
+- `relative_momentum_index` — `src/indicators/momentum.py [func]`
+- `relative_vigor_index` — `src/indicators/momentum.py [func]`
+- `relative_volume_at_time` — `src/indicators/composite.py [func]`
+- `retail_average_buy_value` — `src/indicators/stage02_iran_batch1.py [func]`
+- `retail_average_sell_value` — `src/indicators/stage02_iran_batch1.py [func]`
+- `retail_buy_sell_volume_ratio` — `src/indicators/stage02_iran_batch2.py [func]`
+- `retail_flow_imbalance` — `src/indicators/advanced.py [func]`
+- `retail_institutional_ownership_change` — `src/indicators/stage02_iran_batch4.py [func]`
+- `retail_money_inflow` — `src/indicators/stage02_iran_batch2.py [func]`
+- `retail_money_outflow` — `src/indicators/stage02_iran_batch2.py [func]`
+- `retail_net_cash_flow` — `src/indicators/stage02_iran_batch2.py [func]`
+- `retail_small_trade_value` — `src/indicators/stage02_iran_batch2.py [func]`
+- `retail_vs_institutional_buying_power` — `src/indicators/stage02_iran_batch1.py [func]`
+- `retail_vs_institutional_selling_power` — `src/indicators/stage02_iran_batch1.py [func]`
+- `rogers_satchell_volatility` — `src/indicators/volatility.py [func]`
+- `rolling_beta` — `src/indicators/advanced.py [func]`
+- `rolling_correlation` — `src/indicators/advanced.py [func]`
+- `rolling_std` — `src/indicators/advanced.py [func]`
+- `rolling_symbol_index_correlation` — `src/indicators/stage02_iran_batch5.py [func]`
+- `rolling_variance` — `src/indicators/advanced.py [func]`
+- `rolling_volatility` — `src/indicators/statistical.py [func]`
+- `rolling_vwap` — `src/indicators/advanced.py [func]`
+- `schaff_trend_cycle` — `src/indicators/trend.py [func]`
+- `seasonal_cycle` — `src/indicators/cycles.py [func]`
+- `sharpe_ratio` — `src/indicators/statistical.py [func]`
+- `sinewave_indicator` — `src/indicators/cycles.py [func]`
+- `skewness` — `src/indicators/statistical.py [func]`
+- `smi_ergodic` — `src/indicators/momentum.py [func]`
+- `smma` — `src/indicators/trend.py [func]`
+- `sortino_ratio` — `src/indicators/statistical.py [func]`
+- `spectral_analysis` — `src/indicators/cycles.py [func]`
+- `squeeze_momentum` — `src/indicators/volatility.py [func]`
+- `squeeze_pro` — `src/indicators/composite.py [func]`
+- `ssl_channel` — `src/indicators/trend.py [func]`
+- `ssl_hybrid` — `src/indicators/composite.py [func]`
+- `standard_score` — `src/indicators/statistical.py [func]`
+- `stochastic_rsi` — `src/indicators/momentum.py [func]`
+- `supertrend` — `src/indicators/trend.py [func]`
+- `support_resistance_zones` — `src/indicators/price_structure.py [func]`
+- `suspicious_volume_flag` — `src/indicators/stage02_iran_batch3.py [func]`
+- `time_and_sales` — `src/indicators/orderflow.py [func]`
+- `time_series_decomposition` — `src/indicators/cycles.py [func]`
+- `tpo_profile` — `src/indicators/orderflow.py [func]`
+- `trend_magic` — `src/indicators/trend.py [func]`
+- `trend_trigger_factor` — `src/indicators/composite.py [func]`
+- `treynor_ratio` — `src/indicators/statistical.py [func]`
+- `trix` — `src/indicators/trend.py [func]`
+- `ttm_squeeze` — `src/indicators/composite.py [func]`
+- `turnover_to_market_cap_ratio` — `src/indicators/stage02_iran_batch3.py [func]`
+- `ulcer_index` — `src/indicators/volatility.py [func]`
+- `ultimate_oscillator` — `src/indicators/momentum.py [func]`
+- `ut_bot` — `src/indicators/composite.py [func]`
+- `vfi` — `src/indicators/composite.py [func]`
+- `visible_range_volume_profile` — `src/indicators/volume.py [func]`
+- `vix_index` — `src/indicators/volatility.py [func]`
+- `volatility_stop` — `src/indicators/volatility.py [func]`
+- `volume_clusters` — `src/indicators/orderflow.py [func]`
+- `volume_delta` — `src/indicators/volume.py [func]`
+- `volume_profile` — `src/indicators/volume.py [func]`
+- `volume_rate_of_change` — `src/indicators/volume.py [func]`
+- `volume_sma` — `src/indicators/volume.py [func]`
+- `volume_to_free_float_ratio` — `src/indicators/stage02_iran_batch5.py [func]`
+- `volume_to_monthly_average_ratio` — `src/indicators/stage02_iran_batch3.py [func]`
+- `vortex` — `src/indicators/stage02_batch1.py [func]`
+- `vortex_trend` — `src/indicators/composite.py [func]`
+- `vpci` — `src/indicators/composite.py [func]`
+- `vwap` — `src/indicators/advanced.py [func]`
+- `vwap_deviation` — `src/indicators/orderflow.py [func]`
+- `vwma` — `src/indicators/trend.py [func]`
+- `wavelet_analysis` — `src/indicators/cycles.py [func]`
+- `wavetrend` — `src/indicators/composite.py [func]`
+- `williams_r` — `src/indicators/momentum.py [func]`
+- ... (5 more)
