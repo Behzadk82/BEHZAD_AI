@@ -1,0 +1,549 @@
+نقشهٔ مراحل اجرایی BEHZAD_AI بر اساس متن دریافت‌شده
+این نقشه، دسته‌بندی اجرایی است؛ شماره‌های داخل پرانتز به شمارهٔ بخش و بند در سند تو اشاره می‌کنند تا بتوانیم ردگیری کنیم هر مورد کجا قرار گرفته است.
+مرحلهٔ ۱ — زیرساخت داده، دریافت اطلاعات و کنترل کیفیت داده‌های بازار
+1.هدف: فراهم‌کردن داده‌های معتبر و قابل‌ردیابی برای تمام تحلیل‌های بعدی.
+زیرمجموعه‌ها
+شناسایی نمادهای فعال
+تفکیک نمادهای غیرفعال و متوقف
+2.داده‌های معاملاتی و تاریخی — بخش ۳، بند ۲، موارد ۳ تا ۶
+تاریخچهٔ قیمت
+اطلاعات لحظه‌ای بازار
+حجم معاملات
+ارزش معاملات
+3.داده‌های مالکیت و سهام — بخش ۳، بند ۲، موارد ۷ تا ۹
+اطلاعات حقیقی و حقوقی
+سهامداران عمده
+شناوری سهام
+4.داده‌های بنیادی و رویدادی — بخش ۳، بند ۲، موارد ۱۰ تا ۱۴
+اطلاعیه‌های کدال
+گزارش‌های مالی
+افزایش سرمایه
+سود تقسیمی
+5.داده‌های خبری و محیطی — بخش ۳، بند ۲، موارد ۱۵ تا ۱۷
+اخبار شرکت‌ها
+اخبار صنعت
+اخبار اقتصادی و بازارهای جهانی
+6.کنترل کیفیت و تازگی داده — بخش ۳، بند ۲، موارد ۱۸ تا ۲۰
+کشف دادهٔ تکراری
+کشف دادهٔ ناقص
+کنترل صحت و زمان به‌روزرسانی
+وابستگی: این مرحله پایهٔ تحلیل تکنیکال، بنیادی، اقتصاد کلان، احساسات، ریزساختار و مدل‌های کمی است.
+مرحلهٔ ۲ — موتور اندیکاتورها و ابزارهای تکنیکال
+مرجع: بخش ۱ سند، بندهای ۱ تا ۱۰.
+این مرحله خودش به ده زیرمجموعه تقسیم می‌شود؛ فهرست ابزارها در اینجا به همان ترتیب سند نگه داشته شده است.
+۲.۱ اندیکاتورهای روند (Trend Indicators)
+SMA، EMA، WMA، VWMA، SMMA، DEMA، TEMA، HMA، ZLEMA، KAMA، ALMA، McGinley
+Dynamic، Supertrend، Ichimoku Cloud، Parabolic SAR، ADX، Aroon، Vortex Indicator، DMI، MACD، TRIX، Linear Regression، Moving Average Ribbon، Alligator، Fractal Adaptive Moving Average، Chande Kroll Stop، Coppock Curve، Schaff Trend Cycle، SSL Channel، Trend Magic
+۲.۲ اندیکاتورهای مومنتوم (Momentum)
+RSI، Stochastic RSI، Stochastic Oscillator، Williams %R، CCI، ROC، Momentum، MACD Histogram، TSI، Ultimate Oscillator، Fisher Transform، Relative Vigor Index (RVI)، Chande Momentum Oscillator (CMO)، Awesome Oscillator، Accelerator Oscillator، KST، DPO، PPO، Balance of Power، Elder Ray Index، Connors RSI، Relative Momentum Index، Qstick، SMI Ergodic، Price Oscillator.
+۲.۳ اندیکاتورهای نوسان (Volatility)
+Bollinger Bands، Bollinger Bandwidth، ATR، NATR، Keltner Channels، Donchian Channels، Chaikin Volatility، Historical Volatility، Parkinson Volatility، Garman-Klass Volatility، Rogers-Satchell Volatility، Yang-Zhang Volatility، Standard Deviation، Ulcer Index، VIX، Choppiness Index، Squeeze Momentum، Average Range، Volatility Stop، Mass Index.
+۲.۴ اندیکاتورهای حجم معاملات (Volume)
+Volume، Volume SMA، OBV، MFI، CMF، Chaikin Oscillator، Accumulation/Distribution، Volume Profile، Fixed Range Volume Profile، Visible Range Volume Profile، VWAP، Anchored VWAP، VWMA، PVT، Force Index، Ease of Movement، Klinger Volume Oscillator، Negative Volume Index، Positive Volume Index، Volume Rate of Change، Relative Volume، Volume Delta، Cumulative Volume Delta، Buy/Sell Volume، Market Facilitation Index.
+۲.۵ اندیکاتورهای حمایت، مقاومت و ساختار قیمت
+Pivot Points، Fibonacci Pivot Points، Camarilla Pivot Points، Woodie Pivot Points، DeMark Pivot Points، Fibonacci Retracement، Fibonacci Extension، Fibonacci Projection، Fibonacci Time Zones، ZigZag، Fractals، Donchian Breakout، Support and Resistance Zones، Automatic Trendlines، Price Channels، Gann Fan، Gann Square، Andrews Pitchfork، Median Lines، Market Structure High/Low.
+۲.۶ اندیکاتورهای جریان سفارش و نقدینگی
+Order Flow، Footprint Chart، Volume Delta، Cumulative Delta، Bid/Ask Imbalance، Market Depth، DOM، Time and Sales، Liquidity Heatmap، Order Book Imbalance، Open Interest، Liquidation Data، Absorption، Iceberg Order Detection، Large Trade Detection، Volume Clusters، VWAP Deviation، Market Profile، TPO Profile، Point of Control (POC).
+۲.۷ اندیکاتورهای آماری و ریاضی
+Z-Score، Standard Score، Linear Regression Slope، R-Squared، Correlation Coefficient، Covariance، Beta، Alpha، Sharpe Ratio، Sortino Ratio، Information Ratio، Treynor Ratio، Maximum Drawdown، Calmar Ratio، Hurst Exponent، Entropy، Fractal Dimension، Autocorrelation، Rolling Correlation، Rolling Volatility، Skewness، Kurtosis، Percentile Rank، Quantile Regression، Monte Carlo Simulation.
+۲.۸ اندیکاتورهای چرخه و زمان
+Ehlers MESA، Hilbert Transform، Dominant Cycle Period، Sinewave Indicator، Fisher Cycle، Spectral Analysis، Fourier Transform، Wavelet Analysis، Seasonal Cycle، Time Series Decomposition، Cycle Oscillator، Calendar Seasonality.
+۲.۹ اندیکاتورهای پیشرفته و ترکیبی
+TTM Squeeze، Squeeze Pro، QQE، SSL Hybrid، WaveTrend، VFI، Vortex Trend، Elder Impulse System، Impulse MACD، Trend Trigger Factor، VPCI، Relative Volume at Time، AlphaTrend، HalfTrend، UT Bot، Chandelier Exit، ATR Trailing Stop، Range Filter، Adaptive Trend Indicator، Machine Learning Trend Classifier
+۲.۱۰ اندیکاتورهای اختصاصی بازارهای مالی ایران
+قدرت خرید حقیقی به حقوقی، قدرت فروش حقیقی به حقوقی، سرانه خرید حقیقی، سرانه فروش حقیقی، نسبت تعداد خریداران به فروشندگان، نسبت حجم خرید حقیقی به فروش حقیقی، ورود پول حقیقی، خروج پول حقیقی، جریان نقدینگی حقیقی، ارزش معاملات خرد، نسبت ارزش معاملات به ارزش بازار، حجم مشکوک، نسبت حجم امروز به میانگین حجم ماه، تعداد کدهای فعال خریدار، تعداد کدهای فعال فروشنده، صف خرید و صف فروش، نسبت سفارش خرید به فروش، تغییر مالکیت حقیقی و حقوقی، قدرت سفارش‌ها، ارزش معاملات بلوکی، تغییرات شناوری، نسبت حجم معاملات به سهام شناور، بازده تعدیل‌شده با سود نقدی، بازده شاخص هم‌وزن، همبستگی نماد با شاخص کل.
+خروجی مرحله: محاسبات و مقادیر اندیکاتورها، همراه با مشخصات ورودی، دوره، روش محاسبه و کنترل صحت؛ هنوز به‌خودی‌خود به معنی تولید سیگنال معاملاتی نیست.
+مرحلهٔ ۳ — موتور تحلیل تکنیکال و رفتار قیمت
+مرجع: بخش ۲، بند ۱؛ وظایف تکمیلی در بخش ۳، بند ۳.
+۳.۱ تحلیل روند و رفتار قیمت
+تحلیل روند (Trend Analysis)
+تحلیل رفتار قیمت (Price Action)
+تحلیل روندهای بلندمدت و کوتاه‌مدت
+تحلیل چندتایم‌فریمی (Multi-Timeframe)
+تحلیل قدرت نسبی نمودارها
+۳.۲ الگوها و کندل‌ها
+تحلیل الگوهای نموداری (Chart Patterns)
+تحلیل کندل‌شناسی (Candlestick Analysis)
+تحلیل امواج الیوت (Elliott Wave)
+تحلیل هارمونیک (Harmonic Patterns)
+۳.۳ سطوح، کانال‌ها و ابزارهای هندسی
+تحلیل حمایت و مقاومت
+تحلیل شکست سطوح (Breakout Analysis)
+تحلیل شکست ناموفق (False Breakout)
+تحلیل پولبک (Pullback)
+تحلیل فیبوناچی
+تحلیل گن (Gann Analysis)
+تحلیل چنگال اندروز
+تحلیل کانال‌های قیمتی
+۳.۴ ساختار بازار و نقدینگی
+تحلیل ساختار بازار (Market Structure)
+تحلیل سقف و کف‌ها (HH, HL, LH, LL)
+تحلیل نواحی عرضه و تقاضا
+تحلیل نقدینگی بازار
+تحلیل شکست ساختار (BOS)
+تحلیل تغییر ماهیت ساختار (CHoCH)
+تحلیل شکاف ارزش منصفانه (FVG)
+تحلیل بلوک سفارش (Order Block)
+تحلیل نقدینگی بالای سقف و پایین کف
+۳.۵ حجم، واگرایی و چرخه
+تحلیل حجم و قیمت (VPA)
+تحلیل واگرایی (Divergence)
+تحلیل همگرایی (Convergence)
+تحلیل چرخه‌های قیمتی
+۳.۶ وظایف اجرایی تحلیل تکنیکال
+مرجع: بخش ۳، بند ۳، موارد ۱ تا ۲۵
+بررسی روند اصلی، میان‌مدت و کوتاه‌مدت
+شناسایی حمایت‌ها و مقاومت‌ها
+تشخیص تغییر روند
+شناسایی الگوهای قیمتی و کندلی
+بررسی حجم معاملات
+محاسبه اندیکاتورها
+بررسی واگرایی‌ها
+تحلیل قدرت روند و مومنتوم
+بررسی نوسانات
+تحلیل شکست سطوح و شکست‌های ناموفق
+تحلیل چندتایم‌فریمی
+بررسی شکاف‌های قیمتی و ساختار بازار
+اندازه‌گیری فاصلهٔ قیمت از میانگین‌ها
+بررسی رفتار قیمت در محدوده‌های مهم
+تشخیص اشباع خرید و فروش
+بررسی همگرایی اندیکاتورها
+تشخیص سیگنال‌های متناقض
+ثبت دلایل و شواهد هر نتیجهٔ تحلیلی
+مرحلهٔ ۴ — موتور تحلیل بنیادی شرکت
+مرجع: بخش ۲، بند ۲؛ وظایف تکمیلی در بخش ۳، بند ۴.
+۴.۱ صورت‌های مالی و سودآوری
+صورت سود و زیان
+ترازنامه
+صورت جریان وجوه نقد
+درآمد عملیاتی
+سود ناخالص، سود عملیاتی و سود خالص
+EPS و DPS
+کیفیت سود و پایداری سود
+حاشیه سود و ساختار هزینه
+۴.۲ وضعیت مالی، بدهی و گردش عملیات
+بدهی شرکت
+سرمایه در گردش
+دارایی‌ها
+حقوق صاحبان سهام
+نسبت جاری و نسبت آنی
+نسبت بدهی و پوشش بهره
+گردش موجودی، مطالبات و دارایی‌ها
+ارزش دفتری
+جریان نقد آزاد (FCF)
+سود نقدی
+۴.۳ مدیریت، مالکیت و رویدادهای سرمایه‌ای
+کیفیت مدیریت
+حاکمیت شرکتی
+ساختار مالکیت
+افزایش سرمایه
+تقسیم سود
+تجدید ارزیابی دارایی‌ها
+ریسک ورشکستگی
+هزینهٔ سرمایه
+۴.۴ کسب‌وکار، صنعت و رقابت
+مزیت رقابتی
+مدل کسب‌وکار
+تحلیل وضعیت صنعت
+مقایسهٔ شرکت با رقبا
+کیفیت مدیریت و حاکمیت شرکتی
+طرح‌های توسعه
+سناریوهای مالی
+۴.۵ وظایف اجرایی تحلیل بنیادی
+مرجع: بخش ۳، بند ۴، موارد ۱ تا ۳۰
+بررسی درآمد، سود ناخالص، سود عملیاتی، سود خالص، EPS و DPS
+بررسی ترازنامه، بدهی‌ها، دارایی‌ها و جریان نقدینگی
+محاسبهٔ نسبت‌های مالی
+بررسی کیفیت سود، سرمایه در گردش، هزینه‌های تولید و حاشیه سود
+بررسی فروش ماهانه و مقایسهٔ دوره‌ای
+بررسی رشد درآمد و سود
+بررسی جریان نقد آزاد
+تحلیل ارزش ذاتی و ارزش بازار
+مقایسه با رقبا و تحلیل صنعت
+بررسی مزیت رقابتی، ریسک‌های شرکت، کیفیت مدیریت و حاکمیت شرکتی
+بررسی طرح‌های توسعه
+پیش‌بینی سناریوهای مالی
+مرحلهٔ ۵ — موتور ارزش‌گذاری
+مرجع: بخش ۲، بند ۳.
+۵.۱ روش‌های ارزش‌گذاری جریان نقدی و سود
+DCF، FCFF، FCFE، Dividend Discount Model، Gordon Growth Model، Residual Income Model.
+۵.۲ ارزش‌گذاری نسبی و مقایسه‌ای
+Relative Valuation، Comparable Company Analysis، Precedent Transactions، Price/Earnings، Price/Book، Price/Sales، EV/EBITDA، EV/EBIT، EV/Sales، PEG Ratio، P/FCF، Dividend Yield Valuation.
+۵.۳ ارزش‌گذاری دارایی و اجزای شرکت
+Sum of the Parts (SOTP)، Asset-Based Valuation، Net Asset Value (NAV)، Liquidation Value، Enterprise Value Analysis، Economic Value Added (EVA).
+۵.۴ سناریو و حساسیت
+Sensitivity Analysis، Scenario-Based Valuation.
+مرحلهٔ ۶ — موتور تحلیل اقتصاد کلان و بین‌بازاری
+مرجع: بخش ۲، بندهای ۴ و ۹؛ وظایف تکمیلی در بخش ۳، بند ۵.
+۶.۱ متغیرهای اقتصاد کلان
+تورم، نرخ بهره، رشد اقتصادی و GDP
+نقدینگی و پایه پولی
+سیاست پولی و مالی
+کسری بودجه
+نرخ ارز
+تراز تجاری، صادرات و واردات
+جریان سرمایه و بیکاری
+PMI
+چرخه‌های اقتصادی، رکود و رونق
+منحنی بازده اوراق
+سیاست بانک مرکزی
+شوک‌های اقتصادی و ریسک ژئوپلیتیک
+قیمت جهانی کالاها
+نرخ بهرهٔ واقعی و انتظارات تورمی
+همبستگی اقتصاد و بازار سهام
+۶.۲ وظایف پایش کلان
+مرجع: بخش ۳، بند ۵، موارد ۱ تا ۲۰
+بررسی تورم، نرخ بهره، ارز، نقدینگی و پایه پولی
+بررسی رشد اقتصادی، بودجه و کسری بودجه
+بررسی سیاست‌های پولی و مالی
+بررسی قیمت جهانی نفت، فلزات، محصولات پتروشیمی و طلا
+بررسی تجارت خارجی، نرخ صادرات و واردات
+بررسی تحولات ژئوپلیتیک و ریسک‌های اقتصادی
+بررسی تأثیر متغیرهای کلان بر صنایع بورسی
+۶.۳ ارتباط بین بازارها
+مرجع: بخش ۲، بند ۹، موارد ۱ تا ۱۲
+ارتباط بورس با ارز، طلا، نفت، فلزات و اوراق بدهی
+ارتباط نرخ بهره و تورم با سهام
+همبستگی بازارهای جهانی
+انتقال شوک بین بازارها
+جریان سرمایه بین بازارها
+عملکرد نسبی بازارها
+ارتباط شاخص دلار و کالاها
+مرحلهٔ ۷ — موتور تحلیل کمی، آماری و چرخه‌ها
+مرجع: بخش ۲، بند ۵؛ ابزارهای مرتبط در بخش ۱، بندهای ۷ و ۸.
+۷.۱ مدل‌های رگرسیون و سری زمانی
+Regression Analysis، Multiple Regression، Logistic Regression، Time Series Analysis، AR، MA، ARMA، ARIMA، SARIMA، GARCH، EGARCH، GJR-GARCH، VAR، VECM، Cointegration.
+۷.۲ روش‌های کاهش بُعد و تحلیل عوامل
+PCA، Factor Analysis، Principal Component Regression.
+۷.۳ آزمون، شبیه‌سازی و استنباط
+Monte Carlo Simulation، Bootstrap Analysis، Hypothesis Testing، Bayesian Analysis.
+۷.۴ مدل‌های حالت و فیلترها
+Markov Models، Hidden Markov Models، Kalman Filter.
+۷.۵ روش‌های فرکانسی و پیچیدگی
+Wavelet Analysis، Fourier Analysis، Extreme Value Theory، Copula Models.
+۷.۶ تحلیل داده‌های گروهی و تشخیص ناهنجاری
+Cluster Analysis، Outlier Detection، Anomaly Detection، Cross-Sectional Analysis، Panel Data Analysis، Event Study، Statistical Arbitrage Research.
+۷.۷ چرخه‌ها و فصلی بودن
+مرجع: بخش ۲، بند ۱۵
+Seasonal Analysis
+Monthly Seasonality
+Weekly Seasonality
+Daily Seasonality
+Calendar Effects
+Day-of-the-Week Effect
+Turn-of-the-Month Effect
+Holiday Effect
+Earnings Season Analysis
+Business Cycle Analysis
+Presidential Cycle Analysis
+Commodity Cycle Analysis
+Inventory Cycle Analysis
+Interest Rate Cycle Analysis
+مرحلهٔ ۸ — موتور هوش مصنوعی و یادگیری ماشین
+مرجع: بخش ۲، بند ۶؛ وظایف اجرایی در بخش ۳، بند ۶.
+۸.۱ مدل‌های یادگیری ماشین کلاسیک
+Linear Regression Models، Random Forest، Decision Trees، Gradient Boosting، XGBoost، LightGBM، CatBoost، Support Vector Machines، K-Nearest Neighbors، Naive Bayes.
+۸.۲ شبکه‌های عصبی و یادگیری عمیق
+Neural Networks، Deep Learning، CNN، LSTM، GRU، Transformers، Temporal Fusion Transformer، Autoencoders، Variational Autoencoders.
+۸.۳ یادگیری تقویتی
+Reinforcement Learning، Deep Reinforcement Learning.
+۸.۴ وظایف مدل‌سازی و مهندسی ویژگی
+Clustering، Classification، Regression، Anomaly Detection، Feature Engineering، Feature Selection، Feature Importance، SHAP، LIME، Ensemble Learning، Regime Detection، Probabilistic Forecasting.
+۸.۵ پردازش زبان و مدل‌های زبانی
+NLP، Financial Sentiment Analysis، News Classification، Financial Named Entity Recognition، Earnings Call Analysis، Large Language Models.
+۸.۶ وظایف اجرایی کمی و AI
+مرجع: بخش ۳، بند ۶، موارد ۱ تا ۲۵
+ساخت دیتاست تحلیلی
+پاک‌سازی و نرمال‌سازی داده‌ها
+استخراج و انتخاب ویژگی
+بررسی همبستگی و داده‌های پرت
+تشخیص تغییر رژیم بازار
+ساخت مدل‌های پیش‌بینی و ارزیابی خطا
+مقایسهٔ مدل‌ها و اهمیت ویژگی‌ها
+بررسی بیش‌برازش
+اعتبارسنجی زمانی و آزمون خارج از نمونه
+تحلیل سناریو و شبیه‌سازی مونت‌کارلو
+بررسی عدم‌قطعیت و پایداری پیش‌بینی
+ثبت نسخهٔ مدل‌ها
+پایش افت عملکرد
+مقایسهٔ خروجی AI با تحلیل انسانی
+شناسایی تناقض مدل‌ها
+تهیهٔ گزارش توضیح‌پذیری
+ثبت محدودیت‌های مدل
+مرحلهٔ ۹ — موتور احساسات و رفتار بازار
+مرجع: بخش ۲، بند ۷.
+۹.۱ احساسات و انتظارات
+تحلیل احساسات سرمایه‌گذاران
+تحلیل اخبار
+تحلیل شبکه‌های اجتماعی
+تحلیل نظرات عمومی
+تحلیل ترس و طمع
+تحلیل خوش‌بینی و بدبینی
+تحلیل رفتار جمعی
+تحلیل هیجان بازار
+تحلیل انتظارات سرمایه‌گذاران
+۹.۲ شاخص‌ها و جریان‌های رفتاری
+شاخص اعتماد مصرف‌کننده
+نظرسنجی سرمایه‌گذاران
+جریان ورودی و خروجی صندوق‌ها
+موقعیت‌گیری معامله‌گران
+اخبار مثبت و منفی
+تغییر احساسات در طول زمان
+وابستگی: داده‌های خبری و متنی مرحلهٔ ۱ و ابزارهای NLP مرحلهٔ ۸.
+مرحلهٔ ۱۰ — موتور ریزساختار بازار و جریان سفارش
+مرجع: بخش ۲، بند ۸؛ ابزارهای مرتبط در بخش ۱، بند ۶.
+۱۰.۱ دفتر سفارش و نقدشوندگی
+Order Flow Analysis، Order Book Analysis، Market Depth Analysis، Bid-Ask Spread Analysis، Trade Imbalance، Volume Imbalance، Order Imbalance، Liquidity Analysis.
+۱۰.۲ تشکیل قیمت و مزایده
+Market Impact Analysis، Price Discovery، Auction Analysis، Opening Auction Analysis، Closing Auction Analysis.
+۱۰.۳ اجرا و هزینهٔ معامله
+Trade Execution Analysis، Transaction Cost Analysis، VWAP Analysis، TWAP Analysis.
+۱۰.۴ پروفایل و نقدینگی پنهان
+Market Profile Analysis، Volume Profile Analysis، Hidden Liquidity Analysis.
+قید پیاده‌سازی: مواردی مثل DOM، Footprint، Bid/Ask، سفارش پنهان و نقدینگی لحظه‌ای فقط وقتی قابل اجرا هستند که منبع دادهٔ مناسب واقعاً آن اطلاعات را ارائه کند. این‌ها را نباید با دادهٔ روزانهٔ قیمت و حجم، به‌صورت ساختگی محاسبه کرد.
+مرحلهٔ ۱۱ — موتور تحلیل صنعت و شرکت
+مرجع: بخش ۲، بند ۱۰.
+۱۱.۱ ساختار و رقابت صنعت
+چرخهٔ عمر صنعت، ساختار رقابت، پنج نیروی پورتر، زنجیرهٔ ارزش، SWOT، PESTEL، مزیت رقابتی، سهم بازار، قدرت قیمت‌گذاری.
+۱۱.۲ عملیات و ظرفیت
+ظرفیت تولید، نرخ بهره‌برداری، فروش داخلی، صادرات، مواد اولیه، بهای تمام‌شده، ریسک تأمین.
+۱۱.۳ ذی‌نفعان و توسعه
+مشتریان، تأمین‌کنندگان، رقبا، سرمایه‌گذاری توسعه‌ای، پروژه‌های در دست اجرا، طرح‌های توسعه.
+مرحلهٔ ۱۲ — موتور تحلیل رویدادمحور
+مرجع: بخش ۲، بند ۱۱.
+گزارش‌های مالی فصلی
+گزارش‌های ماهانه
+مجامع عمومی
+افزایش سرمایه
+تقسیم سود
+تغییر مدیران
+قراردادهای جدید
+مناقصات و مزایدات
+افشای اطلاعات بااهمیت
+توقف و بازگشایی نماد
+عرضهٔ اولیه
+تغییر قوانین
+سیاست‌های دولت
+اخبار صنعت
+رویدادهای جهانی
+واکنش قیمت به خبر
+تفاوت انتظارات و نتایج واقعی
+وابستگی: دریافت و زمان‌بندی داده‌های رویدادی در مرحلهٔ ۱؛ تحلیل اثر بنیادی، تکنیکال و احساسات در مراحل مربوط.
+مرحلهٔ ۱۳ — موتور مدیریت ریسک
+مرجع: بخش ۲، بند ۱۲؛ وظایف اجرایی در بخش ۳، بند ۷.
+۱۳.۱ طبقه‌بندی ریسک
+Market Risk، Credit Risk، Liquidity Risk، Operational Risk، Systematic Risk، Unsystematic Risk، Concentration Risk، Model Risk، Counterparty Risk، Contagion Risk.
+۱۳.۲ سنجه‌ها و آزمون‌ها
+Value at Risk (VaR)، Conditional VaR، Expected Shortfall، Stress Testing، Scenario Analysis، Sensitivity Analysis.
+۱۳.۳ وظایف اجرایی ریسک
+مرجع: بخش ۳، بند ۷، موارد ۱ تا ۲۰
+شناسایی ریسک بازار، نقدشوندگی، سیستماتیک و غیرسیستماتیک
+اندازه‌گیری نوسان و افت سرمایه
+محاسبهٔ VaR و Expected Shortfall
+تحلیل همبستگی دارایی‌ها و تمرکز پرتفوی
+بررسی ریسک صنعت، ارز و نرخ بهره
+اجرای Stress Testing و Scenario Analysis
+بررسی ریسک مدل و ریسک داده
+تعیین محدودیت‌های ریسک
+ثبت هشدارهای ریسک
+پایش مستمر تغییرات ریسک
+مرحلهٔ ۱۴ — موتور تحلیل و مدیریت پرتفوی
+مرجع: بخش ۲، بند ۱۳.
+۱۴.۱ تخصیص و بهینه‌سازی
+Asset Allocation، Portfolio Optimization، Mean-Variance Optimization، Markowitz Model، Risk Parity، Minimum Variance Portfolio، Maximum Sharpe Portfolio، Black-Litterman Model.
+۱۴.۲ مدل‌ها و سبک‌های سرمایه‌گذاری
+CAPM، Fama-French Models، Factor Investing، Momentum Investing، Value Investing، Growth Investing، Quality Investing، Low Volatility Investing، Dividend Investing.
+۱۴.۳ مدیریت و سنجش پرتفوی
+Portfolio Diversification، Portfolio Rebalancing، Performance Attribution، Benchmark Comparison، Tracking Error، Active Share، Portfolio Stress Testing.
+مرحلهٔ ۱۵ — موتور تحلیل مشتقات و بازارهای قراردادی
+مرجع: بخش ۲، بند ۱۴.
+۱۵.۱ ابزارهای قراردادی
+Options Analysis، Futures Analysis، Forward Analysis، Swap Analysis.
+۱۵.۲ قیمت‌گذاری و پارامترهای اختیار
+Put-Call Parity، Implied Volatility، Historical Volatility، Option Greeks، Delta، Gamma، Theta، Vega، Rho.
+۱۵.۳ ساختار نوسان و بازار
+Volatility Surface، Skew Analysis، Term Structure Analysis، Open Interest Analysis، Basis Analysis، Contango، Backwardation، Hedging Analsis.
+مرحلهٔ ۱۶ — موتور مالی رفتاری
+مرجع: بخش ۲، بند ۱۶.
+Loss Aversion، Confirmation Bias، Anchoring Bias، Overconfidence Bias، Herd Behavior، Recency Bias، Availability Bias، Disposition Effect، Mental Accounting، Prospect خ — موتور بک‌تست، ارزیابی و کنترل اعتبار استراتژی
+مرجع: بخش ۲، بند ۱۷.
+۱۷.۱ روش‌های آزمون
+Backtesting، Walk-Forward Analysis، Out-of-Sample Testing، Cross-Validation، Paper Trading Evaluation، Benchmark Testing، Robustness Testing، Parameter Sensitivity.
+۱۷.۲ هزینه و کیفیت اجرا
+Transaction Cost Analysis، Slippage Analysis، Turnover Analysis.
+۱۷.۳ معیارهای عملکرد
+Profit Factor، Win Rate، Expectancy، Recovery Factor، Maximum Drawdown، Risk-Adjusted Return.
+۱۷.۴ کنترل خطا و افت عملکرد
+Strategy Decay Analysis، Regime-Based Performance، Survivorship Bias Analysis، Look-Ahead Bias Analysis، Overfitting Detection.
+مرحلهٔ ۱۸ — دانش پایه و صلاحیت‌های تحلیلگر
+مرجع: بخش ۳، بند ۱.
+ش ۳، بند ۱.
+این بخش، موتور محاسباتی نیست؛ پوشش دانشی موردنیاز برای تحلیلگر و معیار کنترل کامل‌بودن سامانه است:
+شناخت ساختار بازارهای مالی
+شناخت انواع دارایی‌های مالی
+شناخت بورس و فرابورس
+شناخت سازوکار معاملات
+شناخت قوانین بازار سرمایه
+شناخت انواع سفارش‌ها
+شناخت تابلوخوانی
+شناخت تحلیل تکنیکال
+شناخت تحلیل بنیادی
+شناخت تحلیل اقتصاد کلان
+شناخت تحلیل آماری
+شناخت ارزش‌گذاری
+شناخت مدیریت ریسک
+شناخت مدیریت پرتفوی
+شناخت روان‌شناسی بازار
+شناخت حسابداری مالی
+شناخت اقتصاد صنعتی
+شناخت بازارهای جهانی
+شناخت ابزارهای مشتقه
+شناخت روش‌های هوش مصنوعی
+مرحلهٔ ۱۹ — گزارش‌دهی و مستندسازی
+مرجع المتوفر: بخش ۳، بند ۸، موارد ۱ تا ۱۳ که در پیام تو قابل مشاهده‌اند.
+۱۹.۱ گزارش‌های دوره‌ای
+گزارش روزانهٔ بازار
+گزارش هفتگی
+گزارش ماهانه
+گزارش فصلی
+گزارش سالانه
+۱۹.۲ گزارش‌های تخصصی
+گزارش بنیادی شرکت‌ها
+گزارش تکنیکال نمادها
+گزارش صنایع
+گزارش اقتصاد کلان
+گزارش ارزش‌گذاری
+گزارش ریسک
+گزارش عملکرد مدل‌های AI
+توجه: مورد ۱۳ در متن دریافت‌شده ناتمام است و ادامهٔ بند ۸ و احتمالاً بخش‌های بعدی سند هنوز در دسترس نیست.
+مواردی که نباید در طراحی گم شوند
+این‌ها حذف یا ادغام محتوای سند نیستند؛ کنترل‌های لازم برای اجرای درست آن هستند:
+تکرارهای موجود در سند حفظ می‌شوند. برای مثال VWMA در بخش روند و حجم آمده است؛ آن را در فهرست مرجع در هر دو جایگاه نگه می‌داریم، ولی در کد می‌تواند یک پیاده‌سازی مشترک داشته باشد.
+اندیکاتور با روش تحلیل یکی نیست. مثلاً RSI یک محاسبهٔ تکنیکال است، اما تحلیل واگرایی یک روش استفاده از داده‌هاست؛ هرکدام جای خودش را دارد.
+دادهٔ موردنیاز مشخص می‌شود. برای نمونه، تحلیل DOM یا Bid/Ask بدون دادهٔ دفتر سفارش قابل پیاده‌سازی واقعی نیست.
+وظیفهٔ تحلیلگر از قابلیت نرم‌افزار تفکیک می‌شود. «ثبت دلایل تحلیل» یا «مقایسهٔ خروجی AI با تحلیل انسانی» الزام کاری و کنترل کیفیت است، نه صرفاً یک اندیکاتور.
+تکرارهای مفهومی حذف نمی‌شوند. هر مورد سند شناسهٔ مرجع خواهد داشت؛ اگر بعداً مشخص شد دو مورد به یک قابلیت مشترک وصل می‌شوند، ارتباطشان ثبت می‌شود، نه اینکه یکی بی‌ردپا حذف شود.
+قاعدهٔ ساخت پروژه
+هنوز هیچ‌کدام از این مراحل را به‌عنوان کد کامل‌شده اعلام نمی‌کنم. قبل از پیاده‌سازی، باید فهرست کامل سند دریافت شود و برای هر مورد این مشخصات ثبت شود:
+شناسهٔ سند | نام دقیق مورد | مرحله | زیرمجموعه | ورودی داده | خروجی | وابستگی | محل پیاده‌سازی | آزمون پذیرش | وضعیت
+و برای جلوگیری از چند دیتابیس، تمام مراحل از ابتدا به یک لایهٔ داده و یک دیتابیس اصلی متصل می‌شوند؛ جدول‌های جدید فقط در همان دیتابیس ایجاد می‌شوند.
+
+BEHZAD_AI/
+├── main.py
+├── config.py
+├── requirements.txt
+├── README.md
+│
+├── database/
+│ ├── backups/
+│ └── schema/
+│
+├── src/
+│ ├── init.py
+│ ├── core/
+│ │ ├── init.py
+│ │ ├── config.py
+│ │ ├── database.py
+│ │ └── orchestrator.py
+│ │
+│ └── ...
+│
+├── tests/
+│ └── test_core.py
+│
+├── docs/
+│ ├── ROADMAP.md
+│ ├── DATABASE_DESIGN.md
+│ ├── PROJECT_STATUS.md
+│ ├── CHANGELOG.md
+│ └── HANDOVER.md
+│
+└── PROJECT_CONTROL/
+├── MASTER_TASK_LIST.md
+├── PHASE_STATUS.md
+├── DECISIONS.md
+└── SESSION_LOG/
+
+1. روش اجرایی جدید
+هر بخش یک واحد تحویل مستقل خواهد بود:
+استخراج تمام موارد همان بخش از مرجع، بدون حذف تکرارها.
+دسته‌بندی به زیرمجموعه‌ها و تعیین شناسه مستقل برای هر مورد.
+مشخص‌کردن ورودی داده، خروجی، وابستگی و محدودیت هر قابلیت.
+طراحی فایل‌ها و ساختار پوشه همان بخش.
+نوشتن کدها و اتصال به معماری مرکزی پروژه.
+ساخت آزمون‌های واحد و یکپارچه.
+اجرای واقعی آزمون‌ها در Termux و رفع خطاها.
+تهیه مستندات نصب، اجرا، تنظیمات و عیب‌یابی.
+ساخت ZIP نهایی و تحویل دستور نصب و اجرای آن.
+ثبت وضعیت نهایی و رفتن به بخش بعدی.
+قاعده مهم: ZIP هر بخش نباید یک پروژه جدا و ناسازگار بسازد. همه بسته‌ها باید به ساختار مرکزی BEHZAD_AI و یک پایگاه داده اصلی متصل شوند. فایل‌های مشترک نیز نباید در هر بسته نسخه‌های متناقض پیدا کنند.
+2. تقسیم‌بندی پیشنهادی کل پروژه
+تعدادهای زیر برآورد بسته‌های اجرایی و ZIP هستند، نه تعداد قابلیت‌ها؛ تعداد دقیق قابلیت‌ها را بعد از استخراج و شماره‌گذاری تمام موارد مرجع مشخص می‌کنیم.
+بخش عنوان اجرایی بسته پیشنهادی
+۱ زیرساخت داده، دریافت و کنترل کیفیت ۲ ZIP
+۲ موتور اندیکاتورها و ابزارهای تکنیکال ۲ ZIP
+۳ تحلیل تکنیکال و رفتار قیمت ۱ ZIP
+۴ تحلیل بنیادی شرکت ۱ ZIP
+۵ ارزش‌گذاری ۱ ZIP
+۶ اقتصاد کلان و تحلیل بین‌بازاری ۱ ZIP
+۷ تحلیل کمی، آماری و چرخه‌ها ۱ ZIP
+۸ هوش مصنوعی و یادگیری ماشین ۲ ZIP
+۹ احساسات و رفتار بازار ۱ ZIP
+۱۰ ریزساختار بازار و جریان سفارش ۱ ZIP
+۱۱ تحلیل صنعت و شرکت ۱ ZIP
+۱۲ تحلیل رویدادمحور ۱ ZIP
+۱۴ مدیریت پرتفوی ۱ ZIP
+۱۵ مشتقات و ابزارهای اهرمی ۱ ZIP
+۱۶ مالی رفتاری ۱ ZIP
+۱۷ بک‌تست و ارزیابی راهبردها ۱ ZIP
+۱۸ دانش و صلاحیت تحلیلگر ۱ ZIP
+۱۹ گزارش‌دهی و مستندسازی ۱ ZIP
+۱۳ توسعه نهایی ویژه ارزهای دیجیتال ۲ ZIP
+این تقسیم‌بندی به این معنا نیست که هر ردیف فقط یک فایل فشرده ساده است؛ هر ZIP باید مجموعه‌ای کامل از کد، آزمون، مستندات، تنظیمات و دستور نصب داشته باشد.
+3. محتوای بسته‌های چندبخشی
+بخش ۱ ـ زیرساخت داده
+ZIP اول: ساختار مرکزی پروژه، تنظیمات، اتصال پایگاه داده، مدل جداول، مهاجرت و نسخه پشتیبان.
+ZIP دوم: دریافت داده، اتصال منابع، شناسایی نمادها، پاک‌سازی، اعتبارسنجی، کنترل تکرار، کنترل تازگی و ثبت منشأ داده.
+بخش ۲ ـ اندیکاتورها
+ZIP اول: روند، مومنتوم، نوسان، حجم و حمایت/مقاومت.
+ZIP دوم: جریان سفارش، ابزارهای آماری، چرخه و زمان، اندیکاتورهای ترکیبی و ابزارهای بازار ایران.
+بخش ۸ ـ هوش مصنوعی
+ZIP اول: آماده‌سازی داده، مهندسی ویژگی، مدل‌های کلاسیک، یادگیری عمیق و آموزش.
+ZIP دوم: اعتبارسنجی زمانی، ارزیابی خارج از نمونه، توضیح‌پذیری، تشخیص رژیم، کنترل بیش‌برازش، نسخه‌بندی و پایش افت عملکرد.
+بخش ۱۳ ـ توسعه نهایی ارز دیجیتال
+ZIP اول: دریافت و کنترل داده‌های رمزارز، بازارهای معاملاتی، نمادها، داده قیمت و حجم و ساختار اختصاصی دارایی‌های دیجیتال.
+ZIP دوم: تحلیل و مدیریت ریسک ویژه رمزارزها، اتصال به موتورهای عمومی پروژه، آزمون و گزارش‌دهی.
+نکته‌ای که باید در ثبت مرجع رعایت کنیم: در متن اجرایی قبلی، شماره ۱۳ عنوان «مدیریت ریسک» داشت. دستور جدید شما این است که بخش ۱۳ در انتهای برنامه و برای ارزهای دیجیتال باشد. من ترتیب اجرایی را طبق دستور جدید می‌چینم، اما شناسه و عنوان اصلی مرجع را پاک یا بی‌ردپا تغییر نمی‌دهم؛ این تعارض باید در دفتر تصمیمات پروژه ثبت شود تا مدیریت ریسک عمومی هم در معماری و وابستگی‌های سایر بخش‌ها فراموش نشود.
+4. هر ZIP با چند درخواست تکمیل می‌شود؟
+پیشنهاد من این است که برای هر ZIP فقط یک درخواست اصلی و یک چرخه اجرایی پیوسته داشته باشیم؛ درون همان چرخه چهار خروجی اجباری تولید شود:
+خروجی کار انجام‌شده
+5. فهرست مرجع استخراج و دسته‌بندی تمام موارد و شناسه‌ها
+6. طراحی معماری، فایل‌ها، وابستگی‌ها و مدل داده
+7. پیاده‌سازی تولید تمام کدها، تنظیمات و مستندات
+8. تحویل و آزمون آزمون، اصلاح، ZIP نهایی و دستورهای Termux
+پس برنامه فعلی ما ۲۲ درخواست اصلی برای ۲۲ بسته است؛ اما ممکن است برای رفع خطاهای واقعی در Termux چند نوبت رفت‌وبرگشت اضافی لازم شود. این نوبت‌ها جزو تکمیل همان بسته هستند، نه شروع یک بخش جدید.
+9. قانون تحویل هر بسته
+هیچ بخشی را نیمه‌تمام رها نمی‌کنیم. بسته زمانی تمام‌شده محسوب می‌شود که:
+تمام موارد مرجع آن استخراج و شناسه‌گذاری شده باشند.
+هیچ مورد تکراری یا مشابهی بی‌ردپا حذف نشده باشد.
+همه فایل‌های موردنیاز تولید شده باشند.
+به هسته مرکزی پروژه متصل باشد.
+آزمون‌های تعریف‌شده اجرا شده باشند.
+خطاهای گزارش‌شده رفع شده باشند.
+نصب و اجرای آن در Termux بررسی شده باشد.
+مستندات و ZIP نهایی تحویل شده باشند.
+وضعیت بسته در فهرست اصلی پروژه ثبت شده باشد.
+اگر آزمونی به دلیل نبود داده واقعی یا دسترسی به یک سرویس قابل اجرا نباشد، آن را «آزمون‌نشده» ثبت می‌کنیم؛ نه اینکه موفق اعلام کنیم.
+10. ترتیب شروع کار
+بازرسی وضعیت فعلی پروژه
+ابتدا فایل‌های طراحی و کنترل موجود را بررسی می‌کنیم تا کد یا ساختار فعلی بدون بررسی جایگزین نشود.
+تکمیل فهرست جامع قابلیت‌ها
+همه موارد ۱۹ مرحله را با شناسه مرجع، ورودی، خروجی، وابستگی، آزمون و وضعیت ثبت می‌کنیم.
+اجرای بخش ۱
+زیرساخت داده و پایگاه داده مرکزی؛ چون تمام بخش‌های بعدی به آن وابسته‌اند.
+اجرای بخش‌های ۲ تا ۱۲ و سپس ۱۴ تا ۱۹
+هر بسته مستقل تکمیل و در Termux بررسی می‌شود.
+اجرای بخش ۱۳ در انتها
+توسعه ویژه ارزهای دیجیتال طبق ترتیب جدید شما.
+11. اولین اقدام عملی
+برای اینکه ساختار قبلی پروژه را خراب نکنیم، فعلاً هیچ فایلی را تغییر نده. در Termux، داخل پوشه پروژه، این دستور را اجرا کن:
