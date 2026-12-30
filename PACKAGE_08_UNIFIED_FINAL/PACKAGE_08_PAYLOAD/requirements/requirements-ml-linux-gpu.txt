@@ -1,2 +1,0 @@
-# GPU packages are intentionally not pinned here. Install vendor-matched builds only after checking driver/CUDA compatibility.
-# PyTorch / TensorFlow / JAX / RAPIDS / TensorRT / DeepSpeed are not auto-installed.

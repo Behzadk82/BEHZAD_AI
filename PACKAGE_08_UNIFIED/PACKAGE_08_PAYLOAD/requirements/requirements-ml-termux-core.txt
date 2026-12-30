@@ -1,2 +1,0 @@
-# No bulk ML dependencies are installed on Termux by this package.
-# Runtime-aware core uses the Python standard library until compatibility is validated.

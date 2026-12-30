@@ -1,2 +1,0 @@
-# Stage 13 — Risk management
-Scope IDs 128–138: market, credit, liquidity, operational, counterparty, model and contagion risk; limits, alerts, monitoring, scenarios and sensitivities; portfolio-linked risk. This package provides validated calculation/persistence foundations. Model/contagion risk and live portfolio acceptance require actual validated model/portfolio evidence; no synthetic market data is generated.

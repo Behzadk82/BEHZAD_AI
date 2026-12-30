@@ -1,6 +1,0 @@
-transformers>=4.40
-spacy>=3.7
-nltk>=3.8
-sentence-transformers>=2.6
-tokenizers>=0.19
-stanza>=1.8

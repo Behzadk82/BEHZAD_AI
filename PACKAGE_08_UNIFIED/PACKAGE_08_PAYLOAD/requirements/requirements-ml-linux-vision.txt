@@ -1,7 +1,0 @@
-opencv-python-headless>=4.9
-scikit-image>=0.22
-kornia>=0.7
-albumentations>=1.4
-timm>=0.9
-ultralytics>=8.2
-easyocr>=1.7

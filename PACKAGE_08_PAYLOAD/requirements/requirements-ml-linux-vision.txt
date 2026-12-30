@@ -1,8 +1,0 @@
-# Optional Linux computer vision profile; native dependencies may be required.
-opencv-python-headless
-scikit-image
-kornia
-albumentations
-timm
-ultralytics
-easyocr

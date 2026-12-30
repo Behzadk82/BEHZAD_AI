@@ -1,9 +1,0 @@
-{
-  "package": "DB03C_SOURCE_TIME_AUDIT",
-  "version": "1.0.0",
-  "read_only": true,
-  "network_requests": 0,
-  "schema_changes": false,
-  "database_changes": false,
-  "purpose": "Inspect raw source timestamp fields and unresolved DB-03 rejects without assumptions"
-}

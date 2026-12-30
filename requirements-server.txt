@@ -1,3 +1,0 @@
--r requirements-api.txt
--r requirements-ml.txt
-psycopg[binary]>=3.1

@@ -1,1 +1,0 @@
-{"package":"DB-03A_REJECTION_DIAGNOSTICS","purpose":"Read-only diagnosis of rejected TSETMC market-watch rows","database_mutation":false,"network_requests":0,"schema_changes":false}

@@ -1,3 +1,0 @@
-- Prepared Stage 07 quantitative/statistical model package for roadmap items 63–73.
-- Added provenance-aware SQLite model-run persistence using migration 0014.
-- Real-data and out-of-sample acceptance remains Awaiting_source.
