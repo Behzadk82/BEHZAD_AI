@@ -1,0 +1,27 @@
+# STAGE 00 — PYTEST RUN #2 (with --continue-on-collection-errors)
+
+**Date:** 2026-12-30T12:37:46+03:30
+**HEAD:** 2d2eae7
+**Command:** `pytest tests/ --continue-on-collection-errors --tb=no -q`
+
+## Results
+
+| Metric | Value |
+|---|---:|
+| Collected | 813+ |
+| Passed | 811 |
+| Failed | 1 |
+| Errors | 1 |
+| Skipped | 1 |
+
+## Collection Error (known)
+
+`tests/test_stage08_api_dashboard_contract.py` — pydantic v1 + Python 3.13
+incompatibility (`ForwardRef._evaluate() recursive_guard`). Not a code bug —
+needs pydantic v2 or skip that file.
+
+## Next steps
+
+- Review failed tests: `grep -E "^FAILED" /storage/emulated/0/Download/Deepseek/16_PYTEST_RESULTS/run_full.txt`
+- Fix collection error: upgrade pydantic or add marker
+- Update Stage 00 checklist
