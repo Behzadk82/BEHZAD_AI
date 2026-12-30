@@ -1,0 +1,42 @@
+services:
+  behzad-ml-api:
+    build:
+      context: ..
+      dockerfile: Dockerfile.ml
+    image: behzad-ai-ml-api:stage08
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      BEHZAD_AI_DB_PATH: /data/behzad_ai.sqlite3
+      BEHZAD_AI_BUSY_TIMEOUT_MS: "30000"
+    volumes:
+      - ${BEHZAD_AI_DATABASE_DIR:-../database}:/data:rw
+      - ${BEHZAD_AI_MODELS_DIR:-../models}:/app/models:rw
+    init: true
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).read()"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  behzad-ml-dashboard:
+    build:
+      context: ..
+      dockerfile: frontend/Dockerfile
+    image: behzad-ai-stage08-dashboard:stage08
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      behzad-ml-api:
+        condition: service_healthy
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
