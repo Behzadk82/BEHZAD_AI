@@ -1,0 +1,2383 @@
+{
+  "summary": {
+    "existing_total": 291,
+    "canonical_total": 280,
+    "matched_exact": 93,
+    "matched_fuzzy": 48,
+    "total_matched": 141,
+    "unmatched_existing": 150,
+    "canonical_matched": 124,
+    "canonical_unmatched": 156,
+    "coverage_pct": 44.3,
+    "orphans_matched": 105,
+    "orphans_still": 100
+  },
+  "matched_exact": [
+    {
+      "existing": "advance_decline_line",
+      "cid": 241,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "adx",
+      "cid": 15,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "alligator",
+      "cid": 25,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "alma",
+      "cid": 10,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "alpha",
+      "cid": 174,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "anchored_vwap",
+      "cid": 83,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "atr",
+      "cid": 94,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "autocorrelation",
+      "cid": 186,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "average_range",
+      "cid": 104,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "beta",
+      "cid": 173,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "bollinger_bands",
+      "cid": 91,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "bollinger_bandwidth",
+      "cid": 92,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "calmar_ratio",
+      "cid": 192,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "camarilla_pivot_points",
+      "cid": 113,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "cci",
+      "cid": 39,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "chaikin_money_flow",
+      "cid": 133,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "chaikin_oscillator",
+      "cid": 71,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "chaikin_volatility",
+      "cid": 100,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "cmo",
+      "cid": 54,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "connors_rsi",
+      "cid": 53,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "correlation_coefficient",
+      "cid": 172,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "dema",
+      "cid": 6,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "demark_pivot_points",
+      "cid": 115,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "dmi",
+      "cid": 17,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "dpo",
+      "cid": 50,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "ema",
+      "cid": 2,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "entropy",
+      "cid": 184,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "fibonacci_extension",
+      "cid": 117,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "fibonacci_pivot_points",
+      "cid": 112,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "fibonacci_retracement",
+      "cid": 116,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "fibonacci_time_zones",
+      "cid": 118,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "fisher_transform",
+      "cid": 51,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "fixed_range_volume_profile",
+      "cid": 85,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "force_index",
+      "cid": 73,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "fractal_dimension",
+      "cid": 185,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "fractals",
+      "cid": 152,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "gann_fan",
+      "cid": 121,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "historical_volatility",
+      "cid": 99,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "hma",
+      "cid": 8,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "hurst_exponent",
+      "cid": 183,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "information_ratio",
+      "cid": 193,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "kama",
+      "cid": 9,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "klinger_volume_oscillator",
+      "cid": 80,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "kst",
+      "cid": 34,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "kurtosis",
+      "cid": 182,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "linear_regression_indicator",
+      "cid": 30,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "linear_regression_slope",
+      "cid": 29,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "macd",
+      "cid": 13,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "macd_histogram",
+      "cid": 14,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "market_structure",
+      "cid": 155,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "mass_index",
+      "cid": 102,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "maximum_drawdown",
+      "cid": 191,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "mcginley_dynamic",
+      "cid": 12,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "momentum",
+      "cid": 42,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "money_flow_index",
+      "cid": 132,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "moving_average_ribbon",
+      "cid": 27,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "obv",
+      "cid": 68,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "parabolic_sar",
+      "cid": 18,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "percentile_rank",
+      "cid": 179,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "ppo",
+      "cid": 49,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "price_oscillator",
+      "cid": 57,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "qstick",
+      "cid": 55,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "r_squared",
+      "cid": 175,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "roc",
+      "cid": 41,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "rolling_beta",
+      "cid": 195,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "rolling_volatility",
+      "cid": 188,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "rsi",
+      "cid": 36,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "skewness",
+      "cid": 181,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "sma",
+      "cid": 1,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "smma",
+      "cid": 5,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "sortino_ratio",
+      "cid": 194,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "squeeze_momentum",
+      "cid": 109,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "stochastic_rsi",
+      "cid": 38,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "supertrend",
+      "cid": 19,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "tema",
+      "cid": 7,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "trix",
+      "cid": 24,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "true_range",
+      "cid": 105,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "tsi",
+      "cid": 43,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "ulcer_index",
+      "cid": 101,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "ultimate_oscillator",
+      "cid": 46,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "visible_range_volume_profile",
+      "cid": 86,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "volume",
+      "cid": 65,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "volume_delta",
+      "cid": 136,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "volume_profile",
+      "cid": 84,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "volume_sma",
+      "cid": 66,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "vwap",
+      "cid": 82,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "vwma",
+      "cid": 4,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "williams_r",
+      "cid": 40,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "wma",
+      "cid": 3,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "woodie_pivot_points",
+      "cid": 114,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "zigzag",
+      "cid": 151,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "zlema",
+      "cid": 11,
+      "kind": "exact_en"
+    },
+    {
+      "existing": "zscore",
+      "cid": 176,
+      "kind": "exact_en"
+    }
+  ],
+  "matched_fuzzy": [
+    {
+      "existing": "accelerator_oscillator",
+      "cid": 48,
+      "score": 0.955,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "adaptive_trend_indicator",
+      "cid": 278,
+      "score": 0.8,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "awesome_oscillator",
+      "cid": 47,
+      "score": 0.944,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "balance_of_power",
+      "cid": 58,
+      "score": 0.903,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "bollinger",
+      "cid": 93,
+      "score": 0.947,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "break_of_structure",
+      "cid": 160,
+      "score": 0.914,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "buy_sell_order_volume_ratio",
+      "cid": 140,
+      "score": 0.878,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "buy_sell_volume",
+      "cid": 140,
+      "score": 0.839,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "cumulative_delta",
+      "cid": 137,
+      "score": 0.769,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "cumulative_volume_delta",
+      "cid": 137,
+      "score": 0.933,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "cycle_oscillator",
+      "cid": 244,
+      "score": 0.824,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "ease_of_movement",
+      "cid": 74,
+      "score": 0.903,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "elder_ray",
+      "cid": 35,
+      "score": 0.762,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "fibonacci_analysis",
+      "cid": 120,
+      "score": 0.8,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "fibonacci_levels",
+      "cid": 117,
+      "score": 0.727,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "fibonacci_projection",
+      "cid": 117,
+      "score": 0.757,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "fourier_transform",
+      "cid": 51,
+      "score": 0.839,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "gann_analysis",
+      "cid": 122,
+      "score": 0.727,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "hilbert_transform",
+      "cid": 51,
+      "score": 0.774,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "natr",
+      "cid": 94,
+      "score": 0.857,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "negative_volume_index",
+      "cid": 77,
+      "score": 0.927,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "normalize_name",
+      "cid": 95,
+      "score": 0.769,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "parkinson_volatility",
+      "cid": 100,
+      "score": 0.778,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "phase_034_order_blocks",
+      "cid": 163,
+      "score": 0.733,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "phase_034_supply_demand_zones",
+      "cid": 128,
+      "score": 0.756,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "pivot_points",
+      "cid": 114,
+      "score": 0.786,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "positive_volume_index",
+      "cid": 78,
+      "score": 0.927,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "price_channel_analysis",
+      "cid": 170,
+      "score": 0.75,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "price_channels",
+      "cid": 170,
+      "score": 0.96,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "relative_chart_strength",
+      "cid": 147,
+      "score": 0.744,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "relative_momentum_index",
+      "cid": 44,
+      "score": 0.933,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "relative_vigor_index",
+      "cid": 45,
+      "score": 0.923,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "relative_volume",
+      "cid": 89,
+      "score": 0.875,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "relative_volume_at_time",
+      "cid": 147,
+      "score": 0.762,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "retail_buy_sell_volume_ratio",
+      "cid": 140,
+      "score": 0.857,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "retail_money_inflow",
+      "cid": 141,
+      "score": 0.759,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "retail_money_outflow",
+      "cid": 141,
+      "score": 0.733,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "rolling_correlation",
+      "cid": 187,
+      "score": 0.765,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "rolling_std",
+      "cid": 195,
+      "score": 0.762,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "rolling_vwap",
+      "cid": 177,
+      "score": 0.727,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "schaff_trend_cycle",
+      "cid": 33,
+      "score": 0.914,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "sharpe_ratio",
+      "cid": 189,
+      "score": 0.759,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "stochastic",
+      "cid": 38,
+      "score": 0.87,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "support_resistance",
+      "cid": 124,
+      "score": 0.829,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "support_resistance_zones",
+      "cid": 124,
+      "score": 0.739,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "volatility_stop",
+      "cid": 103,
+      "score": 0.828,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "volume_rate_of_change",
+      "cid": 76,
+      "score": 0.9,
+      "kind": "fuzzy"
+    },
+    {
+      "existing": "yang_zhang_volatility",
+      "cid": 100,
+      "score": 0.722,
+      "kind": "fuzzy"
+    }
+  ],
+  "unmatched_existing": [
+    "AdvancedIndicatorService.calculate",
+    "AdvancedIndicatorService.initialize",
+    "AdvancedIndicatorService.register_catalog",
+    "IndicatorEngine.calculate",
+    "IndicatorService.catalog",
+    "TechnicalAnalysisService.analyze",
+    "TechnicalAnalysisService.history",
+    "TechnicalAnalysisService.initialize",
+    "absorption_detection",
+    "acceptance_catalog",
+    "active_buyer_code_count",
+    "active_seller_code_count",
+    "adl",
+    "alphatrend",
+    "analyze_price_action",
+    "andrews_pitchfork",
+    "andrews_pitchfork_analysis",
+    "aroon",
+    "atr_trailing_stop",
+    "attach_output_lineage",
+    "automatic_trendlines",
+    "bid_ask_imbalance",
+    "block_trade_value",
+    "breakout_analysis",
+    "build_mapped_catalog",
+    "buyer_seller_count_ratio",
+    "calculate",
+    "calculate_for_instrument",
+    "calculate_indicator",
+    "calculate_market_indicator_snapshot",
+    "calendar_seasonality",
+    "candlestick_analysis",
+    "candlestick_patterns",
+    "capability_catalog",
+    "chande_kroll_stop",
+    "chandelier_exit",
+    "chart_pattern_analysis",
+    "choppiness_index",
+    "coppock_curve",
+    "covariance",
+    "dividend_adjusted_return",
+    "dom",
+    "dominant_cycle",
+    "dominant_cycle_estimate",
+    "donchian",
+    "donchian_breakout",
+    "ehlers_mesa",
+    "elder_impulse_system",
+    "elliott_wave_analysis",
+    "equal_weight_index_return",
+    "false_breakout_analysis",
+    "fisher_cycle",
+    "footprint_chart",
+    "frama",
+    "free_float_change",
+    "gann_square",
+    "garman_klass_volatility",
+    "halftrend",
+    "harmonic_pattern_analysis",
+    "iceberg_detection",
+    "ichimoku",
+    "impulse_macd",
+    "input_data_hash",
+    "keltner",
+    "large_trade_detection",
+    "liquidation_data",
+    "liquidity_heatmap",
+    "load_instrument_ohlcv",
+    "machine_learning_trend_classifier",
+    "main",
+    "market_depth",
+    "market_depth_imbalance",
+    "market_facilitation_index",
+    "market_profile",
+    "median_lines",
+    "monte_carlo_simulation",
+    "mother_catalog",
+    "multi_timeframe_analysis",
+    "open_interest",
+    "order_book_imbalance",
+    "order_flow",
+    "order_flow_imbalance",
+    "order_power_ratio",
+    "persist_result",
+    "phase_034_fair_value_gaps",
+    "phase_034_liquidity_analysis",
+    "phase_034_structure_events",
+    "phase_035_convergence_analysis",
+    "phase_035_divergence_analysis",
+    "phase_035_price_cycles",
+    "phase_035_volume_price_analysis",
+    "phase_036_execution_tasks",
+    "point_of_control",
+    "price_action_context",
+    "price_gaps",
+    "price_limit_position",
+    "pullback_analysis",
+    "pvt",
+    "qqe",
+    "quantile_regression",
+    "queue_buy_sell_state",
+    "range_filter",
+    "register_mother_catalog",
+    "retail_average_buy_value",
+    "retail_average_sell_value",
+    "retail_flow_imbalance",
+    "retail_institutional_ownership_change",
+    "retail_net_cash_flow",
+    "retail_small_trade_value",
+    "retail_vs_institutional_buying_power",
+    "retail_vs_institutional_selling_power",
+    "rogers_satchell_volatility",
+    "rolling_symbol_index_correlation",
+    "rolling_variance",
+    "save_result",
+    "seasonal_cycle",
+    "sinewave_indicator",
+    "smi_ergodic",
+    "spectral_analysis",
+    "squeeze_pro",
+    "ssl_channel",
+    "ssl_hybrid",
+    "standard_score",
+    "support_resistance_analysis",
+    "suspicious_volume_flag",
+    "swing_points",
+    "time_and_sales",
+    "time_series_decomposition",
+    "tpo_profile",
+    "trend_analysis",
+    "trend_magic",
+    "trend_trigger_factor",
+    "treynor_ratio",
+    "ttm_squeeze",
+    "turnover_to_market_cap_ratio",
+    "ut_bot",
+    "validate_ohlcv",
+    "validate_provenance",
+    "validate_registry",
+    "vfi",
+    "vix_index",
+    "volume_clusters",
+    "volume_to_free_float_ratio",
+    "volume_to_monthly_average_ratio",
+    "vortex",
+    "vortex_trend",
+    "vpci",
+    "vwap_deviation",
+    "wavelet_analysis",
+    "wavetrend"
+  ],
+  "canonical_unmatched": [
+    {
+      "id": 16,
+      "slug": "behzad_016",
+      "name_en": "ADXR - Average Directional Movement Rating",
+      "group_id": 1,
+      "subsystem": "trend_momentum",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 20,
+      "slug": "behzad_020",
+      "name_en": "Ichimoku Kinko Hyo",
+      "group_id": 1,
+      "subsystem": "trend_momentum",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 21,
+      "slug": "behzad_021",
+      "name_en": "Aroon Indicator",
+      "group_id": 1,
+      "subsystem": "trend_momentum",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 22,
+      "slug": "behzad_022",
+      "name_en": "Aroon Oscillator",
+      "group_id": 1,
+      "subsystem": "trend_momentum",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 23,
+      "slug": "behzad_023",
+      "name_en": "Vortex Indicator",
+      "group_id": 1,
+      "subsystem": "trend_momentum",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 26,
+      "slug": "behzad_026",
+      "name_en": "Gator Oscillator",
+      "group_id": 1,
+      "subsystem": "trend_momentum",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 28,
+      "slug": "behzad_028",
+      "name_en": "Guppy Multiple Moving Average (GMMA)",
+      "group_id": 1,
+      "subsystem": "trend_momentum",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 31,
+      "slug": "behzad_031",
+      "name_en": "Trend Intensity Index",
+      "group_id": 1,
+      "subsystem": "trend_momentum",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 32,
+      "slug": "behzad_032",
+      "name_en": "Chande Trend Meter",
+      "group_id": 1,
+      "subsystem": "trend_momentum",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 37,
+      "slug": "behzad_037",
+      "name_en": "Stochastic Oscillator",
+      "group_id": 2,
+      "subsystem": "trend_momentum",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 52,
+      "slug": "behzad_052",
+      "name_en": "Inverse Fisher Transform",
+      "group_id": 2,
+      "subsystem": "trend_momentum",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 56,
+      "slug": "behzad_056",
+      "name_en": "Relative Momentum",
+      "group_id": 2,
+      "subsystem": "trend_momentum",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 59,
+      "slug": "behzad_059",
+      "name_en": "Elder Force Index",
+      "group_id": 2,
+      "subsystem": "trend_momentum",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 60,
+      "slug": "behzad_060",
+      "name_en": "Bull Bear Power",
+      "group_id": 2,
+      "subsystem": "trend_momentum",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 61,
+      "slug": "behzad_061",
+      "name_en": "Psychological Line (PSY)",
+      "group_id": 2,
+      "subsystem": "trend_momentum",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 62,
+      "slug": "behzad_062",
+      "name_en": "SMI - Stochastic Momentum Index",
+      "group_id": 2,
+      "subsystem": "trend_momentum",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 63,
+      "slug": "behzad_063",
+      "name_en": "KDJ Indicator",
+      "group_id": 2,
+      "subsystem": "trend_momentum",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 64,
+      "slug": "behzad_064",
+      "name_en": "DMI Oscillator",
+      "group_id": 2,
+      "subsystem": "trend_momentum",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 67,
+      "slug": "behzad_067",
+      "name_en": "Volume EMA",
+      "group_id": 3,
+      "subsystem": "volume_money_flow",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 69,
+      "slug": "behzad_069",
+      "name_en": "Accumulation/Distribution Line (A/D)",
+      "group_id": 3,
+      "subsystem": "volume_money_flow",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 70,
+      "slug": "behzad_070",
+      "name_en": "Chaikin Money Flow (CMF)",
+      "group_id": 3,
+      "subsystem": "volume_money_flow",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 72,
+      "slug": "behzad_072",
+      "name_en": "MFI - Money Flow Index",
+      "group_id": 3,
+      "subsystem": "volume_money_flow",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 75,
+      "slug": "behzad_075",
+      "name_en": "Volume Price Trend (VPT)",
+      "group_id": 3,
+      "subsystem": "volume_money_flow",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 79,
+      "slug": "behzad_079",
+      "name_en": "Volume Oscillator",
+      "group_id": 3,
+      "subsystem": "volume_money_flow",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 81,
+      "slug": "behzad_081",
+      "name_en": "Price Volume Rank",
+      "group_id": 3,
+      "subsystem": "volume_money_flow",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 87,
+      "slug": "behzad_087",
+      "name_en": "Money Flow Volume",
+      "group_id": 3,
+      "subsystem": "volume_money_flow",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 88,
+      "slug": "behzad_088",
+      "name_en": "Demand Index",
+      "group_id": 3,
+      "subsystem": "volume_money_flow",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 90,
+      "slug": "behzad_090",
+      "name_en": "Volume Weighted MACD",
+      "group_id": 3,
+      "subsystem": "volume_money_flow",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 96,
+      "slug": "behzad_096",
+      "name_en": "Keltner Channels",
+      "group_id": 4,
+      "subsystem": "trend_momentum",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 97,
+      "slug": "behzad_097",
+      "name_en": "Donchian Channels",
+      "group_id": 4,
+      "subsystem": "trend_momentum",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 98,
+      "slug": "behzad_098",
+      "name_en": "Standard Deviation",
+      "group_id": 4,
+      "subsystem": "trend_momentum",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 106,
+      "slug": "behzad_106",
+      "name_en": "Moving Average Envelopes",
+      "group_id": 4,
+      "subsystem": "trend_momentum",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 107,
+      "slug": "behzad_107",
+      "name_en": "Projection Bands",
+      "group_id": 4,
+      "subsystem": "trend_momentum",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 108,
+      "slug": "behzad_108",
+      "name_en": "Fractal Chaos Bands",
+      "group_id": 4,
+      "subsystem": "trend_momentum",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 110,
+      "slug": "behzad_110",
+      "name_en": "Relative Volatility Index (RVI)",
+      "group_id": 4,
+      "subsystem": "trend_momentum",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 111,
+      "slug": "behzad_111",
+      "name_en": "Pivot Points Classic",
+      "group_id": 5,
+      "subsystem": "price",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 119,
+      "slug": "behzad_119",
+      "name_en": "Fibonacci Arcs",
+      "group_id": 5,
+      "subsystem": "price",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 123,
+      "slug": "behzad_123",
+      "name_en": "Donchian Support/Resistance",
+      "group_id": 5,
+      "subsystem": "price",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 125,
+      "slug": "behzad_125",
+      "name_en": "Dynamic Support and Resistance",
+      "group_id": 5,
+      "subsystem": "price",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 126,
+      "slug": "behzad_126",
+      "name_en": "Floor Trader Pivots",
+      "group_id": 5,
+      "subsystem": "price",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 127,
+      "slug": "behzad_127",
+      "name_en": "CPR - Central Pivot Range",
+      "group_id": 5,
+      "subsystem": "price",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 129,
+      "slug": "behzad_129",
+      "name_en": "Previous High/Low Levels",
+      "group_id": 5,
+      "subsystem": "price",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 130,
+      "slug": "behzad_130",
+      "name_en": "Weekly and Monthly Pivot Levels",
+      "group_id": 5,
+      "subsystem": "price",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 131,
+      "slug": "behzad_131",
+      "name_en": "Smart Money Flow",
+      "group_id": 6,
+      "subsystem": "volume_money_flow",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 134,
+      "slug": "behzad_134",
+      "name_en": "Accumulation/Distribution",
+      "group_id": 6,
+      "subsystem": "volume_money_flow",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 135,
+      "slug": "behzad_135",
+      "name_en": "OBV Divergence",
+      "group_id": 6,
+      "subsystem": "volume_money_flow",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 138,
+      "slug": "behzad_138",
+      "name_en": "Buying Pressure",
+      "group_id": 6,
+      "subsystem": "volume_money_flow",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 139,
+      "slug": "behzad_139",
+      "name_en": "Selling Pressure",
+      "group_id": 6,
+      "subsystem": "volume_money_flow",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 142,
+      "slug": "behzad_142",
+      "name_en": "Money Flow Oscillator",
+      "group_id": 6,
+      "subsystem": "volume_money_flow",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 143,
+      "slug": "behzad_143",
+      "name_en": "Volume Imbalance",
+      "group_id": 6,
+      "subsystem": "volume_money_flow",
+      "data_requirement": "tick_or_orderbook"
+    },
+    {
+      "id": 144,
+      "slug": "behzad_144",
+      "name_en": "Price Volume Trend",
+      "group_id": 6,
+      "subsystem": "volume_money_flow",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 145,
+      "slug": "behzad_145",
+      "name_en": "Weis Wave Volume",
+      "group_id": 6,
+      "subsystem": "volume_money_flow",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 146,
+      "slug": "behzad_146",
+      "name_en": "Effort vs Result",
+      "group_id": 6,
+      "subsystem": "volume_money_flow",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 148,
+      "slug": "behzad_148",
+      "name_en": "Volume Climax",
+      "group_id": 6,
+      "subsystem": "volume_money_flow",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 149,
+      "slug": "behzad_149",
+      "name_en": "Up/Down Volume Ratio",
+      "group_id": 6,
+      "subsystem": "volume_money_flow",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 150,
+      "slug": "behzad_150",
+      "name_en": "Large Trade Volume Ratio",
+      "group_id": 6,
+      "subsystem": "volume_money_flow",
+      "data_requirement": "tick_or_orderbook"
+    },
+    {
+      "id": 153,
+      "slug": "behzad_153",
+      "name_en": "Bill Williams Fractals",
+      "group_id": 7,
+      "subsystem": "price",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 154,
+      "slug": "behzad_154",
+      "name_en": "Swing High/Low",
+      "group_id": 7,
+      "subsystem": "price",
+      "data_requirement": "OHLCV_intraday"
+    },
+    {
+      "id": 156,
+      "slug": "behzad_156",
+      "name_en": "Higher High (HH)",
+      "group_id": 7,
+      "subsystem": "price",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 157,
+      "slug": "behzad_157",
+      "name_en": "Higher Low (HL)",
+      "group_id": 7,
+      "subsystem": "price",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 158,
+      "slug": "behzad_158",
+      "name_en": "Lower High (LH)",
+      "group_id": 7,
+      "subsystem": "price",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 159,
+      "slug": "behzad_159",
+      "name_en": "Lower Low (LL)",
+      "group_id": 7,
+      "subsystem": "price",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 161,
+      "slug": "behzad_161",
+      "name_en": "Change of Character (CHoCH)",
+      "group_id": 7,
+      "subsystem": "price",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 162,
+      "slug": "behzad_162",
+      "name_en": "Fair Value Gap (FVG)",
+      "group_id": 7,
+      "subsystem": "price",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 164,
+      "slug": "behzad_164",
+      "name_en": "Liquidity Zones",
+      "group_id": 7,
+      "subsystem": "price",
+      "data_requirement": "tick_or_orderbook"
+    },
+    {
+      "id": 165,
+      "slug": "behzad_165",
+      "name_en": "Equal Highs/Lows",
+      "group_id": 7,
+      "subsystem": "price",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 166,
+      "slug": "behzad_166",
+      "name_en": "Previous Day High/Low",
+      "group_id": 7,
+      "subsystem": "price",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 167,
+      "slug": "behzad_167",
+      "name_en": "Previous Week High/Low",
+      "group_id": 7,
+      "subsystem": "price",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 168,
+      "slug": "behzad_168",
+      "name_en": "Opening Range",
+      "group_id": 7,
+      "subsystem": "price",
+      "data_requirement": "OHLCV_intraday"
+    },
+    {
+      "id": 169,
+      "slug": "behzad_169",
+      "name_en": "Gap Detection",
+      "group_id": 7,
+      "subsystem": "price",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 171,
+      "slug": "behzad_171",
+      "name_en": "Linear Regression",
+      "group_id": 8,
+      "subsystem": "statistical_composite",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 178,
+      "slug": "behzad_178",
+      "name_en": "Rolling Standard Deviation",
+      "group_id": 8,
+      "subsystem": "statistical_composite",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 180,
+      "slug": "behzad_180",
+      "name_en": "Quantile Indicator",
+      "group_id": 8,
+      "subsystem": "statistical_composite",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 190,
+      "slug": "behzad_190",
+      "name_en": "Drawdown Indicator",
+      "group_id": 8,
+      "subsystem": "statistical_composite",
+      "data_requirement": "OHLCV_daily"
+    },
+    {
+      "id": 196,
+      "slug": "behzad_196",
+      "name_en": "قدرت خریدار حقیقی",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 197,
+      "slug": "behzad_197",
+      "name_en": "قدرت فروشنده حقیقی",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 198,
+      "slug": "behzad_198",
+      "name_en": "نسبت سرانه خرید به سرانه فروش",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 199,
+      "slug": "behzad_199",
+      "name_en": "نسبت حجم خرید حقیقی به فروش حقیقی",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 200,
+      "slug": "behzad_200",
+      "name_en": "نسبت حجم خرید حقوقی به فروش حقوقی",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 201,
+      "slug": "behzad_201",
+      "name_en": "خالص ورود پول حقیقی",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 202,
+      "slug": "behzad_202",
+      "name_en": "خالص خروج پول حقیقی",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 203,
+      "slug": "behzad_203",
+      "name_en": "ورود پول هوشمند حقیقی",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 204,
+      "slug": "behzad_204",
+      "name_en": "خروج پول هوشمند حقیقی",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 205,
+      "slug": "behzad_205",
+      "name_en": "نسبت مالکیت حقیقی و حقوقی",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 206,
+      "slug": "behzad_206",
+      "name_en": "تغییرات مالکیت سهامداران عمده",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 207,
+      "slug": "behzad_207",
+      "name_en": "نسبت حجم معاملات به میانگین حجم ماه",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 208,
+      "slug": "behzad_208",
+      "name_en": "نسبت حجم معاملات به حجم مبنا",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 209,
+      "slug": "behzad_209",
+      "name_en": "درصد تحقق حجم مبنا",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 210,
+      "slug": "behzad_210",
+      "name_en": "ارزش معاملات روزانه",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 211,
+      "slug": "behzad_211",
+      "name_en": "ارزش معاملات خرد",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 212,
+      "slug": "behzad_212",
+      "name_en": "نسبت ارزش معاملات به میانگین ماهانه",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 213,
+      "slug": "behzad_213",
+      "name_en": "حجم مشکوک",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 214,
+      "slug": "behzad_214",
+      "name_en": "ارزش معاملات مشکوک",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 215,
+      "slug": "behzad_215",
+      "name_en": "نسبت تعداد خریداران به فروشندگان",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 216,
+      "slug": "behzad_216",
+      "name_en": "سرانه تعداد معاملات خرید و فروش",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 217,
+      "slug": "behzad_217",
+      "name_en": "نسبت خریداران فعال به فروشندگان فعال",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 218,
+      "slug": "behzad_218",
+      "name_en": "شاخص صف خرید",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 219,
+      "slug": "behzad_219",
+      "name_en": "شاخص صف فروش",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 220,
+      "slug": "behzad_220",
+      "name_en": "نسبت قدرت صف خرید به صف فروش",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 221,
+      "slug": "behzad_221",
+      "name_en": "پایداری صف خرید",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 222,
+      "slug": "behzad_222",
+      "name_en": "پایداری صف فروش",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 223,
+      "slug": "behzad_223",
+      "name_en": "نسبت حجم عرضه به تقاضا",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 224,
+      "slug": "behzad_224",
+      "name_en": "نسبت ارزش عرضه به تقاضا",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 225,
+      "slug": "behzad_225",
+      "name_en": "تغییرات سفارش‌های خرید و فروش",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 226,
+      "slug": "behzad_226",
+      "name_en": "شاخص فشار خرید",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 227,
+      "slug": "behzad_227",
+      "name_en": "شاخص فشار فروش",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 228,
+      "slug": "behzad_228",
+      "name_en": "نسبت معاملات بلوکی به کل معاملات",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 229,
+      "slug": "behzad_229",
+      "name_en": "نسبت معاملات عمده به کل معاملات",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 230,
+      "slug": "behzad_230",
+      "name_en": "نسبت قیمت پایانی به آخرین قیمت",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 231,
+      "slug": "behzad_231",
+      "name_en": "فاصله قیمت آخرین معامله از قیمت پایانی",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 232,
+      "slug": "behzad_232",
+      "name_en": "درصد نوسان روزانه",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 233,
+      "slug": "behzad_233",
+      "name_en": "دامنه نوسان استفاده‌شده",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 234,
+      "slug": "behzad_234",
+      "name_en": "تعداد روزهای مثبت و منفی متوالی",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 235,
+      "slug": "behzad_235",
+      "name_en": "نسبت بازده نماد به شاخص کل",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 236,
+      "slug": "behzad_236",
+      "name_en": "نسبت بازده نماد به شاخص هم‌وزن",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 237,
+      "slug": "behzad_237",
+      "name_en": "قدرت نسبی نماد نسبت به صنعت",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 238,
+      "slug": "behzad_238",
+      "name_en": "قدرت نسبی صنعت نسبت به بازار",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 239,
+      "slug": "behzad_239",
+      "name_en": "نسبت گردش معاملات به سهام شناور",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 240,
+      "slug": "behzad_240",
+      "name_en": "نسبت ارزش معاملات به ارزش بازار",
+      "group_id": 9,
+      "subsystem": "iran_market",
+      "data_requirement": "OHLCV_daily + iran_market_fields"
+    },
+    {
+      "id": 242,
+      "slug": "behzad_242",
+      "name_en": "Advance Decline Ratio",
+      "group_id": 10,
+      "subsystem": "market_breadth",
+      "data_requirement": "full_market_coverage"
+    },
+    {
+      "id": 243,
+      "slug": "behzad_243",
+      "name_en": "Advance Decline Volume Line",
+      "group_id": 10,
+      "subsystem": "market_breadth",
+      "data_requirement": "full_market_coverage"
+    },
+    {
+      "id": 245,
+      "slug": "behzad_245",
+      "name_en": "McClellan Summation Index",
+      "group_id": 10,
+      "subsystem": "market_breadth",
+      "data_requirement": "full_market_coverage"
+    },
+    {
+      "id": 246,
+      "slug": "behzad_246",
+      "name_en": "Arms Index (TRIN)",
+      "group_id": 10,
+      "subsystem": "market_breadth",
+      "data_requirement": "full_market_coverage"
+    },
+    {
+      "id": 247,
+      "slug": "behzad_247",
+      "name_en": "New Highs / New Lows",
+      "group_id": 10,
+      "subsystem": "market_breadth",
+      "data_requirement": "full_market_coverage"
+    },
+    {
+      "id": 248,
+      "slug": "behzad_248",
+      "name_en": "High Low Index",
+      "group_id": 10,
+      "subsystem": "market_breadth",
+      "data_requirement": "full_market_coverage"
+    },
+    {
+      "id": 249,
+      "slug": "behzad_249",
+      "name_en": "Bullish Percent Index",
+      "group_id": 10,
+      "subsystem": "market_breadth",
+      "data_requirement": "full_market_coverage"
+    },
+    {
+      "id": 250,
+      "slug": "behzad_250",
+      "name_en": "Zweig Breadth Thrust",
+      "group_id": 10,
+      "subsystem": "market_breadth",
+      "data_requirement": "full_market_coverage"
+    },
+    {
+      "id": 251,
+      "slug": "behzad_251",
+      "name_en": "Market Momentum",
+      "group_id": 10,
+      "subsystem": "market_breadth",
+      "data_requirement": "full_market_coverage"
+    },
+    {
+      "id": 252,
+      "slug": "behzad_252",
+      "name_en": "Market Participation Ratio",
+      "group_id": 10,
+      "subsystem": "market_breadth",
+      "data_requirement": "full_market_coverage"
+    },
+    {
+      "id": 253,
+      "slug": "behzad_253",
+      "name_en": "Up Volume / Down Volume",
+      "group_id": 10,
+      "subsystem": "market_breadth",
+      "data_requirement": "full_market_coverage"
+    },
+    {
+      "id": 254,
+      "slug": "behzad_254",
+      "name_en": "نسبت نمادهای مثبت به منفی",
+      "group_id": 10,
+      "subsystem": "market_breadth",
+      "data_requirement": "full_market_coverage"
+    },
+    {
+      "id": 255,
+      "slug": "behzad_255",
+      "name_en": "نسبت نمادهای بالاتر از میانگین متحرک 20 روزه",
+      "group_id": 10,
+      "subsystem": "market_breadth",
+      "data_requirement": "full_market_coverage"
+    },
+    {
+      "id": 256,
+      "slug": "behzad_256",
+      "name_en": "نسبت نمادهای بالاتر از میانگین متحرک 50 روزه",
+      "group_id": 10,
+      "subsystem": "market_breadth",
+      "data_requirement": "full_market_coverage"
+    },
+    {
+      "id": 257,
+      "slug": "behzad_257",
+      "name_en": "نسبت نمادهای بالاتر از میانگین متحرک 200 روزه",
+      "group_id": 10,
+      "subsystem": "market_breadth",
+      "data_requirement": "full_market_coverage"
+    },
+    {
+      "id": 258,
+      "slug": "behzad_258",
+      "name_en": "نسبت نمادهای دارای قدرت نسبی مثبت",
+      "group_id": 10,
+      "subsystem": "market_breadth",
+      "data_requirement": "full_market_coverage"
+    },
+    {
+      "id": 259,
+      "slug": "behzad_259",
+      "name_en": "شاخص تمرکز ارزش معاملات",
+      "group_id": 10,
+      "subsystem": "market_breadth",
+      "data_requirement": "full_market_coverage"
+    },
+    {
+      "id": 260,
+      "slug": "behzad_260",
+      "name_en": "شاخص مشارکت صنایع در رشد بازار",
+      "group_id": 10,
+      "subsystem": "market_breadth",
+      "data_requirement": "full_market_coverage"
+    },
+    {
+      "id": 261,
+      "slug": "behzad_261",
+      "name_en": "Ichimoku Signals",
+      "group_id": 11,
+      "subsystem": "statistical_composite",
+      "data_requirement": "composite_multi_source"
+    },
+    {
+      "id": 262,
+      "slug": "behzad_262",
+      "name_en": "MACD + RSI Composite",
+      "group_id": 11,
+      "subsystem": "statistical_composite",
+      "data_requirement": "composite_multi_source"
+    },
+    {
+      "id": 263,
+      "slug": "behzad_263",
+      "name_en": "RSI + Volume Composite",
+      "group_id": 11,
+      "subsystem": "statistical_composite",
+      "data_requirement": "composite_multi_source"
+    },
+    {
+      "id": 264,
+      "slug": "behzad_264",
+      "name_en": "Trend Strength Composite",
+      "group_id": 11,
+      "subsystem": "statistical_composite",
+      "data_requirement": "composite_multi_source"
+    },
+    {
+      "id": 265,
+      "slug": "behzad_265",
+      "name_en": "Momentum Composite",
+      "group_id": 11,
+      "subsystem": "statistical_composite",
+      "data_requirement": "composite_multi_source"
+    },
+    {
+      "id": 266,
+      "slug": "behzad_266",
+      "name_en": "Volume Flow Composite",
+      "group_id": 11,
+      "subsystem": "statistical_composite",
+      "data_requirement": "composite_multi_source"
+    },
+    {
+      "id": 267,
+      "slug": "behzad_267",
+      "name_en": "Smart Money Composite",
+      "group_id": 11,
+      "subsystem": "statistical_composite",
+      "data_requirement": "composite_multi_source"
+    },
+    {
+      "id": 268,
+      "slug": "behzad_268",
+      "name_en": "Market Sentiment Index",
+      "group_id": 11,
+      "subsystem": "statistical_composite",
+      "data_requirement": "composite_multi_source"
+    },
+    {
+      "id": 269,
+      "slug": "behzad_269",
+      "name_en": "Technical Score",
+      "group_id": 11,
+      "subsystem": "statistical_composite",
+      "data_requirement": "composite_multi_source"
+    },
+    {
+      "id": 270,
+      "slug": "behzad_270",
+      "name_en": "Multi-Timeframe Confirmation",
+      "group_id": 11,
+      "subsystem": "statistical_composite",
+      "data_requirement": "composite_multi_source"
+    },
+    {
+      "id": 271,
+      "slug": "behzad_271",
+      "name_en": "Relative Strength Ranking",
+      "group_id": 11,
+      "subsystem": "statistical_composite",
+      "data_requirement": "composite_multi_source"
+    },
+    {
+      "id": 272,
+      "slug": "behzad_272",
+      "name_en": "Trend Confirmation Index",
+      "group_id": 11,
+      "subsystem": "statistical_composite",
+      "data_requirement": "composite_multi_source"
+    },
+    {
+      "id": 273,
+      "slug": "behzad_273",
+      "name_en": "Breakout Probability Score",
+      "group_id": 11,
+      "subsystem": "statistical_composite",
+      "data_requirement": "composite_multi_source"
+    },
+    {
+      "id": 274,
+      "slug": "behzad_274",
+      "name_en": "Reversal Detection Score",
+      "group_id": 11,
+      "subsystem": "statistical_composite",
+      "data_requirement": "composite_multi_source"
+    },
+    {
+      "id": 275,
+      "slug": "behzad_275",
+      "name_en": "Divergence Detection Score",
+      "group_id": 11,
+      "subsystem": "statistical_composite",
+      "data_requirement": "composite_multi_source"
+    },
+    {
+      "id": 276,
+      "slug": "behzad_276",
+      "name_en": "Volatility Regime Detection",
+      "group_id": 11,
+      "subsystem": "statistical_composite",
+      "data_requirement": "composite_multi_source"
+    },
+    {
+      "id": 277,
+      "slug": "behzad_277",
+      "name_en": "Market Regime Classification",
+      "group_id": 11,
+      "subsystem": "statistical_composite",
+      "data_requirement": "composite_multi_source"
+    },
+    {
+      "id": 279,
+      "slug": "behzad_279",
+      "name_en": "Composite Market Breadth",
+      "group_id": 11,
+      "subsystem": "statistical_composite",
+      "data_requirement": "composite_multi_source"
+    },
+    {
+      "id": 280,
+      "slug": "behzad_280",
+      "name_en": "Multi-Indicator Consensus",
+      "group_id": 11,
+      "subsystem": "statistical_composite",
+      "data_requirement": "composite_multi_source"
+    }
+  ],
+  "orphans_matched": [
+    "accelerator_oscillator",
+    "adaptive_trend_indicator",
+    "advance_decline_line",
+    "adx",
+    "alligator",
+    "anchored_vwap",
+    "autocorrelation",
+    "average_range",
+    "awesome_oscillator",
+    "balance_of_power",
+    "beta",
+    "bollinger_bandwidth",
+    "buy_sell_order_volume_ratio",
+    "buy_sell_volume",
+    "calmar_ratio",
+    "camarilla_pivot_points",
+    "chaikin_money_flow",
+    "chaikin_oscillator",
+    "chaikin_volatility",
+    "cmo",
+    "connors_rsi",
+    "correlation_coefficient",
+    "cumulative_delta",
+    "cumulative_volume_delta",
+    "cycle_oscillator",
+    "demark_pivot_points",
+    "dmi",
+    "ease_of_movement",
+    "elder_ray",
+    "entropy",
+    "fibonacci_extension",
+    "fibonacci_pivot_points",
+    "fibonacci_projection",
+    "fibonacci_retracement",
+    "fibonacci_time_zones",
+    "fisher_transform",
+    "fixed_range_volume_profile",
+    "force_index",
+    "fourier_transform",
+    "fractal_dimension",
+    "fractals",
+    "gann_fan",
+    "hilbert_transform",
+    "historical_volatility",
+    "hurst_exponent",
+    "information_ratio",
+    "kama",
+    "klinger_volume_oscillator",
+    "kst",
+    "kurtosis",
+    "linear_regression_indicator",
+    "linear_regression_slope",
+    "macd_histogram",
+    "mass_index",
+    "maximum_drawdown",
+    "mcginley_dynamic",
+    "money_flow_index",
+    "moving_average_ribbon",
+    "natr",
+    "negative_volume_index",
+    "parabolic_sar",
+    "parkinson_volatility",
+    "percentile_rank",
+    "pivot_points",
+    "positive_volume_index",
+    "price_oscillator",
+    "qstick",
+    "r_squared",
+    "relative_momentum_index",
+    "relative_vigor_index",
+    "relative_volume_at_time",
+    "retail_buy_sell_volume_ratio",
+    "retail_money_inflow",
+    "retail_money_outflow",
+    "rolling_beta",
+    "rolling_correlation",
+    "rolling_std",
+    "rolling_volatility",
+    "rolling_vwap",
+    "schaff_trend_cycle",
+    "sharpe_ratio",
+    "skewness",
+    "smma",
+    "sortino_ratio",
+    "squeeze_momentum",
+    "stochastic_rsi",
+    "supertrend",
+    "support_resistance_zones",
+    "trix",
+    "ulcer_index",
+    "ultimate_oscillator",
+    "visible_range_volume_profile",
+    "volatility_stop",
+    "volume_delta",
+    "volume_profile",
+    "volume_rate_of_change",
+    "volume_sma",
+    "vwap",
+    "vwma",
+    "williams_r",
+    "woodie_pivot_points",
+    "yang_zhang_volatility",
+    "zigzag",
+    "zlema",
+    "zscore"
+  ],
+  "orphans_still": [
+    "absorption_detection",
+    "active_buyer_code_count",
+    "active_seller_code_count",
+    "alphatrend",
+    "aroon",
+    "atr_trailing_stop",
+    "automatic_trendlines",
+    "bid_ask_imbalance",
+    "block_trade_value",
+    "buyer_seller_count_ratio",
+    "calculate_market_indicator_snapshot",
+    "calendar_seasonality",
+    "chande_kroll_stop",
+    "chandelier_exit",
+    "choppiness_index",
+    "coppock_curve",
+    "covariance",
+    "dividend_adjusted_return",
+    "dom",
+    "dominant_cycle",
+    "dominant_cycle_estimate",
+    "donchian",
+    "donchian_breakout",
+    "ehlers_mesa",
+    "elder_impulse_system",
+    "equal_weight_index_return",
+    "fisher_cycle",
+    "footprint_chart",
+    "frama",
+    "free_float_change",
+    "gann_square",
+    "garman_klass_volatility",
+    "halftrend",
+    "iceberg_detection",
+    "ichimoku",
+    "impulse_macd",
+    "keltner",
+    "large_trade_detection",
+    "liquidation_data",
+    "liquidity_heatmap",
+    "machine_learning_trend_classifier",
+    "main",
+    "market_depth",
+    "market_depth_imbalance",
+    "market_facilitation_index",
+    "market_profile",
+    "median_lines",
+    "monte_carlo_simulation",
+    "open_interest",
+    "order_book_imbalance",
+    "order_flow_imbalance",
+    "order_power_ratio",
+    "persist_result",
+    "point_of_control",
+    "price_limit_position",
+    "pvt",
+    "qqe",
+    "quantile_regression",
+    "queue_buy_sell_state",
+    "range_filter",
+    "retail_average_buy_value",
+    "retail_average_sell_value",
+    "retail_flow_imbalance",
+    "retail_institutional_ownership_change",
+    "retail_net_cash_flow",
+    "retail_small_trade_value",
+    "retail_vs_institutional_buying_power",
+    "retail_vs_institutional_selling_power",
+    "rogers_satchell_volatility",
+    "rolling_symbol_index_correlation",
+    "rolling_variance",
+    "seasonal_cycle",
+    "sinewave_indicator",
+    "smi_ergodic",
+    "spectral_analysis",
+    "squeeze_pro",
+    "ssl_channel",
+    "ssl_hybrid",
+    "standard_score",
+    "suspicious_volume_flag",
+    "time_and_sales",
+    "time_series_decomposition",
+    "tpo_profile",
+    "trend_magic",
+    "trend_trigger_factor",
+    "treynor_ratio",
+    "ttm_squeeze",
+    "turnover_to_market_cap_ratio",
+    "ut_bot",
+    "vfi",
+    "vix_index",
+    "volume_clusters",
+    "volume_to_free_float_ratio",
+    "volume_to_monthly_average_ratio",
+    "vortex",
+    "vortex_trend",
+    "vpci",
+    "vwap_deviation",
+    "wavelet_analysis",
+    "wavetrend"
+  ]
+}
