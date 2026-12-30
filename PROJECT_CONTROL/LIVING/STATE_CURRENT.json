@@ -1,0 +1,54 @@
+{
+  "generated": "2026-12-30T21:06:18",
+  "git": {
+    "head": "95576a7",
+    "branch": "main",
+    "status_lines": 1,
+    "recent_commits": [
+      "95576a7 docs(canonical-280): register complete 280-indicator catalog + target architecture",
+      "cbb6d54 docs(stage02): comprehensive enumeration + honest audit (supersedes rushed report)",
+      "aaa6bad docs(stage02): complete Stage 02 — 6 sub-phases + final report",
+      "a71460e chore(stage01): commit remaining untracked changes from Stage 01",
+      "04396a5 docs(stage01): complete Stage 01 — 7 sub-phases + final report",
+      "ef6bc33 docs(stage01): 01-A deep audit of src/data/service.py",
+      "850e0e6 docs(stage01): initialize Stage 01 audit — data infrastructure scope",
+      "b0335a2 docs(stage00): close Stage 00 — PASS (9/11 DONE, 2/11 PARTIAL, CI all green)",
+      "d1a8988 fix(ci): restore deployment/ after root reorg (18e9d2e)",
+      "2ab676e fix(ci): track test fixture reports/stage01_live_raw/tsetmc_market_watch_raw.json"
+    ],
+    "ahead": "0",
+    "behind": "0"
+  },
+  "stages": {
+    "00": {
+      "status": "PASS"
+    },
+    "01": {
+      "status": "PASS"
+    },
+    "02": {
+      "status": "PARTIAL"
+    },
+    "03": {
+      "status": "NOT_STARTED"
+    }
+  },
+  "tests": {
+    "passed": 154,
+    "failed": "?",
+    "skipped": "?",
+    "source": "STAGE02_FINAL_REPORT.md"
+  },
+  "db": {
+    "mtime": 1798145596.3432062,
+    "size_bytes": 7235047424,
+    "size_human": "6G",
+    "table_count": 112,
+    "schema_sql_count": 34
+  },
+  "indicators": {
+    "canonical_280": 280,
+    "existing_impl": 291,
+    "orphan_stage02": 205
+  }
+}
