@@ -1,0 +1,500 @@
+فهرست جامع اندیکاتورها و شاخص‌های تحلیلی بازار سرمایه ایران
+نسخه: 1.0
+تاریخ تهیه: 2026-12-30
+
+توضیح درباره منشأ و دقت فهرست
+-----------------------------
+این فهرست یک گردآوری و طبقه‌بندی تحلیلی است؛ نه رونویسی از یک کتاب، وب‌سایت یا پایگاه داده واحد. عنوان‌های فهرست از خانواده‌های شناخته‌شده تحلیل تکنیکال، شاخص‌های حجم و جریان پول، روش‌های آماری، سنجه‌های پهنای بازار، روش‌های ساختار قیمت و معیارهای ویژه داده‌های بازار سرمایه ایران گردآوری و به زبان فارسی/انگلیسی یکدست شده‌اند.
+
+فهرست 280 عنوانیِ زیر برای طراحی کاتالوگ قابلیت‌های تحلیلی مناسب است، اما همه عنوان‌ها «اندیکاتور مستقل و استاندارد» نیستند:
+- برخی، نسخه‌ها یا اجزای یک اندیکاتورند؛ مانند MACD Histogram، Bollinger %B و Bollinger Bandwidth.
+- برخی، روش یا ابزار ترسیم/تحلیل‌اند؛ مانند Fibonacci Retracement، Order Blocks و Supply/Demand Zones.
+- برخی، ویژگی داده‌ای یا نسبت محاسباتی اختصاصی‌اند؛ مانند قدرت خریدار حقیقی، درصد تحقق حجم مبنا و نسبت گردش معاملات به سهام شناور.
+- برخی به داده‌های ریزمعاملات یا دفتر سفارش نیاز دارند و از OHLCV روزانه به‌تنهایی قابل محاسبه دقیق نیستند.
+- برخی نسبت‌های عملکرد پرتفوی‌اند، نه اندیکاتور نموداری کلاسیک؛ مانند Sharpe، Sortino و Calmar.
+بنابراین، پیش از پیاده‌سازی باید برای هر مورد تعریف عملیاتی، فرمول، ورودی، تناوب، سیاست داده ناقص و آزمون مرجع تعیین شود.
+
+منابع مرجع برای خانواده‌های عمومی اندیکاتورها
+--------------------------------------------
+1. TradingView – Help Center / Indicators and strategies
+   https://www.tradingview.com/support/
+   مرجع راهنمای استفاده و تعریف عمومی بسیاری از اندیکاتورهای نموداری و ابزارهای تحلیل تکنیکال. برای هر عنوان، صفحه یا مستند اختصاصی همان اندیکاتور باید بررسی شود.
+
+2. TradingView – Pine Script User Manual
+   https://www.tradingview.com/pine-script-docs/
+   مرجع مفید برای شناخت پیاده‌سازی محاسباتی، سری‌های زمانی، توابع فنی و محدودیت‌های محاسبات اندیکاتورها. این مستند به‌تنهایی مرجع رسمی فرمول همه اندیکاتورها نیست.
+
+3. StockCharts – ChartSchool
+   https://chartschool.stockcharts.com/
+   دانشنامه آموزشی تحلیل تکنیکال؛ شامل توضیح بسیاری از شاخص‌های روند، مومنتوم، حجم، نوسان و پهنای بازار. برای تعریف مفهومی و مقایسه روش‌ها مفید است.
+
+4. Fidelity – Learning Center: Technical Analysis
+   https://www.fidelity.com/learning-center/trading-investing/technical-analysis
+   مطالب آموزشی درباره تحلیل تکنیکال، نمودارها، روند، مومنتوم و ابزارهای تحلیل. تعاریف هر شاخص باید با مستندات اختصاصی آن تطبیق داده شود.
+
+5. CMT Association
+   https://cmtassociation.org/
+   منبع حرفه‌ای آموزشی در حوزه تحلیل تکنیکال، روش‌های نموداری، مومنتوم، روند، پهنای بازار و مدیریت ریسک. برای مبانی و ادبیات تخصصی مناسب است.
+
+6. Investopedia – Technical Analysis
+   https://www.investopedia.com/technical-analysis-4689657
+   مرجع آموزشی ثانویه برای آشنایی اولیه با اصطلاحات و خانواده‌های تحلیل تکنیکال؛ برای تثبیت فرمول نهایی بهتر است به منابع تخصصی‌تر یا مقاله اصلی رجوع شود.
+
+منابع روش‌شناختی و آماری
+-----------------------
+7. NIST/SEMATECH – e-Handbook of Statistical Methods
+   https://www.itl.nist.gov/div898/handbook/
+   مرجع روش‌های آماری، توزیع‌ها، رگرسیون، تحلیل سری‌های زمانی و ارزیابی داده.
+
+8. CFA Institute – Quantitative Methods
+   https://www.cfainstitute.org/
+   مرجع آموزشی روش‌های کمی، بازده، ریسک، همبستگی، رگرسیون و سنجه‌های عملکرد. دسترسی به بعضی مطالب ممکن است نیازمند حساب کاربری باشد.
+
+9. Robert F. Stambaugh / منابع دانشگاهی سری‌های زمانی مالی و سنجه‌های ریسک
+   برای معیارهایی مانند نوسان، بتا، همبستگی، خودهمبستگی و نسبت‌های عملکرد، بهتر است تعریف دقیق از کتاب‌ها و مقالات دانشگاهی معتبر انتخاب شود؛ عنوان این فهرست به‌تنهایی منبع فرمول نیست.
+
+منابع داده و بستر بازار سرمایه ایران
+------------------------------------
+10. شرکت مدیریت فناوری بورس تهران (TSETMC)
+    https://www.tsetmc.com/
+    منبع اصلی مشاهده اطلاعات معاملاتی و تابلو بازار، از جمله قیمت‌ها، حجم و ارزش معاملات، وضعیت نماد و برخی اطلاعات حقیقی/حقوقی در بخش‌های مربوط. دسترس‌پذیری و معنای هر فیلد باید با ساختار فعلی داده و شرایط انتشار بررسی شود.
+
+11. سازمان بورس و اوراق بهادار
+    https://www.seo.ir/
+    مرجع مقررات، اطلاعیه‌ها و اسناد رسمی بازار سرمایه. برای تعریف‌های مقرراتی و تغییرات قواعد معاملاتی باید به اسناد رسمی و تاریخ‌دار مراجعه شود.
+
+12. شرکت بورس اوراق بهادار تهران
+    https://www.tse.ir/
+    مرجع اطلاعات و مستندات مربوط به بازار بورس تهران، شاخص‌ها، مقررات و اطلاعیه‌های بازار.
+
+13. فرابورس ایران
+    https://www.ifb.ir/
+    مرجع اطلاعات و مقررات بازارهای فرابورس و ویژگی‌های معاملاتی مربوط.
+
+14. سامانه کدال
+    https://www.codal.ir/
+    مرجع افشاهای رسمی ناشران، صورت‌های مالی، گزارش فعالیت، اطلاعیه‌ها و رویدادهای شرکتی. داده‌های بنیادی و رویدادی باید از گزارش‌های اصلی و با دوره/واحد/تاریخ انتشار صحیح استخراج شوند.
+
+15. مرکز پردازش اطلاعات مالی ایران (FIPIRAN)
+    https://www.fipiran.com/
+    منبع اطلاعات صندوق‌ها و برخی داده‌ها و شاخص‌های مرتبط با صنعت مدیریت دارایی. پوشش و شرایط استفاده از داده باید در زمان پیاده‌سازی بررسی شود.
+
+16. بانک مرکزی جمهوری اسلامی ایران
+    https://www.cbi.ir/
+    منبع رسمی برخی سری‌های زمانی پولی، ارزی و اقتصادی کلان؛ برای متغیرهای کلان باید تاریخ انتشار و دوره آماری ثبت شود.
+
+17. مرکز آمار ایران
+    https://www.amar.org.ir/
+    منبع رسمی آمارهای اقتصادی و اجتماعی، از جمله برخی شاخص‌های قیمت و داده‌های کلان.
+
+18. بورس کالای ایران
+    https://www.ime.co.ir/
+    مرجع اطلاعات و اطلاعیه‌های بازار بورس کالا، در صورت نیاز به تحلیل پیوند بازار سهام با کالاها.
+
+19. شرکت مدیریت شبکه برق ایران / منابع رسمی انرژی
+    https://www.igmc.ir/
+    برای داده‌های مرتبط با انرژی، فقط در صورت دسترسی به داده رسمی، قابل اتکا و دارای مجوز استفاده؛ این منبع جایگزین داده معاملاتی بورس انرژی نیست.
+
+نگاشت گروه‌های فهرست به منابع
+-----------------------------
+- گروه‌های 1 تا 5 (روند، مومنتوم، حجم، نوسان، حمایت/مقاومت): عمدتاً منابع 1 تا 6؛ برای فرمول و پیاده‌سازی، مستند اختصاصی هر شاخص و منابع دانشگاهی تکمیلی بررسی شود.
+- گروه 6 (جریان پول و حجم پیشرفته): منابع 1 تا 5؛ برای Delta/CVD و فشار خریدوفروش، داده معاملات یا دفتر سفارش و تعریف دقیق سمت خریدار/فروشنده لازم است.
+- گروه 7 (ساختار بازار و پرایس‌اکشن): منابع آموزشی تحلیل تکنیکال؛ بسیاری از اصطلاحات مانند BOS، CHoCH، FVG و Order Block تعریف یگانه و استاندارد بین همه ارائه‌دهندگان ندارند. باید تعریف داخلی ثابت و قابل آزمون تعیین شود.
+- گروه 8 (آماری و پیشرفته): منابع 7 تا 9 و ادبیات دانشگاهی سری‌های زمانی مالی.
+- گروه 9 (ویژه بورس ایران): داده‌های خام از منابع 10 تا 19 برحسب نوع داده؛ فرمول شاخص‌های مشتق‌شده باید توسط پروژه تعریف و اعتبارسنجی شود.
+- گروه 10 (پهنای بازار): منابع 1 تا 5 برای تعاریف عمومی؛ محاسبه نسخه بازار ایران نیازمند پوشش معتبر کل نمادها، تاریخچه وضعیت نمادها و قواعد برخورد با توقف/بازگشایی است.
+- گروه 11 (ترکیبی): این‌ها معمولاً امتیازها یا سیستم‌های ترکیبی سفارشی‌اند و منبع واحد ندارند. باید فرمول، وزن‌دهی، آستانه‌ها، آموزش/اعتبارسنجی و نسخه‌بندی در خود سامانه مستند شود.
+
+فهرست 280 عنوان
+================
+
+1) اندیکاتورهای روند (Trend Indicators)
+---------------------------------------
+1. SMA – Simple Moving Average
+2. EMA – Exponential Moving Average
+3. WMA – Weighted Moving Average
+4. VWMA – Volume Weighted Moving Average
+5. SMMA – Smoothed Moving Average
+6. DEMA – Double Exponential Moving Average
+7. TEMA – Triple Exponential Moving Average
+8. HMA – Hull Moving Average
+9. KAMA – Kaufman Adaptive Moving Average
+10. ALMA – Arnaud Legoux Moving Average
+11. ZLEMA – Zero Lag EMA
+12. McGinley Dynamic
+13. MACD – Moving Average Convergence Divergence
+14. MACD Histogram
+15. ADX – Average Directional Index
+16. ADXR – Average Directional Movement Rating
+17. DMI – Directional Movement Index
+18. Parabolic SAR
+19. Supertrend
+20. Ichimoku Kinko Hyo
+21. Aroon Indicator
+22. Aroon Oscillator
+23. Vortex Indicator
+24. TRIX
+25. Alligator
+26. Gator Oscillator
+27. Moving Average Ribbon
+28. Guppy Multiple Moving Average (GMMA)
+29. Linear Regression Slope
+30. Linear Regression Indicator
+31. Trend Intensity Index
+32. Chande Trend Meter
+33. Schaff Trend Cycle (STC)
+34. Know Sure Thing (KST)
+35. Elder Ray Index
+
+2) اندیکاتورهای مومنتوم (Momentum)
+----------------------------------
+36. RSI – Relative Strength Index
+37. Stochastic Oscillator
+38. Stochastic RSI
+39. CCI – Commodity Channel Index
+40. Williams %R
+41. ROC – Rate of Change
+42. Momentum
+43. TSI – True Strength Index
+44. RMI – Relative Momentum Index
+45. RVI – Relative Vigor Index
+46. Ultimate Oscillator
+47. Awesome Oscillator (AO)
+48. Accelerator Oscillator (AC)
+49. PPO – Percentage Price Oscillator
+50. DPO – Detrended Price Oscillator
+51. Fisher Transform
+52. Inverse Fisher Transform
+53. Connors RSI
+54. Chande Momentum Oscillator (CMO)
+55. QStick
+56. Relative Momentum
+57. Price Oscillator
+58. Balance of Power (BOP)
+59. Elder Force Index
+60. Bull Bear Power
+61. Psychological Line (PSY)
+62. SMI – Stochastic Momentum Index
+63. KDJ Indicator
+64. DMI Oscillator
+
+3) اندیکاتورهای حجم (Volume)
+----------------------------
+65. Volume
+66. Volume SMA
+67. Volume EMA
+68. OBV – On Balance Volume
+69. Accumulation/Distribution Line (A/D)
+70. Chaikin Money Flow (CMF)
+71. Chaikin Oscillator
+72. MFI – Money Flow Index
+73. Force Index
+74. Ease of Movement (EOM)
+75. Volume Price Trend (VPT)
+76. Volume Rate of Change (VROC)
+77. Negative Volume Index (NVI)
+78. Positive Volume Index (PVI)
+79. Volume Oscillator
+80. Klinger Volume Oscillator
+81. Price Volume Rank
+82. VWAP
+83. Anchored VWAP
+84. Volume Profile
+85. Fixed Range Volume Profile
+86. Visible Range Volume Profile
+87. Money Flow Volume
+88. Demand Index
+89. Relative Volume (RVOL)
+90. Volume Weighted MACD
+
+4) اندیکاتورهای نوسان (Volatility)
+----------------------------------
+91. Bollinger Bands
+92. Bollinger Bandwidth
+93. Bollinger %B
+94. ATR – Average True Range
+95. Normalized ATR
+96. Keltner Channels
+97. Donchian Channels
+98. Standard Deviation
+99. Historical Volatility
+100. Chaikin Volatility
+101. Ulcer Index
+102. Mass Index
+103. Volatility Ratio
+104. Average Range
+105. True Range
+106. Moving Average Envelopes
+107. Projection Bands
+108. Fractal Chaos Bands
+109. Squeeze Momentum
+110. Relative Volatility Index (RVI)
+
+5) حمایت و مقاومت و ابزارهای سطوح (Support/Resistance)
+-----------------------------------------------------
+111. Pivot Points Classic
+112. Fibonacci Pivot Points
+113. Camarilla Pivot Points
+114. Woodie Pivot Points
+115. DeMark Pivot Points
+116. Fibonacci Retracement
+117. Fibonacci Extension
+118. Fibonacci Time Zones
+119. Fibonacci Arcs
+120. Fibonacci Fans
+121. Gann Fan
+122. Gann Angles
+123. Donchian Support/Resistance
+124. Auto Support and Resistance
+125. Dynamic Support and Resistance
+126. Floor Trader Pivots
+127. CPR – Central Pivot Range
+128. Supply and Demand Zones
+129. Previous High/Low Levels
+130. Weekly and Monthly Pivot Levels
+
+6) حجم و جریان پول پیشرفته (Volume/Money Flow)
+-----------------------------------------------
+131. Smart Money Flow
+132. Money Flow Index
+133. Chaikin Money Flow
+134. Accumulation/Distribution
+135. OBV Divergence
+136. Volume Delta
+137. Cumulative Volume Delta (CVD)
+138. Buying Pressure
+139. Selling Pressure
+140. Buy/Sell Volume Ratio
+141. Net Money Flow
+142. Money Flow Oscillator
+143. Volume Imbalance
+144. Price Volume Trend
+145. Weis Wave Volume
+146. Effort vs Result
+147. Relative Volume Strength
+148. Volume Climax
+149. Up/Down Volume Ratio
+150. Large Trade Volume Ratio
+
+7) ساختار بازار و پرایس اکشن (Market Structure/Price Action)
+------------------------------------------------------------
+151. ZigZag
+152. Fractals
+153. Bill Williams Fractals
+154. Swing High/Low
+155. Market Structure
+156. Higher High (HH)
+157. Higher Low (HL)
+158. Lower High (LH)
+159. Lower Low (LL)
+160. Break of Structure (BOS)
+161. Change of Character (CHoCH)
+162. Fair Value Gap (FVG)
+163. Order Blocks
+164. Liquidity Zones
+165. Equal Highs/Lows
+166. Previous Day High/Low
+167. Previous Week High/Low
+168. Opening Range
+169. Gap Detection
+170. Price Channel
+
+8) آماری و پیشرفته (Statistical/Quantitative)
+---------------------------------------------
+171. Linear Regression
+172. Correlation Coefficient
+173. Beta
+174. Alpha
+175. R-Squared
+176. Z-Score
+177. Rolling Mean
+178. Rolling Standard Deviation
+179. Percentile Rank
+180. Quantile Indicator
+181. Skewness
+182. Kurtosis
+183. Hurst Exponent
+184. Entropy
+185. Fractal Dimension
+186. Autocorrelation
+187. Cross-Correlation
+188. Rolling Volatility
+189. Rolling Sharpe Ratio
+190. Drawdown Indicator
+191. Maximum Drawdown
+192. Calmar Ratio
+193. Information Ratio
+194. Sortino Ratio
+195. Rolling Beta
+
+9) شاخص‌ها و سنجه‌های اختصاصی بازار ایران (Iran Market Metrics)
+---------------------------------------------------------------
+196. قدرت خریدار حقیقی
+197. قدرت فروشنده حقیقی
+198. نسبت سرانه خرید به سرانه فروش
+199. نسبت حجم خرید حقیقی به فروش حقیقی
+200. نسبت حجم خرید حقوقی به فروش حقوقی
+201. خالص ورود پول حقیقی
+202. خالص خروج پول حقیقی
+203. ورود پول هوشمند حقیقی
+204. خروج پول هوشمند حقیقی
+205. نسبت مالکیت حقیقی و حقوقی
+206. تغییرات مالکیت سهامداران عمده
+207. نسبت حجم معاملات به میانگین حجم ماه
+208. نسبت حجم معاملات به حجم مبنا
+209. درصد تحقق حجم مبنا
+210. ارزش معاملات روزانه
+211. ارزش معاملات خرد
+212. نسبت ارزش معاملات به میانگین ماهانه
+213. حجم مشکوک
+214. ارزش معاملات مشکوک
+215. نسبت تعداد خریداران به فروشندگان
+216. سرانه تعداد معاملات خرید و فروش
+217. نسبت خریداران فعال به فروشندگان فعال
+218. شاخص صف خرید
+219. شاخص صف فروش
+220. نسبت قدرت صف خرید به صف فروش
+221. پایداری صف خرید
+222. پایداری صف فروش
+223. نسبت حجم عرضه به تقاضا
+224. نسبت ارزش عرضه به تقاضا
+225. تغییرات سفارش‌های خرید و فروش
+226. شاخص فشار خرید
+227. شاخص فشار فروش
+228. نسبت معاملات بلوکی به کل معاملات
+229. نسبت معاملات عمده به کل معاملات
+230. نسبت قیمت پایانی به آخرین قیمت
+231. فاصله قیمت آخرین معامله از قیمت پایانی
+232. درصد نوسان روزانه
+233. دامنه نوسان استفاده‌شده
+234. تعداد روزهای مثبت و منفی متوالی
+235. نسبت بازده نماد به شاخص کل
+236. نسبت بازده نماد به شاخص هم‌وزن
+237. قدرت نسبی نماد نسبت به صنعت
+238. قدرت نسبی صنعت نسبت به بازار
+239. نسبت گردش معاملات به سهام شناور
+240. نسبت ارزش معاملات به ارزش بازار
+
+10) پهنای بازار (Market Breadth)
+--------------------------------
+241. Advance Decline Line
+242. Advance Decline Ratio
+243. Advance Decline Volume Line
+244. McClellan Oscillator
+245. McClellan Summation Index
+246. Arms Index (TRIN)
+247. New Highs / New Lows
+248. High Low Index
+249. Bullish Percent Index
+250. Zweig Breadth Thrust
+251. Market Momentum
+252. Market Participation Ratio
+253. Up Volume / Down Volume
+254. نسبت نمادهای مثبت به منفی (یا سنجه برابری تعداد نمادهای مثبت و منفی)
+255. نسبت نمادهای بالاتر از میانگین متحرک 20 روزه
+256. نسبت نمادهای بالاتر از میانگین متحرک 50 روزه
+257. نسبت نمادهای بالاتر از میانگین متحرک 200 روزه
+258. نسبت نمادهای دارای قدرت نسبی مثبت
+259. شاخص تمرکز ارزش معاملات
+260. شاخص مشارکت صنایع در رشد بازار
+
+11) اندیکاتورهای ترکیبی و سیستم‌های تحلیلی (Composite)
+------------------------------------------------------
+261. Ichimoku Signals
+262. MACD + RSI Composite
+263. RSI + Volume Composite
+264. Trend Strength Composite
+265. Momentum Composite
+266. Volume Flow Composite
+267. Smart Money Composite
+268. Market Sentiment Index
+269. Technical Score
+270. Multi-Timeframe Confirmation
+271. Relative Strength Ranking
+272. Trend Confirmation Index
+273. Breakout Probability Score
+274. Reversal Detection Score
+275. Divergence Detection Score
+276. Volatility Regime Detection
+277. Market Regime Classification
+278. Adaptive Trend Score
+279. Composite Market Breadth
+280. Multi-Indicator Consensus
+
+راهنمای اعتبارسنجی و پیاده‌سازی
+-------------------------------
+برای هر مورد در BEHZAD_AI حداقل این فیلدها ثبت شود:
+- indicator_id و نام فارسی/انگلیسی
+- category و indicator_type (اندیکاتور، نسبت، ابزار ترسیم، ویژگی داده، مدل ترکیبی)
+- formula و formula_version
+- input_fields و required_data_granularity
+- parameters و defaults
+- timeframe و trading_calendar
+- price_basis (خام، تعدیل‌شده، یا تعریف مشخص دیگر)
+- warmup_period و missing_data_policy
+- adjustment_policy برای افزایش سرمایه/سود نقدی، در صورت ارتباط
+- output_schema و interpretation_limits
+- unit_tests و reference_cases
+- provenance و source_version
+- status و evidence
+
+ملاحظات ویژه بازار ایران:
+1. روزهای توقف، تعلیق، بازگشایی، حراج و محدودیت‌های معاملاتی را نباید مانند روز عادی تلقی کرد.
+2. قیمت پایانی و آخرین معامله دو مفهوم متفاوت‌اند؛ هر دو باید جداگانه ذخیره شوند.
+3. حجم مبنا، دامنه نوسان، سهام شناور و قواعد معاملات ممکن است تغییر کنند؛ پارامترها باید تاریخ‌مند باشند.
+4. معاملات بلوکی/عمده را با معاملات خرد مخلوط نکنید، مگر آنکه تعریف شاخص صریحاً چنین باشد.
+5. فیلدهای حقیقی/حقوقی و سمت خریدار/فروشنده باید مطابق تعریف منبع داده استفاده شوند؛ از آن‌ها به‌تنهایی نیت یا هویت «پول هوشمند» نتیجه‌گیری قطعی نکنید.
+6. Volume Delta و CVD فقط وقتی معتبرند که طبقه‌بندی سمت معامله و کیفیت داده معاملات در دسترس باشد.
+7. برای داده بنیادی، published_at، observed_at، received_at و processed_at جداگانه نگهداری شوند تا نشت اطلاعات آینده رخ ندهد.
+8. محاسبات تاریخی باید تقویم معاملاتی، منطقه زمانی و تاریخ شمسی/میلادی را درست مدیریت کنند.
+9. شاخص‌های ترکیبی و احتمال شکست/بازگشت، بدون تعریف فرمول و اعتبارسنجی خارج از نمونه، نباید به‌عنوان احتمال آماری معتبر نمایش داده شوند.
+10. وجود کد به معنی تأیید محاسبه نیست؛ هر شاخص باید تست مرجع و شواهد مستقل داشته باشد.
+
+تذکر درباره منابع
+----------------
+پیوندهای بالا منابع مرجع و نقطه شروع تحقیق‌اند، نه ادعای اینکه تک‌تک 280 عنوان عیناً از یک صفحه مشخص استخراج شده‌اند. برای استناد علمی/فنی در محصول، باید برای هر اندیکاتور منبع فرمول جداگانه ثبت شود. به‌ویژه عنوان‌های اختصاصی بورس ایران و امتیازهای ترکیبی، تعریف عملیاتی پیشنهادی‌اند و لازم است در BEHZAD_AI به‌صورت شفاف تعریف و آزمون شوند.
+
+
+صفحات مشخصِ بررسی‌شده برای این نسخه
+------------------------------------
+20. StockCharts ChartSchool – فهرست اندیکاتورهای تکنیکال و توضیح مختصر هرکدام:
+    https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators
+
+21. StockCharts ChartSchool – فهرست ابزارهای روی نمودار و اندیکاتورها:
+    https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays
+
+22. StockCharts ChartSchool – مقدمه اندیکاتورها و اسیلاتورها:
+    https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/introduction-to-technical-indicators-and-oscillators
+
+23. StockCharts ChartSchool – شاخص RSI:
+    https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/relative-strength-index-rsi
+
+24. StockCharts ChartSchool – شاخص MACD:
+    https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/macd-moving-average-convergence-divergence-oscillator
+
+25. StockCharts – فهرست شاخص‌های بازار و پهنای بازار:
+    https://chartschool.stockcharts.com/table-of-contents/index-and-market-indicator-catalog
+
+26. TradingView Support – شروع کار با اندیکاتورها:
+    https://www.tradingview.com/support/solutions/43000543626-tradingview-indicators-simple-steps-to-get-started/
+
+27. TradingView Support – منطق رتبه‌بندی تکنیکال و نمونه اندیکاتورهای ترکیبی:
+    https://www.tradingview.com/support/solutions/43000475547-what-do-the-ratings-in-the-screener-mean/
+
+28. TradingView Support – قواعد Technical Ratings:
+    https://www.tradingview.com/support/solutions/43000614331-technical-ratings/
+
+29. NIST/SEMATECH – e-Handbook of Statistical Methods:
+    https://www.itl.nist.gov/div898/handbook/
+
+یادداشت درباره منابع ایرانی:
+صفحات اصلی TSETMC، سازمان بورس، بورس تهران، فرابورس، کدال و FIPIRAN در بخش «منابع داده و بستر بازار سرمایه ایران» آورده شده‌اند. وجود یک وب‌سایت رسمی به‌تنهایی به معنی آن نیست که تمام فیلدهای موردنیاز از طریق API عمومی، پایدار یا با مجوز بازنشر در دسترس‌اند. پیش از اتصال تولیدی باید دسترسی، شرایط استفاده، نرخ درخواست، ساختار پاسخ و تغییرات نسخه‌ای هر منبع جداگانه بررسی و ثبت شود.
+
+منابع وب بررسی‌شده در زمان تدوین:
+- StockCharts فهرست اندیکاتورها، شامل نمونه‌هایی از روند، مومنتوم، حجم و نوسان. (صفحه 20)
+- StockCharts فهرست Overlayها و اندیکاتورها، شامل Anchored VWAP، Bollinger Bands، Volume By Price، VWAP، ZigZag و موارد متعدد دیگر. (صفحه 21)
+- StockCharts مقدمه‌ای درباره تعریف اندیکاتور و ورودی‌های قیمت/حجم. (صفحه 22)
+- StockCharts صفحات اختصاصی RSI و MACD برای نمونه بررسی تعریف و محاسبه. (صفحات 23 و 24)
+- TradingView برای تعریف کلی اندیکاتور و نمونه ترکیب میانگین‌های متحرک و اسیلاتورها در رتبه‌بندی تکنیکال. (صفحات 26 تا 28)
+
+توجه: این منابع، پشتوانه طبقه‌بندی و نقطه شروع بررسی‌اند؛ برای هر شاخصی که وارد محصول می‌شود، منبع فرمول و آزمون مرجع مستقل باید به رکورد همان شاخص پیوست شود.
