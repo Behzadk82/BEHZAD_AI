@@ -427,3 +427,13 @@ ERROR tests/test_virtual_paper_trading_batch21.py
 - **D)** Mapping 240 → code — جدول تطبیق
 - **E)** تحلیل شکاف — وضعیت هر ۱۹ مرحله
 
+
+---
+
+## pytest Full Run — 2026-12-30T14:17:04+03:30
+
+- **HEAD:** 598bf85
+- **Command:** `pytest tests/ -q`
+- **Result:** 816 passed, 0 failed, 1 skipped
+
+Stage 00 criteria #9 (tests + evidence) and #10 (untested items) — **DONE** ✅
