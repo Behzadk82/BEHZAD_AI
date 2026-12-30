@@ -19,7 +19,7 @@
 
 ## آمار کلیدی
 
-- **Tests:** 154 passed, ? failed, ? skipped
+- **Tests:** 816 passed, 0 failed, 1 skipped
 - **DB:** 6G, 112 tables (cached)
 - **Indicators:** 280 canonical, 291 impl, 205 orphan
 
