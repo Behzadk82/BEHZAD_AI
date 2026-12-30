@@ -1,0 +1,1 @@
+bash /storage/emulated/0/Download/BEHZAD_AI/sync_long.sh
