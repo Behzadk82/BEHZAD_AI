@@ -1,0 +1,81 @@
+{
+  "acceptance": "PASS_CODE_AND_LOCAL_DB_CHECKS",
+  "backup_path": "/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/DB02_DB05_OPERATIONAL_SYNC_20261216T110153Z/behzad_ai_20261216T110153Z.sqlite3",
+  "backup_verification": {
+    "foreign_key_violations": 0,
+    "integrity_check": "ok",
+    "sha256": "33e584bba7b729def03d62257f8407535d4ce215c162a92cf53014aff2b4799e",
+    "size_bytes": 50892800,
+    "status": "PASS",
+    "table_count": 73
+  },
+  "calendar_or_timezone_inferred": false,
+  "created_at_utc": "2026-12-16T11:01:53.394660+00:00",
+  "database": "/storage/emulated/0/Download/BEHZAD_AI/database/behzad_ai.sqlite3",
+  "database_health": {
+    "database_exists": true,
+    "foreign_key_violations": 0,
+    "instruments_with_history": 4655,
+    "integrity": "ok",
+    "market_history_records": 4512043,
+    "migration_count": 31,
+    "ok": true,
+    "path": "/storage/emulated/0/Download/BEHZAD_AI/database/behzad_ai.sqlite3"
+  },
+  "history": {
+    "attempted": 4650,
+    "completed_instruments": 4650,
+    "duplicates": 0,
+    "eligible": 4650,
+    "empty_responses": 0,
+    "errors": [],
+    "inserted": 4508910,
+    "rejected": 0,
+    "retry_attempts": 7
+  },
+  "history_coverage": {
+    "calendar_or_timezone_inferred": false,
+    "duplicate_instrument_date_groups": 0,
+    "instrument_coverage_pct": 100.0,
+    "instruments_with_history": 4655,
+    "instruments_without_history": 0,
+    "invalid_source_date_rows": 0,
+    "quality_status_counts": {
+      "incomplete": 4512043
+    },
+    "records": 4512043,
+    "source_date_raw_max": "20261215",
+    "source_date_raw_min": "20010325",
+    "table_available": true,
+    "target_instruments": 4655,
+    "trading_calendar_gap_analysis": "AWAITING_VERIFIED_CALENDAR",
+    "unknown_unit_rows": 4512043
+  },
+  "history_table_existed_before": true,
+  "identity_reconciliation": {
+    "alias_conflicts": [],
+    "ambiguous_existing_symbol_aliases": [],
+    "ambiguous_symbol_values": 0,
+    "ambiguous_symbols": [],
+    "applied_tsetmc_aliases": 0,
+    "backup_path": "/storage/emulated/0/Download/BEHZAD_AI/PROJECT_CONTROL/backups/DB02_DB05_OPERATIONAL_SYNC_20261216T110153Z/identity_reconciliation/behzad_ai_20261216T110154Z.sqlite3",
+    "company_links_created": 0,
+    "eligible_tsetmc_records": 4655,
+    "exchange_country_currency_inferred": false,
+    "instrument_type_inferred": false,
+    "new_registry_rows": 0,
+    "planned_tsetmc_aliases": 0,
+    "records_scanned": 4655,
+    "registry_rows_after": 4655,
+    "skipped_other_source_records": 0,
+    "status": "APPLIED",
+    "synthetic_data_used": false
+  },
+  "instrument_count_before": 4655,
+  "instruments_with_history_before": 5,
+  "migrations_applied": [],
+  "mode": "apply",
+  "package": "DB-02+DB-05_OPERATIONAL_SYNC",
+  "synthetic_data_used": false,
+  "unit_inference_performed": false
+}
