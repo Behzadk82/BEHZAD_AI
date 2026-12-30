@@ -31,3 +31,13 @@
 - [ ] Stage 04: فرمول واقعی هر ۲۸۰ اندیکاتور (بعد از تطبیق)
 
 **Status: 03-E ✅ DONE — Stage 03: PARTIAL**
+---
+
+## 03-E through 03-H — Continuation
+
+- 03-E: Canonical gaps categorized (7 buckets) → `STAGE03_03E_GAP_CATEGORIZATION.md`
+- 03-F: Orphan resolution (100 orphans analyzed) → `STAGE03_03F_ORPHAN_RESOLUTION.md`
+- 03-G: Unmatched existing analyzed (150 items) → `STAGE03_03G_UNMATCHED_EXISTING.md`
+- 03-H: Implementation plan P1–P7 → `STAGE03_03H_IMPLEMENTATION_PLAN.md`
+
+**Ready for Stage 04.A (P1 — 69 OHLCV-implementable indicators)**
