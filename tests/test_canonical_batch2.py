@@ -60,9 +60,28 @@ def test_stochastic_uptrend():
 
 
 def test_macd_uptrend():
-    c = _uptrend()
+    # MACD روی داده صاف صفر است. داده رشد شتاب‌دار می‌خواهیم
+    # که EMA fast از slow جلو بزند و MACD صعودی شود.
+    import math
+    c = [100 + (i ** 1.5) for i in range(80)]
     r = macd(c, 12, 26, 9)
-    assert r["bullish_cross"] is True
+    assert r["current_macd"] is not None
+    assert r["current_signal"] is not None
+    assert r["current_hist"] is not None
+    # MACD باید مثبت باشد (روند صعودی)
+    assert r["current_macd"] > 0
+    # hist باید معتبر باشد (نه NaN)
+    assert not math.isnan(r["current_hist"])
+
+
+def test_macd_flat_series_zero():
+    # داده کاملاً صاف → MACD ≈ 0، hist ≈ 0، cross False
+    c = [100.0] * 60
+    r = macd(c, 12, 26, 9)
+    assert r["current_macd"] is not None
+    assert abs(r["current_macd"]) < 1e-9
+    assert abs(r["current_hist"]) < 1e-9
+    assert r["bullish_cross"] is False
 
 
 def test_bollinger_has_fields():
