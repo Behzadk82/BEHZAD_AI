@@ -85,8 +85,9 @@ def rsi(close, period=14):
     # Mask initial warm-up
     avg_gain[:period] = np.nan
     avg_loss[:period] = np.nan
-    rs = np.where(avg_loss > 0, avg_gain / avg_loss, np.inf)
-    rsi_values = 100.0 - 100.0 / (1.0 + rs)
+    with np.errstate(divide='ignore', invalid='ignore'):
+        rs = np.where(avg_loss > 0, avg_gain / np.where(avg_loss > 0, avg_loss, 1.0), np.inf)
+        rsi_values = 100.0 - 100.0 / (1.0 + rs)
     rsi_values = np.where(np.isnan(avg_gain), np.nan, rsi_values)
     rsi_values = np.where(avg_loss == 0, 100.0, rsi_values)
     # Return comprehensive dict
@@ -197,29 +198,45 @@ def macd(close, fast=12, slow=26, signal=9):
     n = len(c)
     if n < slow + signal:
         raise ValueError(f"need {slow + signal} bars")
+
     def ema(x, period):
         out = np.full(len(x), np.nan)
         alpha = 2.0 / (period + 1)
-        out[period - 1] = np.nanmean(x[:period])
-        for i in range(period, len(x)):
+        first = None
+        for i in range(period - 1, len(x)):
+            w = x[i - period + 1:i + 1]
+            if not np.all(np.isnan(w)):
+                first = i
+                out[i] = float(np.nanmean(w))
+                break
+        if first is None:
+            return out
+        for i in range(first + 1, len(x)):
             if not np.isnan(x[i]):
-                out[i] = alpha * x[i] + (1 - alpha) * out[i - 1]
+                prev = out[i - 1]
+                out[i] = x[i] if np.isnan(prev) else alpha * x[i] + (1 - alpha) * prev
         return out
+
     ema_fast = ema(c, fast)
     ema_slow = ema(c, slow)
     macd_line = ema_fast - ema_slow
     signal_line = ema(macd_line, signal)
     histogram = macd_line - signal_line
+
+    last_m = float(macd_line[-1]) if not np.isnan(macd_line[-1]) else None
+    last_s = float(signal_line[-1]) if not np.isnan(signal_line[-1]) else None
+    last_h = float(histogram[-1]) if not np.isnan(histogram[-1]) else None
+    bullish = bool(last_m > last_s) if (last_m is not None and last_s is not None) else False
+
     return {
         "macd": macd_line,
         "signal": signal_line,
         "histogram": histogram,
-        "current_macd": float(macd_line[-1]) if not np.isnan(macd_line[-1]) else None,
-        "current_signal": float(signal_line[-1]) if not np.isnan(signal_line[-1]) else None,
-        "current_hist": float(histogram[-1]) if not np.isnan(histogram[-1]) else None,
-        "bullish_cross": bool(macd_line[-1] > signal_line[-1]) if not np.isnan(macd_line[-1]) and not np.isnan(signal_line[-1]) else False,
+        "current_macd": last_m,
+        "current_signal": last_s,
+        "current_hist": last_h,
+        "bullish_cross": bullish,
     }
-
 
 def bollinger(close, length=20, multiplier=2.0):
     """شناسه 91 — Bollinger Bands."""
