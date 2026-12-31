@@ -514,7 +514,7 @@
       "subsystem_name_en": "Trend & Momentum",
       "subsystem_name_fa": "روند و مومنتوم",
       "data_requirement": "OHLCV_daily",
-      "formula": "TODO_Stage04",
+      "formula": "MACD = EMA(fast) - EMA(slow); Signal = EMA(MACD, signal); Histogram = MACD - Signal",
       "formula_version": null,
       "input_fields": [],
       "parameters": [],
@@ -531,8 +531,22 @@
       "reference_cases": [],
       "provenance": "TODO_Stage04",
       "source_version": "canonical_280_v1",
-      "status": "PENDING_STAGE04",
-      "evidence": null
+      "status": "IMPLEMENTED",
+      "evidence": "src/indicators/canonical_batch2.py",
+      "outputs": [
+        "macd",
+        "signal",
+        "histogram",
+        "current_macd",
+        "current_signal",
+        "current_hist",
+        "bullish_cross"
+      ],
+      "param_defaults": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      }
     },
     {
       "id": 14,
@@ -1250,7 +1264,7 @@
       "subsystem_name_en": "Trend & Momentum",
       "subsystem_name_fa": "روند و مومنتوم",
       "data_requirement": "OHLCV_daily",
-      "formula": "TODO_Stage04",
+      "formula": "RS = AvgGain/AvgLoss; RSI = 100 - 100/(1+RS); Wilder RMA seed SMA",
       "formula_version": null,
       "input_fields": [],
       "parameters": [],
@@ -1267,8 +1281,30 @@
       "reference_cases": [],
       "provenance": "TODO_Stage04",
       "source_version": "canonical_280_v1",
-      "status": "PENDING_STAGE04",
-      "evidence": null
+      "status": "IMPLEMENTED",
+      "evidence": "src/indicators/canonical_batch2.py",
+      "outputs": [
+        "current",
+        "prev",
+        "delta",
+        "delta_pct",
+        "window_mean",
+        "window_max",
+        "window_min",
+        "dist_30",
+        "dist_50",
+        "dist_70",
+        "overbought",
+        "oversold",
+        "cross_50",
+        "cross_30",
+        "cross_70",
+        "momentum_slope",
+        "divergences"
+      ],
+      "param_defaults": {
+        "period": 14
+      }
     },
     {
       "id": 37,
@@ -1282,7 +1318,7 @@
       "subsystem_name_en": "Trend & Momentum",
       "subsystem_name_fa": "روند و مومنتوم",
       "data_requirement": "OHLCV_daily",
-      "formula": "TODO_Stage04",
+      "formula": "%K = 100*(C - LLn)/(HHn - LLn); %D = SMA(%K, d)",
       "formula_version": null,
       "input_fields": [],
       "parameters": [],
@@ -1299,8 +1335,22 @@
       "reference_cases": [],
       "provenance": "TODO_Stage04",
       "source_version": "canonical_280_v1",
-      "status": "PENDING_STAGE04",
-      "evidence": null
+      "status": "IMPLEMENTED",
+      "evidence": "src/indicators/canonical_batch2.py",
+      "outputs": [
+        "raw_k",
+        "slow_k",
+        "d",
+        "current_k",
+        "current_d",
+        "overbought",
+        "oversold"
+      ],
+      "param_defaults": {
+        "k": 14,
+        "smooth_k": 3,
+        "d": 3
+      }
     },
     {
       "id": 38,
@@ -3010,7 +3060,7 @@
       "subsystem_name_en": "Trend & Momentum",
       "subsystem_name_fa": "روند و مومنتوم",
       "data_requirement": "OHLCV_daily",
-      "formula": "TODO_Stage04",
+      "formula": "Middle = SMA(N); Upper/Lower = Middle ± k*StdDev; %B = (C-Lower)/(Upper-Lower)",
       "formula_version": null,
       "input_fields": [],
       "parameters": [],
@@ -3027,8 +3077,21 @@
       "reference_cases": [],
       "provenance": "TODO_Stage04",
       "source_version": "canonical_280_v1",
-      "status": "PENDING_STAGE04",
-      "evidence": null
+      "status": "IMPLEMENTED",
+      "evidence": "src/indicators/canonical_batch2.py",
+      "outputs": [
+        "middle",
+        "upper",
+        "lower",
+        "bandwidth",
+        "pct_b",
+        "current_pct_b",
+        "squeeze"
+      ],
+      "param_defaults": {
+        "length": 20,
+        "multiplier": 2.0
+      }
     },
     {
       "id": 92,
@@ -3106,7 +3169,7 @@
       "subsystem_name_en": "Trend & Momentum",
       "subsystem_name_fa": "روند و مومنتوم",
       "data_requirement": "OHLCV_daily",
-      "formula": "TODO_Stage04",
+      "formula": "TR = max(H-L, |H-prevC|, |L-prevC|); ATR = Wilder RMA(TR, N)",
       "formula_version": null,
       "input_fields": [],
       "parameters": [],
@@ -3123,8 +3186,18 @@
       "reference_cases": [],
       "provenance": "TODO_Stage04",
       "source_version": "canonical_280_v1",
-      "status": "PENDING_STAGE04",
-      "evidence": null
+      "status": "IMPLEMENTED",
+      "evidence": "src/indicators/canonical_batch2.py",
+      "outputs": [
+        "atr",
+        "tr",
+        "atr_pct",
+        "current",
+        "current_pct"
+      ],
+      "param_defaults": {
+        "period": 14
+      }
     },
     {
       "id": 95,
