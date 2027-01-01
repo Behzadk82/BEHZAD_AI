@@ -1364,7 +1364,7 @@
       "subsystem_name_en": "Trend & Momentum",
       "subsystem_name_fa": "روند و مومنتوم",
       "data_requirement": "OHLCV_daily",
-      "formula": "TODO_Stage04",
+      "formula": "StochRSI = (RSI-min)/(max-min); K=SMA(StochRSI); D=SMA(K)",
       "formula_version": null,
       "input_fields": [],
       "parameters": [],
@@ -1381,8 +1381,8 @@
       "reference_cases": [],
       "provenance": "TODO_Stage04",
       "source_version": "canonical_280_v1",
-      "status": "PENDING_STAGE04",
-      "evidence": null
+      "status": "IMPLEMENTED",
+      "evidence": "src/indicators/canonical_batch12.py"
     },
     {
       "id": 39,
@@ -1524,7 +1524,7 @@
       "subsystem_name_en": "Trend & Momentum",
       "subsystem_name_fa": "روند و مومنتوم",
       "data_requirement": "OHLCV_daily",
-      "formula": "TODO_Stage04",
+      "formula": "TSI = 100*(EMA2(delta)/EMA2(|delta|))",
       "formula_version": null,
       "input_fields": [],
       "parameters": [],
@@ -1541,8 +1541,8 @@
       "reference_cases": [],
       "provenance": "TODO_Stage04",
       "source_version": "canonical_280_v1",
-      "status": "PENDING_STAGE04",
-      "evidence": null
+      "status": "IMPLEMENTED",
+      "evidence": "src/indicators/canonical_batch12.py"
     },
     {
       "id": 44,
@@ -1556,7 +1556,7 @@
       "subsystem_name_en": "Trend & Momentum",
       "subsystem_name_fa": "روند و مومنتوم",
       "data_requirement": "OHLCV_daily",
-      "formula": "TODO_Stage04",
+      "formula": "RMI = RSI with momentum_period",
       "formula_version": null,
       "input_fields": [],
       "parameters": [],
@@ -1573,8 +1573,8 @@
       "reference_cases": [],
       "provenance": "TODO_Stage04",
       "source_version": "canonical_280_v1",
-      "status": "PENDING_STAGE04",
-      "evidence": null
+      "status": "IMPLEMENTED",
+      "evidence": "src/indicators/canonical_batch12.py"
     },
     {
       "id": 45,
@@ -1588,7 +1588,7 @@
       "subsystem_name_en": "Trend & Momentum",
       "subsystem_name_fa": "روند و مومنتوم",
       "data_requirement": "OHLCV_daily",
-      "formula": "TODO_Stage04",
+      "formula": "RVI = smooth(C-L)/smooth(H-L)",
       "formula_version": null,
       "input_fields": [],
       "parameters": [],
@@ -1605,8 +1605,8 @@
       "reference_cases": [],
       "provenance": "TODO_Stage04",
       "source_version": "canonical_280_v1",
-      "status": "PENDING_STAGE04",
-      "evidence": null
+      "status": "IMPLEMENTED",
+      "evidence": "src/indicators/canonical_batch12.py"
     },
     {
       "id": 46,
@@ -1620,7 +1620,7 @@
       "subsystem_name_en": "Trend & Momentum",
       "subsystem_name_fa": "روند و مومنتوم",
       "data_requirement": "OHLCV_daily",
-      "formula": "TODO_Stage04",
+      "formula": "UO = 100*(4*avg7+2*avg14+avg28)/7",
       "formula_version": null,
       "input_fields": [],
       "parameters": [],
@@ -1637,8 +1637,8 @@
       "reference_cases": [],
       "provenance": "TODO_Stage04",
       "source_version": "canonical_280_v1",
-      "status": "PENDING_STAGE04",
-      "evidence": null
+      "status": "IMPLEMENTED",
+      "evidence": "src/indicators/canonical_batch12.py"
     },
     {
       "id": 47,
@@ -1652,7 +1652,7 @@
       "subsystem_name_en": "Trend & Momentum",
       "subsystem_name_fa": "روند و مومنتوم",
       "data_requirement": "OHLCV_daily",
-      "formula": "TODO_Stage04",
+      "formula": "AO = SMA(HL2,5) - SMA(HL2,34)",
       "formula_version": null,
       "input_fields": [],
       "parameters": [],
@@ -1669,8 +1669,8 @@
       "reference_cases": [],
       "provenance": "TODO_Stage04",
       "source_version": "canonical_280_v1",
-      "status": "PENDING_STAGE04",
-      "evidence": null
+      "status": "IMPLEMENTED",
+      "evidence": "src/indicators/canonical_batch13.py"
     },
     {
       "id": 48,
@@ -1684,7 +1684,7 @@
       "subsystem_name_en": "Trend & Momentum",
       "subsystem_name_fa": "روند و مومنتوم",
       "data_requirement": "OHLCV_daily",
-      "formula": "TODO_Stage04",
+      "formula": "AC = AO - SMA(AO,5)",
       "formula_version": null,
       "input_fields": [],
       "parameters": [],
@@ -1701,8 +1701,8 @@
       "reference_cases": [],
       "provenance": "TODO_Stage04",
       "source_version": "canonical_280_v1",
-      "status": "PENDING_STAGE04",
-      "evidence": null
+      "status": "IMPLEMENTED",
+      "evidence": "src/indicators/canonical_batch13.py"
     },
     {
       "id": 49,
@@ -1716,7 +1716,7 @@
       "subsystem_name_en": "Trend & Momentum",
       "subsystem_name_fa": "روند و مومنتوم",
       "data_requirement": "OHLCV_daily",
-      "formula": "TODO_Stage04",
+      "formula": "PPO = 100*(EMAfast-EMAslow)/EMAslow",
       "formula_version": null,
       "input_fields": [],
       "parameters": [],
@@ -1733,8 +1733,8 @@
       "reference_cases": [],
       "provenance": "TODO_Stage04",
       "source_version": "canonical_280_v1",
-      "status": "PENDING_STAGE04",
-      "evidence": null
+      "status": "IMPLEMENTED",
+      "evidence": "src/indicators/canonical_batch13.py"
     },
     {
       "id": 50,
@@ -1780,7 +1780,7 @@
       "subsystem_name_en": "Trend & Momentum",
       "subsystem_name_fa": "روند و مومنتوم",
       "data_requirement": "OHLCV_daily",
-      "formula": "TODO_Stage04",
+      "formula": "Fisher = 0.5*ln((1+X)/(1-X))+0.5*prev",
       "formula_version": null,
       "input_fields": [],
       "parameters": [],
@@ -1797,8 +1797,8 @@
       "reference_cases": [],
       "provenance": "TODO_Stage04",
       "source_version": "canonical_280_v1",
-      "status": "PENDING_STAGE04",
-      "evidence": null
+      "status": "IMPLEMENTED",
+      "evidence": "src/indicators/canonical_batch13.py"
     },
     {
       "id": 52,
@@ -1812,7 +1812,7 @@
       "subsystem_name_en": "Trend & Momentum",
       "subsystem_name_fa": "روند و مومنتوم",
       "data_requirement": "OHLCV_daily",
-      "formula": "TODO_Stage04",
+      "formula": "InvFisher = (e^(2F)-1)/(e^(2F)+1)",
       "formula_version": null,
       "input_fields": [],
       "parameters": [],
@@ -1829,8 +1829,8 @@
       "reference_cases": [],
       "provenance": "TODO_Stage04",
       "source_version": "canonical_280_v1",
-      "status": "PENDING_STAGE04",
-      "evidence": null
+      "status": "IMPLEMENTED",
+      "evidence": "src/indicators/canonical_batch13.py"
     },
     {
       "id": 53,
@@ -1844,7 +1844,7 @@
       "subsystem_name_en": "Trend & Momentum",
       "subsystem_name_fa": "روند و مومنتوم",
       "data_requirement": "OHLCV_daily",
-      "formula": "TODO_Stage04",
+      "formula": "ConnorsRSI = (RSI(3)+RSI_streak(2)+Rank(100))/3",
       "formula_version": null,
       "input_fields": [],
       "parameters": [],
@@ -1861,8 +1861,8 @@
       "reference_cases": [],
       "provenance": "TODO_Stage04",
       "source_version": "canonical_280_v1",
-      "status": "PENDING_STAGE04",
-      "evidence": null
+      "status": "IMPLEMENTED",
+      "evidence": "src/indicators/canonical_batch14.py"
     },
     {
       "id": 54,
@@ -1876,7 +1876,7 @@
       "subsystem_name_en": "Trend & Momentum",
       "subsystem_name_fa": "روند و مومنتوم",
       "data_requirement": "OHLCV_daily",
-      "formula": "TODO_Stage04",
+      "formula": "CMO = 100*(Up-Down)/(Up+Down)",
       "formula_version": null,
       "input_fields": [],
       "parameters": [],
@@ -1893,8 +1893,8 @@
       "reference_cases": [],
       "provenance": "TODO_Stage04",
       "source_version": "canonical_280_v1",
-      "status": "PENDING_STAGE04",
-      "evidence": null
+      "status": "IMPLEMENTED",
+      "evidence": "src/indicators/canonical_batch14.py"
     },
     {
       "id": 55,
@@ -1908,7 +1908,7 @@
       "subsystem_name_en": "Trend & Momentum",
       "subsystem_name_fa": "روند و مومنتوم",
       "data_requirement": "OHLCV_daily",
-      "formula": "TODO_Stage04",
+      "formula": "QStick = SMA(C-O, period)",
       "formula_version": null,
       "input_fields": [],
       "parameters": [],
@@ -1925,8 +1925,8 @@
       "reference_cases": [],
       "provenance": "TODO_Stage04",
       "source_version": "canonical_280_v1",
-      "status": "PENDING_STAGE04",
-      "evidence": null
+      "status": "IMPLEMENTED",
+      "evidence": "src/indicators/canonical_batch14.py"
     },
     {
       "id": 56,
@@ -1940,7 +1940,7 @@
       "subsystem_name_en": "Trend & Momentum",
       "subsystem_name_fa": "روند و مومنتوم",
       "data_requirement": "OHLCV_daily",
-      "formula": "TODO_Stage04",
+      "formula": "RelMom = (C-C[n])/C[n]*100",
       "formula_version": null,
       "input_fields": [],
       "parameters": [],
@@ -1957,8 +1957,8 @@
       "reference_cases": [],
       "provenance": "TODO_Stage04",
       "source_version": "canonical_280_v1",
-      "status": "PENDING_STAGE04",
-      "evidence": null
+      "status": "IMPLEMENTED",
+      "evidence": "src/indicators/canonical_batch14.py"
     },
     {
       "id": 57,
@@ -1972,7 +1972,7 @@
       "subsystem_name_en": "Trend & Momentum",
       "subsystem_name_fa": "روند و مومنتوم",
       "data_requirement": "OHLCV_daily",
-      "formula": "TODO_Stage04",
+      "formula": "PriceOsc = 100*(EMAfast-EMAslow)/EMAslow",
       "formula_version": null,
       "input_fields": [],
       "parameters": [],
@@ -1989,8 +1989,8 @@
       "reference_cases": [],
       "provenance": "TODO_Stage04",
       "source_version": "canonical_280_v1",
-      "status": "PENDING_STAGE04",
-      "evidence": null
+      "status": "IMPLEMENTED",
+      "evidence": "src/indicators/canonical_batch14.py"
     },
     {
       "id": 58,
@@ -2004,7 +2004,7 @@
       "subsystem_name_en": "Trend & Momentum",
       "subsystem_name_fa": "روند و مومنتوم",
       "data_requirement": "OHLCV_daily",
-      "formula": "TODO_Stage04",
+      "formula": "BOP = SMA((C-O)/(H-L), period)",
       "formula_version": null,
       "input_fields": [],
       "parameters": [],
@@ -2021,8 +2021,8 @@
       "reference_cases": [],
       "provenance": "TODO_Stage04",
       "source_version": "canonical_280_v1",
-      "status": "PENDING_STAGE04",
-      "evidence": null
+      "status": "IMPLEMENTED",
+      "evidence": "src/indicators/canonical_batch15.py"
     },
     {
       "id": 59,
@@ -2036,7 +2036,7 @@
       "subsystem_name_en": "Trend & Momentum",
       "subsystem_name_fa": "روند و مومنتوم",
       "data_requirement": "OHLCV_daily",
-      "formula": "TODO_Stage04",
+      "formula": "EFI = EMA((C-C[-1])*V, period)",
       "formula_version": null,
       "input_fields": [],
       "parameters": [],
@@ -2053,8 +2053,8 @@
       "reference_cases": [],
       "provenance": "TODO_Stage04",
       "source_version": "canonical_280_v1",
-      "status": "PENDING_STAGE04",
-      "evidence": null
+      "status": "IMPLEMENTED",
+      "evidence": "src/indicators/canonical_batch15.py"
     },
     {
       "id": 60,
@@ -2068,7 +2068,7 @@
       "subsystem_name_en": "Trend & Momentum",
       "subsystem_name_fa": "روند و مومنتوم",
       "data_requirement": "OHLCV_daily",
-      "formula": "TODO_Stage04",
+      "formula": "BBP = (H-EMA)+(L-EMA)",
       "formula_version": null,
       "input_fields": [],
       "parameters": [],
@@ -2085,8 +2085,8 @@
       "reference_cases": [],
       "provenance": "TODO_Stage04",
       "source_version": "canonical_280_v1",
-      "status": "PENDING_STAGE04",
-      "evidence": null
+      "status": "IMPLEMENTED",
+      "evidence": "src/indicators/canonical_batch15.py"
     },
     {
       "id": 61,
@@ -2100,7 +2100,7 @@
       "subsystem_name_en": "Trend & Momentum",
       "subsystem_name_fa": "روند و مومنتوم",
       "data_requirement": "OHLCV_daily",
-      "formula": "TODO_Stage04",
+      "formula": "PSY = 100*up_days/period",
       "formula_version": null,
       "input_fields": [],
       "parameters": [],
@@ -2117,8 +2117,8 @@
       "reference_cases": [],
       "provenance": "TODO_Stage04",
       "source_version": "canonical_280_v1",
-      "status": "PENDING_STAGE04",
-      "evidence": null
+      "status": "IMPLEMENTED",
+      "evidence": "src/indicators/canonical_batch15.py"
     },
     {
       "id": 62,
@@ -2132,7 +2132,7 @@
       "subsystem_name_en": "Trend & Momentum",
       "subsystem_name_fa": "روند و مومنتوم",
       "data_requirement": "OHLCV_daily",
-      "formula": "TODO_Stage04",
+      "formula": "SMI = 100*(C-midpoint)/(range/2)",
       "formula_version": null,
       "input_fields": [],
       "parameters": [],
@@ -2149,8 +2149,8 @@
       "reference_cases": [],
       "provenance": "TODO_Stage04",
       "source_version": "canonical_280_v1",
-      "status": "PENDING_STAGE04",
-      "evidence": null
+      "status": "IMPLEMENTED",
+      "evidence": "src/indicators/canonical_batch15.py"
     },
     {
       "id": 63,
@@ -2164,7 +2164,7 @@
       "subsystem_name_en": "Trend & Momentum",
       "subsystem_name_fa": "روند و مومنتوم",
       "data_requirement": "OHLCV_daily",
-      "formula": "TODO_Stage04",
+      "formula": "KDJ: K=2/3*prev+1/3*RSV; D=2/3*prev+1/3*K; J=3K-2D",
       "formula_version": null,
       "input_fields": [],
       "parameters": [],
@@ -2181,8 +2181,8 @@
       "reference_cases": [],
       "provenance": "TODO_Stage04",
       "source_version": "canonical_280_v1",
-      "status": "PENDING_STAGE04",
-      "evidence": null
+      "status": "IMPLEMENTED",
+      "evidence": "src/indicators/canonical_batch16.py"
     },
     {
       "id": 64,
@@ -2196,7 +2196,7 @@
       "subsystem_name_en": "Trend & Momentum",
       "subsystem_name_fa": "روند و مومنتوم",
       "data_requirement": "OHLCV_daily",
-      "formula": "TODO_Stage04",
+      "formula": "DMI Osc = +DI - -DI",
       "formula_version": null,
       "input_fields": [],
       "parameters": [],
@@ -2213,8 +2213,8 @@
       "reference_cases": [],
       "provenance": "TODO_Stage04",
       "source_version": "canonical_280_v1",
-      "status": "PENDING_STAGE04",
-      "evidence": null
+      "status": "IMPLEMENTED",
+      "evidence": "src/indicators/canonical_batch16.py"
     },
     {
       "id": 65,

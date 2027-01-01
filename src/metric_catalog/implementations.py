@@ -79,7 +79,32 @@ IMPLEMENTATIONS = {
     176: ("src.indicators.canonical_batch8", "z_score"),
     181: ("src.indicators.canonical_batch8", "skewness"),
     182: ("src.indicators.canonical_batch8", "kurtosis"),
+    # Batch 12-16 — Momentum (38, 43-64)
+    38:  ("src.indicators.canonical_batch12", "stoch_rsi"),
+    43:  ("src.indicators.canonical_batch12", "tsi"),
+    44:  ("src.indicators.canonical_batch12", "rmi"),
+    45:  ("src.indicators.canonical_batch12", "rvi"),
+    46:  ("src.indicators.canonical_batch12", "ultimate_oscillator"),
+    47:  ("src.indicators.canonical_batch13", "awesome_oscillator"),
+    48:  ("src.indicators.canonical_batch13", "accelerator_oscillator"),
+    49:  ("src.indicators.canonical_batch13", "ppo"),
+    51:  ("src.indicators.canonical_batch13", "fisher_transform"),
+    52:  ("src.indicators.canonical_batch13", "inverse_fisher_transform"),
+    53:  ("src.indicators.canonical_batch14", "connors_rsi"),
+    54:  ("src.indicators.canonical_batch14", "cmo"),
+    55:  ("src.indicators.canonical_batch14", "qstick"),
+    56:  ("src.indicators.canonical_batch14", "relative_momentum"),
+    57:  ("src.indicators.canonical_batch14", "price_oscillator"),
+    58:  ("src.indicators.canonical_batch15", "bop"),
+    59:  ("src.indicators.canonical_batch15", "elder_force_index"),
+    60:  ("src.indicators.canonical_batch15", "bull_bear_power"),
+    61:  ("src.indicators.canonical_batch15", "psychological_line"),
+    62:  ("src.indicators.canonical_batch15", "smi"),
+    63:  ("src.indicators.canonical_batch16", "kdj"),
+    64:  ("src.indicators.canonical_batch16", "dmi_oscillator"),
+
 }
+
 
 
 def resolve(indicator_id):
