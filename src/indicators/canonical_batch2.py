@@ -296,3 +296,14 @@ def atr(high, low, close, period=14):
         "current": float(atr_vals[-1]) if not np.isnan(atr_vals[-1]) else None,
         "current_pct": float(atr_pct[-1]) if not np.isnan(atr_pct[-1]) else None,
     }
+
+
+def macd_histogram(close, fast=12, slow=26, signal=9):
+    """14: MACD Histogram — independent output."""
+    r = macd(close, fast, slow, signal)
+    return {
+        "macd_histogram": r["histogram"],
+        "current": r["current_hist"],
+        "signal": r["current_signal"],
+        "bullish": r["bullish_cross"],
+    }

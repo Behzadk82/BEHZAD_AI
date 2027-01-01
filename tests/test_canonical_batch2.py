@@ -107,3 +107,10 @@ def test_atr_positive():
 def test_insufficient_data_raises():
     with pytest.raises(ValueError):
         rsi([100, 101, 102], 14)
+
+
+def test_macd_histogram_uptrend():
+    from src.indicators.canonical_batch2 import macd_histogram
+    c = [100 + (i ** 1.5) for i in range(80)]
+    r = macd_histogram(c, 12, 26, 9)
+    assert r["current"] is not None
