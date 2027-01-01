@@ -1,48 +1,77 @@
-# STATE_CURRENT — full state snapshot
+# STATE_CURRENT — وضعیت پروژه
 
-**Generated:** 2026-12-30T21:06:18
-**HEAD:** `95576a7` | **branch:** `main`
-**Status:** 1 uncommitted | **Ahead:** 0 | **Behind:** 0
+**Generated:** 2027-01-01T23:32:54+03:30
+**HEAD:** `4843648` | **branch:** `main`
+**Status:** clean
 
-## Stages
+## Stage ها
 
 | Stage | Status |
 |---|---|
-| Stage 00 | PASS |
-| Stage 01 | PASS |
-| Stage 02 | PARTIAL |
-| Stage 03 | NOT_STARTED |
-
-## Tests
-
-- passed: **154**
-- failed: **?**
-- skipped: **?**
-- source: `STAGE02_FINAL_REPORT.md`
-
-## Database (cached)
-
-- size: **6G** (7235047424 bytes)
-- tables: **112**
-- schema SQL: **34**
+| 00 Audit | ✅ PASS (10/11، 1 GAP: 13_crypto) |
+| 01 Data | ✅ PASS (7/7) |
+| 02 Indicators | ⚠️ PARTIAL (۲۹۱ impl، ۲۸۰ canonical) |
+| 03 Matching | ⚠️ PARTIAL (۱۴۱ matched، ۱۵۶ missing) |
+| **04.A Indicators** | ✅ **COMPLETE — 280/280 (100%)** |
 
 ## Indicators
 
-- canonical (280): **280**
-- existing impl: **291**
-- orphan: **205**
+- **Canonical: 280**
+- **Implemented: 280** (100%)
+- **Groups: 11/11 ✅**
 
-## Recent commits
+| Group | IDs | Count | Impl |
+|---|---|---|---|
+| 1. Trend | 1–35 | 35 | ✅ 35 |
+| 2. Momentum | 36–64 | 29 | ✅ 29 |
+| 3. Volume | 65–90 | 26 | ✅ 26 |
+| 4. Volatility | 91–110 | 20 | ✅ 20 |
+| 5. Support/Res | 111–130 | 20 | ✅ 20 |
+| 6. Money Flow | 131–150 | 20 | ✅ 20 |
+| 7. Structure | 151–170 | 20 | ✅ 20 |
+| 8. Statistical | 171–195 | 25 | ✅ 25 |
+| 9. Iran Market | 196–240 | 45 | ✅ 45 |
+| 10. Breadth | 241–260 | 20 | ✅ 20 |
+| 11. Composite | 261–280 | 20 | ✅ 20 |
+| **جمع** | | **280** | **✅ 280** |
+
+## Tests
+
+- **200 passed، 0 failed** (25 batches)
+- Coverage: 100%
+
+## Database
+
+- Size: 6.8G
+- Tables: 112
+- Tracked: 0
+
+## فایل‌های کلیدی
+
+-  — 25 فایل
+-  — 25 فایل
+-  — registry کامل
+-  — همه IMPLEMENTED
+
+## کارهای باقی‌مانده
+
+- Stage 04.B: غنی‌سازی ۱۴ فیلد چارچوب برای هر ۲۸۰
+- Stage 04.C: پرونده‌های فنی ۹ بخشی
+- Stage 04.D: فیلدهای ایران + خروجی RSI-style
+- Stage 00 معیار ۶ (۲۴۰-task mapping)
+- Stage 00 معیار ۷ (۱۹-stage gap analysis)
+
+## Commits اخیر
 
 ```
-95576a7 docs(canonical-280): register complete 280-indicator catalog + target architecture
-cbb6d54 docs(stage02): comprehensive enumeration + honest audit (supersedes rushed report)
-aaa6bad docs(stage02): complete Stage 02 — 6 sub-phases + final report
-a71460e chore(stage01): commit remaining untracked changes from Stage 01
-04396a5 docs(stage01): complete Stage 01 — 7 sub-phases + final report
-ef6bc33 docs(stage01): 01-A deep audit of src/data/service.py
-850e0e6 docs(stage01): initialize Stage 01 audit — data infrastructure scope
-b0335a2 docs(stage00): close Stage 00 — PASS (9/11 DONE, 2/11 PARTIAL, CI all green)
-d1a8988 fix(ci): restore deployment/ after root reorg (18e9d2e)
-2ab676e fix(ci): track test fixture reports/stage01_live_raw/tsetmc_market_watch_raw.json
+4843648 feat(stage04-a): ALL 280 indicators complete — fix 2 final bugs
+6b4f19b fix(stage04-a.3/4/5): register 57 new indicators in registry + canonical
+c8b865e fix(stage04-a.3/4/5): test_rvi_vol_110 — use oscillating data
+96773c1 fix(stage04-a.2): registry + canonical_280 — add 22 momentum entries
+8eb1171 fix(stage04-a.2): test_stoch_rsi_uptrend — use oscillating data
+c1acef5 fix(stage04-a.1): STC final fix + commit Trend group 1 (35/35)
+1e63987 fix(stage04-a batch7): _ema scan-first-non-NaN + batch 6/7/8 commit
+db02273 chore(stage04-a): commit batch 3+4+5 files (tests + registry + batch4/5 impls)
+2ef121f fix(stage04-a batch3): ADX Wilder smoothing — proper DX warmup
+82e6883 fix(stage04-A batch2): MACD ema seed + tests (both files)
 ```

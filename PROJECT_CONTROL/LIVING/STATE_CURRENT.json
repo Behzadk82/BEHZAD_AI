@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-30T21:06:18",
+  "generated": "2027-01-01T23:32:55",
   "git": {
     "head": "95576a7",
     "branch": "main",
@@ -49,6 +49,9 @@
   "indicators": {
     "canonical_280": 280,
     "existing_impl": 291,
-    "orphan_stage02": 205
+    "orphan_stage02": 205,
+    "implemented": 280,
+    "coverage_pct": 100.0,
+    "groups_complete": 11
   }
 }
